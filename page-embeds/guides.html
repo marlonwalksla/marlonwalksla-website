@@ -347,6 +347,15 @@
 .mwg-step7:disabled{opacity:.35;cursor:default}
 .mwg-c7nav .cnt{font:600 14px "Fredoka",sans-serif;white-space:nowrap}
 .mwg-c7nav .cnt b{font-size:18px;color:#FFD43B}
+/* round 20: Part 2 inside the sign-off; the whole list shows (no inner scroll) */
+.mwg-cap{max-height:none!important;overflow:visible!important}
+.mwg-rows5{grid-template-columns:minmax(0,1fr)}
+.mwg-rows5>li{min-width:0}
+.mwg-r5{min-width:0;max-width:100%}
+.mwg-r5 .tx{min-width:0}
+.mwg-sign .mwg-intro9{max-width:560px;margin:12px auto 0;text-align:left}
+.mwg-sign .mwg-by{text-align:center}
+.mwg-ask9{font-weight:700;margin-top:14px!important}
 /* round 19: Part 2 trimmed */
 .mwg-intro9 p{font-size:16px;line-height:1.55;margin:0 0 10px}
 /* round 18: no tally, centered stepping row, booking link or dash, no hours line, plain Good to know, Directions note + Address, room under the button */
@@ -648,7 +657,7 @@
       ['🎟️', 'Getty Center', 'Entrada gratis con reservación con horario. El estacionamiento se paga abajo y subes en el tranvía. Cerrado los lunes.'],
       ['🌊', 'La playa', 'La línea E del Metro termina en Downtown Santa Monica, a unas cuadras del muelle. Venice queda al sur por el camino junto a la arena.'],
       ['⛰️', 'Letrero de Hollywood', 'No se puede llegar al letrero. Míralo desde Lake Hollywood Park o un sendero marcado, respeta los letreros de estacionamiento y lleva agua.']],
-    signH: 'Guía de LA de MarlonWalksLA', signP: 'Hecha por Marlon, guía local, y Ernesto. ¿Quieres ver LA con un local?', signB: 'Ver las excursiones en Los Ángeles', tours: '/excursiones-los-angeles',
+    signH: 'Guía de LA de MarlonWalksLA', signP: '¿Quieres ver LA con un local?', signB: 'Ver las excursiones en Los Ángeles', tours: '/excursiones-los-angeles',
     wa: 'WhatsApp', mail: 'Correo'
   } : {
     kick: 'Part 2 · Before you go', keyH: 'What the symbols mean',
@@ -663,7 +672,7 @@
       ['🎟️', 'Getty Center', 'Free entry with a timed reservation. Parking is paid at the bottom, then a tram takes you up. Closed Mondays.'],
       ['🌊', 'The beach', 'The Metro E line ends at Downtown Santa Monica, a few blocks from the pier. Venice is south along the beach path.'],
       ['⛰️', 'Hollywood Sign', "You can't reach the sign itself. See it from Lake Hollywood Park or a marked trail, follow the parking signs and bring water."]],
-    signH: 'An LA Guide by MarlonWalksLA', signP: 'Made by Marlon, a local guide, and Ernesto. Want to see LA with a local?', signB: 'See Los Angeles Tours', tours: '/los-angeles-tours',
+    signH: 'An LA Guide by MarlonWalksLA', signP: 'Want to see LA with a local?', signB: 'See Los Angeles Tours', tours: '/los-angeles-tours',
     wa: 'WhatsApp', mail: 'Email'
   };
   var ERNST = 'https://cdn.prod.website-files.com/6a050f29c558b4d909196aad/6ae4300b9212a0209aa9528b_Santa%20Monica.avif';
@@ -841,12 +850,9 @@
       '<div class="mwg-cardslot" id="mwg-card" hidden></div>' +
       '<div class="mwg-list5" id="mwg-list"></div></section>';
     /* Part 2: the back of the guide */
-    /* Nov 29, 2026 (Marlon): Part 2 = his intro (open), Plan your days, then the sign-off. Symbol key and per-place travel notes removed (the place card covers them). */
-    h += '<section class="mwg-pc mwg-ref" id="mwg-ref" style="--pc:#FFFDF8"><p class="mwg-kick">' + esc(P2.kick) + '</p>' +
-      '<div class="mwg-intro mwg-intro9" id="mwg-i"></div><p class="mwg-by">' + esc(T.by) + '</p>' +
-      (G.id === 'la-tourist' ? '<h2 class="mwg-h2">' + esc(P2.planH) + '</h2><p class="mwg-body">' + esc(P2.plan) + '</p>' : '') + '</section>';
+    /* Nov 29, 2026 (Marlon): Part 2 merged into the sign-off: his intro sits inside it; no symbol key, no travel notes, no Plan your days */
     /* Nov 28, 2026 (Marlon): postcard removed from the guide page */
-    h += '<footer class="mwg-sign"><img src="' + LOGO + '" alt="MarlonWalksLA" width="56" height="56" loading="lazy"><p class="mwg-kick">' + esc(P2.signH) + '</p><p class="mwg-sign-t" id="mwg-sign-t"></p><p class="mwg-body">' + esc(P2.signP) + '</p>' +
+    h += '<footer class="mwg-sign"><img src="' + LOGO + '" alt="MarlonWalksLA" width="56" height="56" loading="lazy"><p class="mwg-kick">' + esc(P2.signH) + '</p><p class="mwg-sign-t" id="mwg-sign-t"></p><div class="mwg-intro mwg-intro9" id="mwg-i"></div><p class="mwg-by">' + esc(T.by) + '</p><p class="mwg-body mwg-ask9">' + esc(P2.signP) + '</p>' +
       '<div class="mwg-row" style="justify-content:center"><a class="mwg-btn" data-sign="tours" href="' + P2.tours + '">' + esc(P2.signB) + ' →</a><a class="mwg-btn alt" data-sign="guides" href="' + HUB + '">' + esc(T.seeG) + '</a></div>' +
       '<p class="mwg-sign-c"><a class="mwg-link" data-sign="whatsapp" href="https://wa.me/12692670410" target="_blank" rel="noopener">' + esc(P2.wa) + '</a><a class="mwg-link" data-sign="email" href="mailto:marlonwalksla@gmail.com">marlonwalksla@gmail.com</a></p></footer>';
     root.innerHTML = h + '</div>';
