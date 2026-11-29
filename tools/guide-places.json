@@ -16,8 +16,8 @@
         "es": "¿Te gusta moverte? Estaciónate abajo y sube por el Boy Scout Trail. Gánate la vista."
       },
       "get": {
-        "en": "Parking: Paid lot, full at sunset\nPublic transit: DASH shuttle from Vermont/Sunset (Metro B)",
-        "es": "Estacionamiento: Lote de paga, lleno al atardecer\nTransporte público: Shuttle DASH desde Vermont/Sunset (Metro B)"
+        "en": "Parking: Paid lot, full at sunset\nPublic transit: DASH shuttle from Vermont/Sunset (Metro B) | https://www.google.com/maps/search/?api=1&query=Vermont+%2F+Sunset+Station+Los+Angeles",
+        "es": "Estacionamiento: Lote de paga, lleno al atardecer\nTransporte público: Shuttle DASH desde Vermont/Sunset (Metro B) | https://www.google.com/maps/search/?api=1&query=Vermont+%2F+Sunset+Station+Los+Angeles"
       },
       "near": {
         "en": "Greek Theatre | Outdoor concert venue in the park | https://www.lagreektheatre.com | Find a show\nHike to the Hollywood Sign | 4.4 mi one way, about 2 hrs, moderate\nThe Trails Café | Coffee at the bottom of the trail, in Fern Dell",
@@ -28,12 +28,20 @@
         "es": "Sube caminando al Observatorio al atardecer con Ernesto y conmigo."
       },
       "todo": {
-        "en": "Downstairs, jump in front of the seismograph and make your own earthquake.\nSee a real piece of the Moon, brought back by Apollo 14.\nSee Galileo's telescope on the main floor.\nTake your photos from the roof.\nFind the angel wings outside, toward the Hollywood Sign view.",
-        "es": "Abajo, salta frente al sismógrafo y haz tu propio terremoto.\nVe un pedazo real de la Luna, traído por el Apolo 14.\nVe el telescopio de Galileo en el piso principal.\nToma tus fotos desde la azotea.\nBusca las alas de ángel afuera, hacia la vista del letrero de Hollywood."
+        "en": "Make your own earthquake at the seismograph (downstairs)\nSee a real piece of the Moon from Apollo 14\nSee Galileo's telescope (main floor)\nTake photos from the roof\nFind the angel wings outside",
+        "es": "Haz tu propio terremoto en el sismógrafo (abajo)\nVe un pedazo real de la Luna del Apolo 14\nVe el telescopio de Galileo (piso principal)\nToma fotos desde la azotea\nBusca las alas de ángel afuera"
       },
       "hist": {
         "en": "In 1896, Griffith J. Griffith gave the city more than 3,000 acres for a free public park. That's Griffith Park.\nHe left money in his will for an observatory on the hill. It opened on May 14, 1935.\nHis rule: no admission charge, ever. It's still free today.\nMore than 9 million people have looked through its Zeiss telescope, more than any other telescope in the world.",
         "es": "En 1896, Griffith J. Griffith le regaló a la ciudad más de 3,000 acres para un parque público gratis. Ese es Griffith Park.\nEn su testamento dejó dinero para un observatorio en la colina. Abrió el 14 de mayo de 1935.\nSu regla: nunca cobrar la entrada. Sigue siendo gratis.\nMás de 9 millones de personas han visto por su telescopio Zeiss, más que por cualquier otro telescopio del mundo."
+      },
+      "time": {
+        "en": "1.5+ hrs",
+        "es": "1.5+ h"
+      },
+      "dirnote": {
+        "en": "Drive up to the paid lot, or take the DASH shuttle from the Metro.",
+        "es": "Sube en carro al lote de paga, o toma el shuttle DASH desde el Metro."
       }
     },
     "hollywood-walk-of-fame": {
@@ -47,8 +55,8 @@
         "es": "Planea una sola parada: come, camina un poco, compra un poco y sigue.\nCome o compra dentro de Ovation Hollywood y valida tu estacionamiento: $3 por 2 horas.\n¿Vas al cine en el Teatro Chino? Su validación te da 4 horas de estacionamiento por $3."
       },
       "get": {
-        "en": "Parking: Ovation Hollywood garage, $3 for 2 hrs with validation | https://www.google.com/maps/search/?api=1&query=Ovation+Hollywood+parking+1736+N+Orange+Dr+Hollywood\nPublic transit: Metro B · Hollywood/Highland",
-        "es": "Estacionamiento: Garaje de Ovation Hollywood, $3 por 2 h con validación | https://www.google.com/maps/search/?api=1&query=Ovation+Hollywood+parking+1736+N+Orange+Dr+Hollywood\nTransporte público: Metro B · Hollywood/Highland"
+        "en": "Parking: Ovation Hollywood garage, $3 for 2 hrs with validation | https://www.google.com/maps/search/?api=1&query=Ovation+Hollywood+parking+1736+N+Orange+Dr+Hollywood\nPublic transit: Metro B · Hollywood/Highland | https://www.google.com/maps/search/?api=1&query=Hollywood%2FHighland+Station+Los+Angeles",
+        "es": "Estacionamiento: Garaje de Ovation Hollywood, $3 por 2 h con validación | https://www.google.com/maps/search/?api=1&query=Ovation+Hollywood+parking+1736+N+Orange+Dr+Hollywood\nTransporte público: Metro B · Hollywood/Highland | https://www.google.com/maps/search/?api=1&query=Hollywood%2FHighland+Station+Los+Angeles"
       },
       "near": {
         "en": "TCL Chinese Theatre | Stars' hand and footprints in cement, since 1927\nDolby Theatre | Home of the Oscars\nEl Capitan Theatre | Disney's movie palace\nOvation Hollywood | Courtyard view of the Hollywood Sign",
@@ -59,12 +67,20 @@
         "es": "Explora Hollywood con Ernesto y conmigo."
       },
       "todo": {
-        "en": "Go up to the Ovation courtyard. The big arch frames the Hollywood Sign.\nAt the Chinese Theatre, find the stars' hand and footprints in the cement.\nLook for the movie props on the way to the Chinese Theatre.",
-        "es": "Sube al patio de Ovation. El gran arco enmarca el letrero de Hollywood.\nEn el Teatro Chino, busca las huellas de manos y pies de las estrellas en el cemento.\nBusca los props de películas camino al Teatro Chino."
+        "en": "See the Hollywood Sign through the Ovation arch\nFind the stars' hand and footprints at the Chinese Theatre\nSpot the movie props along the way",
+        "es": "Ve el letrero de Hollywood por el arco de Ovation\nBusca las huellas de las estrellas en el Teatro Chino\nEncuentra los props de películas en el camino"
       },
       "hist": {
         "en": "The idea came in 1953 from E. M. Stuart, president of the Hollywood Chamber of Commerce.\nWork started in February 1960. The first permanent star, for director Stanley Kramer, went in that March near Hollywood and Gower.\nJoanne Woodward is often called the first, but she was the first to pose for photos with her star.\nAbout 1,500 stars went in at the start. Today there are more than 2,700.",
         "es": "La idea llegó en 1953 de E. M. Stuart, presidente de la Cámara de Comercio de Hollywood.\nLa obra empezó en febrero de 1960. La primera estrella permanente, para el director Stanley Kramer, se puso ese marzo cerca de Hollywood y Gower.\nMuchos dicen que Joanne Woodward fue la primera, pero fue la primera en posar para fotos con su estrella.\nAl principio se pusieron unas 1,500 estrellas. Hoy hay más de 2,700."
+      },
+      "time": {
+        "en": "1 hr",
+        "es": "1 h"
+      },
+      "dirnote": {
+        "en": "Park at Ovation Hollywood, or take the Metro B Line.",
+        "es": "Estaciónate en Ovation Hollywood, o toma la línea B del Metro."
       }
     },
     "hollywood-sign-viewpoint-lake-hollywood-park": {
@@ -98,12 +114,20 @@
         "es": "Camina más cerca del letrero con Ernesto y conmigo."
       },
       "todo": {
-        "en": "This is THE Hollywood Sign picture.\nTake photos from two spots: the grass below, and the top of the hill above the park.",
-        "es": "Esta es LA foto del letrero de Hollywood.\nToma fotos desde dos puntos: el pasto abajo y la cima de la colina arriba del parque."
+        "en": "Take THE Hollywood Sign photo from the grass\nClimb the hill above the park for a second angle",
+        "es": "Toma LA foto del letrero desde el pasto\nSube la colina arriba del parque para otro ángulo"
       },
       "hist": {
         "en": "The sign went up in 1923 and read HOLLYWOODLAND. It was an ad for a new housing development.\nIt was only meant to last about a year and a half. At night it flashed HOLLY, then WOOD, then LAND.\nIn 1949 the Hollywood Chamber of Commerce fixed it up and took down LAND.\nBy the 1970s it was falling apart. In 1978 Hugh Hefner led the drive to rebuild it in steel, 45 feet tall.",
         "es": "El letrero se puso en 1923 y decía HOLLYWOODLAND. Era un anuncio de un nuevo desarrollo de casas.\nSolo iba a durar como año y medio. De noche prendía HOLLY, luego WOOD, luego LAND.\nEn 1949 la Cámara de Comercio de Hollywood lo arregló y quitó LAND.\nPara los años 70 se estaba cayendo. En 1978 Hugh Hefner encabezó la campaña para reconstruirlo en acero, de 45 pies de alto."
+      },
+      "time": {
+        "en": "1+ hr",
+        "es": "1+ h"
+      },
+      "dirnote": {
+        "en": "Drive and park on the street by the park.",
+        "es": "Ve en carro y estaciónate en la calle junto al parque."
       }
     },
     "santa-monica-pier": {
@@ -122,8 +146,8 @@
         "es": "Camina por el Third Street Promenade, luego a Ocean Ave y por Palisades Park hasta el muelle. O hazlo al revés."
       },
       "get": {
-        "en": "Parking: Structure 8, 1571 2nd St. Enter from 2nd St. | https://www.google.com/maps/search/?api=1&query=Santa+Monica+Parking+Structure+8+1571+2nd+St\nPublic transit: Metro E · Downtown Santa Monica",
-        "es": "Estacionamiento: Estructura 8, 1571 2nd St. Entra por la 2nd St. | https://www.google.com/maps/search/?api=1&query=Santa+Monica+Parking+Structure+8+1571+2nd+St\nTransporte público: Metro E · Downtown Santa Monica"
+        "en": "Parking: Structure 8, 1571 2nd St. Enter from 2nd St. | https://www.google.com/maps/search/?api=1&query=Santa+Monica+Parking+Structure+8+1571+2nd+St\nPublic transit: Metro E · Downtown Santa Monica | https://www.google.com/maps/search/?api=1&query=Downtown+Santa+Monica+Station",
+        "es": "Estacionamiento: Estructura 8, 1571 2nd St. Entra por la 2nd St. | https://www.google.com/maps/search/?api=1&query=Santa+Monica+Parking+Structure+8+1571+2nd+St\nTransporte público: Metro E · Downtown Santa Monica | https://www.google.com/maps/search/?api=1&query=Downtown+Santa+Monica+Station"
       },
       "near": {
         "en": "Third Street Promenade | Open-air street of shops and restaurants\nPalisades Park | Clifftop park with ocean views, above the beach\nBeach bike path | Paved path along the sand, all the way to Venice",
@@ -138,8 +162,16 @@
         "es": "Abrió en 1909 como el primer muelle de concreto de la Costa Oeste y pronto fue el lugar favorito para pescar.\nEl edificio del carrusel, junto a la entrada, es de las pocas partes del muelle original que siguen en pie. Su carrusel salió en la película The Sting.\nLa Ruta 66 terminaba oficialmente unas cuadras tierra adentro, pero desde 2009 el muelle es el fin tradicional del camino. Busca el letrero y termina el viaje.\nEl letrero de neón Yacht Harbor se puso en 1941. Más de un siglo después, aquí sigue siendo donde LA se encuentra con el mar."
       },
       "todo": {
-        "en": "Don't miss the amusement park and its roller coaster.\nWalk to the end of the pier for cheap souvenirs and the view back at the coast.\nSit on the Forrest Gump bench outside Bubba Gump for a photo.",
-        "es": "No te pierdas el parque de diversiones y su montaña rusa.\nCamina hasta el final del muelle por recuerdos baratos y la vista de la costa.\nSiéntate en la banca de Forrest Gump afuera de Bubba Gump para una foto."
+        "en": "Ride the roller coaster at Pacific Park\nWalk to the end of the pier for souvenirs and views\nSit on the Forrest Gump bench (Bubba Gump)",
+        "es": "Súbete a la montaña rusa de Pacific Park\nCamina al final del muelle por recuerdos y vistas\nSiéntate en la banca de Forrest Gump (Bubba Gump)"
+      },
+      "time": {
+        "en": "2+ hrs",
+        "es": "2+ h"
+      },
+      "dirnote": {
+        "en": "Park in Structure 8, or take the Metro E Line to the end.",
+        "es": "Estaciónate en la Estructura 8, o toma la línea E del Metro hasta el final."
       }
     },
     "venice-beach-boardwalk": {
@@ -165,18 +197,26 @@
         "es": "Explora Venice con Ernesto y conmigo."
       },
       "todo": {
-        "en": "Have time? Walk the Venice Canals, a few blocks inland.\nSkaters, Muscle Beach and street art. Explore it all!",
-        "es": "¿Tienes tiempo? Camina por los Canales de Venice, a unas cuadras de la playa.\nPatinadores, Muscle Beach y arte callejero. ¡Explóralo todo!"
+        "en": "Watch the skaters and Muscle Beach\nFind the street art\nWalk the Venice Canals (a few blocks inland)",
+        "es": "Mira a los patinadores y Muscle Beach\nBusca el arte callejero\nCamina por los Canales de Venice (a unas cuadras)"
       },
       "hist": {
         "en": "Abbot Kinney opened Venice of America on July 4, 1905. He wanted a beach town that felt like Venice, Italy.\nHe dug canals for gondolas, and people called it the Coney Island of the Pacific.\nVenice became part of Los Angeles in 1926. In 1929 most of the canals were filled in to make roads for cars.\nSix canals survive, a few blocks from the boardwalk.",
         "es": "Abbot Kinney abrió Venice of America el 4 de julio de 1905. Quería un pueblo de playa que se sintiera como Venecia, Italia.\nCavó canales para góndolas, y la gente lo llamó el Coney Island del Pacífico.\nVenice se volvió parte de Los Ángeles en 1926. En 1929 rellenaron la mayoría de los canales para hacer calles para carros.\nQuedan seis canales, a unas cuadras del malecón."
+      },
+      "time": {
+        "en": "1.5+ hrs",
+        "es": "1.5+ h"
+      },
+      "dirnote": {
+        "en": "Park in the beach lot, or walk 40 minutes from Santa Monica Pier.",
+        "es": "Estaciónate en el lote de la playa, o camina 40 minutos desde el Muelle de Santa Mónica."
       }
     },
     "the-getty-center": {
       "cost": {
-        "en": "Free, timed ticket",
-        "es": "Gratis, boleto con horario"
+        "en": "Free",
+        "es": "Gratis"
       },
       "res": "Required",
       "hours": {
@@ -196,8 +236,8 @@
         "es": "¿Vienes por el atardecer? El estacionamiento baja a $15 después de las 3 PM. Revisa la hora de cierre."
       },
       "get": {
-        "en": "Parking: Getty garage, $25 ($15 after 3 PM), then the tram up the hill. No street parking nearby. | https://www.google.com/maps/search/?api=1&query=N+Sepulveda+Blvd+%26+Getty+Center+Dr+Los+Angeles\nPublic transit: Metro bus 761 stops at the entrance",
-        "es": "Estacionamiento: Garaje del Getty, $25 ($15 después de las 3 PM), luego el tranvía colina arriba. No hay estacionamiento en la calle cerca. | https://www.google.com/maps/search/?api=1&query=N+Sepulveda+Blvd+%26+Getty+Center+Dr+Los+Angeles\nTransporte público: El bus 761 de Metro para en la entrada"
+        "en": "Parking: Getty garage, $25 ($15 after 3 PM) | https://www.google.com/maps/search/?api=1&query=N+Sepulveda+Blvd+%26+Getty+Center+Dr+Los+Angeles\nPublic transit: Metro bus 761 stops at the entrance | https://www.google.com/maps/search/?api=1&query=Getty+Center+Dr+%26+Sepulveda+Blvd+bus+stop+Los+Angeles",
+        "es": "Estacionamiento: Garaje del Getty, $25 ($15 después de las 3 PM) | https://www.google.com/maps/search/?api=1&query=N+Sepulveda+Blvd+%26+Getty+Center+Dr+Los+Angeles\nTransporte público: El bus 761 de Metro para en la entrada | https://www.google.com/maps/search/?api=1&query=Getty+Center+Dr+%26+Sepulveda+Blvd+bus+stop+Los+Angeles"
       },
       "near": {
         "en": "Skirball Cultural Center | Museum just up the 405",
@@ -208,13 +248,22 @@
         "es": "Explora el Getty con Ernesto y conmigo."
       },
       "todo": {
-        "en": "The other best sunset view of LA. Watch it from the terraces that face west.\nDon't miss Van Gogh's Irises, top floor of the West Pavilion.\nWalk the Central Garden. Sometimes they hold events there.",
-        "es": "La otra mejor vista del atardecer en LA. Mírala desde las terrazas que dan al oeste.\nNo te pierdas los Lirios de Van Gogh, piso de arriba del West Pavilion.\nCamina por el Central Garden. A veces hacen eventos ahí."
+        "en": "Watch sunset from the terraces\nSee Van Gogh's Irises (West Pavilion, top floor)\nWalk the Central Garden",
+        "es": "Mira el atardecer desde las terrazas\nVe los Lirios de Van Gogh (West Pavilion, piso de arriba)\nCamina por el Central Garden"
       },
       "hist": {
         "en": "J. Paul Getty made his fortune in oil and first showed his art in his own home.\nArchitect Richard Meier was picked in 1984. Planning and building took 13 years.\nThe Getty Center opened on December 16, 1997, at a cost of $1.3 billion.\nThe walls are covered in about 300,000 cream travertine blocks from a quarry near Rome.",
         "es": "J. Paul Getty hizo su fortuna en el petróleo y primero mostró su arte en su propia casa.\nEl arquitecto Richard Meier fue elegido en 1984. Planear y construir tomó 13 años.\nEl Getty Center abrió el 16 de diciembre de 1997 y costó $1,300 millones.\nLas paredes están cubiertas con unos 300,000 bloques de travertino color crema de una cantera cerca de Roma."
-      }
+      },
+      "time": {
+        "en": "2+ hrs",
+        "es": "2+ h"
+      },
+      "dirnote": {
+        "en": "On-site parking, then the tram up the hill.",
+        "es": "Estacionamiento en el lugar, luego el tranvía colina arriba."
+      },
+      "book": "https://www.getty.edu/visit/center/"
     },
     "rodeo-drive": {
       "cost": {
@@ -223,8 +272,8 @@
       },
       "res": "None",
       "time": {
-        "en": "About 1 hr",
-        "es": "Como 1 h"
+        "en": "1 hr",
+        "es": "1 h"
       },
       "tips": {
         "en": "Park behind the Beverly Hills sign and do it all on foot. About 1 hour round trip.\nThen walk back the same way and head out.\nIn December, come for the holiday decorations.",
@@ -243,12 +292,16 @@
         "es": "Suma Beverly Hills a tu día en LA con Ernesto y conmigo."
       },
       "todo": {
-        "en": "Start with photos at the Beverly Hills sign.\nWalk down Rodeo Drive and see the shops.\nAt the end, find the little European street with cobblestones: Via Rodeo.\nAcross the street is the Pretty Woman hotel, the Beverly Wilshire.",
-        "es": "Empieza con fotos en el letrero de Beverly Hills.\nCamina por Rodeo Drive y mira las tiendas.\nAl final, busca la calle europea de adoquines: Via Rodeo.\nEnfrente está el hotel de Pretty Woman, el Beverly Wilshire."
+        "en": "Take photos at the Beverly Hills sign\nWindow-shop down Rodeo Drive\nFind Via Rodeo, the cobblestone street\nSee the Pretty Woman hotel (Beverly Wilshire)",
+        "es": "Toma fotos en el letrero de Beverly Hills\nMira las vitrinas de Rodeo Drive\nBusca Via Rodeo, la calle de adoquines\nVe el hotel de Pretty Woman (Beverly Wilshire)"
       },
       "hist": {
         "en": "This land was once Rancho Rodeo de las Aguas, the gathering of the waters, where Doña María Rita Valdez raised cattle.\nIn 1906, Burton Green and his partners bought it and named the main street Rodeo Drive after the old rancho.\nFor decades it was a quiet street. In the 1960s Fred Hayman's Giorgio became its first luxury boutique, and the big names followed.\nThe cobblestone Via Rodeo opened around 1990, the same year Pretty Woman made the street famous everywhere.",
         "es": "Esta tierra fue el Rancho Rodeo de las Aguas, donde Doña María Rita Valdez criaba ganado.\nEn 1906, Burton Green y sus socios la compraron y le pusieron Rodeo Drive a la calle principal por el viejo rancho.\nPor décadas fue una calle tranquila. En los 60, Giorgio de Fred Hayman fue su primera boutique de lujo, y luego llegaron las grandes marcas.\nLa calle de adoquines Via Rodeo abrió por 1990, el mismo año que Pretty Woman hizo famosa la calle en todo el mundo."
+      },
+      "dirnote": {
+        "en": "Park behind the Beverly Hills sign and walk.",
+        "es": "Estaciónate detrás del letrero de Beverly Hills y camina."
       }
     },
     "the-grove": {
@@ -266,8 +319,8 @@
         "es": "Dos tercios centro comercial, un tercio Farmers Market. Un lugar divertido para explorar.\nUn lugar lindo para una cita, seguro."
       },
       "get": {
-        "en": "Parking: Grove garage, off Fairfax Ave or The Grove Dr. Validate at Grove shops. | https://www.google.com/maps/search/?api=1&query=The+Grove+parking+structure+Los+Angeles\nPublic transit: Metro bus 217 or 16 to Fairfax / 3rd",
-        "es": "Estacionamiento: Garaje del Grove, por Fairfax Ave o The Grove Dr. Valida en tiendas del Grove. | https://www.google.com/maps/search/?api=1&query=The+Grove+parking+structure+Los+Angeles\nTransporte público: Bus 217 o 16 de Metro a Fairfax / 3rd"
+        "en": "Parking: Grove garage, off Fairfax Ave or The Grove Dr. Validate at Grove shops. | https://www.google.com/maps/search/?api=1&query=The+Grove+parking+structure+Los+Angeles\nPublic transit: Metro bus 217 or 16 to Fairfax / 3rd | https://www.google.com/maps/search/?api=1&query=Fairfax+Ave+%26+3rd+St+bus+stop+Los+Angeles",
+        "es": "Estacionamiento: Garaje del Grove, por Fairfax Ave o The Grove Dr. Valida en tiendas del Grove. | https://www.google.com/maps/search/?api=1&query=The+Grove+parking+structure+Los+Angeles\nTransporte público: Bus 217 o 16 de Metro a Fairfax / 3rd | https://www.google.com/maps/search/?api=1&query=Fairfax+Ave+%26+3rd+St+bus+stop+Los+Angeles"
       },
       "near": {
         "en": "Original Farmers Market | Food stalls since 1934, right next door\nUrban Light at LACMA | The lamp posts photo, about 1 mile south\nAcademy Museum | The movie museum next to LACMA",
@@ -278,12 +331,20 @@
         "es": "¿Planeas una cita? Deja que Ernesto y yo planeemos todo el día."
       },
       "todo": {
-        "en": "Make time for Urban Light at LACMA, about 1 mile south.\nLots of good restaurants. The Farmers Market is the place to eat.\nGo up to the roof of the parking garage for a view from Downtown to the Hollywood Sign.\nIn the holidays, see the giant tree and the snow.",
-        "es": "Haz tiempo para Urban Light en LACMA, como a 1 milla al sur.\nMuchos buenos restaurantes. El Farmers Market es el lugar para comer.\nSube a la azotea del estacionamiento para ver desde el centro hasta el letrero de Hollywood.\nEn las fiestas, ve el árbol gigante y la nieve."
+        "en": "Eat at the Original Farmers Market\nSee the view from the garage roof\nSee Urban Light at LACMA (1 mile south)\nSee the giant tree and snow (holidays)",
+        "es": "Come en el Original Farmers Market\nVe la vista desde la azotea del estacionamiento\nVe Urban Light en LACMA (1 milla al sur)\nVe el árbol gigante y la nieve (en fiestas)"
       },
       "hist": {
         "en": "In July 1934, about a dozen farmers started selling produce at 3rd and Fairfax, on land owned by the Gilmore family. That's the Original Farmers Market.\nThe same land has been a dairy farm, an oil field, a ballpark and a drive-in theater.\nIn 2002, Rick Caruso opened The Grove next door, built to feel like an old-fashioned Main Street.",
         "es": "En julio de 1934, como una docena de agricultores empezaron a vender en 3rd y Fairfax, en tierra de la familia Gilmore. Ese es el Original Farmers Market.\nLa misma tierra ha sido lechería, campo petrolero, estadio de béisbol y autocinema.\nEn 2002, Rick Caruso abrió The Grove al lado, hecho para sentirse como una calle principal de antes."
+      },
+      "time": {
+        "en": "1+ hr",
+        "es": "1+ h"
+      },
+      "dirnote": {
+        "en": "Park in the Grove garage and validate at a Grove shop.",
+        "es": "Estaciónate en el garaje del Grove y valida en una tienda del Grove."
       }
     },
     "walt-disney-concert-hall": {
@@ -306,8 +367,8 @@
         "es": "Baños gratis adentro."
       },
       "get": {
-        "en": "Parking: Paid garage under the hall, enter from Lower Grand Ave | https://www.google.com/maps/search/?api=1&query=Walt+Disney+Concert+Hall+parking+garage+Lower+Grand+Ave\nPublic transit: Metro A/E · Grand Av Arts/Bunker Hill",
-        "es": "Estacionamiento: Garaje de paga bajo la sala, entrada por Lower Grand Ave | https://www.google.com/maps/search/?api=1&query=Walt+Disney+Concert+Hall+parking+garage+Lower+Grand+Ave\nTransporte público: Metro A/E · Grand Av Arts/Bunker Hill"
+        "en": "Parking: Paid garage under the hall, enter from Lower Grand Ave | https://www.google.com/maps/search/?api=1&query=Walt+Disney+Concert+Hall+parking+garage+Lower+Grand+Ave\nPublic transit: Metro A/E · Grand Av Arts/Bunker Hill | https://www.google.com/maps/search/?api=1&query=Grand+Av+Arts%2FBunker+Hill+Station",
+        "es": "Estacionamiento: Garaje de paga bajo la sala, entrada por Lower Grand Ave | https://www.google.com/maps/search/?api=1&query=Walt+Disney+Concert+Hall+parking+garage+Lower+Grand+Ave\nTransporte público: Metro A/E · Grand Av Arts/Bunker Hill | https://www.google.com/maps/search/?api=1&query=Grand+Av+Arts%2FBunker+Hill+Station"
       },
       "near": {
         "en": "The Broad | Modern art next door\nMOCA | Contemporary art across Grand Ave\nGrand Park | Lawns and a fountain down the hill",
@@ -318,20 +379,28 @@
         "es": "Mi free tour empieza justo aquí. Explora el centro con Ernesto y conmigo."
       },
       "todo": {
-        "en": "Going inside is free. No concert that day? Take the free audio tour, about 1 hour.\nThen go up to the Blue Ribbon Garden, the best outdoor peace in Downtown LA.\nThe steel curves look different from every side. Walk all the way around.",
-        "es": "Entrar es gratis. ¿No hay concierto ese día? Toma el audio tour gratis, como 1 hora.\nLuego sube al Blue Ribbon Garden, la mejor paz al aire libre en el centro de LA.\nLas curvas de acero cambian en cada lado. Camina alrededor."
+        "en": "Take the free audio tour (about 1 hour)\nFind the Blue Ribbon Garden upstairs\nWalk all the way around the steel curves",
+        "es": "Toma el audio tour gratis (como 1 hora)\nBusca el Blue Ribbon Garden arriba\nCamina alrededor de las curvas de acero"
       },
       "hist": {
         "en": "In 1987, Lillian Disney gave $50 million to build a music hall honoring Walt's love of the arts.\nFrank Gehry won the design in 1988. He built it from the inside out, starting with the sound of the room.\nThe money ran out in the mid-1990s and work stopped. The hall finally opened in 2003, 16 years after that first gift.\nThe steel was so shiny at first that it blinded drivers and heated the sidewalks, so crews sanded it down.",
         "es": "En 1987, Lillian Disney donó $50 millones para construir una sala de música en honor al amor de Walt por las artes.\nFrank Gehry ganó el diseño en 1988. La diseñó de adentro hacia afuera, empezando por el sonido de la sala.\nEl dinero se acabó a mediados de los 90 y la obra se detuvo. La sala abrió por fin en 2003, 16 años después de ese primer regalo.\nAl principio el acero brillaba tanto que deslumbraba a los conductores y calentaba las banquetas, así que lo lijaron."
+      },
+      "time": {
+        "en": "1 hr",
+        "es": "1 h"
+      },
+      "dirnote": {
+        "en": "Park under the hall, or take the Metro to Grand Av Arts.",
+        "es": "Estaciónate bajo la sala, o toma el Metro a Grand Av Arts."
       }
     },
     "the-broad": {
       "cost": {
-        "en": "Free, timed ticket",
-        "es": "Gratis, boleto con horario"
+        "en": "Free",
+        "es": "Gratis"
       },
-      "res": "Recommended",
+      "res": "Required",
       "hours": {
         "en": "Closed Mondays",
         "es": "Cerrado los lunes"
@@ -345,8 +414,8 @@
         "es": "¿Quieres el Infinity Mirror Room? Reserva temprano. Los boletos salen el último miércoles de cada mes. Si no lo logras, no pasa nada."
       },
       "get": {
-        "en": "Parking: Garage under the museum, enter from 2nd St | https://www.google.com/maps/search/?api=1&query=The+Broad+parking+garage+2nd+St+Los+Angeles\nPublic transit: Metro A/E · Grand Av Arts/Bunker Hill",
-        "es": "Estacionamiento: Garaje bajo el museo, entrada por la 2nd St | https://www.google.com/maps/search/?api=1&query=The+Broad+parking+garage+2nd+St+Los+Angeles\nTransporte público: Metro A/E · Grand Av Arts/Bunker Hill"
+        "en": "Parking: Garage under the museum, enter from 2nd St | https://www.google.com/maps/search/?api=1&query=The+Broad+parking+garage+2nd+St+Los+Angeles\nPublic transit: Metro A/E · Grand Av Arts/Bunker Hill | https://www.google.com/maps/search/?api=1&query=Grand+Av+Arts%2FBunker+Hill+Station",
+        "es": "Estacionamiento: Garaje bajo el museo, entrada por la 2nd St | https://www.google.com/maps/search/?api=1&query=The+Broad+parking+garage+2nd+St+Los+Angeles\nTransporte público: Metro A/E · Grand Av Arts/Bunker Hill | https://www.google.com/maps/search/?api=1&query=Grand+Av+Arts%2FBunker+Hill+Station"
       },
       "near": {
         "en": "Walt Disney Concert Hall | Free audio tour next door\nMOCA | Contemporary art across Grand Ave\nAngels Flight | The little railway down Bunker Hill",
@@ -357,13 +426,22 @@
         "es": "Explora la historia del centro con Ernesto y conmigo."
       },
       "todo": {
-        "en": "A free museum full of pop art you'll recognize.\nFind Jeff Koons' shiny sculptures, like the Balloon Dog and the Tulips.",
-        "es": "Un museo gratis lleno de arte pop que vas a reconocer.\nBusca las esculturas brillantes de Jeff Koons, como el Balloon Dog y los Tulips."
+        "en": "See the pop art you'll recognize\nFind Jeff Koons' Balloon Dog and Tulips",
+        "es": "Ve el arte pop que vas a reconocer\nBusca el Balloon Dog y los Tulips de Jeff Koons"
       },
       "hist": {
         "en": "Eli and Edythe Broad collected more than 2,000 works of modern art over five decades. They wanted everyone to see them for free.\nThe museum opened here on Grand Avenue in September 2015.\nThe white honeycomb outside has 2,500 panels that let soft daylight into the galleries.\nInside is a concrete vault that stores the art not on view. On the stairs down, peek through the window into it.",
         "es": "Eli y Edythe Broad coleccionaron más de 2,000 obras de arte moderno en cinco décadas. Querían que todos las vieran gratis.\nEl museo abrió aquí en Grand Avenue en septiembre de 2015.\nEl panal blanco de afuera tiene 2,500 paneles que dejan entrar luz suave a las galerías.\nAdentro hay una bóveda de concreto que guarda el arte que no está en exhibición. En las escaleras de bajada, asómate por la ventana."
-      }
+      },
+      "time": {
+        "en": "1.5+ hrs",
+        "es": "1.5+ h"
+      },
+      "dirnote": {
+        "en": "Park under the museum, or take the Metro to Grand Av Arts.",
+        "es": "Estaciónate bajo el museo, o toma el Metro a Grand Av Arts."
+      },
+      "book": "https://www.thebroad.org/visit"
     },
     "grand-central-market": {
       "cost": {
@@ -376,8 +454,8 @@
         "es": "Baños gratis abajo.\nComparte algo de varios puestos. Explora antes de comprar."
       },
       "get": {
-        "en": "Parking: Market garage, 308 S Hill St. First 90 min $5. | https://www.google.com/maps/search/?api=1&query=Grand+Central+Market+parking+308+S+Hill+St+Los+Angeles\nPublic transit: Metro B/D · Pershing Square\nWalk: Ride Angels Flight down from Bunker Hill",
-        "es": "Estacionamiento: Garaje del mercado, 308 S Hill St. Primeros 90 min $5. | https://www.google.com/maps/search/?api=1&query=Grand+Central+Market+parking+308+S+Hill+St+Los+Angeles\nTransporte público: Metro B/D · Pershing Square\nA pie: Baja en Angels Flight desde Bunker Hill"
+        "en": "Parking: Market garage, 308 S Hill St. First 90 min $5. | https://www.google.com/maps/search/?api=1&query=Grand+Central+Market+parking+308+S+Hill+St+Los+Angeles\nPublic transit: Metro B/D · Pershing Square | https://www.google.com/maps/search/?api=1&query=Pershing+Square+Station+Los+Angeles\nWalk: Ride Angels Flight down from Bunker Hill",
+        "es": "Estacionamiento: Garaje del mercado, 308 S Hill St. Primeros 90 min $5. | https://www.google.com/maps/search/?api=1&query=Grand+Central+Market+parking+308+S+Hill+St+Los+Angeles\nTransporte público: Metro B/D · Pershing Square | https://www.google.com/maps/search/?api=1&query=Pershing+Square+Station+Los+Angeles\nA pie: Baja en Angels Flight desde Bunker Hill"
       },
       "near": {
         "en": "All the food stalls | Over 30 places to eat. See the full list | https://grandcentralmarket.com/vendors\nRita's Jewelry Designs | Pins, keychains, magnets. Downstairs, Fri to Sun | https://www.instagram.com/ritasjewelrydesigns/\nTeddy's Tiny Bites | Mini pancakes for dessert | https://www.instagram.com/teddystinybites/\nBradbury Building | Step inside the famous skylit lobby, across Broadway\nMillion Dollar Theatre | Historic movie palace, across Broadway\nAngels Flight | Short little railway ride up to Bunker Hill",
@@ -388,12 +466,20 @@
         "es": "Recorre el centro comiendo con Ernesto y conmigo."
       },
       "todo": {
-        "en": "Over 30 places to eat. Villa's Tacos is fantastic.\nFor dessert: Teddy's Tiny Bites mini pancakes, on the Hill St side.\nCross Broadway to see the Million Dollar Theatre and step inside the Bradbury Building.\nVisit Rita's Jewelry Designs downstairs, Friday to Sunday, for souvenir pins, keychains and magnets.",
-        "es": "Más de 30 lugares para comer. Villa's Tacos es fantástico.\nDe postre: los mini pancakes de Teddy's Tiny Bites, del lado de Hill St.\nCruza Broadway para ver el Million Dollar Theatre y entra al Bradbury Building.\nVisita Rita's Jewelry Designs abajo, de viernes a domingo, para pines, llaveros e imanes de recuerdo."
+        "en": "Eat at Villa's Tacos\nTry Teddy's Tiny Bites mini pancakes (Hill St side)\nShop Rita's pins and magnets (downstairs, Fri to Sun)\nSee the Bradbury Building and Million Dollar Theatre (across Broadway)",
+        "es": "Come en Villa's Tacos\nPrueba los mini pancakes de Teddy's Tiny Bites (lado de Hill St)\nCompra pines e imanes con Rita (abajo, vie a dom)\nVe el Bradbury Building y el Million Dollar Theatre (cruzando Broadway)"
       },
       "hist": {
         "en": "The market opened in October 1917 on the ground floor of the Homer Laughlin Building, LA's first fireproof, steel-reinforced building.\nIt was billed as the largest and finest public market on the Pacific Coast.\nUpstairs, Frank Lloyd Wright once had an office.\nIt has been open nonstop since 1917, feeding every new wave of Angelenos.",
         "es": "El mercado abrió en octubre de 1917 en la planta baja del Homer Laughlin Building, el primer edificio de LA a prueba de fuego y con acero.\nSe anunciaba como el mercado público más grande y mejor de la Costa del Pacífico.\nArriba, Frank Lloyd Wright tuvo una oficina.\nHa estado abierto sin parar desde 1917, alimentando a cada nueva ola de angelinos."
+      },
+      "time": {
+        "en": "1+ hr",
+        "es": "1+ h"
+      },
+      "dirnote": {
+        "en": "Park in the market garage, or take the Metro to Pershing Square.",
+        "es": "Estaciónate en el garaje del mercado, o toma el Metro a Pershing Square."
       }
     },
     "olvera-street-and-el-pueblo": {
@@ -415,8 +501,8 @@
         "es": ""
       },
       "get": {
-        "en": "Public transit: Metro A/B/D · Union Station, across the street\nParking: Paid lots around El Pueblo | https://www.google.com/maps/search/?api=1&query=El+Pueblo+de+Los+Angeles+parking",
-        "es": "Transporte público: Metro A/B/D · Union Station, cruzando la calle\nEstacionamiento: Lotes de paga alrededor de El Pueblo | https://www.google.com/maps/search/?api=1&query=El+Pueblo+de+Los+Angeles+parking"
+        "en": "Public transit: Metro A/B/D · Union Station, across the street | https://www.google.com/maps/search/?api=1&query=Union+Station+Los+Angeles\nParking: Paid lots around El Pueblo | https://www.google.com/maps/search/?api=1&query=El+Pueblo+de+Los+Angeles+parking",
+        "es": "Transporte público: Metro A/B/D · Union Station, cruzando la calle | https://www.google.com/maps/search/?api=1&query=Union+Station+Los+Angeles\nEstacionamiento: Lotes de paga alrededor de El Pueblo | https://www.google.com/maps/search/?api=1&query=El+Pueblo+de+Los+Angeles+parking"
       },
       "near": {
         "en": "La Placita Church | LA's oldest church, across Main St\nLA Plaza de Cultura y Artes | Free Mexican American museum, Wed to Sun\nUnion Station | LA's grand train station, across the street\nChinatown | A short walk north",
@@ -427,12 +513,20 @@
         "es": "Explora donde nació LA con Ernesto y conmigo."
       },
       "todo": {
-        "en": "Go inside the Avila Adobe, the oldest house in LA, from 1818.\nSee the America Tropical mural by Siqueiros, above the street.\nVisit the Italian American Museum in the old Italian Hall.\nShop the vendors for cool clothing, and watch real artisans still at work.\nEat on the street: try the taquitos and look for the papel picado.\nCross the street to La Placita, LA's oldest church, open to the public.",
-        "es": "Entra a la Casa Ávila (Avila Adobe), la casa más antigua de LA, de 1818.\nVe el mural América Tropical de Siqueiros, arriba de la calle.\nVisita el Italian American Museum en el viejo Italian Hall.\nCompra con los vendedores ropa muy padre y mira a artesanos de verdad trabajando.\nCome en la calle: prueba los taquitos y busca el papel picado.\nCruza la calle a La Placita, la iglesia más antigua de LA, abierta al público."
+        "en": "Go inside the Avila Adobe, LA's oldest house\nSee the America Tropical mural by Siqueiros\nVisit the Italian American Museum\nShop the vendors and watch the artisans\nEat taquitos under the papel picado\nVisit La Placita, LA's oldest church",
+        "es": "Entra a la Casa Ávila, la casa más antigua de LA\nVe el mural América Tropical de Siqueiros\nVisita el Italian American Museum\nCompra con los vendedores y mira a los artesanos\nCome taquitos bajo el papel picado\nVisita La Placita, la iglesia más antigua de LA"
       },
       "hist": {
         "en": "In 1781, 44 settlers called Los Pobladores walked up from what is now Mexico and started the town around this plaza.\nThe Avila Adobe went up in 1818, built by a cattle rancher. It's the oldest house still standing in LA.\nBy the 1920s the plaza was falling apart and the city planned to tear it down. Christine Sterling led the fight to save it.\nOlvera Street opened as a Mexican marketplace on Easter Sunday 1930. It's still the heart of where LA began.",
         "es": "En 1781, 44 pobladores llegaron caminando desde lo que hoy es México y fundaron el pueblo alrededor de esta plaza.\nLa Casa Ávila se construyó en 1818, hecha por un ranchero de ganado. Es la casa más antigua de LA que sigue en pie.\nPara los años 20 la plaza se estaba cayendo y la ciudad planeaba tirarla. Christine Sterling encabezó la lucha para salvarla.\nLa calle Olvera abrió como mercado mexicano el Domingo de Pascua de 1930. Sigue siendo el corazón de donde nació LA."
+      },
+      "time": {
+        "en": "1+ hr",
+        "es": "1+ h"
+      },
+      "dirnote": {
+        "en": "Take the Metro to Union Station, right across the street.",
+        "es": "Toma el Metro a Union Station, justo cruzando la calle."
       }
     }
   }

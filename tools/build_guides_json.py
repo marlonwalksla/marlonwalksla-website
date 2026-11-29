@@ -173,7 +173,7 @@ def merge_places(stops):
         pl = PLACES.get(st["id"])
         if not pl:
             continue
-        for k in ("cost", "best", "hours", "know", "pitch", "time", "res", "art"):
+        for k in ("cost", "best", "hours", "know", "pitch", "time", "res", "art", "dirnote", "book"):
             if pl.get(k):
                 st[k] = pl[k]
         if pl.get("tips"):
@@ -258,4 +258,13 @@ data = {"version": 1, "built": "tools/build_guides_json.py", "guides": out}
 txt = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
 assert "—" not in txt, "no em dashes"
 (ROOT / "guides.json").write_text(txt)
+# Nov 29, 2026: browsers keep @live/guides.json for 7 days, so guides.html asks for it with ?v=<hash of this build>.
+import hashlib, re as _re
+_h = hashlib.sha1(txt.encode()).hexdigest()[:10]
+_gp = ROOT / "page-embeds" / "guides.html"
+_g = _gp.read_text()
+_g2 = _re.sub(r"var DATA_V = '[0-9a-f]*';", "var DATA_V = '" + _h + "';", _g)
+if _g2 != _g:
+    _gp.write_text(_g2)
+print("DATA_V", _h)
 print("guides.json", len(txt), "bytes,", len(out), "guides; stops without a pin:", missing)
