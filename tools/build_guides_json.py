@@ -154,6 +154,44 @@ def coords(mid):
     return f["geometry"]["coordinates"] if f else None
 
 
+# Nov 28, 2026: words from the Webflow CMS collection Guide Places (exported to tools/guide-places.json).
+# Multi-line fields become lists; "text | note | link" rows become objects. Missing fields keep the old data.
+PLACES = json.loads((ROOT / "tools" / "guide-places.json").read_text())["places"]
+
+
+def _rows(txt):
+    return [r.strip() for r in (txt or "").split("\n") if r.strip()]
+
+
+def _parts(row):
+    a = [x.strip() for x in row.split(" | ")]
+    return (a + ["", "", ""])[:3]
+
+
+def merge_places(stops):
+    for st in stops:
+        pl = PLACES.get(st["id"])
+        if not pl:
+            continue
+        for k in ("cost", "best", "hours", "know", "pitch", "time", "res", "art"):
+            if pl.get(k):
+                st[k] = pl[k]
+        if pl.get("tips"):
+            st["tips"] = {lg: _rows(pl["tips"].get(lg)) for lg in ("en", "es")}
+        if pl.get("get"):
+            def gr(r):
+                a = _parts(r)
+                return {"t": a[0], "u": a[1] if a[1].startswith("http") else ""}
+            st["get2"] = {lg: [gr(r) for r in _rows(pl["get"].get(lg))] for lg in ("en", "es")}
+        if pl.get("near"):
+            def nr(r):
+                a = _parts(r)
+                if a[1].startswith("http"):
+                    a = [a[0], "", a[1]]
+                return {"n": a[0], "d": a[1], "u": a[2]}
+            st["near2"] = {lg: [nr(r) for r in _rows(pl["near"].get(lg))] for lg in ("en", "es")}
+
+
 out = []
 for p in sorted(PASS["passports"], key=lambda x: x["order"]):
     if p.get("status") != "live":
@@ -194,6 +232,8 @@ for p in sorted(PASS["passports"], key=lambda x: x["order"]):
         stops.append(st)
     for i, st in enumerate(stops):
         st["n"] = i + 1
+    if p["id"] == "la-tourist":
+        merge_places(stops)
     en, es = SLUGS[p["id"]]
     tg = dict(p["tagline"])
     if "tour gratis" in tg.get("es", ""):

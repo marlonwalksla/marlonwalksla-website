@@ -347,6 +347,36 @@
 .mwg-step7:disabled{opacity:.35;cursor:default}
 .mwg-c7nav .cnt{font:600 14px "Fredoka",sans-serif;white-space:nowrap}
 .mwg-c7nav .cnt b{font-size:18px;color:#FFD43B}
+/* Nov 28, 2026 round 12: card v8 = facts row, bold rule, highlight tabs (no yellow: yellow is for actions), tour block */
+.mwg-ph8{margin:10px 0 0}
+.mwg-ph8 img{display:block;width:100%;max-height:190px;object-fit:cover;border:2px solid #27302E;border-radius:8px}
+.mwg-facts8{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));margin:10px 0 0;border:2px solid #27302E;border-radius:8px;overflow:hidden;text-align:center}
+.mwg-facts8 div{padding:7px 4px;border-left:1.5px solid rgba(39,48,46,.22)}
+.mwg-facts8 div:first-child{border-left:0}
+.mwg-facts8 dt{font:800 11px "Nunito",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#5B6663}
+.mwg-facts8 dd{margin:2px 0 0;font:600 14.5px/1.25 "Fredoka",sans-serif;color:#27302E}
+.mwg-know8{margin:10px 0 0;padding:9px 12px;background:#FFE9D9;border:2px solid #27302E;border-radius:8px;font-size:15px;line-height:1.4}
+.mwg-tabs8{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:14px 0 0}
+.mwg-tab8{min-height:44px;padding:6px 12px;border:2px solid transparent;border-radius:7px;cursor:pointer;font:600 16px "Fredoka",sans-serif;color:#27302E;background:var(--tone);transition:transform .2s ease-out,box-shadow .2s ease-out}
+.mwg-tab8[data-tab="tips"]{--tone:rgba(255,150,70,.5)}
+.mwg-tab8[data-tab="get"]{--tone:rgba(110,190,225,.6)}
+.mwg-tab8[data-tab="near"]{--tone:rgba(96,200,96,.45)}
+.mwg-tab8[data-tab="links"]{--tone:rgba(160,120,210,.4)}
+.mwg-tab8[aria-selected="true"]{border-color:#27302E;box-shadow:3px 3px 0 #27302E;transform:translate(-1px,-1px)}
+.mwg-pan8{min-height:150px;margin:10px 0 0;padding:12px 12px 8px;border:2px dashed rgba(39,48,46,.3);border-radius:8px;background:#FFFDF0}
+.mwg-tips8{margin:0;padding:0;list-style:none;counter-reset:t;display:grid;gap:8px}
+.mwg-tips8 li{position:relative;padding-left:32px;font-size:15px;line-height:1.45;counter-increment:t}
+.mwg-tips8 li::before{content:counter(t);position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#FFE9D9;border:1.5px solid #27302E;font:600 12px "Fredoka",sans-serif}
+.mwg-get8,.mwg-near8{margin:0;padding:0;list-style:none;display:grid;gap:10px;font-size:15px;line-height:1.45}
+.mwg-near8 li{display:flex;flex-direction:column}
+.mwg-near8 span{color:#3B4440}
+.mwg-pan8 a{color:var(--ink)!important;font-weight:700;text-decoration:underline!important}
+.mwg-pan8 .mwg-link{min-height:44px}
+.mwg-cta8{margin:14px 0 2px;padding:12px;border-radius:8px;background:#E8F6DF;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
+.mwg-cta8 .q{margin:0;font:600 22px/1.1 "Caveat",cursive}
+.mwg-cta8 .mwg-btn{width:100%;box-sizing:border-box}
+.mwg-cta8 .p{margin:0;font-size:13.5px;color:#3B4440}
+@media (prefers-reduced-motion:reduce){.mwg-tab8{transition:none}}
 /* Nov 28, 2026 round 11: compact Prev / Next; "collected" = yellow sticker everywhere, "viewing" = big white */
 .mwg-step7{min-width:0!important;min-height:44px;padding:6px 10px!important;border:0!important;border-radius:10px!important;background:rgba(255,255,255,.12)!important;font:700 14.5px "Nunito",sans-serif!important}
 .mwg-step7:hover,.mwg-step7:focus-visible{background:rgba(255,255,255,.24)!important}
@@ -462,7 +492,7 @@
     back: '← Todas las guías de LA', by: 'Por Marlon, guía local de LA · Actualizada en noviembre de 2026', guide: 'Guía de LA',
     mapH: 'El mapa de la guía', openMap: 'Abrir el mapa real', laMap: 'Verla en el Mapa de LA', hint: 'Toca un número para ir a esa parada.',
     tip: 'Tip de Marlon:', stampIt: 'Sellar', stamped: '¡Sellado!', honest: 'Séllalo cuando llegues.', got: 'Ya estuviste aquí. Toca ¡Sellado! para quitarlo.',
-    dir: 'Cómo llegar', onLA: 'En el Mapa de LA', story: 'Leer la historia', free: 'En mi free tour a pie →',
+    tabTips: 'Tips', tabGet: 'Transporte', tabNear: 'Cerca', tabLinks: 'Enlaces', fCost: 'Costo', fTime: 'Tiempo', fBest: 'Mejor', fBook: 'Reserva', fHours: 'Horario', resNone: 'No hace falta', resRec: 'Recomendada', resReq: 'Obligatoria', knowB: 'Antes de ir:', moreT: function (n) { return 'Más tips (' + n + ')'; }, fewerT: 'Menos tips', storyL: 'Lee la historia', dir: 'Cómo llegar', onLA: 'En el Mapa de LA', story: 'Leer la historia', free: 'En mi free tour a pie →',
     done: '🎉 ¡Guía completa! Mándale una postal a alguien.', pcH: 'Envía una postal', pcP: 'Tus sellos van en la postal. Mándala a alguien que quisieras que estuviera aquí.',
     greet: 'Saludos desde Los Ángeles', to: 'Para', from: 'De', msg: 'Explorando LA con Ernesto. ¡Ojalá estuvieras aquí!',
     noSt: 'Sella tu primera parada para ponerla aquí.', send: 'Enviar mi postal', copied: 'Enlace copiado. Pégalo en un mensaje.',
@@ -484,7 +514,7 @@
     back: '← All LA Guides', by: 'By Marlon, local LA guide · Updated November 2026', guide: 'LA Guide',
     mapH: 'The guide map', openMap: 'Open the real map', laMap: 'See it on the LA Map', hint: 'Tap a number to jump to that stop.',
     tip: "Marlon's tip:", stampIt: 'Stamp it', stamped: 'Stamped!', honest: 'Stamp it when you get there.', got: "You've been here. Tap Stamped! to remove it.",
-    dir: 'Directions', onLA: 'On the LA Map', story: 'Read the story', free: 'On my free walking tour →',
+    tabTips: 'Tips', tabGet: 'Transportation', tabNear: 'Nearby', tabLinks: 'Links', fCost: 'Cost', fTime: 'Time', fBest: 'Best', fBook: 'Book', fHours: 'Hours', resNone: 'Not needed', resRec: 'Recommended', resReq: 'Required', knowB: 'Know before you go:', moreT: function (n) { return 'More tips (' + n + ')'; }, fewerT: 'Fewer tips', storyL: 'Read the story', dir: 'Directions', onLA: 'On the LA Map', story: 'Read the story', free: 'On my free walking tour →',
     done: '🎉 Guide complete! Send someone a postcard.', pcH: 'Send a postcard', pcP: 'Your stamps go on the card. Send it to someone you wish were here.',
     greet: 'Greetings from Los Angeles', to: 'To', from: 'From', msg: 'Exploring LA with Ernesto. Wish you were here!',
     noSt: 'Stamp your first stop to put it here.', send: 'Send my postcard', copied: 'Link copied. Paste it in a message.',
@@ -542,6 +572,11 @@
     getty: ['Family Outing at the Getty', '/los-angeles-tours?tour=getty#book-private'], build: ['Build your own day', '/los-angeles-tours?tour=build#book-private']
   };
 
+  /* Nov 28, 2026: card buttons say the action; one benefit line per tour (Marlon's words) */
+  var BOOK = ES ? { free: 'Únete a un Free Tour', foodwalk: 'Reserva la Ruta de Comida', sunset: 'Reserva el Sunset Hike', beach: 'Reserva el Día de Playa', getty: 'Reserva el Día en el Getty', build: 'Arma tu día' }
+    : { free: 'Join a Free Tour', foodwalk: 'Book the Food Walk', sunset: 'Book Sunset Hike', beach: 'Book Beach Day', getty: 'Book the Getty Day', build: 'Build Your Day' };
+  var PERK = ES ? { sunset: 'Vistas inolvidables con un guía local y fotógrafo.', free: 'A propinas · 2.5 horas · foto instantánea' }
+    : { sunset: 'Unforgettable views with a local guide and photographer.', free: 'Tip-based · 2.5 hours · instant photo' };
   function L(o) { return !o ? '' : typeof o === 'string' ? o : (ES ? (o.es || o.en) : (o.en || o.es)) || ''; }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function ga(ev, p) { try { if (window.gtag) gtag('event', ev, Object.assign({ lang: ES ? 'es' : 'en' }, p || {})); } catch (e) {} }
@@ -661,7 +696,7 @@
      Part 1 = one "envelope" card: guide bar (‹ guide · count ›), the real map, the stop list.
      Tapping a pin or a stop: the screen holds the map + that stop's card (list hides). "More" opens the details and the map shrinks.
      ‹ › on the card step through the stops. Part 2 (intro, symbols, getting around, postcard, sign-off) follows. */
-  var G = null, selectedStopId = null, histPushed = false, expanded = false, listFilter = 'all';
+  var G = null, selectedStopId = null, histPushed = false, expanded = false, listFilter = 'all', cardTab = 'tips', moreTips = false;
   var mbMap = null, mbMarkers = [], mbReady = false;
   function renderGuide() {
     var gid = src && src.getAttribute('data-guide');
@@ -842,7 +877,7 @@
   function hideCard(how) {
     var s = G.stops[selectedStopId - 1], n = selectedStopId;
     ga('guide_stop_sheet_close', { guide: G.id, stop: s ? s.id : '', how: how });
-    selectedStopId = null; histPushed = false; expanded = false;
+    selectedStopId = null; histPushed = false; expanded = false; cardTab = 'tips'; moreTips = false;
     var env = document.getElementById('mwg-env'); env.classList.remove('has-card', 'is-exp');
     document.getElementById('mwg-card').hidden = true;
     document.getElementById('mwg-list').hidden = false;
@@ -854,24 +889,40 @@
     if (mbMap) drawMarkers();
   }
   function renderCard() {
-    var s = G.stops[selectedStopId - 1], on = has(s), tours = (s.tours || []).filter(function (k) { return TOURS[k]; }), t0 = tours[0] && TOURS[tours[0]], t1 = tours[1] && TOURS[tours[1]];
-    var c = '<div class="mwg-c7' + (expanded ? ' exp' : '') + '">' +
+    var s = G.stops[selectedStopId - 1], on = has(s), tours = (s.tours || []).filter(function (k) { return TOURS[k]; }), t0 = tours[0] && TOURS[tours[0]];
+    var lg = ES ? 'es' : 'en', tips = (s.tips && s.tips[lg]) || (s.tip ? [L(s.tip)] : []), gets = (s.get2 && s.get2[lg]) || (s.get || []).map(function (g) { return { t: L(g), u: '' }; }),
+      nears = (s.near2 && s.near2[lg]) || (s.near || []).map(function (x) { return { n: L(x), d: '', u: '' }; }), story = s.history && L(s.history);
+    var tabs = [['tips', T.tabTips, tips.length], ['get', T.tabGet, gets.length], ['near', T.tabNear, nears.length], ['links', T.tabLinks, story ? 1 : 0]].filter(function (t) { return t[2]; });
+    if (!tabs.some(function (t) { return t[0] === cardTab; })) cardTab = tabs.length ? tabs[0][0] : 'tips';
+    var res = { None: T.resNone, Recommended: T.resRec, Required: T.resReq }[s.res] || '';
+    var facts = [[T.fCost, L(s.cost)], [T.fTime, L(s.time)], L(s.best) ? [T.fBest, L(s.best)] : [T.fHours, L(s.hours)], [T.fBook, res]].filter(function (f) { return f[1]; });
+    function lk(u, txt) { return u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener" data-out>' + esc(txt) + ' ↗</a>' : esc(txt); }
+    var panel = '';
+    if (cardTab === 'tips') {
+      var shown = moreTips ? tips : tips.slice(0, 3);
+      panel = '<ol class="mwg-tips8">' + shown.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ol>' +
+        (tips.length > 3 ? '<button type="button" class="mwg-link" data-more>' + esc(moreTips ? T.fewerT : T.moreT(tips.length - 3)) + '</button>' : '');
+    } else if (cardTab === 'get') {
+      panel = '<ul class="mwg-get8">' + gets.map(function (g) { var m = g.t.match(/^([^:]{2,24}):\s*(.*)$/); return '<li>' + (m ? '<b>' + esc(m[1]) + ':</b> ' + lk(g.u, m[2]) : lk(g.u, g.t)) + '</li>'; }).join('') + '</ul>';
+    } else if (cardTab === 'near') {
+      panel = '<ul class="mwg-near8">' + nears.map(function (x) { return '<li><b>' + (x.u ? lk(x.u, x.n) : esc(x.n)) + '</b>' + (x.d ? '<span>' + esc(x.d) + '</span>' : '') + '</li>'; }).join('') + '</ul>';
+    } else {
+      panel = '<ul class="mwg-near8"><li><b><a href="' + esc(story) + '">' + esc(T.storyL) + ' →</a></b></li></ul>';
+    }
+    var c = '<div class="mwg-c7 mwg-c8">' +
       '<div class="mwg-c7top"><h2 class="mwg-c7h" id="mwg-c5h">' + esc(L(s.name)) + '</h2><button type="button" class="mwg-x" data-close aria-label="' + esc(T.close) + '">✕</button></div>' +
       '<div class="mwg-c7in"><a class="mwg-addr" data-dir target="_blank" rel="noopener" href="' + dirUrl(s) + '">📍 ' + esc(s.addr || L(s.hood)) + ' ↗</a>' +
-      '<div class="mwg-c5hd"><div class="t">' +
-        (s.line ? '<p class="mwg-line">' + esc(L(s.line)) + '</p>' : '') + '</div>' +
-      '<button type="button" class="mwg-tile' + (on ? ' on' : '') + '" aria-pressed="' + on + '" aria-label="' + esc((on ? T.stampOn : T.stampTap) + ': ' + L(s.name)) + '"><span class="sv"><img src="' + ERNST + '" alt="" width="70" height="70"></span></button></div>' +
-      '<div class="mwg-c6acts">' +
-        (t0 ? '<a class="mwg-btn" data-tour="' + tours[0] + '" href="' + t0[1] + '">🎟️ ' + esc(t0[0]) + '</a>' : '') +
-        '<button type="button" class="mwg-btn alt" data-exp aria-expanded="' + expanded + '">' + esc(expanded ? T.less : T.moreS) + (expanded ? ' ▴' : ' ▾') + '</button></div>' +
-      '<div class="mwg-c5more"' + (expanded ? '' : ' hidden') + '>' +
-        (s.photo ? '<div class="mwg-sh-ph"><img src="' + esc(s.photo) + '" alt="' + esc((ES ? 'Foto instantánea de ' : 'Instant photo of ') + L(s.name)) + '" loading="lazy"></div>' : '') +
-        '<div class="mwg-etips"><b>' + esc(T.etips) + '</b><ul>' + (s.tip ? '<li>' + esc(L(s.tip)) + '</li>' : '') +
-          (L(s.time) ? '<li>' + esc(T.plan(L(s.time))) + (L(s.cat) ? ' · ' + esc(L(s.cat)) : '') + '</li>' : '') + '</ul></div>' +
-        ((s.get || []).length ? '<ul class="mwg-get"><li class="h">' + esc(T.getH) + '</li>' + s.get.map(function (g) { return '<li><span>' + g.i + '</span>' + esc(L(g)) + '</li>'; }).join('') + '</ul>' : '') +
-        ((s.near || []).length ? '<ul class="mwg-get mwg-near"><li class="h">' + esc(T.toursHere) + '</li>' + s.near.map(function (x) { return '<li><span>📍</span>' + esc(L(x)) + '</li>'; }).join('') + '</ul>' : '') +
-        (s.history && L(s.history) ? '<div class="mwg-c6acts"><a class="mwg-btn alt" href="' + esc(L(s.history)) + '">📖 ' + esc(T.story) + '</a></div>' : '') +
-      '</div></div>' +
+      '<div class="mwg-c5hd"><div class="t">' + (s.line ? '<p class="mwg-line">' + esc(L(s.line)) + '</p>' : '') + '</div>' +
+      '<button type="button" class="mwg-tile' + (on ? ' on' : '') + '" aria-pressed="' + on + '" aria-label="' + esc((on ? T.stampOn : T.stampTap) + ': ' + L(s.name)) + '"><span class="sv"><img src="' + esc(s.art || ERNST) + '" alt="" width="70" height="70"' + (s.art ? ' style="object-fit:cover;border-radius:4px"' : '') + '></span></button></div>' +
+      (s.photo ? '<div class="mwg-ph8"><img src="' + esc(s.photo) + '" alt="' + esc((ES ? 'Foto instantánea de ' : 'Instant photo of ') + L(s.name)) + '" loading="lazy"></div>' : '') +
+      (facts.length ? '<dl class="mwg-facts8">' + facts.map(function (f) { return '<div><dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '</dd></div>'; }).join('') + '</dl>' : '') +
+      (L(s.know) ? '<p class="mwg-know8"><b>' + esc(T.knowB) + '</b> <b>' + esc(L(s.know)) + '</b></p>' : '') +
+      (tabs.length ? '<div class="mwg-tabs8" role="tablist">' + tabs.map(function (t) { return '<button type="button" role="tab" class="mwg-tab8" data-tab="' + t[0] + '" aria-selected="' + (t[0] === cardTab) + '">' + esc(t[1]) + '</button>'; }).join('') + '</div>' +
+        '<div class="mwg-pan8" role="tabpanel">' + panel + '</div>' : '') +
+      (t0 ? '<div class="mwg-cta8">' + (L(s.pitch) ? '<p class="q">' + esc(L(s.pitch)) + '</p>' : '') +
+        '<a class="mwg-btn" data-tour="' + tours[0] + '" href="' + t0[1] + '">' + esc(BOOK[tours[0]] || t0[0]) + '</a>' +
+        (PERK[tours[0]] ? '<p class="p">' + esc(PERK[tours[0]]) + '</p>' : '') + '</div>' : '') +
+      '</div>' +
       '<div class="mwg-c7bot"><div class="mwg-c7nav"><button type="button" class="mwg-step7" data-go="' + (selectedStopId > 1 ? selectedStopId - 1 : G.stops.length) + '">← ' + esc(T.prevS) + '</button>' +
         '<span class="cnt">' + esc(T.stopOf2(s.n, G.stops.length)) + '</span>' +
         '<button type="button" class="mwg-step7" data-go="' + (selectedStopId < G.stops.length ? selectedStopId + 1 : 1) + '">' + esc(T.nextS2) + ' →</button></div>' +
@@ -881,13 +932,12 @@
       }).join('') + '</div></div></div>';
     var box = document.getElementById('mwg-card'); box.innerHTML = c;
     box.querySelector('[data-close]').addEventListener('click', function () { closeStop('x'); });
-    box.querySelectorAll('[data-go]').forEach(function (b) { b.addEventListener('click', function () { var n = +b.getAttribute('data-go'); if (n !== selectedStopId && G.stops[n - 1]) { ga(b.classList.contains('mwg-step7') ? 'guide_step' : 'guide_dot_select', { guide: G.id, n: n }); openStop(n, 'arrow'); } }); });
+    box.querySelectorAll('[data-go]').forEach(function (b) { b.addEventListener('click', function () { var n = +b.getAttribute('data-go'); if (n !== selectedStopId && G.stops[n - 1]) { cardTab = 'tips'; moreTips = false; ga(b.classList.contains('mwg-step7') ? 'guide_step' : 'guide_dot_select', { guide: G.id, n: n }); openStop(n, 'arrow'); } }); });
     box.querySelector('.mwg-tile').addEventListener('click', function () { toggle(s.n); });
-    box.querySelector('[data-exp]').addEventListener('click', function () {
-      expanded = !expanded; document.getElementById('mwg-env').classList.toggle('is-exp', expanded);
-      ga('guide_card_expand', { guide: G.id, stop: s.id, open: expanded ? 1 : 0 }); renderCard(); resizeMap();
-    });
+    box.querySelectorAll('[data-tab]').forEach(function (b) { b.addEventListener('click', function () { cardTab = b.getAttribute('data-tab'); ga('guide_card_tab', { guide: G.id, stop: s.id, tab: cardTab }); renderCard(); var nb = document.querySelector('#mwg-card [data-tab="' + cardTab + '"]'); if (nb) nb.focus(); resizeMap(); }); });
+    var mb = box.querySelector('[data-more]'); if (mb) mb.addEventListener('click', function () { moreTips = !moreTips; ga('guide_more_tips', { guide: G.id, stop: s.id, open: moreTips ? 1 : 0 }); renderCard(); resizeMap(); });
     box.querySelector('[data-dir]').addEventListener('click', function () { ga('guide_directions_click', { guide: G.id, stop: s.id }); });
+    box.querySelectorAll('[data-out]').forEach(function (a) { a.addEventListener('click', function () { ga('guide_card_link', { guide: G.id, stop: s.id, tab: cardTab, url: a.href }); }); });
     box.querySelectorAll('[data-tour]').forEach(function (a) { a.addEventListener('click', function () { ga('guide_tour_cta_click', { guide: G.id, stop: s.id, tour: a.getAttribute('data-tour') }); }); });
   }
   function renderSheet() { if (selectedStopId !== null) renderCard(); }
