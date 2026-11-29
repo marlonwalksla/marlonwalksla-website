@@ -924,7 +924,7 @@
     var s = G.stops[selectedStopId - 1], on = has(s), tours = (s.tours || []).filter(function (k) { return TOURS[k]; }), t0 = tours[0] && TOURS[tours[0]];
     var lg = ES ? 'es' : 'en', tips = (s.tips && s.tips[lg]) || (s.tip ? [L(s.tip)] : []), gets = (s.get2 && s.get2[lg]) || (s.get || []).map(function (g) { return { t: L(g), u: '' }; }),
       nears = (s.near2 && s.near2[lg]) || (s.near || []).map(function (x) { return { n: L(x), d: '', u: '' }; }), story = s.history && L(s.history);
-    var tabs = [['links', T.tabLinks, (story || s.year || (s.hist && s.hist[lg] && s.hist[lg].length)) ? 1 : 0], ['tips', T.tabTips, tips.length], ['get', T.tabGet, 1], ['near', T.tabNear, nears.length]].filter(function (t) { return t[2]; });
+    var tabs = [['links', T.tabLinks, (story || (s.hist && s.hist[lg] && s.hist[lg].length)) ? 1 : 0], ['tips', T.tabTips, tips.length], ['get', T.tabGet, 1], ['near', T.tabNear, nears.length]].filter(function (t) { return t[2]; });
     if (!tabs.some(function (t) { return t[0] === cardTab; })) cardTab = tabs.length ? tabs[0][0] : 'tips';
     var res = { None: T.resNone, Recommended: T.resRec, Required: T.resReq }[s.res] || '';
     var facts = [[T.fCost, L(s.cost)], [T.fTime, L(s.time)], [T.fBest, L(s.best)], [T.fBook, res]].filter(function (f) { return f[1]; });
