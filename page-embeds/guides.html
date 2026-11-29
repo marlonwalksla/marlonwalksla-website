@@ -347,6 +347,26 @@
 .mwg-step7:disabled{opacity:.35;cursor:default}
 .mwg-c7nav .cnt{font:600 14px "Fredoka",sans-serif;white-space:nowrap}
 .mwg-c7nav .cnt b{font-size:18px;color:#FFD43B}
+/* round 16: photo between title and stepping row, same-size scroll panels, checkable Things to do, invitation opens when Ernesto is collected */
+.mwg-nav8{background:#fff!important;color:var(--ink)!important;padding:8px 12px!important;border-bottom:1.5px solid rgba(39,48,46,.15)}
+.mwg-nav8 .mwg-hn8{background:color-mix(in srgb,var(--ink) 12%,#fff)!important;color:var(--ink)!important}
+.mwg-nav8 .mwg-hn8:hover{background:color-mix(in srgb,var(--ink) 22%,#fff)!important}
+.mwg-c8 .mwg-ph8.top img{border-bottom:0}
+.mwg-pan8{height:clamp(230px,38vh,320px);min-height:0!important;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.mwg-todo8{margin:0;padding:0;list-style:none;display:grid;gap:4px}
+.mwg-ck8{display:flex;gap:10px;align-items:flex-start;width:100%;min-height:44px;padding:6px 4px;border:0;border-radius:8px;background:none;text-align:left;font:400 15px/1.45 "Nunito",sans-serif;color:#27302E;cursor:pointer}
+.mwg-ck8:hover{background:rgba(232,116,42,.08)}
+.mwg-ck8 i{flex:none;position:relative;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#fff;border:1.5px solid #27302E;font:600 12px "Fredoka",sans-serif;font-style:normal;transition:background .2s ease-out,transform .2s ease-out}
+.mwg-ck8.on i{background:#FFD43B;transform:scale(1.08)}
+.mwg-ck8.on span{text-decoration:line-through;text-decoration-color:rgba(39,48,46,.45);color:#5B6663}
+.mwg-ck8:focus-visible{outline:3px solid #2890B6;outline-offset:1px}
+.mwg-all8{margin:6px 0 0;padding:8px 10px;border-radius:6px;background:#FFE9A8;font:500 15px "Fredoka",sans-serif;text-align:center}
+.mwg-gd8 li{font-size:15px}
+.mwg-gd8 li.k8{font-weight:700}
+.mwg-todo8+.mwg-sh8,.mwg-all8+.mwg-sh8{margin-top:16px}
+.mwg-inv8.rev{animation:mwgInv .3s ease-out both}
+@keyframes mwgInv{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.mwg-inv8.rev{animation:none}.mwg-ck8 i{transition:none}}
 /* round 15: header = title + close, stepping row under it; Things to do + Good to know; sticker breathing room */
 .mwg-top8{padding:8px 4px 4px 16px!important}
 .mwg-top8 .mwg-c7h{text-align:left!important;margin:4px 0!important}
@@ -547,7 +567,7 @@
     back: '← Todas las guías de LA', by: 'Por Marlon, guía local de LA · Actualizada en noviembre de 2026', guide: 'Guía de LA',
     mapH: 'El mapa de la guía', openMap: 'Abrir el mapa real', laMap: 'Verla en el Mapa de LA', hint: 'Toca un número para ir a esa parada.',
     tip: 'Tip de Marlon:', stampIt: 'Sellar', stamped: '¡Sellado!', honest: 'Séllalo cuando llegues.', got: 'Ya estuviste aquí. Toca ¡Sellado! para quitarlo.',
-    tabTips: 'Tips', todoH: 'Qué hacer', goodH: 'Bueno saber', tabGet: 'Cómo llegar', invite: 'Una invitación de Marlon y Ernesto', hereTap: '¿Ya llegaste? Toca a Ernesto para coleccionarlo.', hereOn: '¡Visitado! Ernesto ya está en tu guía.', tabNear: 'Cerca', tabLinks: 'Historia', since: function (y) { return 'Desde ' + y; }, fCost: 'Costo', fTime: 'Tiempo', fBest: 'Mejor', fBook: 'Reserva', fHours: 'Horario', resNone: 'No hace falta', resRec: 'Recomendada', resReq: 'Obligatoria', knowB: 'Antes de ir:', moreT: function (n) { return 'Más tips (' + n + ')'; }, fewerT: 'Menos tips', storyL: 'Lee la historia', dir: 'Cómo llegar', onLA: 'En el Mapa de LA', story: 'Leer la historia', free: 'En mi free tour a pie →',
+    tabTips: 'Tips', todoH: 'Qué hacer', goodH: 'Bueno saber', getH8: 'Cómo llegar aquí', nearH8: 'Explora cerca', todoAll: '¡Lo hiciste todo! Ernesto está orgulloso.', todoTap: 'Toca para marcar', hereTap8: '¿Ya llegaste? Toca a Ernesto para coleccionarlo y abrir su invitación.', tabGet: 'Cómo llegar', invite: 'Una invitación de Marlon y Ernesto', hereTap: '¿Ya llegaste? Toca a Ernesto para coleccionarlo.', hereOn: '¡Visitado! Ernesto ya está en tu guía.', tabNear: 'Cerca', tabLinks: 'Historia', since: function (y) { return 'Desde ' + y; }, fCost: 'Costo', fTime: 'Tiempo', fBest: 'Mejor', fBook: 'Reserva', fHours: 'Horario', resNone: 'No hace falta', resRec: 'Recomendada', resReq: 'Obligatoria', knowB: 'Antes de ir:', moreT: function (n) { return 'Más tips (' + n + ')'; }, fewerT: 'Menos tips', storyL: 'Lee la historia', dir: 'Cómo llegar', onLA: 'En el Mapa de LA', story: 'Leer la historia', free: 'En mi free tour a pie →',
     done: '🎉 ¡Guía completa! Mándale una postal a alguien.', pcH: 'Envía una postal', pcP: 'Tus sellos van en la postal. Mándala a alguien que quisieras que estuviera aquí.',
     greet: 'Saludos desde Los Ángeles', to: 'Para', from: 'De', msg: 'Explorando LA con Ernesto. ¡Ojalá estuvieras aquí!',
     noSt: 'Sella tu primera parada para ponerla aquí.', send: 'Enviar mi postal', copied: 'Enlace copiado. Pégalo en un mensaje.',
@@ -569,7 +589,7 @@
     back: '← All LA Guides', by: 'By Marlon, local LA guide · Updated November 2026', guide: 'LA Guide',
     mapH: 'The guide map', openMap: 'Open the real map', laMap: 'See it on the LA Map', hint: 'Tap a number to jump to that stop.',
     tip: "Marlon's tip:", stampIt: 'Stamp it', stamped: 'Stamped!', honest: 'Stamp it when you get there.', got: "You've been here. Tap Stamped! to remove it.",
-    tabTips: 'Tips', todoH: 'Things to do', goodH: 'Good to know', tabGet: 'Directions', invite: 'An invitation from Marlon and Ernesto', hereTap: 'Made it here? Tap Ernesto to collect him.', hereOn: 'Visited! Ernesto is in your guide.', tabNear: 'Nearby', tabLinks: 'History', since: function (y) { return 'Since ' + y; }, fCost: 'Cost', fTime: 'Time', fBest: 'Best', fBook: 'Booking', fHours: 'Hours', resNone: 'Not needed', resRec: 'Recommended', resReq: 'Required', knowB: 'Know before you go:', moreT: function (n) { return 'More tips (' + n + ')'; }, fewerT: 'Fewer tips', storyL: 'Read the story', dir: 'Directions', onLA: 'On the LA Map', story: 'Read the story', free: 'On my free walking tour →',
+    tabTips: 'Tips', todoH: 'Things to do', goodH: 'Good to know', getH8: 'How to get here', nearH8: 'Explore nearby', todoAll: 'You did it all! Ernesto is proud of you.', todoTap: 'Tap to check off', hereTap8: 'Made it here? Tap Ernesto to collect him and open his invitation.', tabGet: 'Directions', invite: 'An invitation from Marlon and Ernesto', hereTap: 'Made it here? Tap Ernesto to collect him.', hereOn: 'Visited! Ernesto is in your guide.', tabNear: 'Nearby', tabLinks: 'History', since: function (y) { return 'Since ' + y; }, fCost: 'Cost', fTime: 'Time', fBest: 'Best', fBook: 'Booking', fHours: 'Hours', resNone: 'Not needed', resRec: 'Recommended', resReq: 'Required', knowB: 'Know before you go:', moreT: function (n) { return 'More tips (' + n + ')'; }, fewerT: 'Fewer tips', storyL: 'Read the story', dir: 'Directions', onLA: 'On the LA Map', story: 'Read the story', free: 'On my free walking tour →',
     done: '🎉 Guide complete! Send someone a postcard.', pcH: 'Send a postcard', pcP: 'Your stamps go on the card. Send it to someone you wish were here.',
     greet: 'Greetings from Los Angeles', to: 'To', from: 'From', msg: 'Exploring LA with Ernesto. Wish you were here!',
     noSt: 'Stamp your first stop to put it here.', send: 'Send my postcard', copied: 'Link copied. Paste it in a message.',
@@ -751,7 +771,7 @@
      Part 1 = one "envelope" card: guide bar (‹ guide · count ›), the real map, the stop list.
      Tapping a pin or a stop: the screen holds the map + that stop's card (list hides). "More" opens the details and the map shrinks.
      ‹ › on the card step through the stops. Part 2 (intro, symbols, getting around, postcard, sign-off) follows. */
-  var G = null, selectedStopId = null, histPushed = false, expanded = false, listFilter = 'all', cardTab = 'links', moreTips = false;
+  var G = null, selectedStopId = null, histPushed = false, expanded = false, listFilter = 'all', cardTab = 'links', moreTips = false, justOn = 0;
   var mbMap = null, mbMarkers = [], mbReady = false;
   function renderGuide() {
     var gid = src && src.getAttribute('data-guide');
@@ -954,14 +974,14 @@
     function lk(u, txt) { return u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener" data-out>' + esc(txt) + ' ↗</a>' : esc(txt); }
     var panel = '';
     if (cardTab === 'tips') {
-      panel = (todo.length ? '<h3 class="mwg-sh8">' + esc(T.todoH) + '</h3><ol class="mwg-tips8">' + todo.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ol>' : '') +
-        (L(s.know) || tips.length ? '<h3 class="mwg-sh8">' + esc(T.goodH) + '</h3>' : '') +
-        (L(s.know) ? '<p class="mwg-know8"><b>' + esc(T.knowB) + '</b> ' + esc(L(s.know)) + '</p>' : '') +
-        (tips.length ? '<ul class="mwg-good8">' + tips.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' : '');
+      var dn = todoDone(s.id), good = (L(s.know) ? [L(s.know)] : []).concat(tips);
+      panel = (todo.length ? '<h3 class="mwg-sh8">' + esc(T.todoH) + '</h3><ul class="mwg-todo8" aria-label="' + esc(T.todoTap) + '">' + todo.map(function (t, i) { var ck = dn.indexOf(i) > -1; return '<li><button type="button" class="mwg-ck8' + (ck ? ' on' : '') + '" data-todo="' + i + '" aria-pressed="' + ck + '"><i aria-hidden="true">' + (ck ? '✓' : (i + 1)) + '</i><span>' + esc(t) + '</span></button></li>'; }).join('') + '</ul>' +
+        '<p class="mwg-all8"' + (dn.length >= todo.length ? '' : ' hidden') + '>' + esc(T.todoAll) + '</p>' : '') +
+        (good.length ? '<h3 class="mwg-sh8">' + esc(T.goodH) + '</h3><ol class="mwg-tips8 mwg-gd8">' + good.map(function (t, i) { return '<li' + (i === 0 && L(s.know) ? ' class="k8"' : '') + '>' + esc(t) + '</li>'; }).join('') + '</ol>' : '');
     } else if (cardTab === 'get') {
-      panel = '<ul class="mwg-get8"><li><a class="mwg-addr8" data-dir target="_blank" rel="noopener" href="' + dirUrl(s) + '">📍 ' + esc(s.addr || L(s.hood)) + ' ↗</a></li>' + gets.map(function (g) { var m = g.t.match(/^([^:]{2,24}):\s*(.*)$/); return '<li>' + (m ? '<b>' + esc(m[1]) + ':</b> ' + lk(g.u, m[2]) : lk(g.u, g.t)) + '</li>'; }).join('') + '</ul>';
+      panel = '<h3 class="mwg-sh8">' + esc(T.getH8) + '</h3><ul class="mwg-get8"><li><a class="mwg-addr8" data-dir target="_blank" rel="noopener" href="' + dirUrl(s) + '">📍 ' + esc(s.addr || L(s.hood)) + ' ↗</a></li>' + gets.map(function (g) { var m = g.t.match(/^([^:]{2,24}):\s*(.*)$/); return '<li>' + (m ? '<b>' + esc(m[1]) + ':</b> ' + lk(g.u, m[2]) : lk(g.u, g.t)) + '</li>'; }).join('') + '</ul>';
     } else if (cardTab === 'near') {
-      panel = '<ul class="mwg-near8">' + nears.map(function (x) { return '<li><b>' + (x.m ? lk(x.m, x.n) : esc(x.n)) + '</b>' + (x.d || x.u ? '<span>' + esc(x.d || '') + (x.u ? (x.d ? ' · ' : '') + lk(x.u, x.ul || x.u) : '') + '</span>' : '') + '</li>'; }).join('') + '</ul>';
+      panel = '<h3 class="mwg-sh8">' + esc(T.nearH8) + '</h3><ul class="mwg-near8">' + nears.map(function (x) { return '<li><b>' + (x.m ? lk(x.m, x.n) : esc(x.n)) + '</b>' + (x.d || x.u ? '<span>' + esc(x.d || '') + (x.u ? (x.d ? ' · ' : '') + lk(x.u, x.ul || x.u) : '') + '</span>' : '') + '</li>'; }).join('') + '</ul>';
     } else {
       var hl = (s.hist && s.hist[lg]) || [];
       panel = (s.year ? '<p class="mwg-yr8">' + esc(T.since(s.year)) + '</p>' : '') + (hl.length ? '<ul class="mwg-get8">' + hl.map(function (h) { return '<li>' + esc(h) + '</li>'; }).join('') + '</ul>' : '') +
@@ -969,8 +989,8 @@
     }
     var c = '<div class="mwg-c7 mwg-c8">' +
       '<div class="mwg-c7top mwg-top8"><h2 class="mwg-c7h" id="mwg-c5h">' + esc(L(s.name)) + '</h2><button type="button" class="mwg-x" data-close aria-label="' + esc(T.close) + '">✕</button></div>' +
-      '<div class="mwg-nav8"><button type="button" class="mwg-step7 mwg-hn8" data-go="' + (selectedStopId > 1 ? selectedStopId - 1 : G.stops.length) + '" aria-label="' + esc(T.prev) + '"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span>' + esc(T.stopOf2(selectedStopId, G.stops.length)) + '</span><button type="button" class="mwg-step7 mwg-hn8" data-go="' + (selectedStopId < G.stops.length ? selectedStopId + 1 : 1) + '" aria-label="' + esc(T.nextS) + '"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>' +
       (s.photo ? '<div class="mwg-ph8 top"><img src="' + esc(s.photo) + '" alt="' + esc((ES ? 'Foto instantánea de ' : 'Instant photo of ') + L(s.name)) + '" loading="lazy"></div>' : '') +
+      '<div class="mwg-nav8"><button type="button" class="mwg-step7 mwg-hn8" data-go="' + (selectedStopId > 1 ? selectedStopId - 1 : G.stops.length) + '" aria-label="' + esc(T.prev) + '"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span>' + esc(T.stopOf2(selectedStopId, G.stops.length)) + '</span><button type="button" class="mwg-step7 mwg-hn8" data-go="' + (selectedStopId < G.stops.length ? selectedStopId + 1 : 1) + '" aria-label="' + esc(T.nextS) + '"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>' +
       '<div class="mwg-c7in">' + (s.line ? '<p class="mwg-line">' + esc(L(s.line)) + '</p>' : '') +
       (facts.length ? '<dl class="mwg-facts8">' + facts.map(function (f) { return '<div><dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '</dd></div>'; }).join('') + '</dl>' : '') +
       (L(s.hours) ? '<p class="mwg-hrs8"><b>' + esc(T.fHours) + ':</b> ' + esc(L(s.hours)) + '</p>' : '') +
@@ -978,10 +998,11 @@
         '<div class="mwg-pan8" role="tabpanel" data-pan="' + cardTab + '">' + panel + '</div>' : '') +
       '<div class="mwg-cta8"><p class="k">' + esc(T.invite) + '</p>' +
         '<div class="mwg-here8' + (on ? ' on' : '') + '"><button type="button" class="mwg-tile' + (on ? ' on' : '') + (s.art ? ' art8' : '') + '" aria-pressed="' + on + '" aria-label="' + esc((on ? T.stampOn : T.stampTap) + ': ' + L(s.name)) + '"><span class="sv"><img src="' + esc(s.art || ERNST) + '" alt="" width="70" height="70"></span></button>' +
-        (on ? '' : '<p>' + esc(T.hereTap) + '</p>') + '</div>' +
+        (on ? '' : '<p>' + esc(T.hereTap8) + '</p>') + '</div>' +
+        (on ? '<div class="mwg-inv8' + (justOn === s.n ? ' rev' : '') + '">' : '<div hidden>') +
         (t0 && L(s.pitch) ? '<p class="q">' + esc(L(s.pitch)) + '</p>' : '') +
         (t0 ? '<a class="mwg-btn" data-tour="' + tours[0] + '" href="' + t0[1] + '">' + esc(BOOK[tours[0]] || t0[0]) + '</a>' +
-        (PERK[tours[0]] ? '<p class="p">' + esc(PERK[tours[0]]) + '</p>' : '') : '') + '</div>' +
+        (PERK[tours[0]] ? '<p class="p">' + esc(PERK[tours[0]]) + '</p>' : '') : '') + '</div></div>' +
       '</div>' +
       '<div class="mwg-c7bot mwg-bot8">' +
       '<div class="mwg-dots" role="group" aria-label="' + esc(T.dotsL) + '">' + G.stops.map(function (x) {
@@ -994,19 +1015,29 @@
     box.querySelector('.mwg-tile').addEventListener('click', function () { toggle(s.n); });
     box.querySelectorAll('[data-tab]').forEach(function (b) { b.addEventListener('click', function () { cardTab = b.getAttribute('data-tab'); ga('guide_card_tab', { guide: G.id, stop: s.id, tab: cardTab }); renderCard(); var nb = document.querySelector('#mwg-card [data-tab="' + cardTab + '"]'); if (nb) nb.focus(); resizeMap(); }); });
     var mb = box.querySelector('[data-more]'); if (mb) mb.addEventListener('click', function () { moreTips = !moreTips; ga('guide_more_tips', { guide: G.id, stop: s.id, open: moreTips ? 1 : 0 }); renderCard(); resizeMap(); });
+    box.querySelectorAll('[data-todo]').forEach(function (b) { b.addEventListener('click', function () {
+      var i = +b.getAttribute('data-todo'), d = todoDone(s.id), k = d.indexOf(i), on2 = k < 0;
+      if (on2) d.push(i); else d.splice(k, 1); todoSave(s.id, d);
+      b.classList.toggle('on', on2); b.setAttribute('aria-pressed', on2); b.querySelector('i').textContent = on2 ? '✓' : (i + 1);
+      var all = box.querySelector('.mwg-all8'), n = box.querySelectorAll('[data-todo]').length, done = d.length >= n; if (all) all.hidden = !done;
+      ga('guide_todo_check', { guide: G.id, stop: s.id, item: i + 1, on: on2 ? 1 : 0, all: done ? 1 : 0 });
+      if (on2 && window.MWStamp) { try { MWStamp.burst(b.querySelector('i'), done ? [G.ink, '#FFD43B', '#E8742A', '#2E9E57'] : ['#FFD43B', '#E8742A']); if (done && all) MWStamp.burst(all, [G.ink, '#FFD43B', '#E8742A', '#2E9E57']); } catch (e) {} }
+    }); });
     var dd = box.querySelector('[data-dir]'); if (dd) dd.addEventListener('click', function () { ga('guide_directions_click', { guide: G.id, stop: s.id }); });
     box.querySelectorAll('[data-out]').forEach(function (a) { a.addEventListener('click', function () { ga('guide_card_link', { guide: G.id, stop: s.id, tab: cardTab, url: a.href }); }); });
     box.querySelectorAll('[data-tour]').forEach(function (a) { a.addEventListener('click', function () { ga('guide_tour_cta_click', { guide: G.id, stop: s.id, tour: a.getAttribute('data-tour') }); }); });
   }
   function renderSheet() { if (selectedStopId !== null) renderCard(); }
+  function todoDone(id) { try { var o = JSON.parse(localStorage.getItem('mwg-todo') || '{}'); return Array.isArray(o[id]) ? o[id] : []; } catch (e) { return (window.__mwgTodo || {})[id] || []; } }
+  function todoSave(id, d) { try { var o = JSON.parse(localStorage.getItem('mwg-todo') || '{}'); o[id] = d; localStorage.setItem('mwg-todo', JSON.stringify(o)); } catch (e) { (window.__mwgTodo = window.__mwgTodo || {})[id] = d; } }
   function toggle(n) {
     var s = G.stops[n - 1]; if (!s) return;
-    var on = !has(s); set(s, on);
+    var on = !has(s); set(s, on); justOn = on ? n : 0;
     var ev = { guide: G.id, stop: s.id, on: on ? 1 : 0 };
     ga('guide_stamp_toggle', ev); ga('guide_stamp', ev);
     drawList(); drawMap(); drawProgress(); drawPostcard();
     if (selectedStopId === n) {
-      renderCard();
+      renderCard(); justOn = 0;
       var b = document.querySelector('#mwg-card .mwg-tile'); if (b) b.focus();
       if (on && window.MWStamp && b) { var sv = b.querySelector('.sv'); try { MWStamp.press(sv); MWStamp.burst(sv, [G.ink, '#FFD43B', '#27302E']); } catch (e) {} }
     }
