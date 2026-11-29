@@ -368,6 +368,7 @@
 .mwg-pan8[data-pan="get"]{--bg:#EAF6FB;--bd:rgba(40,144,182,.5)}
 .mwg-pan8[data-pan="near"]{--bg:#EDF8E8;--bd:rgba(46,158,87,.5)}
 .mwg-pan8[data-pan="links"]{--bg:#F4EEFA;--bd:rgba(106,76,147,.45)}
+.mwg-hrs8{margin:8px 0 0;font-size:14.5px;line-height:1.4;color:#3B4440}
 .mwg-yr8{margin:0 0 8px;font:400 22px "Lilita One",sans-serif;color:#6A4C93}
 .mwg-st8{margin:10px 0 2px;font-size:15px}
 .mwg-tips8{margin:0;padding:0;list-style:none;counter-reset:t;display:grid;gap:8px}
@@ -901,7 +902,7 @@
     var tabs = [['tips', T.tabTips, tips.length], ['get', T.tabGet, gets.length], ['near', T.tabNear, nears.length], ['links', T.tabLinks, (story || s.year || (s.hist && s.hist[lg] && s.hist[lg].length)) ? 1 : 0]].filter(function (t) { return t[2]; });
     if (!tabs.some(function (t) { return t[0] === cardTab; })) cardTab = tabs.length ? tabs[0][0] : 'tips';
     var res = { None: T.resNone, Recommended: T.resRec, Required: T.resReq }[s.res] || '';
-    var facts = [[T.fCost, L(s.cost)], [T.fTime, L(s.time)], L(s.best) ? [T.fBest, L(s.best)] : [T.fHours, L(s.hours)], [T.fBook, res]].filter(function (f) { return f[1]; });
+    var facts = [[T.fCost, L(s.cost)], [T.fTime, L(s.time)], [T.fBest, L(s.best)], [T.fBook, res]].filter(function (f) { return f[1]; });
     function lk(u, txt) { return u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener" data-out>' + esc(txt) + ' ↗</a>' : esc(txt); }
     var panel = '';
     if (cardTab === 'tips') {
@@ -924,6 +925,7 @@
       '<button type="button" class="mwg-tile' + (on ? ' on' : '') + '" aria-pressed="' + on + '" aria-label="' + esc((on ? T.stampOn : T.stampTap) + ': ' + L(s.name)) + '"><span class="sv"><img src="' + esc(s.art || ERNST) + '" alt="" width="70" height="70"' + (s.art ? ' style="object-fit:cover;border-radius:4px"' : '') + '></span></button></div>' +
       (s.photo ? '<div class="mwg-ph8"><img src="' + esc(s.photo) + '" alt="' + esc((ES ? 'Foto instantánea de ' : 'Instant photo of ') + L(s.name)) + '" loading="lazy"></div>' : '') +
       (facts.length ? '<dl class="mwg-facts8">' + facts.map(function (f) { return '<div><dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '</dd></div>'; }).join('') + '</dl>' : '') +
+      (L(s.hours) ? '<p class="mwg-hrs8"><b>' + esc(T.fHours) + ':</b> ' + esc(L(s.hours)) + '</p>' : '') +
       (L(s.know) ? '<p class="mwg-know8"><b>' + esc(T.knowB) + '</b> <b>' + esc(L(s.know)) + '</b></p>' : '') +
       (tabs.length ? '<div class="mwg-tabs8" role="tablist">' + tabs.map(function (t) { return '<button type="button" role="tab" class="mwg-tab8" data-tab="' + t[0] + '" aria-selected="' + (t[0] === cardTab) + '">' + esc(t[1]) + '</button>'; }).join('') + '</div>' +
         '<div class="mwg-pan8" role="tabpanel" data-pan="' + cardTab + '">' + panel + '</div>' : '') +
