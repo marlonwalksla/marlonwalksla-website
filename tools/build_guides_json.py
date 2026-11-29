@@ -165,7 +165,7 @@ def _rows(txt):
 
 def _parts(row):
     a = [x.strip() for x in row.split(" | ")]
-    return (a + ["", "", ""])[:3]
+    return (a + ["", "", "", ""])[:4]
 
 
 def merge_places(stops):
@@ -186,11 +186,19 @@ def merge_places(stops):
                 return {"t": a[0], "u": a[1] if a[1].startswith("http") else ""}
             st["get2"] = {lg: [gr(r) for r in _rows(pl["get"].get(lg))] for lg in ("en", "es")}
         if pl.get("near"):
+            area = (st.get("hood") or {}).get("en", "") if isinstance(st.get("hood"), dict) else (st.get("hood") or "")
             def nr(r):
                 a = _parts(r)
                 if a[1].startswith("http"):
-                    a = [a[0], "", a[1]]
-                return {"n": a[0], "d": a[1], "u": a[2]}
+                    a = [a[0], "", a[1], a[2]]
+                q = (a[0] + ", " + (area or "Los Angeles")).replace(" ", "+").replace("&", "%26")
+                # title -> the place on Google Maps, unless the row's link has no label (then the title is the link)
+                o = {"n": a[0], "d": a[1], "m": "https://www.google.com/maps/search/?api=1&query=" + q}
+                if a[2] and a[3]:
+                    o["u"], o["ul"] = a[2], a[3]
+                elif a[2]:
+                    o["m"] = a[2]
+                return o
             st["near2"] = {lg: [nr(r) for r in _rows(pl["near"].get(lg))] for lg in ("en", "es")}
 
 
