@@ -178,6 +178,8 @@ def merge_places(stops):
                 st[k] = pl[k]
         if pl.get("tips"):
             st["tips"] = {lg: _rows(pl["tips"].get(lg)) for lg in ("en", "es")}
+        if pl.get("todo"):
+            st["todo"] = {lg: _rows(pl["todo"].get(lg)) for lg in ("en", "es")}
         if pl.get("hist"):
             st["hist"] = {lg: _rows(pl["hist"].get(lg)) for lg in ("en", "es")}
         if pl.get("get"):

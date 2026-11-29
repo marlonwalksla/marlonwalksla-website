@@ -1,347 +1,395 @@
 {
- "_about": "Export of the Webflow CMS collection Guide Places (6b0b73378119a85a9e6a60b4), Nov 28, 2026. Claude refreshes this file from the CMS ('sync places'); tools/build_guides_json.py merges it into guides.json. Multi-line fields: one row per line. Nearby and Getting there rows: 'text | note | link | link text' (note and link optional).",
- "places": {
-  "griffith-observatory": {
-   "cost": {
-    "en": "Free",
-    "es": "Gratis"
-   },
-   "res": "None",
-   "best": {
-    "en": "Sunset",
-    "es": "Atardecer"
-   },
-   "tips": {
-    "en": "Downstairs, jump in front of the seismograph and make your own earthquake.\nSee a real piece of the Moon, brought back by Apollo 14.\nSee Galileo's telescope on the main floor.\nTake your photos from the roof.\nFind the angel wings outside, toward the Hollywood Sign view.\nLike to move? Park at the bottom and hike up Boy Scout Trail. Earn the view.",
-    "es": "Abajo, salta frente al sismógrafo y haz tu propio terremoto.\nVe un pedazo real de la Luna, traído por el Apolo 14.\nVe el telescopio de Galileo en el piso principal.\nToma tus fotos desde la azotea.\nBusca las alas de ángel afuera, hacia la vista del letrero de Hollywood.\n¿Te gusta moverte? Estaciónate abajo y sube por el Boy Scout Trail. Gánate la vista."
-   },
-   "get": {
-    "en": "Parking: Paid lot, full at sunset\nPublic transit: DASH shuttle from Vermont/Sunset (Metro B)",
-    "es": "Estacionamiento: Lote de paga, lleno al atardecer\nTransporte público: Shuttle DASH desde Vermont/Sunset (Metro B)"
-   },
-   "near": {
-    "en": "Greek Theatre | Outdoor concert venue in the park | https://www.lagreektheatre.com | Find a show\nHike to the Hollywood Sign | 4.4 mi one way, about 2 hrs, moderate\nThe Trails Café | Coffee at the bottom of the trail, in Fern Dell",
-    "es": "Greek Theatre | Foro de conciertos al aire libre en el parque | https://www.lagreektheatre.com | Busca un show\nCaminata al letrero de Hollywood | 7 km de ida, unas 2 h, moderada\nThe Trails Café | Café al pie del sendero, en Fern Dell"
-   },
-   "pitch": {
-    "en": "Hike up to the Observatory at sunset with Ernesto and me.",
-    "es": "Sube caminando al Observatorio al atardecer con Ernesto y conmigo."
-   }
-  },
-  "hollywood-walk-of-fame": {
-   "cost": {
-    "en": "Free",
-    "es": "Gratis"
-   },
-   "res": "None",
-   "tips": {
-    "en": "Plan it as one stop: eat, walk a little, shop a little, then keep going.\nEat or shop inside Ovation Hollywood and get your parking validated: $3 for 2 hours.\nGo up to the Ovation courtyard. The big arch frames the Hollywood Sign.\nAt the Chinese Theatre, find the stars' hand and footprints in the cement.\nLook for the movie props on the way to the Chinese Theatre.\nSeeing a movie at the Chinese Theatre? Its validation gets you 4 hours of parking for $3.",
-    "es": "Planea una sola parada: come, camina un poco, compra un poco y sigue.\nCome o compra dentro de Ovation Hollywood y valida tu estacionamiento: $3 por 2 horas.\nSube al patio de Ovation. El gran arco enmarca el letrero de Hollywood.\nEn el Teatro Chino, busca las huellas de manos y pies de las estrellas en el cemento.\nBusca los props de películas camino al Teatro Chino.\n¿Vas al cine en el Teatro Chino? Su validación te da 4 horas de estacionamiento por $3."
-   },
-   "get": {
-    "en": "Parking: Ovation Hollywood garage, $3 for 2 hrs with validation | https://www.google.com/maps/search/?api=1&query=Ovation+Hollywood+parking+1736+N+Orange+Dr+Hollywood\nPublic transit: Metro B · Hollywood/Highland",
-    "es": "Estacionamiento: Garaje de Ovation Hollywood, $3 por 2 h con validación | https://www.google.com/maps/search/?api=1&query=Ovation+Hollywood+parking+1736+N+Orange+Dr+Hollywood\nTransporte público: Metro B · Hollywood/Highland"
-   },
-   "near": {
-    "en": "TCL Chinese Theatre | Stars' hand and footprints in cement, since 1927\nDolby Theatre | Home of the Oscars\nEl Capitan Theatre | Disney's movie palace\nOvation Hollywood | Courtyard view of the Hollywood Sign",
-    "es": "Teatro Chino TCL | Huellas de las estrellas en el cemento, desde 1927\nDolby Theatre | La casa de los Óscar\nEl Capitan Theatre | El cine palacio de Disney\nOvation Hollywood | Vista del letrero de Hollywood desde el patio"
-   },
-   "pitch": {
-    "en": "Explore Hollywood with Ernesto and me.",
-    "es": "Explora Hollywood con Ernesto y conmigo."
-   }
-  },
-  "hollywood-sign-viewpoint-lake-hollywood-park": {
-   "cost": {
-    "en": "Free",
-    "es": "Gratis"
-   },
-   "res": "None",
-   "hours": {
-    "en": "Open sunrise to sunset",
-    "es": "Abierto del amanecer al atardecer"
-   },
-   "know": {
-    "en": "Weekends and holidays: nearby side streets are No Parking, 8 AM to 6 PM.",
-    "es": "Fines de semana y festivos: las calles cercanas son No Estacionarse, de 8 AM a 6 PM."
-   },
-   "tips": {
-    "en": "This is THE Hollywood Sign picture.\nTake photos from two spots: the grass below, and the top of the hill above the park.\nStreet parking right by the park is usually easy. Read the signs before you walk away.",
-    "es": "Esta es LA foto del letrero de Hollywood.\nToma fotos desde dos puntos: el pasto abajo y la cima de la colina arriba del parque.\nEstacionarse en la calle junto al parque suele ser fácil. Lee los letreros antes de irte."
-   },
-   "get": {
-    "en": "Parking: Street parking by the park. Read the signs.\nPublic transit: Not a good option here. Go by car or rideshare.",
-    "es": "Estacionamiento: En la calle junto al parque. Lee los letreros.\nTransporte público: No es buena opción aquí. Ve en carro o en Uber."
-   },
-   "near": {
-    "en": "Innsdale Trail | 3 mi round trip, about 1.5 hrs, to a viewpoint above the park and the Sign\nLake Hollywood Reservoir loop | Flat walk around the lake\nGriffith Observatory | The Sign from the other side",
-    "es": "Sendero Innsdale | 5 km ida y vuelta, unas 1.5 h, a un mirador sobre el parque y el letrero\nVuelta al Lake Hollywood Reservoir | Caminata plana alrededor del lago\nObservatorio Griffith | El letrero desde el otro lado"
-   },
-   "pitch": {
-    "en": "Hike closer to the Sign with Ernesto and me.",
-    "es": "Camina más cerca del letrero con Ernesto y conmigo."
-   }
-  },
-  "santa-monica-pier": {
-   "cost": {
-    "en": "Free",
-    "es": "Gratis"
-   },
-   "res": "None",
-   "know": {
-    "en": "No open drinks on the Promenade.",
-    "es": "No se permiten bebidas abiertas en el Promenade."
-   },
-   "art": "https://cdn.prod.website-files.com/6a516a44ad462676ba76d689/6b0b78e8bfc5165fd1ca7414_6a56eb9e0acae936c0bf5111_Santa%2520Monica%2520(Warm).webp",
-   "tips": {
-    "en": "Walk up the Third Street Promenade, over to Ocean Ave, and along Palisades Park to the pier. Or do it in reverse.\nDon't miss the amusement park and its roller coaster.\nWalk to the end of the pier for cheap souvenirs and the view back at the coast.\nSit on the Forrest Gump bench outside Bubba Gump for a photo.",
-    "es": "Camina por el Third Street Promenade, luego a Ocean Ave y por Palisades Park hasta el muelle. O hazlo al revés.\nNo te pierdas el parque de diversiones y su montaña rusa.\nCamina hasta el final del muelle por recuerdos baratos y la vista de la costa.\nSiéntate en la banca de Forrest Gump afuera de Bubba Gump para una foto."
-   },
-   "get": {
-    "en": "Parking: Structure 8, 1571 2nd St. Enter from 2nd St. | https://www.google.com/maps/search/?api=1&query=Santa+Monica+Parking+Structure+8+1571+2nd+St\nPublic transit: Metro E · Downtown Santa Monica",
-    "es": "Estacionamiento: Estructura 8, 1571 2nd St. Entra por la 2nd St. | https://www.google.com/maps/search/?api=1&query=Santa+Monica+Parking+Structure+8+1571+2nd+St\nTransporte público: Metro E · Downtown Santa Monica"
-   },
-   "near": {
-    "en": "Third Street Promenade | Open-air street of shops and restaurants\nPalisades Park | Clifftop park with ocean views, above the beach\nBeach bike path | Paved path along the sand, all the way to Venice",
-    "es": "Third Street Promenade | Calle peatonal de tiendas y restaurantes\nPalisades Park | Parque sobre el acantilado con vista al mar\nCiclovía de la playa | Camino junto a la arena, hasta Venice"
-   },
-   "pitch": {
-    "en": "Spend a beach day with Ernesto and me.",
-    "es": "Pasa un día de playa con Ernesto y conmigo."
-   },
-   "hist": {
-    "en": "Opened in 1909, it was the first concrete pier on the West Coast and quickly became the city's favorite fishing spot.\nThe carousel building by the entrance is one of the few pieces of the original pier still standing. Its carousel starred in the movie The Sting.\nRoute 66 officially ended a few blocks inland, but since 2009 the pier is the road's traditional End of the Trail. Find the sign and finish the trip.\nThe neon Yacht Harbor sign went up in 1941. Over a century later, this is still where LA meets the ocean.",
-    "es": "Abrió en 1909 como el primer muelle de concreto de la Costa Oeste y pronto fue el lugar favorito para pescar.\nEl edificio del carrusel, junto a la entrada, es de las pocas partes del muelle original que siguen en pie. Su carrusel salió en la película The Sting.\nLa Ruta 66 terminaba oficialmente unas cuadras tierra adentro, pero desde 2009 el muelle es el fin tradicional del camino. Busca el letrero y termina el viaje.\nEl letrero de neón Yacht Harbor se puso en 1941. Más de un siglo después, aquí sigue siendo donde LA se encuentra con el mar."
-   }
-  },
-  "venice-beach-boardwalk": {
-   "cost": {
-    "en": "Free",
-    "es": "Gratis"
-   },
-   "res": "None",
-   "tips": {
-    "en": "Have time? Walk the Venice Canals, a few blocks inland.\nComing from Santa Monica Pier on foot? It's about 40 minutes along the beach, so plan for it.\nSkaters, Muscle Beach and street art. Explore it all!",
-    "es": "¿Tienes tiempo? Camina por los Canales de Venice, a unas cuadras de la playa.\n¿Vienes a pie desde el Muelle de Santa Mónica? Son unos 40 minutos por la playa, así que planea.\nPatinadores, Muscle Beach y arte callejero. ¡Explóralo todo!"
-   },
-   "get": {
-    "en": "Parking: Beach lot at the end of Venice Blvd. On weekends, come before 10 AM. | https://www.google.com/maps/search/?api=1&query=Venice+Beach+South+City+Parking+Lot+2100+Ocean+Front+Walk\nWalk: About 40 min from Santa Monica Pier along the beach",
-    "es": "Estacionamiento: Lote de playa al final de Venice Blvd. Los fines de semana, llega antes de las 10 AM. | https://www.google.com/maps/search/?api=1&query=Venice+Beach+South+City+Parking+Lot+2100+Ocean+Front+Walk\nA pie: Unos 40 min desde el Muelle de Santa Mónica por la playa"
-   },
-   "near": {
-    "en": "Venice Canals | Quiet canals and little bridges, a few blocks inland\nMuscle Beach | The famous outdoor gym on the sand\nAbbot Kinney Blvd | Venice's main street of shops and cafes",
-    "es": "Canales de Venice | Canales tranquilos y puentecitos, a unas cuadras\nMuscle Beach | El famoso gimnasio al aire libre en la arena\nAbbot Kinney Blvd | La calle principal de tiendas y cafés de Venice"
-   },
-   "pitch": {
-    "en": "Explore Venice with Ernesto and me.",
-    "es": "Explora Venice con Ernesto y conmigo."
-   }
-  },
-  "the-getty-center": {
-   "cost": {
-    "en": "Free, timed ticket",
-    "es": "Gratis, boleto con horario"
-   },
-   "res": "Required",
-   "hours": {
-    "en": "Closed Mondays",
-    "es": "Cerrado los lunes"
-   },
-   "best": {
-    "en": "Sunset",
-    "es": "Atardecer"
-   },
-   "know": {
-    "en": "Book your free timed ticket online before you go.",
-    "es": "Reserva tu boleto gratis con horario en línea antes de ir."
-   },
-   "tips": {
-    "en": "The other best sunset view of LA. Watch it from the terraces that face west.\nComing for sunset? Parking drops to $15 after 3 PM. Check closing time first.\nDon't miss Van Gogh's Irises, top floor of the West Pavilion.\nWalk the Central Garden. Sometimes they hold events there.",
-    "es": "La otra mejor vista del atardecer en LA. Mírala desde las terrazas que dan al oeste.\n¿Vienes por el atardecer? El estacionamiento baja a $15 después de las 3 PM. Revisa la hora de cierre.\nNo te pierdas los Lirios de Van Gogh, piso de arriba del West Pavilion.\nCamina por el Central Garden. A veces hacen eventos ahí."
-   },
-   "get": {
-    "en": "Parking: Getty garage, $25 ($15 after 3 PM), then the tram up the hill. No street parking nearby. | https://www.google.com/maps/search/?api=1&query=N+Sepulveda+Blvd+%26+Getty+Center+Dr+Los+Angeles\nPublic transit: Metro bus 761 stops at the entrance",
-    "es": "Estacionamiento: Garaje del Getty, $25 ($15 después de las 3 PM), luego el tranvía colina arriba. No hay estacionamiento en la calle cerca. | https://www.google.com/maps/search/?api=1&query=N+Sepulveda+Blvd+%26+Getty+Center+Dr+Los+Angeles\nTransporte público: El bus 761 de Metro para en la entrada"
-   },
-   "near": {
-    "en": "Skirball Cultural Center | Museum just up the 405",
-    "es": "Skirball Cultural Center | Museo un poco más arriba por la 405"
-   },
-   "pitch": {
-    "en": "Explore the Getty with Ernesto and me.",
-    "es": "Explora el Getty con Ernesto y conmigo."
-   }
-  },
-  "rodeo-drive": {
-   "cost": {
-    "en": "Free",
-    "es": "Gratis"
-   },
-   "res": "None",
-   "time": {
-    "en": "About 1 hr",
-    "es": "Como 1 h"
-   },
-   "tips": {
-    "en": "Park behind the Beverly Hills sign and do it all on foot. About 1 hour round trip.\nStart with photos at the Beverly Hills sign.\nWalk down Rodeo Drive and see the shops.\nAt the end, find the little European street with cobblestones: Via Rodeo.\nAcross the street is the Pretty Woman hotel, the Beverly Wilshire.\nThen walk back the same way and head out.\nIn December, come for the holiday decorations.",
-    "es": "Estaciónate detrás del letrero de Beverly Hills y haz todo a pie. Como 1 hora ida y vuelta.\nEmpieza con fotos en el letrero de Beverly Hills.\nCamina por Rodeo Drive y mira las tiendas.\nAl final, busca la calle europea de adoquines: Via Rodeo.\nEnfrente está el hotel de Pretty Woman, el Beverly Wilshire.\nLuego regresa por el mismo camino y sigue tu día.\nEn diciembre, ven por las decoraciones navideñas."
-   },
-   "get": {
-    "en": "Parking: Street Parking Behind Beverly Hills Sign | https://www.google.com/maps/search/?api=1&query=34.072687,-118.403776\nBackup: City garage at 9510 Brighton Way | https://www.google.com/maps/search/?api=1&query=9510+Brighton+Way+Beverly+Hills",
-    "es": "Estacionamiento: En la calle detrás del letrero de Beverly Hills | https://www.google.com/maps/search/?api=1&query=34.072687,-118.403776\nPlan B: Garaje de la ciudad en 9510 Brighton Way | https://www.google.com/maps/search/?api=1&query=9510+Brighton+Way+Beverly+Hills"
-   },
-   "near": {
-    "en": "Beverly Hills sign | Photo stop in Beverly Gardens Park\nVia Rodeo | Cobblestone street at Two Rodeo\nBeverly Wilshire | The Pretty Woman hotel",
-    "es": "Letrero de Beverly Hills | Parada para fotos en Beverly Gardens Park\nVia Rodeo | Calle de adoquines en Two Rodeo\nBeverly Wilshire | El hotel de Pretty Woman"
-   },
-   "pitch": {
-    "en": "Add Beverly Hills to your LA day with Ernesto and me.",
-    "es": "Suma Beverly Hills a tu día en LA con Ernesto y conmigo."
-   }
-  },
-  "the-grove": {
-   "cost": {
-    "en": "Free",
-    "es": "Gratis"
-   },
-   "res": "None",
-   "know": {
-    "en": "Grove and Farmers Market parking are separate. Validate where you park.",
-    "es": "El estacionamiento del Grove y el del Farmers Market son distintos. Valida donde te estaciones."
-   },
-   "tips": {
-    "en": "Two thirds shopping center, one third Farmers Market. A fun place to explore.\nMake time for Urban Light at LACMA, about 1 mile south.\nLots of good restaurants. The Farmers Market is the place to eat.\nA cute date spot, for sure.\nGo up to the roof of the parking garage for a view from Downtown to the Hollywood Sign.\nIn the holidays, see the giant tree and the snow.",
-    "es": "Dos tercios centro comercial, un tercio Farmers Market. Un lugar divertido para explorar.\nHaz tiempo para Urban Light en LACMA, como a 1 milla al sur.\nMuchos buenos restaurantes. El Farmers Market es el lugar para comer.\nUn lugar lindo para una cita, seguro.\nSube a la azotea del estacionamiento para ver desde el centro hasta el letrero de Hollywood.\nEn las fiestas, ve el árbol gigante y la nieve."
-   },
-   "get": {
-    "en": "Parking: Grove garage, off Fairfax Ave or The Grove Dr. Validate at Grove shops. | https://www.google.com/maps/search/?api=1&query=The+Grove+parking+structure+Los+Angeles\nPublic transit: Metro bus 217 or 16 to Fairfax / 3rd",
-    "es": "Estacionamiento: Garaje del Grove, por Fairfax Ave o The Grove Dr. Valida en tiendas del Grove. | https://www.google.com/maps/search/?api=1&query=The+Grove+parking+structure+Los+Angeles\nTransporte público: Bus 217 o 16 de Metro a Fairfax / 3rd"
-   },
-   "near": {
-    "en": "Original Farmers Market | Food stalls since 1934, right next door\nUrban Light at LACMA | The lamp posts photo, about 1 mile south\nAcademy Museum | The movie museum next to LACMA",
-    "es": "Original Farmers Market | Puestos de comida desde 1934, justo al lado\nUrban Light en LACMA | La foto de los postes de luz, como a 1 milla al sur\nAcademy Museum | El museo del cine junto a LACMA"
-   },
-   "pitch": {
-    "en": "Planning a date? Let Ernesto and me plan the whole day.",
-    "es": "¿Planeas una cita? Deja que Ernesto y yo planeemos todo el día."
-   }
-  },
-  "walt-disney-concert-hall": {
-   "cost": {
-    "en": "Free",
-    "es": "Gratis"
-   },
-   "res": "None",
-   "hours": {
-    "en": "Audio tour about 10 AM to 3 PM, last start 2 PM",
-    "es": "Audio tour como de 10 AM a 3 PM, último inicio 2 PM"
-   },
-   "know": {
-    "en": "Concert days can close the inside. Check the schedule first.",
-    "es": "Los días de concierto pueden cerrar el interior. Revisa el calendario antes."
-   },
-   "art": "https://cdn.prod.website-files.com/6a516a44ad462676ba76d689/6adfc0fd77dfdc812f73d8b4_6a547e1000b9a2a6ce1f0097_Walt%2520Disney%2520Concert%2520Hall.webp",
-   "tips": {
-    "en": "Going inside is free. No concert that day? Take the free audio tour, about 1 hour.\nThen go up to the Blue Ribbon Garden, the best outdoor peace in Downtown LA.\nThe steel curves look different from every side. Walk all the way around.\nFree restrooms inside.",
-    "es": "Entrar es gratis. ¿No hay concierto ese día? Toma el audio tour gratis, como 1 hora.\nLuego sube al Blue Ribbon Garden, la mejor paz al aire libre en el centro de LA.\nLas curvas de acero cambian en cada lado. Camina alrededor.\nBaños gratis adentro."
-   },
-   "get": {
-    "en": "Parking: Paid garage under the hall, enter from Lower Grand Ave | https://www.google.com/maps/search/?api=1&query=Walt+Disney+Concert+Hall+parking+garage+Lower+Grand+Ave\nPublic transit: Metro A/E · Grand Av Arts/Bunker Hill",
-    "es": "Estacionamiento: Garaje de paga bajo la sala, entrada por Lower Grand Ave | https://www.google.com/maps/search/?api=1&query=Walt+Disney+Concert+Hall+parking+garage+Lower+Grand+Ave\nTransporte público: Metro A/E · Grand Av Arts/Bunker Hill"
-   },
-   "near": {
-    "en": "The Broad | Modern art next door\nMOCA | Contemporary art across Grand Ave\nGrand Park | Lawns and a fountain down the hill",
-    "es": "The Broad | Arte moderno al lado\nMOCA | Arte contemporáneo cruzando Grand Ave\nGrand Park | Pasto y una fuente colina abajo"
-   },
-   "pitch": {
-    "en": "My free walking tour starts right here. Explore Downtown with Ernesto and me.",
-    "es": "Mi free tour empieza justo aquí. Explora el centro con Ernesto y conmigo."
-   }
-  },
-  "the-broad": {
-   "cost": {
-    "en": "Free, timed ticket",
-    "es": "Gratis, boleto con horario"
-   },
-   "res": "Recommended",
-   "hours": {
-    "en": "Closed Mondays",
-    "es": "Cerrado los lunes"
-   },
-   "know": {
-    "en": "The Infinity Mirror Room needs its own free ticket. Book it early.",
-    "es": "El Infinity Mirror Room necesita su propio boleto gratis. Resérvalo temprano."
-   },
-   "tips": {
-    "en": "A free museum full of pop art you'll recognize.\nFind Jeff Koons' shiny sculptures, like the Balloon Dog and the Tulips.\nWant the Infinity Mirror Room? Book early. Tickets come out the last Wednesday of each month. Not a big deal if you miss it.",
-    "es": "Un museo gratis lleno de arte pop que vas a reconocer.\nBusca las esculturas brillantes de Jeff Koons, como el Balloon Dog y los Tulips.\n¿Quieres el Infinity Mirror Room? Reserva temprano. Los boletos salen el último miércoles de cada mes. Si no lo logras, no pasa nada."
-   },
-   "get": {
-    "en": "Parking: Garage under the museum, enter from 2nd St | https://www.google.com/maps/search/?api=1&query=The+Broad+parking+garage+2nd+St+Los+Angeles\nPublic transit: Metro A/E · Grand Av Arts/Bunker Hill",
-    "es": "Estacionamiento: Garaje bajo el museo, entrada por la 2nd St | https://www.google.com/maps/search/?api=1&query=The+Broad+parking+garage+2nd+St+Los+Angeles\nTransporte público: Metro A/E · Grand Av Arts/Bunker Hill"
-   },
-   "near": {
-    "en": "Walt Disney Concert Hall | Free audio tour next door\nMOCA | Contemporary art across Grand Ave\nAngels Flight | The little railway down Bunker Hill",
-    "es": "Sala de Conciertos Walt Disney | Audio tour gratis al lado\nMOCA | Arte contemporáneo cruzando Grand Ave\nAngels Flight | El trenecito que baja Bunker Hill"
-   },
-   "pitch": {
-    "en": "Explore Downtown's history with Ernesto and me.",
-    "es": "Explora la historia del centro con Ernesto y conmigo."
-   }
-  },
-  "grand-central-market": {
-   "cost": {
-    "en": "Free to enter",
-    "es": "Entrada gratis"
-   },
-   "res": "None",
-   "tips": {
-    "en": "Over 30 places to eat. Villa's Tacos is fantastic.\nFor dessert: Teddy's Tiny Bites mini pancakes, on the Hill St side.\nFree restrooms downstairs.\nCross Broadway to see the Million Dollar Theatre and step inside the Bradbury Building.\nVisit Rita's Jewelry Designs downstairs, Friday to Sunday, for souvenir pins, keychains and magnets.\nShare a few things from different stalls. Explore before you buy.",
-    "es": "Más de 30 lugares para comer. Villa's Tacos es fantástico.\nDe postre: los mini pancakes de Teddy's Tiny Bites, del lado de Hill St.\nBaños gratis abajo.\nCruza Broadway para ver el Million Dollar Theatre y entra al Bradbury Building.\nVisita Rita's Jewelry Designs abajo, de viernes a domingo, para pines, llaveros e imanes de recuerdo.\nComparte algo de varios puestos. Explora antes de comprar."
-   },
-   "get": {
-    "en": "Parking: Market garage, 308 S Hill St. First 90 min $5. | https://www.google.com/maps/search/?api=1&query=Grand+Central+Market+parking+308+S+Hill+St+Los+Angeles\nPublic transit: Metro B/D · Pershing Square\nWalk: Ride Angels Flight down from Bunker Hill",
-    "es": "Estacionamiento: Garaje del mercado, 308 S Hill St. Primeros 90 min $5. | https://www.google.com/maps/search/?api=1&query=Grand+Central+Market+parking+308+S+Hill+St+Los+Angeles\nTransporte público: Metro B/D · Pershing Square\nA pie: Baja en Angels Flight desde Bunker Hill"
-   },
-   "near": {
-    "en": "All the food stalls | Over 30 places to eat. See the full list | https://grandcentralmarket.com/vendors\nRita's Jewelry Designs | Pins, keychains, magnets. Downstairs, Fri to Sun | https://www.instagram.com/ritasjewelrydesigns/\nTeddy's Tiny Bites | Mini pancakes for dessert | https://www.instagram.com/teddystinybites/\nBradbury Building | Step inside the famous skylit lobby, across Broadway\nMillion Dollar Theatre | Historic movie palace, across Broadway\nAngels Flight | Short little railway ride up to Bunker Hill",
-    "es": "Todos los puestos | Más de 30 lugares para comer. Mira la lista | https://grandcentralmarket.com/vendors\nRita's Jewelry Designs | Pines, llaveros, imanes. Abajo, de vie a dom | https://www.instagram.com/ritasjewelrydesigns/\nTeddy's Tiny Bites | Mini pancakes de postre | https://www.instagram.com/teddystinybites/\nBradbury Building | Entra al famoso vestíbulo con tragaluz, cruzando Broadway\nMillion Dollar Theatre | Cine palacio histórico, cruzando Broadway\nAngels Flight | Trenecito corto que sube a Bunker Hill"
-   },
-   "pitch": {
-    "en": "Eat your way through Downtown with Ernesto and me.",
-    "es": "Recorre el centro comiendo con Ernesto y conmigo."
-   }
-  },
-  "olvera-street-and-el-pueblo": {
-   "cost": {
-    "en": "Free museums",
-    "es": "Museos gratis"
-   },
-   "res": "None",
-   "hours": {
-    "en": "Most museums Tue to Sun, 10 AM to 3 PM",
-    "es": "La mayoría de los museos de mar a dom, 10 AM a 3 PM"
-   },
-   "know": {
-    "en": "Most museums here are closed on Mondays.",
-    "es": "La mayoría de los museos aquí cierran los lunes."
-   },
-   "tips": {
-    "en": "This is where Los Angeles began.\nGo inside the Avila Adobe, the oldest house in LA, from 1818.\nSee the America Tropical mural by Siqueiros, above the street.\nVisit the Italian American Museum in the old Italian Hall.\nShop the vendors for cool clothing, and watch real artisans still at work.\nEat on the street: try the taquitos and look for the papel picado.\nCross the street to La Placita, LA's oldest church, open to the public.",
-    "es": "Aquí nació Los Ángeles.\nEntra a la Casa Ávila (Avila Adobe), la casa más antigua de LA, de 1818.\nVe el mural América Tropical de Siqueiros, arriba de la calle.\nVisita el Italian American Museum en el viejo Italian Hall.\nCompra con los vendedores ropa muy padre y mira a artesanos de verdad trabajando.\nCome en la calle: prueba los taquitos y busca el papel picado.\nCruza la calle a La Placita, la iglesia más antigua de LA, abierta al público."
-   },
-   "get": {
-    "en": "Public transit: Metro A/B/D · Union Station, across the street\nParking: Paid lots around El Pueblo | https://www.google.com/maps/search/?api=1&query=El+Pueblo+de+Los+Angeles+parking",
-    "es": "Transporte público: Metro A/B/D · Union Station, cruzando la calle\nEstacionamiento: Lotes de paga alrededor de El Pueblo | https://www.google.com/maps/search/?api=1&query=El+Pueblo+de+Los+Angeles+parking"
-   },
-   "near": {
-    "en": "La Placita Church | LA's oldest church, across Main St\nLA Plaza de Cultura y Artes | Free Mexican American museum, Wed to Sun\nUnion Station | LA's grand train station, across the street\nChinatown | A short walk north",
-    "es": "Iglesia La Placita | La iglesia más antigua de LA, cruzando Main St\nLA Plaza de Cultura y Artes | Museo mexicoamericano gratis, de mié a dom\nUnion Station | La gran estación de trenes de LA, cruzando la calle\nChinatown | A poca distancia a pie al norte"
-   },
-   "pitch": {
-    "en": "Explore where LA began with Ernesto and me.",
-    "es": "Explora donde nació LA con Ernesto y conmigo."
-   }
+  "_about": "Export of the Webflow CMS collection Guide Places (6b0b73378119a85a9e6a60b4), Nov 28, 2026. Claude refreshes this file from the CMS ('sync places'); tools/build_guides_json.py merges it into guides.json. Multi-line fields: one row per line. Nearby and Getting there rows: 'text | note | link | link text' (note and link optional).",
+  "places": {
+    "griffith-observatory": {
+      "cost": {
+        "en": "Free",
+        "es": "Gratis"
+      },
+      "res": "None",
+      "best": {
+        "en": "Sunset",
+        "es": "Atardecer"
+      },
+      "tips": {
+        "en": "Like to move? Park at the bottom and hike up Boy Scout Trail. Earn the view.",
+        "es": "¿Te gusta moverte? Estaciónate abajo y sube por el Boy Scout Trail. Gánate la vista."
+      },
+      "get": {
+        "en": "Parking: Paid lot, full at sunset\nPublic transit: DASH shuttle from Vermont/Sunset (Metro B)",
+        "es": "Estacionamiento: Lote de paga, lleno al atardecer\nTransporte público: Shuttle DASH desde Vermont/Sunset (Metro B)"
+      },
+      "near": {
+        "en": "Greek Theatre | Outdoor concert venue in the park | https://www.lagreektheatre.com | Find a show\nHike to the Hollywood Sign | 4.4 mi one way, about 2 hrs, moderate\nThe Trails Café | Coffee at the bottom of the trail, in Fern Dell",
+        "es": "Greek Theatre | Foro de conciertos al aire libre en el parque | https://www.lagreektheatre.com | Busca un show\nCaminata al letrero de Hollywood | 7 km de ida, unas 2 h, moderada\nThe Trails Café | Café al pie del sendero, en Fern Dell"
+      },
+      "pitch": {
+        "en": "Hike up to the Observatory at sunset with Ernesto and me.",
+        "es": "Sube caminando al Observatorio al atardecer con Ernesto y conmigo."
+      },
+      "todo": {
+        "en": "Downstairs, jump in front of the seismograph and make your own earthquake.\nSee a real piece of the Moon, brought back by Apollo 14.\nSee Galileo's telescope on the main floor.\nTake your photos from the roof.\nFind the angel wings outside, toward the Hollywood Sign view.",
+        "es": "Abajo, salta frente al sismógrafo y haz tu propio terremoto.\nVe un pedazo real de la Luna, traído por el Apolo 14.\nVe el telescopio de Galileo en el piso principal.\nToma tus fotos desde la azotea.\nBusca las alas de ángel afuera, hacia la vista del letrero de Hollywood."
+      }
+    },
+    "hollywood-walk-of-fame": {
+      "cost": {
+        "en": "Free",
+        "es": "Gratis"
+      },
+      "res": "None",
+      "tips": {
+        "en": "Plan it as one stop: eat, walk a little, shop a little, then keep going.\nEat or shop inside Ovation Hollywood and get your parking validated: $3 for 2 hours.\nSeeing a movie at the Chinese Theatre? Its validation gets you 4 hours of parking for $3.",
+        "es": "Planea una sola parada: come, camina un poco, compra un poco y sigue.\nCome o compra dentro de Ovation Hollywood y valida tu estacionamiento: $3 por 2 horas.\n¿Vas al cine en el Teatro Chino? Su validación te da 4 horas de estacionamiento por $3."
+      },
+      "get": {
+        "en": "Parking: Ovation Hollywood garage, $3 for 2 hrs with validation | https://www.google.com/maps/search/?api=1&query=Ovation+Hollywood+parking+1736+N+Orange+Dr+Hollywood\nPublic transit: Metro B · Hollywood/Highland",
+        "es": "Estacionamiento: Garaje de Ovation Hollywood, $3 por 2 h con validación | https://www.google.com/maps/search/?api=1&query=Ovation+Hollywood+parking+1736+N+Orange+Dr+Hollywood\nTransporte público: Metro B · Hollywood/Highland"
+      },
+      "near": {
+        "en": "TCL Chinese Theatre | Stars' hand and footprints in cement, since 1927\nDolby Theatre | Home of the Oscars\nEl Capitan Theatre | Disney's movie palace\nOvation Hollywood | Courtyard view of the Hollywood Sign",
+        "es": "Teatro Chino TCL | Huellas de las estrellas en el cemento, desde 1927\nDolby Theatre | La casa de los Óscar\nEl Capitan Theatre | El cine palacio de Disney\nOvation Hollywood | Vista del letrero de Hollywood desde el patio"
+      },
+      "pitch": {
+        "en": "Explore Hollywood with Ernesto and me.",
+        "es": "Explora Hollywood con Ernesto y conmigo."
+      },
+      "todo": {
+        "en": "Go up to the Ovation courtyard. The big arch frames the Hollywood Sign.\nAt the Chinese Theatre, find the stars' hand and footprints in the cement.\nLook for the movie props on the way to the Chinese Theatre.",
+        "es": "Sube al patio de Ovation. El gran arco enmarca el letrero de Hollywood.\nEn el Teatro Chino, busca las huellas de manos y pies de las estrellas en el cemento.\nBusca los props de películas camino al Teatro Chino."
+      }
+    },
+    "hollywood-sign-viewpoint-lake-hollywood-park": {
+      "cost": {
+        "en": "Free",
+        "es": "Gratis"
+      },
+      "res": "None",
+      "hours": {
+        "en": "Open sunrise to sunset",
+        "es": "Abierto del amanecer al atardecer"
+      },
+      "know": {
+        "en": "Weekends and holidays: nearby side streets are No Parking, 8 AM to 6 PM.",
+        "es": "Fines de semana y festivos: las calles cercanas son No Estacionarse, de 8 AM a 6 PM."
+      },
+      "tips": {
+        "en": "Street parking right by the park is usually easy. Read the signs before you walk away.",
+        "es": "Estacionarse en la calle junto al parque suele ser fácil. Lee los letreros antes de irte."
+      },
+      "get": {
+        "en": "Parking: Street parking by the park. Read the signs.\nPublic transit: Not a good option here. Go by car or rideshare.",
+        "es": "Estacionamiento: En la calle junto al parque. Lee los letreros.\nTransporte público: No es buena opción aquí. Ve en carro o en Uber."
+      },
+      "near": {
+        "en": "Innsdale Trail | 3 mi round trip, about 1.5 hrs, to a viewpoint above the park and the Sign\nLake Hollywood Reservoir loop | Flat walk around the lake\nGriffith Observatory | The Sign from the other side",
+        "es": "Sendero Innsdale | 5 km ida y vuelta, unas 1.5 h, a un mirador sobre el parque y el letrero\nVuelta al Lake Hollywood Reservoir | Caminata plana alrededor del lago\nObservatorio Griffith | El letrero desde el otro lado"
+      },
+      "pitch": {
+        "en": "Hike closer to the Sign with Ernesto and me.",
+        "es": "Camina más cerca del letrero con Ernesto y conmigo."
+      },
+      "todo": {
+        "en": "This is THE Hollywood Sign picture.\nTake photos from two spots: the grass below, and the top of the hill above the park.",
+        "es": "Esta es LA foto del letrero de Hollywood.\nToma fotos desde dos puntos: el pasto abajo y la cima de la colina arriba del parque."
+      }
+    },
+    "santa-monica-pier": {
+      "cost": {
+        "en": "Free",
+        "es": "Gratis"
+      },
+      "res": "None",
+      "know": {
+        "en": "No open drinks on the Promenade.",
+        "es": "No se permiten bebidas abiertas en el Promenade."
+      },
+      "art": "https://cdn.prod.website-files.com/6a516a44ad462676ba76d689/6b0b78e8bfc5165fd1ca7414_6a56eb9e0acae936c0bf5111_Santa%2520Monica%2520(Warm).webp",
+      "tips": {
+        "en": "Walk up the Third Street Promenade, over to Ocean Ave, and along Palisades Park to the pier. Or do it in reverse.",
+        "es": "Camina por el Third Street Promenade, luego a Ocean Ave y por Palisades Park hasta el muelle. O hazlo al revés."
+      },
+      "get": {
+        "en": "Parking: Structure 8, 1571 2nd St. Enter from 2nd St. | https://www.google.com/maps/search/?api=1&query=Santa+Monica+Parking+Structure+8+1571+2nd+St\nPublic transit: Metro E · Downtown Santa Monica",
+        "es": "Estacionamiento: Estructura 8, 1571 2nd St. Entra por la 2nd St. | https://www.google.com/maps/search/?api=1&query=Santa+Monica+Parking+Structure+8+1571+2nd+St\nTransporte público: Metro E · Downtown Santa Monica"
+      },
+      "near": {
+        "en": "Third Street Promenade | Open-air street of shops and restaurants\nPalisades Park | Clifftop park with ocean views, above the beach\nBeach bike path | Paved path along the sand, all the way to Venice",
+        "es": "Third Street Promenade | Calle peatonal de tiendas y restaurantes\nPalisades Park | Parque sobre el acantilado con vista al mar\nCiclovía de la playa | Camino junto a la arena, hasta Venice"
+      },
+      "pitch": {
+        "en": "Spend a beach day with Ernesto and me.",
+        "es": "Pasa un día de playa con Ernesto y conmigo."
+      },
+      "hist": {
+        "en": "Opened in 1909, it was the first concrete pier on the West Coast and quickly became the city's favorite fishing spot.\nThe carousel building by the entrance is one of the few pieces of the original pier still standing. Its carousel starred in the movie The Sting.\nRoute 66 officially ended a few blocks inland, but since 2009 the pier is the road's traditional End of the Trail. Find the sign and finish the trip.\nThe neon Yacht Harbor sign went up in 1941. Over a century later, this is still where LA meets the ocean.",
+        "es": "Abrió en 1909 como el primer muelle de concreto de la Costa Oeste y pronto fue el lugar favorito para pescar.\nEl edificio del carrusel, junto a la entrada, es de las pocas partes del muelle original que siguen en pie. Su carrusel salió en la película The Sting.\nLa Ruta 66 terminaba oficialmente unas cuadras tierra adentro, pero desde 2009 el muelle es el fin tradicional del camino. Busca el letrero y termina el viaje.\nEl letrero de neón Yacht Harbor se puso en 1941. Más de un siglo después, aquí sigue siendo donde LA se encuentra con el mar."
+      },
+      "todo": {
+        "en": "Don't miss the amusement park and its roller coaster.\nWalk to the end of the pier for cheap souvenirs and the view back at the coast.\nSit on the Forrest Gump bench outside Bubba Gump for a photo.",
+        "es": "No te pierdas el parque de diversiones y su montaña rusa.\nCamina hasta el final del muelle por recuerdos baratos y la vista de la costa.\nSiéntate en la banca de Forrest Gump afuera de Bubba Gump para una foto."
+      }
+    },
+    "venice-beach-boardwalk": {
+      "cost": {
+        "en": "Free",
+        "es": "Gratis"
+      },
+      "res": "None",
+      "tips": {
+        "en": "Coming from Santa Monica Pier on foot? It's about 40 minutes along the beach, so plan for it.",
+        "es": "¿Vienes a pie desde el Muelle de Santa Mónica? Son unos 40 minutos por la playa, así que planea."
+      },
+      "get": {
+        "en": "Parking: Beach lot at the end of Venice Blvd. On weekends, come before 10 AM. | https://www.google.com/maps/search/?api=1&query=Venice+Beach+South+City+Parking+Lot+2100+Ocean+Front+Walk\nWalk: About 40 min from Santa Monica Pier along the beach",
+        "es": "Estacionamiento: Lote de playa al final de Venice Blvd. Los fines de semana, llega antes de las 10 AM. | https://www.google.com/maps/search/?api=1&query=Venice+Beach+South+City+Parking+Lot+2100+Ocean+Front+Walk\nA pie: Unos 40 min desde el Muelle de Santa Mónica por la playa"
+      },
+      "near": {
+        "en": "Venice Canals | Quiet canals and little bridges, a few blocks inland\nMuscle Beach | The famous outdoor gym on the sand\nAbbot Kinney Blvd | Venice's main street of shops and cafes",
+        "es": "Canales de Venice | Canales tranquilos y puentecitos, a unas cuadras\nMuscle Beach | El famoso gimnasio al aire libre en la arena\nAbbot Kinney Blvd | La calle principal de tiendas y cafés de Venice"
+      },
+      "pitch": {
+        "en": "Explore Venice with Ernesto and me.",
+        "es": "Explora Venice con Ernesto y conmigo."
+      },
+      "todo": {
+        "en": "Have time? Walk the Venice Canals, a few blocks inland.\nSkaters, Muscle Beach and street art. Explore it all!",
+        "es": "¿Tienes tiempo? Camina por los Canales de Venice, a unas cuadras de la playa.\nPatinadores, Muscle Beach y arte callejero. ¡Explóralo todo!"
+      }
+    },
+    "the-getty-center": {
+      "cost": {
+        "en": "Free, timed ticket",
+        "es": "Gratis, boleto con horario"
+      },
+      "res": "Required",
+      "hours": {
+        "en": "Closed Mondays",
+        "es": "Cerrado los lunes"
+      },
+      "best": {
+        "en": "Sunset",
+        "es": "Atardecer"
+      },
+      "know": {
+        "en": "Book your free timed ticket online before you go.",
+        "es": "Reserva tu boleto gratis con horario en línea antes de ir."
+      },
+      "tips": {
+        "en": "Coming for sunset? Parking drops to $15 after 3 PM. Check closing time first.",
+        "es": "¿Vienes por el atardecer? El estacionamiento baja a $15 después de las 3 PM. Revisa la hora de cierre."
+      },
+      "get": {
+        "en": "Parking: Getty garage, $25 ($15 after 3 PM), then the tram up the hill. No street parking nearby. | https://www.google.com/maps/search/?api=1&query=N+Sepulveda+Blvd+%26+Getty+Center+Dr+Los+Angeles\nPublic transit: Metro bus 761 stops at the entrance",
+        "es": "Estacionamiento: Garaje del Getty, $25 ($15 después de las 3 PM), luego el tranvía colina arriba. No hay estacionamiento en la calle cerca. | https://www.google.com/maps/search/?api=1&query=N+Sepulveda+Blvd+%26+Getty+Center+Dr+Los+Angeles\nTransporte público: El bus 761 de Metro para en la entrada"
+      },
+      "near": {
+        "en": "Skirball Cultural Center | Museum just up the 405",
+        "es": "Skirball Cultural Center | Museo un poco más arriba por la 405"
+      },
+      "pitch": {
+        "en": "Explore the Getty with Ernesto and me.",
+        "es": "Explora el Getty con Ernesto y conmigo."
+      },
+      "todo": {
+        "en": "The other best sunset view of LA. Watch it from the terraces that face west.\nDon't miss Van Gogh's Irises, top floor of the West Pavilion.\nWalk the Central Garden. Sometimes they hold events there.",
+        "es": "La otra mejor vista del atardecer en LA. Mírala desde las terrazas que dan al oeste.\nNo te pierdas los Lirios de Van Gogh, piso de arriba del West Pavilion.\nCamina por el Central Garden. A veces hacen eventos ahí."
+      }
+    },
+    "rodeo-drive": {
+      "cost": {
+        "en": "Free",
+        "es": "Gratis"
+      },
+      "res": "None",
+      "time": {
+        "en": "About 1 hr",
+        "es": "Como 1 h"
+      },
+      "tips": {
+        "en": "Park behind the Beverly Hills sign and do it all on foot. About 1 hour round trip.\nThen walk back the same way and head out.\nIn December, come for the holiday decorations.",
+        "es": "Estaciónate detrás del letrero de Beverly Hills y haz todo a pie. Como 1 hora ida y vuelta.\nLuego regresa por el mismo camino y sigue tu día.\nEn diciembre, ven por las decoraciones navideñas."
+      },
+      "get": {
+        "en": "Parking: Street Parking Behind Beverly Hills Sign | https://www.google.com/maps/search/?api=1&query=34.072687,-118.403776\nBackup: City garage at 9510 Brighton Way | https://www.google.com/maps/search/?api=1&query=9510+Brighton+Way+Beverly+Hills",
+        "es": "Estacionamiento: En la calle detrás del letrero de Beverly Hills | https://www.google.com/maps/search/?api=1&query=34.072687,-118.403776\nPlan B: Garaje de la ciudad en 9510 Brighton Way | https://www.google.com/maps/search/?api=1&query=9510+Brighton+Way+Beverly+Hills"
+      },
+      "near": {
+        "en": "Beverly Hills sign | Photo stop in Beverly Gardens Park\nVia Rodeo | Cobblestone street at Two Rodeo\nBeverly Wilshire | The Pretty Woman hotel",
+        "es": "Letrero de Beverly Hills | Parada para fotos en Beverly Gardens Park\nVia Rodeo | Calle de adoquines en Two Rodeo\nBeverly Wilshire | El hotel de Pretty Woman"
+      },
+      "pitch": {
+        "en": "Add Beverly Hills to your LA day with Ernesto and me.",
+        "es": "Suma Beverly Hills a tu día en LA con Ernesto y conmigo."
+      },
+      "todo": {
+        "en": "Start with photos at the Beverly Hills sign.\nWalk down Rodeo Drive and see the shops.\nAt the end, find the little European street with cobblestones: Via Rodeo.\nAcross the street is the Pretty Woman hotel, the Beverly Wilshire.",
+        "es": "Empieza con fotos en el letrero de Beverly Hills.\nCamina por Rodeo Drive y mira las tiendas.\nAl final, busca la calle europea de adoquines: Via Rodeo.\nEnfrente está el hotel de Pretty Woman, el Beverly Wilshire."
+      }
+    },
+    "the-grove": {
+      "cost": {
+        "en": "Free",
+        "es": "Gratis"
+      },
+      "res": "None",
+      "know": {
+        "en": "Grove and Farmers Market parking are separate. Validate where you park.",
+        "es": "El estacionamiento del Grove y el del Farmers Market son distintos. Valida donde te estaciones."
+      },
+      "tips": {
+        "en": "Two thirds shopping center, one third Farmers Market. A fun place to explore.\nA cute date spot, for sure.",
+        "es": "Dos tercios centro comercial, un tercio Farmers Market. Un lugar divertido para explorar.\nUn lugar lindo para una cita, seguro."
+      },
+      "get": {
+        "en": "Parking: Grove garage, off Fairfax Ave or The Grove Dr. Validate at Grove shops. | https://www.google.com/maps/search/?api=1&query=The+Grove+parking+structure+Los+Angeles\nPublic transit: Metro bus 217 or 16 to Fairfax / 3rd",
+        "es": "Estacionamiento: Garaje del Grove, por Fairfax Ave o The Grove Dr. Valida en tiendas del Grove. | https://www.google.com/maps/search/?api=1&query=The+Grove+parking+structure+Los+Angeles\nTransporte público: Bus 217 o 16 de Metro a Fairfax / 3rd"
+      },
+      "near": {
+        "en": "Original Farmers Market | Food stalls since 1934, right next door\nUrban Light at LACMA | The lamp posts photo, about 1 mile south\nAcademy Museum | The movie museum next to LACMA",
+        "es": "Original Farmers Market | Puestos de comida desde 1934, justo al lado\nUrban Light en LACMA | La foto de los postes de luz, como a 1 milla al sur\nAcademy Museum | El museo del cine junto a LACMA"
+      },
+      "pitch": {
+        "en": "Planning a date? Let Ernesto and me plan the whole day.",
+        "es": "¿Planeas una cita? Deja que Ernesto y yo planeemos todo el día."
+      },
+      "todo": {
+        "en": "Make time for Urban Light at LACMA, about 1 mile south.\nLots of good restaurants. The Farmers Market is the place to eat.\nGo up to the roof of the parking garage for a view from Downtown to the Hollywood Sign.\nIn the holidays, see the giant tree and the snow.",
+        "es": "Haz tiempo para Urban Light en LACMA, como a 1 milla al sur.\nMuchos buenos restaurantes. El Farmers Market es el lugar para comer.\nSube a la azotea del estacionamiento para ver desde el centro hasta el letrero de Hollywood.\nEn las fiestas, ve el árbol gigante y la nieve."
+      }
+    },
+    "walt-disney-concert-hall": {
+      "cost": {
+        "en": "Free",
+        "es": "Gratis"
+      },
+      "res": "None",
+      "hours": {
+        "en": "Audio tour about 10 AM to 3 PM, last start 2 PM",
+        "es": "Audio tour como de 10 AM a 3 PM, último inicio 2 PM"
+      },
+      "know": {
+        "en": "Concert days can close the inside. Check the schedule first.",
+        "es": "Los días de concierto pueden cerrar el interior. Revisa el calendario antes."
+      },
+      "art": "https://cdn.prod.website-files.com/6a516a44ad462676ba76d689/6adfc0fd77dfdc812f73d8b4_6a547e1000b9a2a6ce1f0097_Walt%2520Disney%2520Concert%2520Hall.webp",
+      "tips": {
+        "en": "Free restrooms inside.",
+        "es": "Baños gratis adentro."
+      },
+      "get": {
+        "en": "Parking: Paid garage under the hall, enter from Lower Grand Ave | https://www.google.com/maps/search/?api=1&query=Walt+Disney+Concert+Hall+parking+garage+Lower+Grand+Ave\nPublic transit: Metro A/E · Grand Av Arts/Bunker Hill",
+        "es": "Estacionamiento: Garaje de paga bajo la sala, entrada por Lower Grand Ave | https://www.google.com/maps/search/?api=1&query=Walt+Disney+Concert+Hall+parking+garage+Lower+Grand+Ave\nTransporte público: Metro A/E · Grand Av Arts/Bunker Hill"
+      },
+      "near": {
+        "en": "The Broad | Modern art next door\nMOCA | Contemporary art across Grand Ave\nGrand Park | Lawns and a fountain down the hill",
+        "es": "The Broad | Arte moderno al lado\nMOCA | Arte contemporáneo cruzando Grand Ave\nGrand Park | Pasto y una fuente colina abajo"
+      },
+      "pitch": {
+        "en": "My free walking tour starts right here. Explore Downtown with Ernesto and me.",
+        "es": "Mi free tour empieza justo aquí. Explora el centro con Ernesto y conmigo."
+      },
+      "todo": {
+        "en": "Going inside is free. No concert that day? Take the free audio tour, about 1 hour.\nThen go up to the Blue Ribbon Garden, the best outdoor peace in Downtown LA.\nThe steel curves look different from every side. Walk all the way around.",
+        "es": "Entrar es gratis. ¿No hay concierto ese día? Toma el audio tour gratis, como 1 hora.\nLuego sube al Blue Ribbon Garden, la mejor paz al aire libre en el centro de LA.\nLas curvas de acero cambian en cada lado. Camina alrededor."
+      }
+    },
+    "the-broad": {
+      "cost": {
+        "en": "Free, timed ticket",
+        "es": "Gratis, boleto con horario"
+      },
+      "res": "Recommended",
+      "hours": {
+        "en": "Closed Mondays",
+        "es": "Cerrado los lunes"
+      },
+      "know": {
+        "en": "The Infinity Mirror Room needs its own free ticket. Book it early.",
+        "es": "El Infinity Mirror Room necesita su propio boleto gratis. Resérvalo temprano."
+      },
+      "tips": {
+        "en": "Want the Infinity Mirror Room? Book early. Tickets come out the last Wednesday of each month. Not a big deal if you miss it.",
+        "es": "¿Quieres el Infinity Mirror Room? Reserva temprano. Los boletos salen el último miércoles de cada mes. Si no lo logras, no pasa nada."
+      },
+      "get": {
+        "en": "Parking: Garage under the museum, enter from 2nd St | https://www.google.com/maps/search/?api=1&query=The+Broad+parking+garage+2nd+St+Los+Angeles\nPublic transit: Metro A/E · Grand Av Arts/Bunker Hill",
+        "es": "Estacionamiento: Garaje bajo el museo, entrada por la 2nd St | https://www.google.com/maps/search/?api=1&query=The+Broad+parking+garage+2nd+St+Los+Angeles\nTransporte público: Metro A/E · Grand Av Arts/Bunker Hill"
+      },
+      "near": {
+        "en": "Walt Disney Concert Hall | Free audio tour next door\nMOCA | Contemporary art across Grand Ave\nAngels Flight | The little railway down Bunker Hill",
+        "es": "Sala de Conciertos Walt Disney | Audio tour gratis al lado\nMOCA | Arte contemporáneo cruzando Grand Ave\nAngels Flight | El trenecito que baja Bunker Hill"
+      },
+      "pitch": {
+        "en": "Explore Downtown's history with Ernesto and me.",
+        "es": "Explora la historia del centro con Ernesto y conmigo."
+      },
+      "todo": {
+        "en": "A free museum full of pop art you'll recognize.\nFind Jeff Koons' shiny sculptures, like the Balloon Dog and the Tulips.",
+        "es": "Un museo gratis lleno de arte pop que vas a reconocer.\nBusca las esculturas brillantes de Jeff Koons, como el Balloon Dog y los Tulips."
+      }
+    },
+    "grand-central-market": {
+      "cost": {
+        "en": "Free to enter",
+        "es": "Entrada gratis"
+      },
+      "res": "None",
+      "tips": {
+        "en": "Free restrooms downstairs.\nShare a few things from different stalls. Explore before you buy.",
+        "es": "Baños gratis abajo.\nComparte algo de varios puestos. Explora antes de comprar."
+      },
+      "get": {
+        "en": "Parking: Market garage, 308 S Hill St. First 90 min $5. | https://www.google.com/maps/search/?api=1&query=Grand+Central+Market+parking+308+S+Hill+St+Los+Angeles\nPublic transit: Metro B/D · Pershing Square\nWalk: Ride Angels Flight down from Bunker Hill",
+        "es": "Estacionamiento: Garaje del mercado, 308 S Hill St. Primeros 90 min $5. | https://www.google.com/maps/search/?api=1&query=Grand+Central+Market+parking+308+S+Hill+St+Los+Angeles\nTransporte público: Metro B/D · Pershing Square\nA pie: Baja en Angels Flight desde Bunker Hill"
+      },
+      "near": {
+        "en": "All the food stalls | Over 30 places to eat. See the full list | https://grandcentralmarket.com/vendors\nRita's Jewelry Designs | Pins, keychains, magnets. Downstairs, Fri to Sun | https://www.instagram.com/ritasjewelrydesigns/\nTeddy's Tiny Bites | Mini pancakes for dessert | https://www.instagram.com/teddystinybites/\nBradbury Building | Step inside the famous skylit lobby, across Broadway\nMillion Dollar Theatre | Historic movie palace, across Broadway\nAngels Flight | Short little railway ride up to Bunker Hill",
+        "es": "Todos los puestos | Más de 30 lugares para comer. Mira la lista | https://grandcentralmarket.com/vendors\nRita's Jewelry Designs | Pines, llaveros, imanes. Abajo, de vie a dom | https://www.instagram.com/ritasjewelrydesigns/\nTeddy's Tiny Bites | Mini pancakes de postre | https://www.instagram.com/teddystinybites/\nBradbury Building | Entra al famoso vestíbulo con tragaluz, cruzando Broadway\nMillion Dollar Theatre | Cine palacio histórico, cruzando Broadway\nAngels Flight | Trenecito corto que sube a Bunker Hill"
+      },
+      "pitch": {
+        "en": "Eat your way through Downtown with Ernesto and me.",
+        "es": "Recorre el centro comiendo con Ernesto y conmigo."
+      },
+      "todo": {
+        "en": "Over 30 places to eat. Villa's Tacos is fantastic.\nFor dessert: Teddy's Tiny Bites mini pancakes, on the Hill St side.\nCross Broadway to see the Million Dollar Theatre and step inside the Bradbury Building.\nVisit Rita's Jewelry Designs downstairs, Friday to Sunday, for souvenir pins, keychains and magnets.",
+        "es": "Más de 30 lugares para comer. Villa's Tacos es fantástico.\nDe postre: los mini pancakes de Teddy's Tiny Bites, del lado de Hill St.\nCruza Broadway para ver el Million Dollar Theatre y entra al Bradbury Building.\nVisita Rita's Jewelry Designs abajo, de viernes a domingo, para pines, llaveros e imanes de recuerdo."
+      }
+    },
+    "olvera-street-and-el-pueblo": {
+      "cost": {
+        "en": "Free museums",
+        "es": "Museos gratis"
+      },
+      "res": "None",
+      "hours": {
+        "en": "Most museums Tue to Sun, 10 AM to 3 PM",
+        "es": "La mayoría de los museos de mar a dom, 10 AM a 3 PM"
+      },
+      "know": {
+        "en": "Most museums here are closed on Mondays.",
+        "es": "La mayoría de los museos aquí cierran los lunes."
+      },
+      "tips": {
+        "en": "",
+        "es": ""
+      },
+      "get": {
+        "en": "Public transit: Metro A/B/D · Union Station, across the street\nParking: Paid lots around El Pueblo | https://www.google.com/maps/search/?api=1&query=El+Pueblo+de+Los+Angeles+parking",
+        "es": "Transporte público: Metro A/B/D · Union Station, cruzando la calle\nEstacionamiento: Lotes de paga alrededor de El Pueblo | https://www.google.com/maps/search/?api=1&query=El+Pueblo+de+Los+Angeles+parking"
+      },
+      "near": {
+        "en": "La Placita Church | LA's oldest church, across Main St\nLA Plaza de Cultura y Artes | Free Mexican American museum, Wed to Sun\nUnion Station | LA's grand train station, across the street\nChinatown | A short walk north",
+        "es": "Iglesia La Placita | La iglesia más antigua de LA, cruzando Main St\nLA Plaza de Cultura y Artes | Museo mexicoamericano gratis, de mié a dom\nUnion Station | La gran estación de trenes de LA, cruzando la calle\nChinatown | A poca distancia a pie al norte"
+      },
+      "pitch": {
+        "en": "Explore where LA began with Ernesto and me.",
+        "es": "Explora donde nació LA con Ernesto y conmigo."
+      },
+      "todo": {
+        "en": "Go inside the Avila Adobe, the oldest house in LA, from 1818.\nSee the America Tropical mural by Siqueiros, above the street.\nVisit the Italian American Museum in the old Italian Hall.\nShop the vendors for cool clothing, and watch real artisans still at work.\nEat on the street: try the taquitos and look for the papel picado.\nCross the street to La Placita, LA's oldest church, open to the public.",
+        "es": "Entra a la Casa Ávila (Avila Adobe), la casa más antigua de LA, de 1818.\nVe el mural América Tropical de Siqueiros, arriba de la calle.\nVisita el Italian American Museum en el viejo Italian Hall.\nCompra con los vendedores ropa muy padre y mira a artesanos de verdad trabajando.\nCome en la calle: prueba los taquitos y busca el papel picado.\nCruza la calle a La Placita, la iglesia más antigua de LA, abierta al público."
+      }
+    }
   }
- }
 }
