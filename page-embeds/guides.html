@@ -905,7 +905,7 @@
     } else if (cardTab === 'get') {
       panel = '<ul class="mwg-get8">' + gets.map(function (g) { var m = g.t.match(/^([^:]{2,24}):\s*(.*)$/); return '<li>' + (m ? '<b>' + esc(m[1]) + ':</b> ' + lk(g.u, m[2]) : lk(g.u, g.t)) + '</li>'; }).join('') + '</ul>';
     } else if (cardTab === 'near') {
-      panel = '<ul class="mwg-near8">' + nears.map(function (x) { return '<li><b>' + (x.u ? lk(x.u, x.n) : esc(x.n)) + '</b>' + (x.d ? '<span>' + esc(x.d) + '</span>' : '') + '</li>'; }).join('') + '</ul>';
+      panel = '<ul class="mwg-near8">' + nears.map(function (x) { return '<li><b>' + (x.u && !x.d ? lk(x.u, x.n) : esc(x.n)) + '</b>' + (x.d ? '<span>' + (x.u ? lk(x.u, x.d) : esc(x.d)) + '</span>' : '') + '</li>'; }).join('') + '</ul>';
     } else {
       panel = '<ul class="mwg-near8"><li><b><a href="' + esc(story) + '">' + esc(T.storyL) + ' →</a></b></li></ul>';
     }
