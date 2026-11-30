@@ -321,6 +321,11 @@ def book_v2(s):
     .mwla-book-cal { max-height: 600px !important; }
     .mwla-pills3 { flex-wrap: wrap; }
     .mwla-fstamp-b { width: 64px; left: -4px; bottom: -12px; }
+    /* Nov 30, 2026 (Marlon): the language switch stays inside the calendar card on phones */
+    .mwla-lang-switch { align-items: stretch !important; }
+    .mwla-lang-pill { width: 100%; max-width: 100%; box-sizing: border-box; }
+    .mwla-lang-opt { flex: 1 1 0; min-width: 0; flex-direction: column !important; gap: 0 !important; padding: 7px 6px !important; font-size: 1rem !important; }
+    .mwla-lang-time { font-size: .8rem !important; }
   }
 </style>"""
     return s
@@ -799,10 +804,27 @@ def guidescard(es):
   .gc-badge { order: 2; }
   .gc-badge { flex: none; width: 68px; height: 68px; border-radius: 50%%; transform: rotate(-4deg); filter: drop-shadow(3px 4px 0 rgba(39, 48, 46, .18)); }
   .gc-btn { white-space: nowrap; }
-  @media (max-width: 899px) { .gc-act { justify-content: center; } .gc-btn { width: 100%%; justify-content: center; } }
+  @media (max-width: 899px) { .gc-act { justify-content: center; } .gc-btn { justify-content: center; } }
+  /* Nov 30, 2026 (Marlon): calmer phone layout. Map flat, guide cards sit under it as two clear rows, button not full width. */
+  @media (max-width: 899px) {
+    .gc-col { padding-bottom: 0; }
+    .gc-map { transform: none; box-shadow: 4px 4px 0 #27302E; }
+    .gc-stamp { top: -16px; right: -6px; width: 54px; }
+    .gc-ern { width: 40px; left: -6px; top: 22%%; }
+    .gc-cards { position: static; display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+    .gc-card { transform: none; display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; grid-template-areas: "art kind go" "art name go"; column-gap: 12px; align-items: center; padding: 10px 14px 10px 10px; min-height: 64px; box-shadow: 3px 3px 0 #27302E; border-radius: 12px; }
+    .gc-card:hover, .gc-card:focus-visible { transform: none; }
+    .gc-card::after { content: "\203A"; grid-area: go; font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 28px; line-height: 1; color: #27302E; }
+    .gc-tape, .gc-chip { display: none; }
+    .gc-art { grid-area: art; width: 52px; height: 52px; padding: 0; align-items: center; border-radius: 10px; }
+    .gc-art svg.stamp { width: 40px; }
+    .gc-kind { grid-area: kind; margin: 0; align-self: end; font-size: 11.5px; }
+    .gc-name { grid-area: name; align-self: start; font-size: 17px; }
+    .gc-btn { min-width: 200px; padding: 12px 34px; }
+  }
   .gc-stamp { position: absolute; top: -22px; right: -12px; width: 62px; pointer-events: none; z-index: 5; }
   .gc-stamp svg.stamp { width: 100%%; height: auto; display: block; mix-blend-mode: multiply; opacity: .85; transform: rotate(var(--r, 8deg)); }
-  @media (max-width: 380px) { .gc-btn { font-size: 16px; padding: 11px 16px; } .gc-name { font-size: 14.5px; } }
+  @media (max-width: 380px) { .gc-btn { font-size: 17px; padding: 11px 28px; } .gc-name { font-size: 16px; } }
   @media (min-width: 900px) {
     .gc { padding: 52px 56px 46px; }
     .gc-grid { grid-template-columns: 42%% minmax(0, 1fr); column-gap: 48px; grid-template-areas: "text col" "act col"; align-items: center; row-gap: 26px; }
