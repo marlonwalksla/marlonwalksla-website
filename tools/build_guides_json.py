@@ -173,7 +173,7 @@ def merge_places(stops):
         pl = PLACES.get(st["id"])
         if not pl:
             continue
-        for k in ("cost", "best", "hours", "know", "pitch", "time", "res", "art", "dirnote", "book", "tours"):
+        for k in ("cost", "best", "hours", "know", "pitch", "time", "res", "art", "dirnote", "book", "tours", "own"):
             if pl.get(k):
                 st[k] = pl[k]
         if pl.get("tips"):
