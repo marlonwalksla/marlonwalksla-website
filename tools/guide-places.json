@@ -42,7 +42,11 @@
       "dirnote": {
         "en": "Drive up to the paid lot, or take the DASH shuttle from the Metro.",
         "es": "Sube en carro al lote de paga, o toma el shuttle DASH desde el Metro."
-      }
+      },
+      "tours": [
+        "sunset",
+        "build"
+      ]
     },
     "hollywood-walk-of-fame": {
       "cost": {
@@ -81,7 +85,11 @@
       "dirnote": {
         "en": "Park at Ovation Hollywood, or take the Metro B Line.",
         "es": "Estaciónate en Ovation Hollywood, o toma la línea B del Metro."
-      }
+      },
+      "tours": [
+        "sunset",
+        "build"
+      ]
     },
     "hollywood-sign-viewpoint-lake-hollywood-park": {
       "cost": {
@@ -128,7 +136,11 @@
       "dirnote": {
         "en": "Drive and park on the street by the park.",
         "es": "Ve en carro y estaciónate en la calle junto al parque."
-      }
+      },
+      "tours": [
+        "sunset",
+        "build"
+      ]
     },
     "santa-monica-pier": {
       "cost": {
@@ -172,7 +184,11 @@
       "dirnote": {
         "en": "Park in Structure 8, or take the Metro E Line to the end.",
         "es": "Estaciónate en la Estructura 8, o toma la línea E del Metro hasta el final."
-      }
+      },
+      "tours": [
+        "beach",
+        "build"
+      ]
     },
     "venice-beach-boardwalk": {
       "cost": {
@@ -211,7 +227,11 @@
       "dirnote": {
         "en": "Park in the beach lot, or walk 40 minutes from Santa Monica Pier.",
         "es": "Estaciónate en el lote de la playa, o camina 40 minutos desde el Muelle de Santa Mónica."
-      }
+      },
+      "tours": [
+        "beach",
+        "build"
+      ]
     },
     "the-getty-center": {
       "cost": {
@@ -263,7 +283,11 @@
         "en": "On-site parking, then the tram up the hill.",
         "es": "Estacionamiento en el lugar, luego el tranvía colina arriba."
       },
-      "book": "https://www.getty.edu/visit/center/"
+      "book": "https://www.getty.edu/visit/center/",
+      "tours": [
+        "getty",
+        "build"
+      ]
     },
     "rodeo-drive": {
       "cost": {
@@ -302,7 +326,10 @@
       "dirnote": {
         "en": "Park behind the Beverly Hills sign and walk.",
         "es": "Estaciónate detrás del letrero de Beverly Hills y camina."
-      }
+      },
+      "tours": [
+        "build"
+      ]
     },
     "the-grove": {
       "cost": {
@@ -345,7 +372,11 @@
       "dirnote": {
         "en": "Park in the Grove garage and validate at a Grove shop.",
         "es": "Estaciónate en el garaje del Grove y valida en una tienda del Grove."
-      }
+      },
+      "tours": [
+        "date",
+        "build"
+      ]
     },
     "walt-disney-concert-hall": {
       "cost": {
@@ -393,7 +424,11 @@
       "dirnote": {
         "en": "Park under the hall, or take the Metro to Grand Av Arts.",
         "es": "Estaciónate bajo la sala, o toma el Metro a Grand Av Arts."
-      }
+      },
+      "tours": [
+        "free",
+        "foodwalk"
+      ]
     },
     "the-broad": {
       "cost": {
@@ -441,7 +476,11 @@
         "en": "Park under the museum, or take the Metro to Grand Av Arts.",
         "es": "Estaciónate bajo el museo, o toma el Metro a Grand Av Arts."
       },
-      "book": "https://www.thebroad.org/visit"
+      "book": "https://www.thebroad.org/visit",
+      "tours": [
+        "free",
+        "foodwalk"
+      ]
     },
     "grand-central-market": {
       "cost": {
@@ -480,7 +519,11 @@
       "dirnote": {
         "en": "Park in the market garage, or take the Metro to Pershing Square.",
         "es": "Estaciónate en el garaje del mercado, o toma el Metro a Pershing Square."
-      }
+      },
+      "tours": [
+        "foodwalk",
+        "free"
+      ]
     },
     "olvera-street-and-el-pueblo": {
       "cost": {
@@ -527,6 +570,113 @@
       "dirnote": {
         "en": "Take the Metro to Union Station, right across the street.",
         "es": "Toma el Metro a Union Station, justo cruzando la calle."
+      },
+      "tours": [
+        "free",
+        "foodwalk"
+      ]
+    }
+  },
+  "tours": {
+    "free": {
+      "en": "Free Downtown Walking Tour",
+      "es": "Free tour a pie por el centro",
+      "price": {
+        "en": "Tip-based",
+        "es": "A propinas"
+      },
+      "len": {
+        "en": "2.5 hrs",
+        "es": "2.5 h"
+      },
+      "note": {
+        "en": "Instant photo for everyone",
+        "es": "Foto instantánea para todos"
+      },
+      "free": true,
+      "u": {
+        "en": "/free-walking-tour-los-angeles",
+        "es": "/free-tour-los-angeles-espanol"
+      }
+    },
+    "foodwalk": {
+      "en": "Downtown Food Walk",
+      "es": "Ruta de comida en el centro",
+      "price": {
+        "en": "$30 per person",
+        "es": "$30 por persona"
+      },
+      "len": {
+        "en": "5 hrs",
+        "es": "5 h"
+      },
+      "note": {
+        "en": "Groups up to 35",
+        "es": "Grupos de hasta 35"
+      },
+      "u": {
+        "en": "/los-angeles-tours?tour=foodwalk#book-group",
+        "es": "/excursiones-los-angeles#group-tour"
+      }
+    },
+    "sunset": {
+      "en": "Hollywood Sign and Sunset Hike",
+      "es": "Letrero de Hollywood y atardecer",
+      "note": {
+        "en": "Private, hotel pickup",
+        "es": "Privado, te recojo en tu hotel"
+      },
+      "u": {
+        "en": "/los-angeles-tours?tour=sunset#book-private",
+        "es": "/excursiones-los-angeles#private-inquiry"
+      }
+    },
+    "beach": {
+      "en": "Beach Day",
+      "es": "Día de playa",
+      "note": {
+        "en": "Private, hotel pickup",
+        "es": "Privado, te recojo en tu hotel"
+      },
+      "u": {
+        "en": "/los-angeles-tours?tour=beach#book-private",
+        "es": "/excursiones-los-angeles#private-inquiry"
+      }
+    },
+    "getty": {
+      "en": "Family Outing at the Getty",
+      "es": "Salida en familia al Getty",
+      "note": {
+        "en": "Private, hotel pickup",
+        "es": "Privado, te recojo en tu hotel"
+      },
+      "u": {
+        "en": "/los-angeles-tours?tour=getty#book-private",
+        "es": "/excursiones-los-angeles#private-inquiry"
+      }
+    },
+    "date": {
+      "en": "Date Night",
+      "es": "Noche de cita",
+      "note": {
+        "en": "Private, for two",
+        "es": "Privado, para dos"
+      },
+      "u": {
+        "en": "/los-angeles-tours?tour=date#book-private",
+        "es": "/excursiones-los-angeles#private-inquiry"
+      }
+    },
+    "build": {
+      "en": "Build your own day",
+      "es": "Arma tu propio día",
+      "note": {
+        "en": "Private, you pick the places",
+        "es": "Privado, tú eliges los lugares"
+      },
+      "u": {
+        "en": "/los-angeles-tours?tour=build#book-private",
+        "es": "/excursiones-los-angeles#private-inquiry"
       }
     }
   }

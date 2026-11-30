@@ -173,7 +173,7 @@ def merge_places(stops):
         pl = PLACES.get(st["id"])
         if not pl:
             continue
-        for k in ("cost", "best", "hours", "know", "pitch", "time", "res", "art", "dirnote", "book"):
+        for k in ("cost", "best", "hours", "know", "pitch", "time", "res", "art", "dirnote", "book", "tours"):
             if pl.get(k):
                 st[k] = pl[k]
         if pl.get("tips"):
@@ -254,7 +254,7 @@ for p in sorted(PASS["passports"], key=lambda x: x["order"]):
                 "page": p["id"] in PAGES, "areas": ex.get("areas", []), "stops": stops})
 
 missing = [(g["id"], s["id"]) for g in out for s in g["stops"] if not s["coords"]]
-data = {"version": 1, "built": "tools/build_guides_json.py", "guides": out}
+data = {"version": 1, "built": "tools/build_guides_json.py", "guides": out, "tours": json.loads((ROOT / "tools" / "guide-places.json").read_text()).get("tours", {})}
 txt = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
 assert "—" not in txt, "no em dashes"
 (ROOT / "guides.json").write_text(txt)
