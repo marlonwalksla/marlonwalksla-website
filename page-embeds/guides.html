@@ -361,6 +361,15 @@
 .mwg-tab8[data-tab="get"]{--tone:rgba(255,150,70,.5)!important}
 .mwg-pan8[data-pan="get"]{--bg:#FFF0E3!important;--bd:rgba(232,116,42,.55)!important}
 .mwg-yr8{color:#1D6F8F!important}
+/* round 25: pills on the photo, sticker at the bottom, no sticker captions */
+.mwg-ph9{position:relative}
+.mwg-pl9{display:flex;flex-wrap:wrap;gap:6px;padding:10px 16px 0}
+.mwg-pl9.on-ph{position:absolute;left:10px;bottom:10px;padding:0;z-index:2}
+.mwg-pl9.on-ph .mwg-pill9{background:#fff;border-color:#27302E;box-shadow:2px 2px 0 rgba(39,48,46,.35)}
+.mwg-pl9.on-ph .mwg-pill9.tk{background:#FFD43B}
+.mwg-pl9:empty{display:none}
+.mwg-pl9.in{padding:0;margin:0 0 8px}
+.mwg-stk9{display:flex;justify-content:center;margin:16px 0 4px}
 /* round 22: On your own as cards with buttons, no Free tag, plain I'm here checkbox, no goal box */
 .mwg-here9{padding:4px 16px 4px 10px!important}
 .mwg-here9 .bx{flex:none;width:24px;height:24px;border:2px solid #27302E;border-radius:6px;background:#fff;display:grid;place-items:center;font:700 15px/1 "Nunito",sans-serif;font-style:normal}
@@ -1075,14 +1084,12 @@
     }
     var c = '<div class="mwg-c7 mwg-c8">' +
       '<div class="mwg-c7top mwg-top8"><h2 class="mwg-c7h" id="mwg-c5h">' + esc(L(s.name)) + '</h2><button type="button" class="mwg-x" data-close aria-label="' + esc(T.close) + '">✕</button></div>' +
-      (s.photo ? '<div class="mwg-ph8 top"><img src="' + esc(s.photo) + '" alt="' + esc((ES ? 'Foto instantánea de ' : 'Instant photo of ') + L(s.name)) + '" loading="lazy"></div>' : '') +
+      '<div class="mwg-ph9">' + (s.photo ? '<div class="mwg-ph8 top"><img src="' + esc(s.photo) + '" alt="' + esc((ES ? 'Foto instantánea de ' : 'Instant photo of ') + L(s.name)) + '" loading="lazy"></div>' : '') + (s.photo ? '<div class="mwg-pl9 on-ph">' + (L(s.cost) ? '<span class="mwg-pill9">' + esc(L(s.cost)) + '</span>' : '') + (s.res === 'Required' ? (s.book ? '<a class="mwg-pill9 tk" data-out target="_blank" rel="noopener" href="' + esc(s.book) + '">' + esc(T.tixP) + ' ↗</a>' : '<span class="mwg-pill9 tk">' + esc(T.tixP) + '</span>') : '') + '</div>' : '') + '</div>' +
       '<div class="mwg-nav8"><button type="button" class="mwg-step7 mwg-hn8" data-go="' + (selectedStopId > 1 ? selectedStopId - 1 : G.stops.length) + '" aria-label="' + esc(T.prev) + '"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span>' + esc(T.stopOf2(selectedStopId, G.stops.length)) + '</span><button type="button" class="mwg-step7 mwg-hn8" data-go="' + (selectedStopId < G.stops.length ? selectedStopId + 1 : 1) + '" aria-label="' + esc(T.nextS) + '"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>' +
-      '<div class="mwg-c7in">' + (s.line ? '<p class="mwg-line">' + esc(L(s.line)) + '</p>' : '') +
-      '<div class="mwg-st9"><div class="pl">' + (L(s.cost) ? '<span class="mwg-pill9">' + esc(L(s.cost)) + '</span>' : '') + (s.res === 'Required' ? (s.book ? '<a class="mwg-pill9 tk" data-out target="_blank" rel="noopener" href="' + esc(s.book) + '">' + esc(T.tixP) + ' ↗</a>' : '<span class="mwg-pill9 tk">' + esc(T.tixP) + '</span>') : '') +
-        '<p class="cap">' + esc(on ? T.stOn : T.stTap) + '</p></div>' +
-        '<button type="button" class="mwg-tile mwg-tile9' + (s.art ? ' art8' : '') + (on ? ' on' : '') + '" aria-pressed="' + on + '" aria-label="' + esc(on ? T.hereV : T.here) + '"><span class="sv"><img src="' + esc(s.art || ERNST) + '" alt="" width="70" height="70"></span></button></div>' +
+      '<div class="mwg-c7in">' + (s.photo ? '' : '<div class="mwg-pl9 in">' + (L(s.cost) ? '<span class="mwg-pill9">' + esc(L(s.cost)) + '</span>' : '') + (s.res === 'Required' ? (s.book ? '<a class="mwg-pill9 tk" data-out target="_blank" rel="noopener" href="' + esc(s.book) + '">' + esc(T.tixP) + ' ↗</a>' : '<span class="mwg-pill9 tk">' + esc(T.tixP) + '</span>') : '') + '</div>') + (s.line ? '<p class="mwg-line">' + esc(L(s.line)) + '</p>' : '') +
       (tabs.length ? '<div class="mwg-tabs8" role="tablist">' + tabs.map(function (t) { return '<button type="button" role="tab" class="mwg-tab8" data-tab="' + t[0] + '" aria-selected="' + (t[0] === cardTab) + '">' + esc(t[1]) + '</button>'; }).join('') + '</div>' +
         '<div class="mwg-pan8" role="tabpanel" data-pan="' + cardTab + '">' + panel + '</div>' : '') +
+      '<div class="mwg-stk9">' + '<button type="button" class="mwg-tile mwg-tile9' + (s.art ? ' art8' : '') + (on ? ' on' : '') + '" aria-pressed="' + on + '" aria-label="' + esc(on ? T.hereV : T.here) + '"><span class="sv"><img src="' + esc(s.art || ERNST) + '" alt="" width="70" height="70"></span></button>' + '</div>' +
       '</div>' +
       '<div class="mwg-c7bot mwg-bot8">' +
       '<div class="mwg-dots" role="group" aria-label="' + esc(T.dotsL) + '">' + G.stops.map(function (x) {
