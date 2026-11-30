@@ -46,56 +46,6 @@
       "tours": [
         "sunset",
         "build"
-      ],
-      "own": [
-        {
-          "t": {
-            "en": "Make your own earthquake",
-            "es": "Haz tu propio terremoto"
-          },
-          "d": {
-            "en": "Seismograph, downstairs",
-            "es": "Sismógrafo, abajo"
-          },
-          "u": "https://griffithobservatory.org/exhibits/",
-          "b": "ex"
-        },
-        {
-          "t": {
-            "en": "See a real piece of the Moon",
-            "es": "Ve un pedazo real de la Luna"
-          },
-          "d": {
-            "en": "From Apollo 14",
-            "es": "Del Apolo 14"
-          },
-          "u": "https://griffithobservatory.org/exhibits/",
-          "b": "ex"
-        },
-        {
-          "t": {
-            "en": "Photos from the roof",
-            "es": "Fotos desde la azotea"
-          },
-          "d": {
-            "en": "The Sign on one side, the city on the other",
-            "es": "El letrero de un lado, la ciudad del otro"
-          },
-          "u": "",
-          "b": ""
-        },
-        {
-          "t": {
-            "en": "Hike up Boy Scout Trail",
-            "es": "Sube por el Boy Scout Trail"
-          },
-          "d": {
-            "en": "Park at the bottom and earn the view",
-            "es": "Estaciónate abajo y gánate la vista"
-          },
-          "u": "https://www.google.com/maps/search/?api=1&query=Boy+Scout+Trail+Griffith+Park",
-          "b": "dir"
-        }
       ]
     },
     "hollywood-walk-of-fame": {
@@ -139,44 +89,6 @@
       "tours": [
         "sunset",
         "build"
-      ],
-      "own": [
-        {
-          "t": {
-            "en": "The Sign through the Ovation arch",
-            "es": "El letrero por el arco de Ovation"
-          },
-          "d": {
-            "en": "Courtyard, upper level",
-            "es": "Patio, nivel de arriba"
-          },
-          "u": "https://www.google.com/maps/search/?api=1&query=Ovation+Hollywood",
-          "b": "dir"
-        },
-        {
-          "t": {
-            "en": "Stars' hand and footprints",
-            "es": "Huellas de las estrellas"
-          },
-          "d": {
-            "en": "TCL Chinese Theatre forecourt",
-            "es": "Patio del Teatro Chino TCL"
-          },
-          "u": "https://www.google.com/maps/search/?api=1&query=TCL+Chinese+Theatre",
-          "b": "dir"
-        },
-        {
-          "t": {
-            "en": "Movie props",
-            "es": "Props de películas"
-          },
-          "d": {
-            "en": "On the way to the Chinese Theatre",
-            "es": "Camino al Teatro Chino"
-          },
-          "u": "",
-          "b": ""
-        }
       ]
     },
     "hollywood-sign-viewpoint-lake-hollywood-park": {
@@ -228,32 +140,6 @@
       "tours": [
         "sunset",
         "build"
-      ],
-      "own": [
-        {
-          "t": {
-            "en": "THE Hollywood Sign photo",
-            "es": "LA foto del letrero"
-          },
-          "d": {
-            "en": "From the grass in Lake Hollywood Park",
-            "es": "Desde el pasto de Lake Hollywood Park"
-          },
-          "u": "https://www.google.com/maps/search/?api=1&query=Lake+Hollywood+Park",
-          "b": "dir"
-        },
-        {
-          "t": {
-            "en": "A second angle from above",
-            "es": "Otro ángulo desde arriba"
-          },
-          "d": {
-            "en": "Climb the hill above the park",
-            "es": "Sube la colina arriba del parque"
-          },
-          "u": "",
-          "b": ""
-        }
       ]
     },
     "santa-monica-pier": {
@@ -302,56 +188,6 @@
       "tours": [
         "beach",
         "build"
-      ],
-      "own": [
-        {
-          "t": {
-            "en": "Ride the roller coaster",
-            "es": "Súbete a la montaña rusa"
-          },
-          "d": {
-            "en": "Pacific Park, on the pier",
-            "es": "Pacific Park, en el muelle"
-          },
-          "u": "https://www.google.com/maps/search/?api=1&query=Pacific+Park+Santa+Monica",
-          "b": "dir"
-        },
-        {
-          "t": {
-            "en": "Route 66 End of the Trail",
-            "es": "Fin de la Ruta 66"
-          },
-          "d": {
-            "en": "Find the sign and finish the trip",
-            "es": "Busca el letrero y termina el viaje"
-          },
-          "u": "https://www.google.com/maps/search/?api=1&query=Route+66+End+of+the+Trail+sign+Santa+Monica+Pier",
-          "b": "dir"
-        },
-        {
-          "t": {
-            "en": "Forrest Gump bench",
-            "es": "Banca de Forrest Gump"
-          },
-          "d": {
-            "en": "Outside Bubba Gump",
-            "es": "Afuera de Bubba Gump"
-          },
-          "u": "https://www.google.com/maps/search/?api=1&query=Bubba+Gump+Shrimp+Santa+Monica+Pier",
-          "b": "dir"
-        },
-        {
-          "t": {
-            "en": "End of the pier",
-            "es": "Final del muelle"
-          },
-          "d": {
-            "en": "Souvenirs and the view back at the coast",
-            "es": "Recuerdos y la vista de la costa"
-          },
-          "u": "",
-          "b": ""
-        }
       ]
     },
     "venice-beach-boardwalk": {
@@ -395,44 +231,6 @@
       "tours": [
         "beach",
         "build"
-      ],
-      "own": [
-        {
-          "t": {
-            "en": "Watch the skaters",
-            "es": "Mira a los patinadores"
-          },
-          "d": {
-            "en": "Venice Beach Skatepark, on the sand",
-            "es": "Venice Beach Skatepark, en la arena"
-          },
-          "u": "https://www.google.com/maps/search/?api=1&query=Venice+Beach+Skatepark",
-          "b": "dir"
-        },
-        {
-          "t": {
-            "en": "Muscle Beach",
-            "es": "Muscle Beach"
-          },
-          "d": {
-            "en": "The famous outdoor gym",
-            "es": "El famoso gimnasio al aire libre"
-          },
-          "u": "https://www.google.com/maps/search/?api=1&query=Muscle+Beach+Venice",
-          "b": "dir"
-        },
-        {
-          "t": {
-            "en": "Venice Canals",
-            "es": "Canales de Venice"
-          },
-          "d": {
-            "en": "Quiet bridges, a few blocks inland",
-            "es": "Puentecitos tranquilos, a unas cuadras"
-          },
-          "u": "https://www.google.com/maps/search/?api=1&query=Venice+Canals+Historic+District",
-          "b": "dir"
-        }
       ]
     },
     "the-getty-center": {
@@ -489,44 +287,6 @@
       "tours": [
         "getty",
         "build"
-      ],
-      "own": [
-        {
-          "t": {
-            "en": "Sunset from the terraces",
-            "es": "Atardecer desde las terrazas"
-          },
-          "d": {
-            "en": "Face west",
-            "es": "Mirando al oeste"
-          },
-          "u": "",
-          "b": ""
-        },
-        {
-          "t": {
-            "en": "Van Gogh's Irises",
-            "es": "Los Lirios de Van Gogh"
-          },
-          "d": {
-            "en": "West Pavilion, top floor",
-            "es": "West Pavilion, piso de arriba"
-          },
-          "u": "",
-          "b": ""
-        },
-        {
-          "t": {
-            "en": "Central Garden",
-            "es": "Central Garden"
-          },
-          "d": {
-            "en": "Walk down through it",
-            "es": "Bájalo caminando"
-          },
-          "u": "",
-          "b": ""
-        }
       ]
     },
     "rodeo-drive": {
@@ -569,44 +329,6 @@
       },
       "tours": [
         "build"
-      ],
-      "own": [
-        {
-          "t": {
-            "en": "Beverly Hills sign photo",
-            "es": "Foto en el letrero de Beverly Hills"
-          },
-          "d": {
-            "en": "Beverly Gardens Park",
-            "es": "Beverly Gardens Park"
-          },
-          "u": "https://www.google.com/maps/search/?api=1&query=Beverly+Hills+Sign+Beverly+Gardens+Park",
-          "b": "dir"
-        },
-        {
-          "t": {
-            "en": "Via Rodeo",
-            "es": "Via Rodeo"
-          },
-          "d": {
-            "en": "Cobblestone street at Two Rodeo",
-            "es": "Calle de adoquines en Two Rodeo"
-          },
-          "u": "https://www.google.com/maps/search/?api=1&query=Two+Rodeo+Drive+Beverly+Hills",
-          "b": "dir"
-        },
-        {
-          "t": {
-            "en": "The Pretty Woman hotel",
-            "es": "El hotel de Pretty Woman"
-          },
-          "d": {
-            "en": "Beverly Wilshire, at the end of Rodeo",
-            "es": "Beverly Wilshire, al final de Rodeo"
-          },
-          "u": "https://www.google.com/maps/search/?api=1&query=Beverly+Wilshire+Beverly+Hills",
-          "b": "dir"
-        }
       ]
     },
     "the-grove": {
@@ -654,56 +376,6 @@
       "tours": [
         "date",
         "build"
-      ],
-      "own": [
-        {
-          "t": {
-            "en": "Eat at the Farmers Market",
-            "es": "Come en el Farmers Market"
-          },
-          "d": {
-            "en": "Next door, since 1934",
-            "es": "Justo al lado, desde 1934"
-          },
-          "u": "https://www.google.com/maps/search/?api=1&query=Original+Farmers+Market+Los+Angeles",
-          "b": "dir"
-        },
-        {
-          "t": {
-            "en": "View from the garage roof",
-            "es": "Vista desde la azotea del garaje"
-          },
-          "d": {
-            "en": "Downtown to the Hollywood Sign",
-            "es": "Del centro al letrero de Hollywood"
-          },
-          "u": "",
-          "b": ""
-        },
-        {
-          "t": {
-            "en": "Urban Light at LACMA",
-            "es": "Urban Light en LACMA"
-          },
-          "d": {
-            "en": "About 1 mile south",
-            "es": "Como a 1 milla al sur"
-          },
-          "u": "https://www.google.com/maps/search/?api=1&query=Urban+Light+LACMA",
-          "b": "dir"
-        },
-        {
-          "t": {
-            "en": "Holiday tree and snow",
-            "es": "Árbol y nieve de fiestas"
-          },
-          "d": {
-            "en": "In December",
-            "es": "En diciembre"
-          },
-          "u": "",
-          "b": ""
-        }
       ]
     },
     "walt-disney-concert-hall": {
@@ -754,46 +426,7 @@
         "es": "Estaciónate bajo la sala, o toma el Metro a Grand Av Arts."
       },
       "tours": [
-        "free",
-        "foodwalk"
-      ],
-      "own": [
-        {
-          "t": {
-            "en": "Free audio tour",
-            "es": "Audio tour gratis"
-          },
-          "d": {
-            "en": "About 1 hour, last start 2 PM",
-            "es": "Como 1 hora, último inicio 2 PM"
-          },
-          "u": "https://www.musiccenter.org/visit-explore/visit-explore/tours/walt-disney-concert-hall-self-guided-tours/",
-          "b": "audio"
-        },
-        {
-          "t": {
-            "en": "Blue Ribbon Garden",
-            "es": "Blue Ribbon Garden"
-          },
-          "d": {
-            "en": "Up the outside stairs",
-            "es": "Por las escaleras de afuera"
-          },
-          "u": "https://www.google.com/maps/search/?api=1&query=Blue+Ribbon+Garden+Walt+Disney+Concert+Hall",
-          "b": "dir"
-        },
-        {
-          "t": {
-            "en": "Walk around the steel curves",
-            "es": "Camina alrededor de las curvas"
-          },
-          "d": {
-            "en": "Every side looks different",
-            "es": "Cada lado se ve distinto"
-          },
-          "u": "",
-          "b": ""
-        }
+        "free"
       ]
     },
     "the-broad": {
@@ -844,46 +477,7 @@
       },
       "book": "https://www.thebroad.org/visit",
       "tours": [
-        "free",
-        "foodwalk"
-      ],
-      "own": [
-        {
-          "t": {
-            "en": "Pop art you'll recognize",
-            "es": "Arte pop que vas a reconocer"
-          },
-          "d": {
-            "en": "Free with a timed ticket",
-            "es": "Gratis con boleto con horario"
-          },
-          "u": "https://www.thebroad.org/visit",
-          "b": "tix"
-        },
-        {
-          "t": {
-            "en": "Balloon Dog and Tulips",
-            "es": "Balloon Dog y Tulips"
-          },
-          "d": {
-            "en": "Jeff Koons",
-            "es": "Jeff Koons"
-          },
-          "u": "",
-          "b": ""
-        },
-        {
-          "t": {
-            "en": "Peek into the vault",
-            "es": "Asómate a la bóveda"
-          },
-          "d": {
-            "en": "Window on the stairs down",
-            "es": "Ventana en las escaleras de bajada"
-          },
-          "u": "",
-          "b": ""
-        }
+        "free"
       ]
     },
     "grand-central-market": {
@@ -925,58 +519,7 @@
         "es": "Estaciónate en el garaje del mercado, o toma el Metro a Pershing Square."
       },
       "tours": [
-        "foodwalk",
         "free"
-      ],
-      "own": [
-        {
-          "t": {
-            "en": "Villa's Tacos",
-            "es": "Villa's Tacos"
-          },
-          "d": {
-            "en": "Over 30 places to eat here",
-            "es": "Más de 30 lugares para comer aquí"
-          },
-          "u": "https://grandcentralmarket.com/vendors",
-          "b": "ven"
-        },
-        {
-          "t": {
-            "en": "Teddy's Tiny Bites",
-            "es": "Teddy's Tiny Bites"
-          },
-          "d": {
-            "en": "Mini pancakes, Hill St side",
-            "es": "Mini pancakes, lado de Hill St"
-          },
-          "u": "https://www.instagram.com/teddystinybites/",
-          "b": "ig"
-        },
-        {
-          "t": {
-            "en": "Rita's pins and magnets",
-            "es": "Pines e imanes de Rita"
-          },
-          "d": {
-            "en": "Downstairs, Fri to Sun",
-            "es": "Abajo, de vie a dom"
-          },
-          "u": "https://www.instagram.com/ritasjewelrydesigns/",
-          "b": "ig"
-        },
-        {
-          "t": {
-            "en": "Bradbury Building",
-            "es": "Bradbury Building"
-          },
-          "d": {
-            "en": "Across Broadway, step inside",
-            "es": "Cruzando Broadway, entra"
-          },
-          "u": "https://www.google.com/maps/search/?api=1&query=Bradbury+Building+Los+Angeles",
-          "b": "dir"
-        }
       ]
     },
     "olvera-street-and-el-pueblo": {
@@ -1026,70 +569,7 @@
         "es": "Toma el Metro a Union Station, justo cruzando la calle."
       },
       "tours": [
-        "free",
-        "foodwalk"
-      ],
-      "own": [
-        {
-          "t": {
-            "en": "Avila Adobe",
-            "es": "Casa Ávila"
-          },
-          "d": {
-            "en": "LA's oldest house, free",
-            "es": "La casa más antigua de LA, gratis"
-          },
-          "u": "https://www.google.com/maps/search/?api=1&query=Avila+Adobe+Los+Angeles",
-          "b": "dir"
-        },
-        {
-          "t": {
-            "en": "America Tropical mural",
-            "es": "Mural América Tropical"
-          },
-          "d": {
-            "en": "Siqueiros, above the street",
-            "es": "Siqueiros, arriba de la calle"
-          },
-          "u": "https://www.google.com/maps/search/?api=1&query=America+Tropical+Interpretive+Center",
-          "b": "dir"
-        },
-        {
-          "t": {
-            "en": "Italian American Museum",
-            "es": "Italian American Museum"
-          },
-          "d": {
-            "en": "In the old Italian Hall",
-            "es": "En el viejo Italian Hall"
-          },
-          "u": "https://www.google.com/maps/search/?api=1&query=Italian+American+Museum+of+Los+Angeles",
-          "b": "dir"
-        },
-        {
-          "t": {
-            "en": "Taquitos and papel picado",
-            "es": "Taquitos y papel picado"
-          },
-          "d": {
-            "en": "Along the street",
-            "es": "A lo largo de la calle"
-          },
-          "u": "",
-          "b": ""
-        },
-        {
-          "t": {
-            "en": "La Placita church",
-            "es": "Iglesia La Placita"
-          },
-          "d": {
-            "en": "LA's oldest church, across Main St",
-            "es": "La iglesia más antigua de LA, cruzando Main St"
-          },
-          "u": "https://www.google.com/maps/search/?api=1&query=La+Placita+Church+Los+Angeles",
-          "b": "dir"
-        }
+        "free"
       ]
     }
   },
