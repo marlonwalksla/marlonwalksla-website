@@ -693,7 +693,10 @@
 .mwl-ern:focus-visible,.mwl-tabs button:focus-visible,.mwl-f select:focus-visible,.mwl-f input:focus-visible{outline:3px solid #2890B6;outline-offset:2px}
 /* order: map view = tabs, map, count, filters (all fit one phone screen). list view = tabs, filters, count, list (filters stay reachable above a long list) */
 .mwl-main.v-map #mwl-body{order:1}.mwl-main.v-map .mwl-res{order:2}.mwl-main.v-map .mwl-f{order:3;margin-top:0}
-.mwl-main.v-list .mwl-f{order:1}.mwl-main.v-list .mwl-res{order:2}.mwl-main.v-list #mwl-body{order:3}
+.mwl-main.v-list .mwl-f{order:1}.mwl-main.v-list .mwl-res{order:2}.mwl-main.v-list #mwl-body{order:3;height:clamp(300px,52svh,520px);overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 8px 8px;border:2.5px solid #27302E;border-radius:14px;background:#FFFDF7}
+.mwl-main.v-list .mwl-ah{position:sticky;top:0;z-index:2;margin:0 -8px 8px;padding:10px 8px 6px;background:#FFFDF7}
+.mwl-main.v-list .mwl-rows{margin-top:8px}.mwl-main.v-list .mwl-ah+.mwl-rows{margin-top:0}
+.mwl-main.v-list .mwl-row:last-child{margin-bottom:2px}
 .mwl-hint{margin:6px 2px 0;font-size:13.5px}
 @media (min-width:700px){.mwl-f{grid-template-columns:2fr 1fr 1fr 1fr}.mwl-f .wide{grid-column:auto}.mwl-env{padding:20px 22px 24px}.mwl-rows{grid-template-columns:1fr 1fr}}
 </style>
