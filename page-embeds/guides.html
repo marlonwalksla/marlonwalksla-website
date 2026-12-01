@@ -632,15 +632,13 @@
 .mwl-tabs{display:flex;gap:6px;margin:12px 0 10px;padding:4px;background:#EFE6D2;border-radius:999px}
 .mwl-tabs button{flex:1;min-height:44px;border:0;border-radius:999px;background:transparent;font-family:"Fredoka",sans-serif;font-weight:600;font-size:16px;color:#27302E;cursor:pointer}
 .mwl-tabs button[aria-pressed="true"]{background:#27302E;color:#fff}
+.mwl-tabs2{margin-top:0}
+.mwl-tabs2 b{font-weight:700}
 .mwl-f{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 8px}
 .mwl-f .wide{grid-column:1/-1}
 .mwl-f input[type=search],.mwl-f select{width:100%;min-height:46px;padding:8px 12px;font:600 16px "Nunito",sans-serif;color:#27302E;background:#fff;border:2px solid #27302E;border-radius:12px;box-sizing:border-box}
 .mwl-f label.chk{display:flex;align-items:center;gap:8px;min-height:46px;padding:6px 12px;font:700 15.5px "Nunito",sans-serif;background:#fff;border:2px solid #27302E;border-radius:12px;cursor:pointer}
 .mwl-f label.chk input{width:20px;height:20px;accent-color:var(--ink)}
-.mwl-seg{display:flex;gap:6px;grid-column:1/-1}
-.mwl-seg button{flex:1;min-height:44px;padding:0 4px;white-space:nowrap;font:600 14px "Fredoka",sans-serif;color:#27302E;background:#fff;border:2px solid #27302E;border-radius:999px;cursor:pointer}
-.mwl-seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
-.mwl-seg b{font-weight:700}
 .mwl-res{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 2px 10px;font:600 15px "Fredoka",sans-serif;color:#5B6663}
 .mwl-res button{background:none;border:0;padding:6px 2px;font:600 15px "Fredoka",sans-serif;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px}
 .mwl-rows{list-style:none;margin:0;padding:0;display:grid;gap:8px}
@@ -655,7 +653,8 @@
 #mwl-cheer span{margin-bottom:-4px;padding:6px 14px;font:400 20px "Lilita One",sans-serif;color:#27302E;background:#FFD43B;border:2.5px solid #27302E;border-radius:999px;box-shadow:3px 3px 0 #27302E}
 @keyframes mwlPop{0%{transform:translateY(110%) rotate(8deg)}18%{transform:translateY(-6%) rotate(-6deg)}28%{transform:translateY(0) rotate(4deg)}38%{transform:translateY(-3%) rotate(-3deg)}48%{transform:translateY(0) rotate(0)}82%{transform:translateY(0)}100%{transform:translateY(110%) rotate(6deg)}}
 @media (prefers-reduced-motion:reduce){#mwl-cheer{animation:mwlFade 2.1s ease both}@keyframes mwlFade{0%,100%{opacity:0}15%,85%{opacity:1}}}
-.mwl-bm{flex:none;width:44px;height:44px;margin:-4px -4px 0 0;padding:0;display:grid;place-items:center;background:none;border:0;border-radius:50%;cursor:pointer}
+.mwl-act{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px}
+.mwl-bm{flex:none;width:44px;height:44px;padding:0;display:grid;place-items:center;background:none;border:0;border-radius:50%;cursor:pointer}
 .mwl-bm svg{fill:none;stroke:#27302E;stroke-width:2;stroke-linejoin:round}
 .mwl-bm.on svg{fill:#FFD43B}
 .mwl-bm:focus-visible{outline:3px solid #2890B6;outline-offset:2px}
@@ -684,8 +683,8 @@
 .mwl-al a{display:inline-block;min-height:24px;font:700 15px/1.35 "Nunito",sans-serif;color:var(--ink)!important;text-decoration:underline!important;text-underline-offset:3px;overflow-wrap:anywhere}
 .mwl-al span{font:600 14px "Nunito",sans-serif;color:#5B6663}
 .mwl .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.mwl-ern:focus-visible,.mwl-tabs button:focus-visible,.mwl-seg button:focus-visible,.mwl-f select:focus-visible,.mwl-f input:focus-visible{outline:3px solid #2890B6;outline-offset:2px}
-@media (min-width:700px){.mwl-f{grid-template-columns:2fr 1fr 1fr 1fr}.mwl-f .wide{grid-column:auto}.mwl-f .s2{grid-column:span 2}.mwl-env{padding:20px 22px 24px}.mwl-rows{grid-template-columns:1fr 1fr}}
+.mwl-ern:focus-visible,.mwl-tabs button:focus-visible,.mwl-f select:focus-visible,.mwl-f input:focus-visible{outline:3px solid #2890B6;outline-offset:2px}
+@media (min-width:700px){.mwl-f{grid-template-columns:2fr 1fr 1fr 1fr}.mwl-f .wide{grid-column:auto}.mwl-env{padding:20px 22px 24px}.mwl-rows{grid-template-columns:1fr 1fr}}
 </style>
 <script>
 (function () {
@@ -996,13 +995,13 @@
   /* ---------- Dec 1, 2026: list-style guide (G.mode === 'list'): a light checklist for a long list, with filters, a map and an addresses view ---------- */
   function renderList() {
     var LT = { kick: 'LA Guide', credit: 'This list was made by', article: 'Read his article', ern: 'visited', of: function (d, t) { return d + ' of ' + t + ' visited'; }, mine: 'My list', want: 'Want to go', been: 'Been there', mineEmpty: 'Nothing here yet. Tap the bookmark on places you want to try, and the check on places you have been.', vis: 'Mark as visited', visOn: 'Visited. Tap to undo.', cheer: 'Nice one!',
-      vList: 'List', vMap: 'Map', vAddr: 'Addresses', search: 'Search by name', area: 'All areas', cuisine: 'All cuisines', price: 'Any price', down: 'Downtown and nearby only',
+      vList: 'List', vMap: 'Map', vAddr: 'Addresses', search: 'Search by name', area: 'All areas', cuisine: 'All cuisines', price: 'Any price',
       all: 'All', bm: 'Bookmark', bmOn: 'Bookmarked. Tap to remove.', showing: function (n, t) { return 'Showing ' + n + ' of ' + t; }, clear: 'Clear filters', none: 'No places match. Try clearing a filter.',
       collect: 'Tap Ernesto when you get there', collected: 'Collected. Tap to undo.', dir: 'Directions', pop: 'Pop-up, no fixed address', nopin: 'No pin (pop-up)',
       mapHint: 'Tap a pin to see the place. Pins follow your filters. Yellow stars are your bookmarks.', shares: 'Shares a building with' };
     var base = 'https://www.marlonwalksla.com', pageU = base + '/guides/' + L(G.slug);
     var BMK = 'marlon_guide_bookmarks', cred = G.credit || {}, mp = null, mpMk = [], picked = null, vw = 'list', stay = {};
-    var F = { q: '', area: '', cuisine: '', price: '', down: false, st: 'all' };
+    var F = { q: '', area: '', cuisine: '', price: '', st: 'all' };
     var AREAS = [], CUIS = [];
     G.stops.forEach(function (s) { var a = L(s.hood), c = s.grp; if (AREAS.indexOf(a) < 0) AREAS.push(a); if (c && CUIS.indexOf(c) < 0) CUIS.push(c); });
     var DT = 'Downtown & Chinatown';
@@ -1011,19 +1010,17 @@
     function bmList() { return rd(BMK); }
     function isBm(s) { return bmList().indexOf(s.id) > -1; }
     function setBm(s, on) { var a = bmList(), i = a.indexOf(s.id); if (on && i < 0) a.push(s.id); if (!on && i > -1) a.splice(i, 1); wr(BMK, a); }
-    function near(s) { return !!s.down || /^Near Downtown/.test(L(s.hood)); }
     function sPlain(s) { return L(s.name).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
     function match(s) {
       if (F.q && sPlain(s).indexOf(F.q.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')) < 0) return false;
       if (F.area && L(s.hood) !== F.area) return false;
       if (F.cuisine && s.grp !== F.cuisine) return false;
       if (F.price && s.price !== F.price) return false;
-      if (F.down && !near(s)) return false;
       if (F.st !== 'all' && !stay[s.id] && !(has(s) || isBm(s))) return false;
       return true;
     }
-    function anyF1() { return !!(F.q || F.area || F.cuisine || F.price || F.down); }
-    function anyF() { return !!(F.q || F.area || F.cuisine || F.price || F.down || F.st !== 'all'); }
+    function anyF1() { return !!(F.q || F.area || F.cuisine || F.price); }
+    function anyF() { return !!(F.q || F.area || F.cuisine || F.price || F.st !== 'all'); }
     function shown() { return G.stops.filter(match); }
     function addrText(s) { return s.addr ? s.addr.replace(/,\s*(Los Angeles|CA)[^,]*$/i, '').replace(/,\s*CA\s*\d{5}$/i, '') : ''; }
     function meta(s) { return [L(s.cat), s.price].filter(Boolean).join(' · '); }
@@ -1050,12 +1047,12 @@
       '<p class="mwl-kick">' + esc(LT.kick) + '</p><div class="mwl-hd" id="mwg-h"></div><div class="mwg-intro" id="mwg-i"></div>' +
       '<p class="mwl-credit">' + esc(LT.credit) + ' <a href="' + esc(cred.url) + '" target="_blank" rel="noopener" data-cr="article">' + esc(cred.name || '') + '</a>. <a href="' + esc(cred.url) + '" target="_blank" rel="noopener" data-cr="article2">' + esc(LT.article) + ' →</a></p>' +
       '<div class="mwl-prog"><span class="mwg-bar"><i id="mwl-bar"></i></span><span id="mwl-pc" aria-live="polite"></span></div>' +
-      '<div class="mwl-tabs" role="group" aria-label="View">' + [['list', LT.vList], ['map', LT.vMap], ['addr', LT.vAddr]].map(function (x) { return '<button type="button" data-v="' + x[0] + '" aria-pressed="' + (x[0] === 'list') + '">' + esc(x[1]) + '</button>'; }).join('') + '</div>' +
-      '<div class="mwl-f"><input class="wide s2" type="search" id="mwl-q" placeholder="' + esc(LT.search) + '" aria-label="' + esc(LT.search) + '" autocomplete="off">' +
+      '<div class="mwl-tabs" role="group" aria-label="View">' + [['list', LT.vList], ['map', LT.vMap]].map(function (x) { return '<button type="button" data-v="' + x[0] + '" aria-pressed="' + (x[0] === 'list') + '">' + esc(x[1]) + '</button>'; }).join('') + '</div>' +
+      '<div class="mwl-tabs mwl-tabs2" role="group" aria-label="Show">' + [['all', LT.all], ['mine', LT.mine]].map(function (x) { return '<button type="button" data-st="' + x[0] + '" aria-pressed="' + (x[0] === 'all') + '">' + esc(x[1]) + ' <b></b></button>'; }).join('') + '</div>' +
+      '<div class="mwl-f"><input class="wide" type="search" id="mwl-q" placeholder="' + esc(LT.search) + '" aria-label="' + esc(LT.search) + '" autocomplete="off">' +
       '<select id="mwl-area" aria-label="Area">' + opt(AREAS, LT.area, '') + '</select><select id="mwl-cu" aria-label="Cuisine">' + opt(CUIS, LT.cuisine, '') + '</select>' +
-      '<select id="mwl-pr" aria-label="Price">' + opt(['$', '$$', '$$$', '$$$$'], LT.price, '') + '</select>' +
-      '<label class="chk s2 wide"><input type="checkbox" id="mwl-dt"> ' + esc(LT.down) + '</label>' +
-      '<div class="mwl-seg" role="group" aria-label="Visited">' + [['all', LT.all], ['mine', LT.mine]].map(function (x) { return '<button type="button" data-st="' + x[0] + '" aria-pressed="' + (x[0] === 'all') + '">' + esc(x[1]) + ' <b></b></button>'; }).join('') + '</div></div>' +
+      '<select class="wide" id="mwl-pr" aria-label="Price">' + opt(['$', '$$', '$$$', '$$$$'], LT.price, '') + '</select>' +
+      '</div>' +
       '<div class="mwl-res"><span id="mwl-n"></span><button type="button" id="mwl-clr" hidden>' + esc(LT.clear) + '</button></div>' +
       '<div id="mwl-body"></div></section></div>';
     root.innerHTML = h;
@@ -1068,7 +1065,7 @@
     function prog2() {
       var p = prog(G); document.getElementById('mwl-bar').style.width = Math.round(100 * p.d / p.t) + '%';
       document.getElementById('mwl-pc').innerHTML = '<b>' + p.d + '</b>/' + p.t + ' ' + esc(LT.ern) + '<span class="sr"> ' + esc(LT.of(p.d, p.t)) + '</span>';
-      var b = root.querySelectorAll('.mwl-seg b'); if (b.length) { b[0].textContent = p.t; b[1].textContent = G.stops.filter(function (s) { return has(s) || isBm(s); }).length; }
+      var b = root.querySelectorAll('.mwl-tabs2 b'); if (b.length) { b[0].textContent = p.t; b[1].textContent = G.stops.filter(function (s) { return has(s) || isBm(s); }).length; }
     }
     function toggleBm(s) { var on = !isBm(s); setBm(s, on); stay[s.id] = true; ga('list_bookmark', { guide: G.id, stop: s.id, on: on ? 1 : 0 }); }
     function celebrate() {
@@ -1080,9 +1077,10 @@
     function toggle(s) { var on = !has(s); set(s, on); stay[s.id] = true; if (on) celebrate(); ga('list_collect', { guide: G.id, stop: s.id, on: on ? 1 : 0 }); }
     function rowHtml(s) {
       var on = has(s), ad = addrText(s), bm = isBm(s);
-      return '<li class="mwl-row' + (on ? ' on' : '') + '"><button type="button" class="mwl-ern' + (on ? ' on' : '') + '" data-ern="' + esc(s.id) + '" aria-pressed="' + on + '" aria-label="' + esc(L(s.name) + ': ' + (on ? LT.visOn : LT.vis)) + '"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>' +
-        '<div class="mwl-tx"><b><span>' + s.n + '.</span>' + esc(L(s.name)) + '</b><small>' + esc(meta(s)) + '</small><small>' + esc(L(s.hood)) + '</small>' +
-        (ad ? '<a class="ad" target="_blank" rel="noopener" data-go="' + esc(s.id) + '" href="' + esc(s.maps) + '">' + esc(ad) + '</a>' : '<small>' + esc(LT.pop) + '</small>') + '</div><button type="button" class="mwl-bm' + (bm ? ' on' : '') + '" data-bm="' + esc(s.id) + '" aria-pressed="' + bm + '" aria-label="' + esc(L(s.name) + ': ' + (bm ? LT.bmOn : LT.bm)) + '"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"/></svg></button></li>';
+      return '<li class="mwl-row' + (on ? ' on' : '') + '"><div class="mwl-tx"><b><span>' + s.n + '.</span>' + esc(L(s.name)) + '</b><small>' + esc(meta(s)) + '</small><small>' + esc(L(s.hood)) + '</small>' +
+        (ad ? '<a class="ad" target="_blank" rel="noopener" data-go="' + esc(s.id) + '" href="' + esc(s.maps) + '">' + esc(ad) + '</a>' : '<small>' + esc(LT.pop) + '</small>') + '</div>' +
+        '<div class="mwl-act"><button type="button" class="mwl-bm' + (bm ? ' on' : '') + '" data-bm="' + esc(s.id) + '" aria-pressed="' + bm + '" aria-label="' + esc(L(s.name) + ': ' + (bm ? LT.bmOn : LT.bm)) + '"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"/></svg></button>' +
+        '<button type="button" class="mwl-ern' + (on ? ' on' : '') + '" data-ern="' + esc(s.id) + '" aria-pressed="' + on + '" aria-label="' + esc(L(s.name) + ': ' + (on ? LT.visOn : LT.vis)) + '"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div></li>';
     }
     function bindErn(box) {
       box.querySelectorAll('[data-ern]').forEach(function (b) {
@@ -1110,14 +1108,6 @@
         bindErn(box); return;
       }
       if (vw === 'list') { box.innerHTML = '<ol class="mwl-rows">' + rows.map(rowHtml).join('') + '</ol>'; bindErn(box); return; }
-      var by = {}; rows.forEach(function (s) { (by[L(s.hood)] = by[L(s.hood)] || []).push(s); });
-      box.innerHTML = AREAS.filter(function (a) { return by[a]; }).map(function (a) {
-        return '<h2 class="mwl-ah">' + esc(a) + '<small>' + by[a].length + '</small></h2><ul class="mwl-al">' + by[a].map(function (s) {
-          var ad = addrText(s);
-          return '<li><b>' + esc(L(s.name)) + '</b>' + (ad ? '<a target="_blank" rel="noopener" data-go="' + esc(s.id) + '" href="' + esc(s.maps) + '">' + esc(ad) + '</a>' : '<span>' + esc(LT.pop) + '</span>') + '<span>' + esc(meta(s)) + '</span>' + (s.note ? '<span>' + esc(s.note) + '</span>' : '') + '</li>';
-        }).join('') + '</ul>';
-      }).join('');
-      box.querySelectorAll('[data-go]').forEach(function (a) { a.addEventListener('click', function () { ga('list_directions', { guide: G.id, stop: a.getAttribute('data-go') }); }); });
     }
     /* ----- map view (Mapbox loads only when the person opens it) ----- */
     function drawPick() {
@@ -1161,11 +1151,10 @@
     var tq = null;
     document.getElementById('mwl-q').addEventListener('input', function (e) { F.q = e.target.value.trim(); clearTimeout(tq); tq = setTimeout(function () { ga('list_search', { guide: G.id }); }, 800); changed(); });
     [['mwl-area', 'area'], ['mwl-cu', 'cuisine'], ['mwl-pr', 'price']].forEach(function (x) { document.getElementById(x[0]).addEventListener('change', function (e) { F[x[1]] = e.target.value; ga('list_filter', { guide: G.id, f: x[1], v: e.target.value }); changed(); }); });
-    document.getElementById('mwl-dt').addEventListener('change', function (e) { F.down = e.target.checked; ga('list_filter', { guide: G.id, f: 'down', v: F.down ? 1 : 0 }); changed(); });
     root.querySelectorAll('[data-st]').forEach(function (b) { b.addEventListener('click', function () { F.st = b.getAttribute('data-st'); root.querySelectorAll('[data-st]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); ga('list_filter', { guide: G.id, f: 'visit', v: F.st }); changed(); }); });
     document.getElementById('mwl-clr').addEventListener('click', function () {
-      F = { q: '', area: '', cuisine: '', price: '', down: false, st: 'all' };
-      document.getElementById('mwl-q').value = ''; ['mwl-area', 'mwl-cu', 'mwl-pr'].forEach(function (i) { document.getElementById(i).value = ''; }); document.getElementById('mwl-dt').checked = false;
+      F = { q: '', area: '', cuisine: '', price: '', st: 'all' };
+      document.getElementById('mwl-q').value = ''; ['mwl-area', 'mwl-cu', 'mwl-pr'].forEach(function (i) { document.getElementById(i).value = ''; });
       root.querySelectorAll('[data-st]').forEach(function (x) { x.setAttribute('aria-pressed', String(x.getAttribute('data-st') === 'all')); }); changed();
     });
     root.querySelectorAll('[data-cr]').forEach(function (a) { a.addEventListener('click', function () { ga('list_credit_click', { guide: G.id, link: a.getAttribute('data-cr') }); }); });
