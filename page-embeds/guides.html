@@ -665,7 +665,7 @@
 .mwl-tx a.ad{display:inline-block;margin-top:4px;min-height:24px;font:700 14.5px/1.35 "Nunito",sans-serif;color:var(--ink)!important;text-decoration:underline!important;text-underline-offset:3px;overflow-wrap:anywhere}
 .mwl-note{display:block;margin-top:2px;font:600 13.5px/1.3 "Nunito",sans-serif;color:#5B6663}
 .mwl-empty{padding:22px 10px;text-align:center;font:600 16px "Fredoka",sans-serif;color:#5B6663}
-.mwl-map{height:min(62vh,520px);min-height:340px;border:2.5px solid #27302E;border-radius:14px;overflow:hidden;background:#E6EEF0;position:relative}
+.mwl-map{height:min(56vh,520px);min-height:320px;border:2.5px solid #27302E;border-radius:14px;overflow:hidden;background:#E6EEF0;position:relative}
 .mwl-map>div{position:absolute;inset:0}
 .mwl-mk{position:relative;display:grid;width:32px;height:32px;border-radius:50%;border:2.5px solid #27302E;background:#fff;font:16px/1 "Nunito",system-ui,sans-serif;cursor:pointer;box-shadow:1px 2px 0 #27302E;padding:0;display:grid;place-items:center}
 .mwl-mk.on{background:#E3F4E8;border-color:#1F8A43}
@@ -1179,7 +1179,7 @@
       loadMapbox().then(function () {
         if (!document.getElementById('mwl-map')) return;
         mapboxgl.accessToken = TOKEN;
-        mp = new mapboxgl.Map({ container: 'mwl-map', style: 'mapbox://styles/mapbox/streets-v12', center: [-118.3, 34.05], zoom: 9.6, cooperativeGestures: window.innerWidth < 900, attributionControl: true });
+        mp = new mapboxgl.Map({ container: 'mwl-map', style: 'mapbox://styles/mapbox/streets-v12', center: [-118.3, 34.05], zoom: 9.6, attributionControl: true });
         mp.addControl(new mapboxgl.NavigationControl({ showCompass: false }), 'top-right');
         mp.addControl(new mapboxgl.GeolocateControl({ positionOptions: { enableHighAccuracy: true }, trackUserLocation: true }), 'top-right');
         mp.on('load', function () { mp.resize(); mapLayers(); drawMarks(); });
