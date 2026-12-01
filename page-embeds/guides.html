@@ -667,7 +667,7 @@
 .mwl-empty{padding:22px 10px;text-align:center;font:600 16px "Fredoka",sans-serif;color:#5B6663}
 .mwl-map{height:min(62vh,520px);min-height:340px;border:2.5px solid #27302E;border-radius:14px;overflow:hidden;background:#E6EEF0;position:relative}
 .mwl-map>div{position:absolute;inset:0}
-.mwl-mk{position:relative;width:32px;height:32px;border-radius:50%;border:2.5px solid #27302E;background:#fff;font:16px/1 "Nunito",system-ui,sans-serif;cursor:pointer;box-shadow:1px 2px 0 #27302E;padding:0;display:grid;place-items:center}
+.mwl-mk{position:relative;display:grid;width:32px;height:32px;border-radius:50%;border:2.5px solid #27302E;background:#fff;font:16px/1 "Nunito",system-ui,sans-serif;cursor:pointer;box-shadow:1px 2px 0 #27302E;padding:0;display:grid;place-items:center}
 .mwl-mk.on{background:#E3F4E8;border-color:#1F8A43}
 .mwl-mk.bm{background:#FFF8DC;border-color:#E8A200}
 .mwl-mk.sel{transform:scale(1.3);background:#FFD43B;z-index:3}
@@ -1136,19 +1136,43 @@
       me.on('close', function () { if (pop === me) { pop = null; picked = null; drawMarks(); } });
       refreshPop(); drawMarks(); mp.easeTo({ center: s.coords, offset: [0, 90], duration: 400 });
     }
+    /* pins: same idea as /maps. Far out they group into numbered circles (a map layer); zoom in and the cuisine icons appear. */
+    function fc() { return { type: 'FeatureCollection', features: shown().filter(function (s) { return s.coords; }).map(function (s) { return { type: 'Feature', properties: { id: s.id }, geometry: { type: 'Point', coordinates: s.coords } }; }) }; }
+    function updateVis() {
+      if (!mp || !mp.getLayer('mwl-helper')) return;
+      var ids = {}; mp.queryRenderedFeatures({ layers: ['mwl-helper'] }).forEach(function (f) { ids[f.properties.id] = 1; });
+      mpMk.forEach(function (m) { m.el.style.display = (ids[m.id] || m.id === picked) ? '' : 'none'; });
+    }
     function drawMarks() {
       if (!mp) return;
-      mpMk.forEach(function (m) { m.remove(); }); mpMk = [];
+      mpMk.forEach(function (m) { m.mk.remove(); }); mpMk = [];
       var b = new mapboxgl.LngLatBounds(), k = 0;
       shown().forEach(function (s) {
         if (!s.coords) return; k++; b.extend(s.coords);
-        var on = has(s), bm = isBm(s), el = document.createElement('button'); el.type = 'button';
-        el.className = 'mwl-mk' + (on ? ' on' : '') + (bm && !on ? ' bm' : '') + (s.id === picked ? ' sel' : ''); el.setAttribute('aria-label', L(s.name) + ', ' + s.grp + (on ? ', visited' : bm ? ', bookmarked' : '')); el.textContent = ico(s);
-        if (on) el.setAttribute('data-b', '✓'); else if (bm) el.setAttribute('data-b', '★');
-        el.addEventListener('click', function (e) { e.stopPropagation(); ga('list_pin', { guide: G.id, stop: s.id }); openPop(s); });
-        mpMk.push(new mapboxgl.Marker({ element: el }).setLngLat(s.coords).addTo(mp));
+        var on = has(s), bm = isBm(s), el = document.createElement('div'), bt = document.createElement('button'); bt.type = 'button';
+        bt.className = 'mwl-mk' + (on ? ' on' : '') + (bm && !on ? ' bm' : '') + (s.id === picked ? ' sel' : ''); bt.setAttribute('aria-label', L(s.name) + ', ' + s.grp + (on ? ', visited' : bm ? ', bookmarked' : '')); bt.textContent = ico(s);
+        if (on) bt.setAttribute('data-b', '✓'); else if (bm) bt.setAttribute('data-b', '★');
+        bt.addEventListener('click', function (e) { e.stopPropagation(); ga('list_pin', { guide: G.id, stop: s.id }); openPop(s); });
+        el.appendChild(bt); el.style.display = 'none';
+        mpMk.push({ id: s.id, el: el, mk: new mapboxgl.Marker({ element: el }).setLngLat(s.coords).addTo(mp) });
       });
+      var src = mp.getSource('mwl'); if (src) src.setData(fc());
       if (k && !picked) { try { mp.fitBounds(b, { padding: 40, maxZoom: 14, duration: 0 }); } catch (e) {} }
+      updateVis();
+    }
+    function mapLayers() {
+      mp.addSource('mwl', { type: 'geojson', data: fc(), cluster: true, clusterMaxZoom: 12, clusterMinPoints: 4, clusterRadius: 46 });
+      mp.addLayer({ id: 'mwl-clusters', type: 'circle', source: 'mwl', filter: ['has', 'point_count'], paint: { 'circle-color': G.ink, 'circle-radius': ['step', ['get', 'point_count'], 17, 8, 21, 20, 26], 'circle-stroke-width': 3, 'circle-stroke-color': '#ffffff', 'circle-opacity': 0.95 } });
+      mp.addLayer({ id: 'mwl-count', type: 'symbol', source: 'mwl', filter: ['has', 'point_count'], layout: { 'text-field': '{point_count_abbreviated}', 'text-font': ['DIN Offc Pro Medium', 'Arial Unicode MS Bold'], 'text-size': 14, 'text-allow-overlap': true }, paint: { 'text-color': '#ffffff' } });
+      mp.addLayer({ id: 'mwl-helper', type: 'circle', source: 'mwl', filter: ['!', ['has', 'point_count']], paint: { 'circle-radius': 0, 'circle-opacity': 0 } });
+      mp.on('click', 'mwl-clusters', function (e) {
+        var f = mp.queryRenderedFeatures(e.point, { layers: ['mwl-clusters'] })[0]; if (!f) return; closePop();
+        mp.getSource('mwl').getClusterExpansionZoom(f.properties.cluster_id, function (err, z) { if (!err) mp.easeTo({ center: f.geometry.coordinates, zoom: z + 0.6, duration: 500 }); });
+      });
+      mp.on('mouseenter', 'mwl-clusters', function () { mp.getCanvas().style.cursor = 'pointer'; });
+      mp.on('mouseleave', 'mwl-clusters', function () { mp.getCanvas().style.cursor = ''; });
+      mp.on('move', updateVis); mp.on('idle', updateVis);
+      mp.on('sourcedata', function (e) { if (e.sourceId === 'mwl' && e.isSourceLoaded) updateVis(); });
     }
     function mountMap() {
       var el = document.getElementById('mwl-map'); if (!el) return; mp = null;
@@ -1158,7 +1182,7 @@
         mp = new mapboxgl.Map({ container: 'mwl-map', style: 'mapbox://styles/mapbox/streets-v12', center: [-118.3, 34.05], zoom: 9.6, cooperativeGestures: window.innerWidth < 900, attributionControl: true });
         mp.addControl(new mapboxgl.NavigationControl({ showCompass: false }), 'top-right');
         mp.addControl(new mapboxgl.GeolocateControl({ positionOptions: { enableHighAccuracy: true }, trackUserLocation: true }), 'top-right');
-        mp.on('load', function () { mp.resize(); drawMarks(); });
+        mp.on('load', function () { mp.resize(); mapLayers(); drawMarks(); });
       }).catch(function () { var b = document.getElementById('mwl-body'); if (b) b.insertAdjacentHTML('afterbegin', '<p class="mwl-empty">' + esc(T.fail) + '</p>'); });
     }
     function setView(v) {
