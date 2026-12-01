@@ -1239,12 +1239,12 @@
       root.querySelectorAll('[data-v]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-v') === v)); });
       ga('list_view', { guide: G.id, view: v }); drawBody(); if (v === 'map') mountMap();
     }
-    function changed() { stay = {}; drawBody(); if (vw === 'map') { closePop(); picked = null; drawPick(); drawMarks(true); } }
+    function changed(keep) { stay = {}; drawBody(); if (vw === 'map') { closePop(); picked = null; drawPick(); drawMarks(!keep); } }
     root.querySelectorAll('[data-v]').forEach(function (b) { b.addEventListener('click', function () { setView(b.getAttribute('data-v')); }); });
     var tq = null;
     document.getElementById('mwl-q').addEventListener('input', function (e) { F.q = e.target.value.trim(); clearTimeout(tq); tq = setTimeout(function () { ga('list_search', { guide: G.id }); }, 800); changed(); });
     [['mwl-area', 'area'], ['mwl-cu', 'cuisine'], ['mwl-pr', 'price']].forEach(function (x) { document.getElementById(x[0]).addEventListener('change', function (e) { F[x[1]] = e.target.value; ga('list_filter', { guide: G.id, f: x[1], v: e.target.value }); changed(); }); });
-    root.querySelectorAll('[data-st]').forEach(function (b) { b.addEventListener('click', function () { F.st = b.getAttribute('data-st'); root.querySelectorAll('[data-st]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); ga('list_filter', { guide: G.id, f: 'visit', v: F.st }); changed(); }); });
+    root.querySelectorAll('[data-st]').forEach(function (b) { b.addEventListener('click', function () { F.st = b.getAttribute('data-st'); root.querySelectorAll('[data-st]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); ga('list_filter', { guide: G.id, f: 'visit', v: F.st }); changed(F.st === 'all'); }); });
     document.getElementById('mwl-clr').addEventListener('click', function () {
       F = { q: '', area: '', cuisine: '', price: '', metro: '', st: 'all' };
       document.getElementById('mwl-q').value = ''; ['mwl-area', 'mwl-cu', 'mwl-pr'].forEach(function (i) { document.getElementById(i).value = ''; });
