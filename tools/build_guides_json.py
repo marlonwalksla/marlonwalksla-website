@@ -253,6 +253,13 @@ for p in sorted(PASS["passports"], key=lambda x: x["order"]):
     out.append({"id": p["id"], "name": p["name"], "tagline": tg, "ink": p["ink"], "slug": {"en": en, "es": es},
                 "page": p["id"] in PAGES, "areas": ex.get("areas", []), "stops": stops})
 
+# Dec 1, 2026: list-style guide (100 stops, light checklist). Data in tools/alex-top-100.json (credit: Alex Canter, never copy his photos or dish picks).
+_ax = json.loads((ROOT / "tools" / "alex-top-100.json").read_text())
+out.append({"id": "alex-top-100", "name": {"en": "Alex Canter's Top 100"},
+            "tagline": {"en": "Explore 100 great LA restaurants picked by Alex Canter. Collect an Ernesto at each one."},
+            "ink": "#A3231A", "slug": {"en": "alex-canters-top-100-la-restaurants", "es": "alex-canters-top-100-la-restaurants"},
+            "page": True, "mode": "list", "enOnly": True, "credit": _ax["credit"], "areas": [], "stops": _ax["stops"]})
+
 missing = [(g["id"], s["id"]) for g in out for s in g["stops"] if not s["coords"]]
 data = {"version": 1, "built": "tools/build_guides_json.py", "guides": out, "tours": json.loads((ROOT / "tools" / "guide-places.json").read_text()).get("tours", {})}
 txt = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
