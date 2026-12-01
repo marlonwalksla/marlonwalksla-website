@@ -621,6 +621,13 @@
 @media (prefers-reduced-motion:reduce){.mwg-sheet{transition:none}}
 /* Dec 1, 2026: list-style guide (Alex Canter's Top 100): checklist + filters + map + addresses */
 .mwl{max-width:880px;margin:0 auto;padding:0 12px}
+.mwl-band{border-radius:13.5px 13.5px 0 0;margin-top:0!important}
+.mwl-env .mwl-band .mwg-band-h{margin:0}
+.mwl-env .mwl-band .mwg-band-h h1{font-family:"Lilita One",sans-serif!important;font-weight:400!important;font-size:clamp(24px,6vw,32px)!important;line-height:1.08!important;opacity:1}
+.mwl-by{font-size:14.5px!important;line-height:1.45!important}
+.mwl-fbox{padding:8px;background:#EFE6D2;border:2px solid #27302E;border-radius:14px}
+.mwl-fbox .mwl-near{background:#FFD43B;border-color:#27302E}
+.mwl-fbox .mwl-near[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:#27302E}
 .mwl-tour{margin:0 2px 8px}.mwl-tour a{display:inline-block;padding:8px 14px;font:700 15px "Nunito",sans-serif;color:#27302E!important;text-decoration:none!important;background:#FFD43B;border:2px solid #27302E;border-radius:999px}
 @media (min-width:900px){.mwl{max-width:1240px}.mwl-main{display:grid!important;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);column-gap:14px;align-items:start}.mwl-main>*{grid-column:1/-1}.mwl-main #mwl-mapcol{display:block!important;grid-column:1;order:5!important}.mwl-main #mwl-body{display:block!important;grid-column:2;order:5!important;height:min(70vh,680px)!important}.mwl-main .mwl-map{height:min(70vh,680px)}.mwl-main .mwl-f{order:1!important;margin-top:0}.mwl-main .mwl-res{order:2!important}.mwl-main .mwl-tour{order:3!important}.mwl-tabs[aria-label="View"]{display:none}.mwl-main #mwl-body .mwl-rows{grid-template-columns:1fr!important}.mwl-f{grid-template-columns:2fr 1fr 1fr 1fr auto!important}.mwl-f .wide{grid-column:auto!important}.mwl-near{padding:6px 16px}}
 .mwl-env{background:#FFFDF7;border:2.5px solid #27302E;border-radius:16px;padding:0 10px 12px;margin:4px 0 22px;overflow:hidden}
@@ -1018,7 +1025,7 @@
   /* ---------- Dec 1, 2026: list-style guide (G.mode === 'list'): a light checklist for a long list, with filters, a map and an addresses view ---------- */
   function renderList() {
     var LT = { kick: 'LA Guide', credit: 'This list was made by', article: 'Read his article', ern: 'visited', of: function (d, t) { return d + ' of ' + t + ' visited'; }, mine: 'My list', want: 'Want to go', been: 'Been there', mineEmpty: 'Nothing here yet. Tap the bookmark on places you want to try, and the check on places you have been.', vis: 'Mark as visited', visOn: 'Visited. Tap to undo.', 
-      places: 'places', byL: 'List by', tourN: 'Exploring Downtown? Join my free walking tour', vList: 'List', vMap: 'Map', vAddr: 'Addresses', search: 'Search by name', area: 'Area', cuisine: 'Cuisine', price: 'Price', metro: 'Metro', metroAny: 'Near any Metro', metroLn: function (l) { return 'Near the ' + l + ' Line'; }, metroNear: 'Nearest Metro', nearMe: 'Near me', nearOn: 'Near me', nearWait: 'Finding you...', nearNo: 'Could not get your location. Check your location settings.', fromYou: function (d) { return d + ' mi from you'; }, signQ: 'Want to explore more of LA?', signP: 'Read my other LA guides, or walk Los Angeles with me on a tour.', signG: 'See more LA guides', signT: 'See Los Angeles Tours',
+      places: 'places', byL: 'List by', byP: 'The 100 are in A to Z order, not a ranking. His favorite dish at each place is in his article. Think he missed one? Tell him on Instagram at @deliboyswag.', tourN: 'Exploring Downtown? Join my free walking tour', vList: 'List', vMap: 'Map', vAddr: 'Addresses', search: 'Search by name', area: 'Area', cuisine: 'Cuisine', price: 'Price', metro: 'Metro', metroAny: 'Near any Metro', metroLn: function (l) { return 'Near the ' + l + ' Line'; }, metroNear: 'Nearest Metro', nearMe: 'Near me', nearOn: 'Near me', nearWait: 'Finding you...', nearNo: 'Could not get your location. Check your location settings.', fromYou: function (d) { return d + ' mi from you'; }, signQ: 'Want to explore more of LA?', signP: 'Read my other LA guides, or walk Los Angeles with me on a tour.', signG: 'See more LA guides', signT: 'See Los Angeles Tours',
       all: 'All', bm: 'Bookmark', bmOn: 'Bookmarked. Tap to remove.', showing: function (n, t) { return 'Showing ' + n + ' of ' + t; }, clear: 'Clear filters', none: 'No places match. Try clearing a filter.',
       collect: 'Tap Ernesto when you get there', collected: 'Collected. Tap to undo.', dir: 'Directions', pop: 'Pop-up, no fixed address', nopin: 'No pin (pop-up)',
       mapHint: 'Tap a pin for details. Bookmark = want to go, check = visited.', shares: 'Shares a building with' };
@@ -1073,11 +1080,11 @@
 
     function opt(list, all, val) { return '<option value="">' + esc(all) + '</option>' + list.map(function (x) { return '<option value="' + esc(x) + '"' + (x === val ? ' selected' : '') + '>' + esc(x) + '</option>'; }).join(''); }
     var h = '<div class="mwl"><section class="mwl-env" id="mwl-env">' +
-      '<div class="mwg-band"><div class="mwg-band-r"><b>' + esc(L(G.name)) + '</b></div><div class="mwg-band-h" id="mwg-h"></div>' +
-      '<p class="mwl-by">' + esc(LT.byL) + ' <a href="' + esc(cred.url) + '" target="_blank" rel="noopener" data-cr="article">' + esc(cred.name || '') + '</a> · <a href="' + esc(cred.url) + '" target="_blank" rel="noopener" data-cr="article2">' + esc(LT.article) + ' →</a></p></div>' +
+      '<div class="mwg-band mwl-band"><div class="mwg-band-h" id="mwg-h"></div>' +
+      '<p class="mwl-by">' + esc(LT.byL) + ' <a href="' + esc(cred.url) + '" target="_blank" rel="noopener" data-cr="article">' + esc(cred.name || '') + '</a>. ' + esc(LT.byP) + ' <a href="' + esc(cred.url) + '" target="_blank" rel="noopener" data-cr="article2">' + esc(LT.article) + ' →</a></p></div>' +
       '<div class="mwl-main v-map" id="mwl-main"><div class="mwl-tabrow"><div class="mwl-tabs" role="group" aria-label="View">' + [['list', LT.vList], ['map', LT.vMap]].map(function (x) { return '<button type="button" data-v="' + x[0] + '" aria-pressed="' + (x[0] === 'map') + '">' + esc(x[1]) + '</button>'; }).join('') + '</div>' +
       '<div class="mwl-tabs mwl-tabs2" role="group" aria-label="Show">' + [['all', LT.all], ['mine', LT.mine]].map(function (x) { return '<button type="button" data-st="' + x[0] + '" aria-pressed="' + (x[0] === 'all') + '">' + esc(x[1]) + ' <b></b></button>'; }).join('') + '</div></div>' +
-      '<div class="mwl-f"><input class="wide" type="search" id="mwl-q" placeholder="' + esc(LT.search) + '" aria-label="' + esc(LT.search) + '" autocomplete="off">' +
+      '<div class="mwl-f mwl-fbox"><input class="wide" type="search" id="mwl-q" placeholder="' + esc(LT.search) + '" aria-label="' + esc(LT.search) + '" autocomplete="off">' +
       '<select id="mwl-area" aria-label="Area">' + opt(AREAS, LT.area, '') + '</select><select id="mwl-cu" aria-label="Cuisine">' + opt(CUIS, LT.cuisine, '') + '</select>' +
       '<select id="mwl-pr" aria-label="Price">' + opt(['$', '$$', '$$$', '$$$$'], LT.price, '') + '</select>' +
       '<button type="button" class="mwl-near wide" id="mwl-near" aria-pressed="false">📍 ' + esc(LT.nearMe) + '</button>' +
