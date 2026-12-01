@@ -1179,7 +1179,8 @@
       loadMapbox().then(function () {
         if (!document.getElementById('mwl-map')) return;
         mapboxgl.accessToken = TOKEN;
-        mp = new mapboxgl.Map({ container: 'mwl-map', style: 'mapbox://styles/mapbox/streets-v12', center: [-118.3, 34.05], zoom: 9.6, attributionControl: true });
+        mp = new mapboxgl.Map({ container: 'mwl-map', style: 'mapbox://styles/mapbox/streets-v12', center: [-118.3, 34.05], zoom: 9.6, attributionControl: true, tapDragZoom: false, touchPitch: false });
+        mp.touchZoomRotate.disableRotation();
         mp.addControl(new mapboxgl.NavigationControl({ showCompass: false }), 'top-right');
         mp.addControl(new mapboxgl.GeolocateControl({ positionOptions: { enableHighAccuracy: true }, trackUserLocation: true }), 'top-right');
         mp.on('load', function () { mp.resize(); mapLayers(); drawMarks(true); });
