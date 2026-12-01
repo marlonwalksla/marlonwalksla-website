@@ -667,12 +667,18 @@
 .mwl-empty{padding:22px 10px;text-align:center;font:600 16px "Fredoka",sans-serif;color:#5B6663}
 .mwl-map{height:min(62vh,520px);min-height:340px;border:2.5px solid #27302E;border-radius:14px;overflow:hidden;background:#E6EEF0;position:relative}
 .mwl-map>div{position:absolute;inset:0}
-.mwl-mk{width:24px;height:24px;border-radius:50%;border:2.5px solid var(--ink);background:#fff;color:#fff;font:700 13px/1 "Nunito",sans-serif;cursor:pointer;box-shadow:1px 1px 0 #27302E;padding:0;display:grid;place-items:center}
-.mwl-mk.on{background:#1F8A43;border-color:#1F8A43}
-.mwl-mk.bm{background:#fff;color:#C77700;border-color:#E8A200;font-size:14px}
-.mwl-mk.sel{width:34px;height:34px;background:#FFD43B;border-color:#27302E;color:#27302E;z-index:2}
-.mwl-mk::after{content:"";position:absolute;inset:-10px}
-.mwl-pick{margin-top:10px}
+.mwl-mk{position:relative;width:32px;height:32px;border-radius:50%;border:2.5px solid #27302E;background:#fff;font:16px/1 "Nunito",system-ui,sans-serif;cursor:pointer;box-shadow:1px 2px 0 #27302E;padding:0;display:grid;place-items:center}
+.mwl-mk.on{background:#E3F4E8;border-color:#1F8A43}
+.mwl-mk.bm{background:#FFF8DC;border-color:#E8A200}
+.mwl-mk.sel{transform:scale(1.3);background:#FFD43B;z-index:3}
+.mwl-mk::after{content:"";position:absolute;inset:-8px}
+.mwl-mk[data-b]::before{content:attr(data-b);position:absolute;top:-7px;right:-7px;width:16px;height:16px;border-radius:50%;display:grid;place-items:center;font:700 10px/16px "Nunito",sans-serif;text-align:center;color:#fff;background:#1F8A43;border:1.5px solid #fff}
+.mwl-mk.bm[data-b]::before{background:#E8A200}
+.mwl-pop .mapboxgl-popup-content{padding:0;background:transparent;box-shadow:none;border-radius:12px;min-width:240px}
+.mwl-pop .mwl-rows{margin:0}
+.mwl-pop .mwl-row{border:2.5px solid #27302E;box-shadow:3px 3px 0 #27302E}
+.mwl-pop.mapboxgl-popup-anchor-bottom .mapboxgl-popup-tip{border-top-color:#27302E}
+.mwl .ic{font-size:15px}
 .mwl-hint{margin:8px 2px 0;font:600 14.5px "Nunito",sans-serif;color:#5B6663}
 .mwl-ah{margin:20px 0 8px;font:400 28px/1 "Caveat",cursive;color:var(--ink)}
 .mwl-ah small{font:600 14px "Fredoka",sans-serif;color:#5B6663;margin-left:6px}
@@ -998,7 +1004,7 @@
       vList: 'List', vMap: 'Map', vAddr: 'Addresses', search: 'Search by name', area: 'All areas', cuisine: 'All cuisines', price: 'Any price',
       all: 'All', bm: 'Bookmark', bmOn: 'Bookmarked. Tap to remove.', showing: function (n, t) { return 'Showing ' + n + ' of ' + t; }, clear: 'Clear filters', none: 'No places match. Try clearing a filter.',
       collect: 'Tap Ernesto when you get there', collected: 'Collected. Tap to undo.', dir: 'Directions', pop: 'Pop-up, no fixed address', nopin: 'No pin (pop-up)',
-      mapHint: 'Tap a pin to see the place. Pins follow your filters. Yellow stars are your bookmarks.', shares: 'Shares a building with' };
+      mapHint: 'Tap a pin to see the place. Pins follow your filters. A star badge is a bookmark, a green check is a place you visited.', shares: 'Shares a building with' };
     var base = 'https://www.marlonwalksla.com', pageU = base + '/guides/' + L(G.slug);
     var BMK = 'marlon_guide_bookmarks', cred = G.credit || {}, mp = null, mpMk = [], picked = null, vw = 'list', stay = {};
     var F = { q: '', area: '', cuisine: '', price: '', st: 'all' };
@@ -1023,6 +1029,8 @@
     function anyF() { return !!(F.q || F.area || F.cuisine || F.price || F.st !== 'all'); }
     function shown() { return G.stops.filter(match); }
     function addrText(s) { return s.addr ? s.addr.replace(/,\s*(Los Angeles|CA)[^,]*$/i, '').replace(/,\s*CA\s*\d{5}$/i, '') : ''; }
+    var ICON = { 'Tacos & Mexican': '🌮', 'Sushi & Japanese': '🍣', 'Italian & Pizza': '🍕', 'Korean': '🥘', 'Chinese & Taiwanese': '🥟', 'Thai & Southeast Asian': '🍜', 'Middle Eastern & Mediterranean': '🥙', 'BBQ & Burgers': '🍔', 'Delis, Bakeries & Cafes': '🥯', 'Seafood': '🦞', 'American & French': '🍽️', 'Caribbean, Latin & more': '🌴' };
+    function ico(s) { return ICON[s.grp] || '🍽️'; }
     function meta(s) { return [L(s.cat), s.price].filter(Boolean).join(' · '); }
 
     try {
@@ -1077,7 +1085,7 @@
     function toggle(s) { var on = !has(s); set(s, on); stay[s.id] = true; if (on) celebrate(); ga('list_collect', { guide: G.id, stop: s.id, on: on ? 1 : 0 }); }
     function rowHtml(s) {
       var on = has(s), ad = addrText(s), bm = isBm(s);
-      return '<li class="mwl-row' + (on ? ' on' : '') + '"><div class="mwl-tx"><b><span>' + s.n + '.</span>' + esc(L(s.name)) + '</b><small>' + esc(meta(s)) + '</small><small>' + esc(L(s.hood)) + '</small>' +
+      return '<li class="mwl-row' + (on ? ' on' : '') + '"><div class="mwl-tx"><b><span>' + s.n + '.</span>' + esc(L(s.name)) + '</b><small><span class="ic" aria-hidden="true">' + ico(s) + '</span> ' + esc(meta(s)) + '</small><small>' + esc(L(s.hood)) + '</small>' +
         (ad ? '<a class="ad" target="_blank" rel="noopener" data-go="' + esc(s.id) + '" href="' + esc(s.maps) + '">' + esc(ad) + '</a>' : '<small>' + esc(LT.pop) + '</small>') + '</div>' +
         '<div class="mwl-act"><button type="button" class="mwl-bm' + (bm ? ' on' : '') + '" data-bm="' + esc(s.id) + '" aria-pressed="' + bm + '" aria-label="' + esc(L(s.name) + ': ' + (bm ? LT.bmOn : LT.bm)) + '"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"/></svg></button>' +
         '<button type="button" class="mwl-ern' + (on ? ' on' : '') + '" data-ern="' + esc(s.id) + '" aria-pressed="' + on + '" aria-label="' + esc(L(s.name) + ': ' + (on ? LT.visOn : LT.vis)) + '"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div></li>';
@@ -1085,13 +1093,13 @@
     function bindErn(box) {
       box.querySelectorAll('[data-ern]').forEach(function (b) {
         b.addEventListener('click', function () {
-          var id = b.getAttribute('data-ern'), s = G.stops.filter(function (x) { return x.id === id; })[0]; toggle(s); drawBody(); drawMarks();
+          var id = b.getAttribute('data-ern'), s = G.stops.filter(function (x) { return x.id === id; })[0]; toggle(s); drawBody(); drawMarks(); refreshPop();
           var nb = root.querySelector('[data-ern="' + id + '"]'); if (nb) nb.focus();
         });
       });
       box.querySelectorAll('[data-bm]').forEach(function (b) {
         b.addEventListener('click', function () {
-          var id = b.getAttribute('data-bm'), s = G.stops.filter(function (x) { return x.id === id; })[0]; toggleBm(s); drawBody(); drawMarks();
+          var id = b.getAttribute('data-bm'), s = G.stops.filter(function (x) { return x.id === id; })[0]; toggleBm(s); drawBody(); drawMarks(); refreshPop();
           var nb = root.querySelector('[data-bm="' + id + '"]'); if (nb) nb.focus();
         });
       });
@@ -1112,10 +1120,21 @@
     /* ----- map view (Mapbox loads only when the person opens it) ----- */
     function drawPick() {
       var box = document.getElementById('mwl-body');
-      if (!document.getElementById('mwl-map')) box.innerHTML = '<div class="mwl-map"><div id="mwl-map"></div></div><div class="mwl-pick" id="mwl-pick"></div><p class="mwl-hint">' + esc(LT.mapHint) + '</p>';
-      var s = picked && shown().filter(function (x) { return x.id === picked; })[0], pk = document.getElementById('mwl-pick');
-      pk.innerHTML = s ? '<ol class="mwl-rows" style="grid-template-columns:1fr">' + rowHtml(s) + '</ol>' : '';
-      bindErn(pk);
+      if (!document.getElementById('mwl-map')) box.innerHTML = '<div class="mwl-map"><div id="mwl-map"></div></div><p class="mwl-hint">' + esc(LT.mapHint) + '</p>';
+    }
+    var pop = null;
+    function closePop() { if (pop) { var p0 = pop; pop = null; p0.remove(); } }
+    function refreshPop() {
+      if (!pop || !picked) return;
+      var s = G.stops.filter(function (x) { return x.id === picked; })[0]; if (!s) return;
+      pop.setHTML('<ol class="mwl-rows" style="grid-template-columns:1fr">' + rowHtml(s) + '</ol>'); bindErn(pop.getElement());
+    }
+    function openPop(s) {
+      closePop(); picked = s.id;
+      var me = new mapboxgl.Popup({ className: 'mwl-pop', closeButton: false, closeOnClick: true, offset: 22, maxWidth: '300px' }).setLngLat(s.coords).addTo(mp);
+      pop = me;
+      me.on('close', function () { if (pop === me) { pop = null; picked = null; drawMarks(); } });
+      refreshPop(); drawMarks(); mp.easeTo({ center: s.coords, offset: [0, 90], duration: 400 });
     }
     function drawMarks() {
       if (!mp) return;
@@ -1124,8 +1143,9 @@
       shown().forEach(function (s) {
         if (!s.coords) return; k++; b.extend(s.coords);
         var on = has(s), bm = isBm(s), el = document.createElement('button'); el.type = 'button';
-        el.className = 'mwl-mk' + (on ? ' on' : '') + (bm && !on ? ' bm' : '') + (s.id === picked ? ' sel' : ''); el.setAttribute('aria-label', L(s.name) + (bm ? ', bookmarked' : '')); el.textContent = on ? '✓' : bm ? '★' : '';
-        el.addEventListener('click', function (e) { e.stopPropagation(); picked = s.id; ga('list_pin', { guide: G.id, stop: s.id }); drawPick(); drawMarks(); mp.easeTo({ center: s.coords, duration: 400 }); });
+        el.className = 'mwl-mk' + (on ? ' on' : '') + (bm && !on ? ' bm' : '') + (s.id === picked ? ' sel' : ''); el.setAttribute('aria-label', L(s.name) + ', ' + s.grp + (on ? ', visited' : bm ? ', bookmarked' : '')); el.textContent = ico(s);
+        if (on) el.setAttribute('data-b', '✓'); else if (bm) el.setAttribute('data-b', '★');
+        el.addEventListener('click', function (e) { e.stopPropagation(); ga('list_pin', { guide: G.id, stop: s.id }); openPop(s); });
         mpMk.push(new mapboxgl.Marker({ element: el }).setLngLat(s.coords).addTo(mp));
       });
       if (k && !picked) { try { mp.fitBounds(b, { padding: 40, maxZoom: 14, duration: 0 }); } catch (e) {} }
@@ -1142,11 +1162,11 @@
       }).catch(function () { var b = document.getElementById('mwl-body'); if (b) b.insertAdjacentHTML('afterbegin', '<p class="mwl-empty">' + esc(T.fail) + '</p>'); });
     }
     function setView(v) {
-      vw = v; picked = null; if (mp) { mp.remove(); mp = null; mpMk = []; }
+      vw = v; picked = null; pop = null; if (mp) { mp.remove(); mp = null; mpMk = []; }
       root.querySelectorAll('[data-v]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-v') === v)); });
       ga('list_view', { guide: G.id, view: v }); drawBody(); if (v === 'map') mountMap();
     }
-    function changed() { stay = {}; drawBody(); if (vw === 'map') { picked = null; drawPick(); drawMarks(); } }
+    function changed() { stay = {}; drawBody(); if (vw === 'map') { closePop(); picked = null; drawPick(); drawMarks(); } }
     root.querySelectorAll('[data-v]').forEach(function (b) { b.addEventListener('click', function () { setView(b.getAttribute('data-v')); }); });
     var tq = null;
     document.getElementById('mwl-q').addEventListener('input', function (e) { F.q = e.target.value.trim(); clearTimeout(tq); tq = setTimeout(function () { ga('list_search', { guide: G.id }); }, 800); changed(); });
