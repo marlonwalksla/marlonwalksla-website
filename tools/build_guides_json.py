@@ -255,10 +255,21 @@ for p in sorted(PASS["passports"], key=lambda x: x["order"]):
 
 # Dec 1, 2026: list-style guide (100 stops, light checklist). Data in tools/alex-top-100.json (credit: Alex Canter, never copy his photos or dish picks).
 _ax = json.loads((ROOT / "tools" / "alex-top-100.json").read_text())
+# Dec 1, 2026: nearest Metro rail station for each place (straight-line miles), like the Zion guide's shuttle stop per hike.
+import math as _m
+_mt = json.loads((ROOT / "tools" / "metro-rail-stations.json").read_text())
+def _mi(a, b):
+    la1, la2 = _m.radians(a[1]), _m.radians(b[1]); dl = _m.radians(b[0] - a[0]); dp = la2 - la1
+    return 3958.8 * 2 * _m.asin(_m.sqrt(_m.sin(dp / 2) ** 2 + _m.cos(la1) * _m.cos(la2) * _m.sin(dl / 2) ** 2))
+for _s in _ax["stops"]:
+    if not _s.get("coords"):
+        continue
+    _b = min(_mt["stations"], key=lambda x: _mi(_s["coords"], [x["lon"], x["lat"]]))
+    _s["metro"] = {"st": _b["name"], "ln": _b["lines"], "mi": round(_mi(_s["coords"], [_b["lon"], _b["lat"]]), 1)}
 out.append({"id": "alex-top-100", "name": {"en": "Alex Canter's Top 100"},
             "tagline": {"en": "Explore 100 great LA restaurants picked by Alex Canter. Collect an Ernesto at each one."},
             "ink": "#A3231A", "slug": {"en": "alex-canters-top-100-la-restaurants", "es": "alex-canters-top-100-la-restaurants"},
-            "page": True, "mode": "list", "enOnly": True, "credit": _ax["credit"], "areas": [], "stops": _ax["stops"]})
+            "page": True, "mode": "list", "enOnly": True, "credit": _ax["credit"], "lines": _mt["routes"], "areas": [], "stops": _ax["stops"]})
 
 missing = [(g["id"], s["id"]) for g in out for s in g["stops"] if not s["coords"]]
 data = {"version": 1, "built": "tools/build_guides_json.py", "guides": out, "tours": json.loads((ROOT / "tools" / "guide-places.json").read_text()).get("tours", {})}
