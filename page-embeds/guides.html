@@ -1138,10 +1138,28 @@
     }
     /* pins: same idea as /maps. Far out they group into numbered circles (a map layer); zoom in and the cuisine icons appear. */
     function fc() { return { type: 'FeatureCollection', features: shown().filter(function (s) { return s.coords; }).map(function (s) { return { type: 'Feature', properties: { id: s.id }, geometry: { type: 'Point', coordinates: s.coords } }; }) }; }
-    function updateVis() {
+    function updateVis(spread) {
       if (!mp || !mp.getLayer('mwl-helper')) return;
       var ids = {}; mp.queryRenderedFeatures({ layers: ['mwl-helper'] }).forEach(function (f) { ids[f.properties.id] = 1; });
-      mpMk.forEach(function (m) { m.el.style.display = (ids[m.id] || m.id === picked) ? '' : 'none'; });
+      var vis = [];
+      mpMk.forEach(function (m) { var on = !!(ids[m.id] || m.id === picked); m.el.style.display = on ? '' : 'none'; if (on) vis.push(m); });
+      if (spread) spreadPins(vis);
+    }
+    /* zoomed in, pins that would sit on top of each other fan out in a small circle so every one can be tapped */
+    function spreadPins(vis) {
+      var off = {}, left = vis.map(function (m) { var pt = mp.project(m.mk.getLngLat()); return { m: m, x: pt.x, y: pt.y }; });
+      if (mp.getZoom() >= 14) {
+        while (left.length) {
+          var a = left.shift(), grp = [a], rest = [];
+          left.forEach(function (o) { (Math.hypot(o.x - a.x, o.y - a.y) < 36 ? grp : rest).push(o); });
+          left = rest;
+          if (grp.length < 2) continue;
+          var n = grp.length, cx = 0, cy = 0; grp.forEach(function (g) { cx += g.x / n; cy += g.y / n; });
+          var r = Math.max(20, 18 / Math.sin(Math.PI / n) + 2), a0 = n === 2 ? Math.PI : -Math.PI / 2;
+          grp.forEach(function (g, i) { var an = a0 + 2 * Math.PI * i / n; off[g.m.id] = [Math.round(cx + r * Math.cos(an) - g.x), Math.round(cy + r * Math.sin(an) - g.y)]; });
+        }
+      }
+      mpMk.forEach(function (m) { var o = off[m.id] || [0, 0], k = o[0] + ',' + o[1]; if (m.off !== k) { m.off = k; m.mk.setOffset(o); } });
     }
     function drawMarks(fit) {
       if (!mp) return;
@@ -1158,7 +1176,7 @@
       });
       var src = mp.getSource('mwl'); if (src) src.setData(fc());
       if (fit && k) { try { mp.fitBounds(b, { padding: 40, maxZoom: 14, duration: 0 }); } catch (e) {} }
-      updateVis();
+      updateVis(true);
     }
     function mapLayers() {
       mp.addSource('mwl', { type: 'geojson', data: fc(), cluster: true, clusterMaxZoom: 12, clusterMinPoints: 4, clusterRadius: 46 });
@@ -1171,8 +1189,8 @@
       });
       mp.on('mouseenter', 'mwl-clusters', function () { mp.getCanvas().style.cursor = 'pointer'; });
       mp.on('mouseleave', 'mwl-clusters', function () { mp.getCanvas().style.cursor = ''; });
-      mp.on('move', updateVis); mp.on('idle', updateVis);
-      mp.on('sourcedata', function (e) { if (e.sourceId === 'mwl' && e.isSourceLoaded) updateVis(); });
+      mp.on('move', function () { updateVis(false); }); mp.on('idle', function () { updateVis(true); });
+      mp.on('sourcedata', function (e) { if (e.sourceId === 'mwl' && e.isSourceLoaded) updateVis(false); });
     }
     function mountMap() {
       var el = document.getElementById('mwl-map'); if (!el) return; mp = null;
