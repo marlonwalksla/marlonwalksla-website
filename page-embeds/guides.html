@@ -626,9 +626,6 @@
 .mwl-hd h1{margin:0;font-family:"Lilita One",sans-serif;font-weight:400;font-size:clamp(28px,7vw,42px);line-height:1.05;color:var(--ink)}
 .mwl-credit{margin:12px 0 0;padding:10px 12px;background:#FFF6D6;border:2px solid #27302E;border-radius:12px;font-size:15.5px;line-height:1.4}
 .mwl-credit a{color:var(--ink)!important;font-weight:800;text-decoration:underline!important;text-underline-offset:3px}
-.mwl-prog{margin:14px 0 4px;display:flex;align-items:center;gap:12px;font-family:"Fredoka",sans-serif;font-weight:600;font-size:16px}
-.mwl-prog .mwg-bar{flex:1}
-.mwl-prog b{font-size:20px;color:var(--ink)}
 .mwl-main{display:flex;flex-direction:column}
 .mwl-tabrow{display:flex;gap:8px;margin:12px 0 8px;order:0}
 .mwl-tabs{flex:1;display:flex;gap:4px;margin:0;padding:3px;background:#EFE6D2;border-radius:999px}
@@ -1020,8 +1017,8 @@
       collect: 'Tap Ernesto when you get there', collected: 'Collected. Tap to undo.', dir: 'Directions', pop: 'Pop-up, no fixed address', nopin: 'No pin (pop-up)',
       mapHint: 'Tap a pin for details. Star = bookmarked, check = visited.', shares: 'Shares a building with' };
     var base = 'https://www.marlonwalksla.com', pageU = base + '/guides/' + L(G.slug);
-    var BMK = 'marlon_guide_bookmarks', cred = G.credit || {}, mp = null, mpMk = [], picked = null, vw = 'list', stay = {};
-    var F = { q: '', area: '', cuisine: '', price: '', metro: '', st: 'all' }, ME = null, WALK = 0.75, LNS = G.lines || {}, LNK = Object.keys(LNS).sort();
+    var BMK = 'marlon_guide_bookmarks', cred = G.credit || {}, mp = null, mpMk = [], picked = null, vw = 'map', stay = {};
+    var F = { q: '', area: '', cuisine: '', price: '', metro: '', st: 'all' }, ME = null, WALK = 0.5, LNS = G.lines || {}, LNK = Object.keys(LNS).sort();
     var AREAS = [], CUIS = [];
     G.stops.forEach(function (s) { var a = L(s.hood), c = s.grp; if (AREAS.indexOf(a) < 0) AREAS.push(a); if (c && CUIS.indexOf(c) < 0) CUIS.push(c); });
     var DT = 'Downtown & Chinatown';
@@ -1036,7 +1033,6 @@
       if (F.area && L(s.hood) !== F.area) return false;
       if (F.cuisine && s.grp !== F.cuisine) return false;
       if (F.price && s.price !== F.price) return false;
-      if (F.metro && !(s.metro && s.metro.mi <= WALK && (F.metro === 'any' || s.metro.ln.indexOf(F.metro) > -1))) return false;
       if (F.st !== 'all' && !stay[s.id] && !(has(s) || isBm(s))) return false;
       return true;
     }
@@ -1046,7 +1042,7 @@
     function far(s) { return ME && s.coords ? miles(ME, s.coords) : 1e9; }
     function shown() { var a = G.stops.filter(match); if (ME) a.sort(function (x, y) { return far(x) - far(y); }); return a; }
     function lnB(l) { return '<i class="mwl-ln" style="background:' + (LNS[l] || '#27302E') + '">' + esc(l) + '</i>'; }
-    function metroHtml(s) { var m = s.metro; if (!m) return ''; return '<small class="mwl-mt"><span aria-hidden="true">🚇</span> ' + esc(m.st) + ' <span class="mwl-lns">' + m.ln.map(lnB).join('') + '</span> · ' + (m.mi < 0.1 ? '&lt; 0.1' : m.mi) + ' mi</small>'; }
+    function metroHtml(s) { var m = s.metro; if (!m || m.mi > WALK) return ''; return '<small class="mwl-mt"><span aria-hidden="true">🚇</span> ' + esc(m.st) + ' <span class="mwl-lns">' + m.ln.map(lnB).join('') + '</span> · ' + (m.mi < 0.1 ? '&lt; 0.1' : m.mi) + ' mi</small>'; }
     function addrText(s) { return s.addr ? s.addr.replace(/,\s*(Los Angeles|CA)[^,]*$/i, '').replace(/,\s*CA\s*\d{5}$/i, '') : ''; }
     var ICON = { 'Tacos & Mexican': '🌮', 'Sushi & Japanese': '🍣', 'Italian & Pizza': '🍕', 'Korean': '🥘', 'Chinese & Taiwanese': '🥟', 'Thai & Southeast Asian': '🍜', 'Middle Eastern & Mediterranean': '🥙', 'BBQ & Burgers': '🍔', 'Delis, Bakeries & Cafes': '🥯', 'Seafood': '🦞', 'American & French': '🍽️', 'Caribbean, Latin & more': '🌴' };
     function ico(s) { return ICON[s.grp] || '🍽️'; }
@@ -1073,14 +1069,12 @@
     var h = '<div class="mwl"><section class="mwl-env" id="mwl-env">' +
       '<p class="mwl-kick">' + esc(LT.kick) + '</p><div class="mwl-hd" id="mwg-h"></div><div class="mwg-intro" id="mwg-i"></div>' +
       '<p class="mwl-credit">' + esc(LT.credit) + ' <a href="' + esc(cred.url) + '" target="_blank" rel="noopener" data-cr="article">' + esc(cred.name || '') + '</a>. <a href="' + esc(cred.url) + '" target="_blank" rel="noopener" data-cr="article2">' + esc(LT.article) + ' →</a></p>' +
-      '<div class="mwl-prog"><span class="mwg-bar"><i id="mwl-bar"></i></span><span id="mwl-pc" aria-live="polite"></span></div>' +
-      '<div class="mwl-main v-list" id="mwl-main"><div class="mwl-tabrow"><div class="mwl-tabs" role="group" aria-label="View">' + [['list', LT.vList], ['map', LT.vMap]].map(function (x) { return '<button type="button" data-v="' + x[0] + '" aria-pressed="' + (x[0] === 'list') + '">' + esc(x[1]) + '</button>'; }).join('') + '</div>' +
+      '<div class="mwl-main v-map" id="mwl-main"><div class="mwl-tabrow"><div class="mwl-tabs" role="group" aria-label="View">' + [['list', LT.vList], ['map', LT.vMap]].map(function (x) { return '<button type="button" data-v="' + x[0] + '" aria-pressed="' + (x[0] === 'map') + '">' + esc(x[1]) + '</button>'; }).join('') + '</div>' +
       '<div class="mwl-tabs mwl-tabs2" role="group" aria-label="Show">' + [['all', LT.all], ['mine', LT.mine]].map(function (x) { return '<button type="button" data-st="' + x[0] + '" aria-pressed="' + (x[0] === 'all') + '">' + esc(x[1]) + ' <b></b></button>'; }).join('') + '</div></div>' +
       '<div class="mwl-f"><input class="wide" type="search" id="mwl-q" placeholder="' + esc(LT.search) + '" aria-label="' + esc(LT.search) + '" autocomplete="off">' +
       '<select id="mwl-area" aria-label="Area">' + opt(AREAS, LT.area, '') + '</select><select id="mwl-cu" aria-label="Cuisine">' + opt(CUIS, LT.cuisine, '') + '</select>' +
       '<select id="mwl-pr" aria-label="Price">' + opt(['$', '$$', '$$$', '$$$$'], LT.price, '') + '</select>' +
-      '<select class="s2" id="mwl-mt" aria-label="Metro"><option value="">' + esc(LT.metro) + '</option><option value="any">' + esc(LT.metroAny) + '</option>' + LNK.map(function (l) { return '<option value="' + esc(l) + '">' + esc(LT.metroLn(l)) + '</option>'; }).join('') + '</select>' +
-      '<button type="button" class="mwl-near" id="mwl-near" aria-pressed="false">📍 ' + esc(LT.nearMe) + '</button>' +
+      '<button type="button" class="mwl-near wide" id="mwl-near" aria-pressed="false">📍 ' + esc(LT.nearMe) + '</button>' +
       '</div>' +
       '<div class="mwl-res"><span id="mwl-n"></span><button type="button" id="mwl-clr" hidden>' + esc(LT.clear) + '</button></div>' +
       '<div id="mwl-body"></div></div></section>' +
@@ -1095,8 +1089,7 @@
     if (ii) document.getElementById('mwg-i').appendChild(ii); else document.getElementById('mwg-i').remove();
 
     function prog2() {
-      var p = prog(G); document.getElementById('mwl-bar').style.width = Math.round(100 * p.d / p.t) + '%';
-      document.getElementById('mwl-pc').innerHTML = '<b>' + p.d + '</b>/' + p.t + ' ' + esc(LT.ern) + '<span class="sr"> ' + esc(LT.of(p.d, p.t)) + '</span>';
+      var p = prog(G);
       var b = root.querySelectorAll('.mwl-tabs2 b'); if (b.length) { b[0].textContent = p.t; b[1].textContent = G.stops.filter(function (s) { return has(s) || isBm(s); }).length; }
     }
     function toggleBm(s) { var on = !isBm(s); setBm(s, on); stay[s.id] = true; ga('list_bookmark', { guide: G.id, stop: s.id, on: on ? 1 : 0 }); }
@@ -1150,10 +1143,10 @@
     }
     function openPop(s) {
       closePop(); picked = s.id;
-      var me = new mapboxgl.Popup({ className: 'mwl-pop', closeButton: false, closeOnClick: true, offset: 22, maxWidth: '300px' }).setLngLat(s.coords).addTo(mp);
+      var me = new mapboxgl.Popup({ className: 'mwl-pop', closeButton: false, closeOnClick: true, focusAfterOpen: false, anchor: 'bottom', offset: 24, maxWidth: Math.min(300, document.getElementById('mwl-map').clientWidth - 24) + 'px' }).setLngLat(s.coords).addTo(mp);
       pop = me;
       me.on('close', function () { if (pop === me) { pop = null; picked = null; drawMarks(); } });
-      refreshPop(); drawMarks(); mp.easeTo({ center: s.coords, offset: [0, 90], duration: 400 });
+      refreshPop(); drawMarks(); mp.easeTo({ center: s.coords, offset: [0, Math.round(document.getElementById('mwl-map').clientHeight * 0.28)], duration: 400 });
     }
     /* pins: same idea as /maps. Far out they group into numbered circles (a map layer); zoom in and the cuisine icons appear. */
     function fc() { return { type: 'FeatureCollection', features: shown().filter(function (s) { return s.coords; }).map(function (s) { return { type: 'Feature', properties: { id: s.id }, geometry: { type: 'Point', coordinates: s.coords } }; }) }; }
@@ -1199,6 +1192,17 @@
       if (fit && k) { try { mp.fitBounds(b, { padding: 40, maxZoom: 14, duration: 0 }); } catch (e) {} }
       updateVis(true);
     }
+    function metroLayer() {
+      getJSON(DATA.replace('guides.json', 'metro-lines.json')).then(function (g) {
+        if (!mp || mp.getSource('mwl-metro')) return;
+        var first = mp.getLayer('mwl-clusters') ? 'mwl-clusters' : undefined;
+        mp.addSource('mwl-metro', { type: 'geojson', data: g });
+        mp.addLayer({ id: 'mwl-metro-casing', type: 'line', source: 'mwl-metro', filter: ['has', 'l'], layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#ffffff', 'line-width': ['interpolate', ['linear'], ['zoom'], 9, 3, 14, 7], 'line-opacity': 0.9 } }, first);
+        mp.addLayer({ id: 'mwl-metro-line', type: 'line', source: 'mwl-metro', filter: ['has', 'l'], layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': ['get', 'c'], 'line-width': ['interpolate', ['linear'], ['zoom'], 9, 1.6, 14, 4], 'line-opacity': 0.75 } }, first);
+        mp.addLayer({ id: 'mwl-metro-st', type: 'circle', source: 'mwl-metro', filter: ['has', 'n'], minzoom: 11, paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 11, 2.5, 15, 5], 'circle-color': '#ffffff', 'circle-stroke-color': ['get', 'c'], 'circle-stroke-width': 2 } }, first);
+        mp.addLayer({ id: 'mwl-metro-name', type: 'symbol', source: 'mwl-metro', filter: ['has', 'n'], minzoom: 13, layout: { 'text-field': ['get', 'n'], 'text-size': 11, 'text-offset': [0, 1.1], 'text-anchor': 'top', 'text-font': ['DIN Offc Pro Medium', 'Arial Unicode MS Bold'], 'text-optional': true }, paint: { 'text-color': '#27302E', 'text-halo-color': '#ffffff', 'text-halo-width': 1.5 } }, first);
+      }).catch(function () {});
+    }
     function mapLayers() {
       mp.addSource('mwl', { type: 'geojson', data: fc(), cluster: true, clusterMaxZoom: 12, clusterMinPoints: 4, clusterRadius: 46 });
       mp.addLayer({ id: 'mwl-clusters', type: 'circle', source: 'mwl', filter: ['has', 'point_count'], paint: { 'circle-color': G.ink, 'circle-radius': ['step', ['get', 'point_count'], 17, 8, 21, 20, 26], 'circle-stroke-width': 3, 'circle-stroke-color': '#ffffff', 'circle-opacity': 0.95 } });
@@ -1222,7 +1226,7 @@
         mp.touchZoomRotate.disableRotation();
         mp.addControl(new mapboxgl.NavigationControl({ showCompass: false }), 'top-right');
         mp.addControl(new mapboxgl.GeolocateControl({ positionOptions: { enableHighAccuracy: true }, trackUserLocation: true }), 'top-right');
-        mp.on('load', function () { mp.resize(); mapLayers(); drawMarks(true); });
+        mp.on('load', function () { mp.resize(); mapLayers(); metroLayer(); drawMarks(true); });
       }).catch(function () { var b = document.getElementById('mwl-body'); if (b) b.insertAdjacentHTML('afterbegin', '<p class="mwl-empty">' + esc(T.fail) + '</p>'); });
     }
     function setView(v) {
@@ -1234,11 +1238,11 @@
     root.querySelectorAll('[data-v]').forEach(function (b) { b.addEventListener('click', function () { setView(b.getAttribute('data-v')); }); });
     var tq = null;
     document.getElementById('mwl-q').addEventListener('input', function (e) { F.q = e.target.value.trim(); clearTimeout(tq); tq = setTimeout(function () { ga('list_search', { guide: G.id }); }, 800); changed(); });
-    [['mwl-area', 'area'], ['mwl-cu', 'cuisine'], ['mwl-pr', 'price'], ['mwl-mt', 'metro']].forEach(function (x) { document.getElementById(x[0]).addEventListener('change', function (e) { F[x[1]] = e.target.value; ga('list_filter', { guide: G.id, f: x[1], v: e.target.value }); changed(); }); });
+    [['mwl-area', 'area'], ['mwl-cu', 'cuisine'], ['mwl-pr', 'price']].forEach(function (x) { document.getElementById(x[0]).addEventListener('change', function (e) { F[x[1]] = e.target.value; ga('list_filter', { guide: G.id, f: x[1], v: e.target.value }); changed(); }); });
     root.querySelectorAll('[data-st]').forEach(function (b) { b.addEventListener('click', function () { F.st = b.getAttribute('data-st'); root.querySelectorAll('[data-st]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); ga('list_filter', { guide: G.id, f: 'visit', v: F.st }); changed(); }); });
     document.getElementById('mwl-clr').addEventListener('click', function () {
       F = { q: '', area: '', cuisine: '', price: '', metro: '', st: 'all' };
-      document.getElementById('mwl-q').value = ''; ['mwl-area', 'mwl-cu', 'mwl-pr', 'mwl-mt'].forEach(function (i) { document.getElementById(i).value = ''; });
+      document.getElementById('mwl-q').value = ''; ['mwl-area', 'mwl-cu', 'mwl-pr'].forEach(function (i) { document.getElementById(i).value = ''; });
       root.querySelectorAll('[data-st]').forEach(function (x) { x.setAttribute('aria-pressed', String(x.getAttribute('data-st') === 'all')); }); changed();
     });
     var nb = document.getElementById('mwl-near');
@@ -1255,7 +1259,7 @@
     function alertNear() { nearLabel(LT.nearMe, false); var n = document.getElementById('mwl-n'); if (n) n.textContent = LT.nearNo; }
     root.querySelectorAll('[data-sign]').forEach(function (a) { a.addEventListener('click', function () { ga('guide_signoff_click', { guide: G.id, link: a.getAttribute('data-sign') }); }); });
     root.querySelectorAll('[data-cr]').forEach(function (a) { a.addEventListener('click', function () { ga('list_credit_click', { guide: G.id, link: a.getAttribute('data-cr') }); }); });
-    drawBody();
+    drawBody(); mountMap();
   }
 
   /* ---------- map: drawn map first (instant), then the real Mapbox map ---------- */
