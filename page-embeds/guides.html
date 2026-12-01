@@ -1143,7 +1143,7 @@
       var ids = {}; mp.queryRenderedFeatures({ layers: ['mwl-helper'] }).forEach(function (f) { ids[f.properties.id] = 1; });
       mpMk.forEach(function (m) { m.el.style.display = (ids[m.id] || m.id === picked) ? '' : 'none'; });
     }
-    function drawMarks() {
+    function drawMarks(fit) {
       if (!mp) return;
       mpMk.forEach(function (m) { m.mk.remove(); }); mpMk = [];
       var b = new mapboxgl.LngLatBounds(), k = 0;
@@ -1157,7 +1157,7 @@
         mpMk.push({ id: s.id, el: el, mk: new mapboxgl.Marker({ element: el }).setLngLat(s.coords).addTo(mp) });
       });
       var src = mp.getSource('mwl'); if (src) src.setData(fc());
-      if (k && !picked) { try { mp.fitBounds(b, { padding: 40, maxZoom: 14, duration: 0 }); } catch (e) {} }
+      if (fit && k) { try { mp.fitBounds(b, { padding: 40, maxZoom: 14, duration: 0 }); } catch (e) {} }
       updateVis();
     }
     function mapLayers() {
@@ -1182,7 +1182,7 @@
         mp = new mapboxgl.Map({ container: 'mwl-map', style: 'mapbox://styles/mapbox/streets-v12', center: [-118.3, 34.05], zoom: 9.6, attributionControl: true });
         mp.addControl(new mapboxgl.NavigationControl({ showCompass: false }), 'top-right');
         mp.addControl(new mapboxgl.GeolocateControl({ positionOptions: { enableHighAccuracy: true }, trackUserLocation: true }), 'top-right');
-        mp.on('load', function () { mp.resize(); mapLayers(); drawMarks(); });
+        mp.on('load', function () { mp.resize(); mapLayers(); drawMarks(true); });
       }).catch(function () { var b = document.getElementById('mwl-body'); if (b) b.insertAdjacentHTML('afterbegin', '<p class="mwl-empty">' + esc(T.fail) + '</p>'); });
     }
     function setView(v) {
@@ -1190,7 +1190,7 @@
       root.querySelectorAll('[data-v]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-v') === v)); });
       ga('list_view', { guide: G.id, view: v }); drawBody(); if (v === 'map') mountMap();
     }
-    function changed() { stay = {}; drawBody(); if (vw === 'map') { closePop(); picked = null; drawPick(); drawMarks(); } }
+    function changed() { stay = {}; drawBody(); if (vw === 'map') { closePop(); picked = null; drawPick(); drawMarks(true); } }
     root.querySelectorAll('[data-v]').forEach(function (b) { b.addEventListener('click', function () { setView(b.getAttribute('data-v')); }); });
     var tq = null;
     document.getElementById('mwl-q').addEventListener('input', function (e) { F.q = e.target.value.trim(); clearTimeout(tq); tq = setTimeout(function () { ga('list_search', { guide: G.id }); }, 800); changed(); });
