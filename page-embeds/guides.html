@@ -649,12 +649,10 @@
 .mwl-ern svg{fill:none;stroke:#B9B3A4;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .mwl-ern.on{background:#1F8A43;border-color:#1F8A43}
 .mwl-ern.on svg{stroke:#fff}
-#mwl-cheer{position:fixed;right:0;bottom:0;z-index:99999;pointer-events:none;display:flex;flex-direction:column;align-items:center;animation:mwlPop 2.1s ease both;transform-origin:bottom center}
-#mwl-cheer img{width:120px;height:auto;display:block}
-#mwl-cheer span{margin-bottom:-4px;padding:6px 14px;font:400 20px "Lilita One",sans-serif;color:#27302E;background:#FFD43B;border:2.5px solid #27302E;border-radius:999px;box-shadow:3px 3px 0 #27302E}
-@keyframes mwlPop{0%{transform:translateY(110%) rotate(8deg)}18%{transform:translateY(-6%) rotate(-6deg)}28%{transform:translateY(0) rotate(4deg)}38%{transform:translateY(-3%) rotate(-3deg)}48%{transform:translateY(0) rotate(0)}82%{transform:translateY(0)}100%{transform:translateY(110%) rotate(6deg)}}
-@media (prefers-reduced-motion:reduce){#mwl-cheer{animation:mwlFade 2.1s ease both}@keyframes mwlFade{0%,100%{opacity:0}15%,85%{opacity:1}}}
-.mwl-act{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px}
+.mwl-ern.pop{animation:mwlBtn .45s ease}
+@keyframes mwlBtn{0%{transform:scale(.7)}55%{transform:scale(1.25)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.mwl-ern.pop{animation:none}}
+@media (prefers-reduced-motion:reduce){.mwl-act{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px}
 .mwl-bm{flex:none;width:44px;height:44px;padding:0;display:grid;place-items:center;background:none;border:0;border-radius:50%;cursor:pointer}
 .mwl-bm svg{fill:none;stroke:#27302E;stroke-width:2;stroke-linejoin:round}
 .mwl-bm.on svg{fill:#FFD43B}
@@ -1008,7 +1006,7 @@
 
   /* ---------- Dec 1, 2026: list-style guide (G.mode === 'list'): a light checklist for a long list, with filters, a map and an addresses view ---------- */
   function renderList() {
-    var LT = { kick: 'LA Guide', credit: 'This list was made by', article: 'Read his article', ern: 'visited', of: function (d, t) { return d + ' of ' + t + ' visited'; }, mine: 'My list', want: 'Want to go', been: 'Been there', mineEmpty: 'Nothing here yet. Tap the bookmark on places you want to try, and the check on places you have been.', vis: 'Mark as visited', visOn: 'Visited. Tap to undo.', cheer: 'Nice one!',
+    var LT = { kick: 'LA Guide', credit: 'This list was made by', article: 'Read his article', ern: 'visited', of: function (d, t) { return d + ' of ' + t + ' visited'; }, mine: 'My list', want: 'Want to go', been: 'Been there', mineEmpty: 'Nothing here yet. Tap the bookmark on places you want to try, and the check on places you have been.', vis: 'Mark as visited', visOn: 'Visited. Tap to undo.', 
       vList: 'List', vMap: 'Map', vAddr: 'Addresses', search: 'Search by name', area: 'Area', cuisine: 'Cuisine', price: 'Price',
       all: 'All', bm: 'Bookmark', bmOn: 'Bookmarked. Tap to remove.', showing: function (n, t) { return 'Showing ' + n + ' of ' + t; }, clear: 'Clear filters', none: 'No places match. Try clearing a filter.',
       collect: 'Tap Ernesto when you get there', collected: 'Collected. Tap to undo.', dir: 'Directions', pop: 'Pop-up, no fixed address', nopin: 'No pin (pop-up)',
@@ -1084,13 +1082,7 @@
       var b = root.querySelectorAll('.mwl-tabs2 b'); if (b.length) { b[0].textContent = p.t; b[1].textContent = G.stops.filter(function (s) { return has(s) || isBm(s); }).length; }
     }
     function toggleBm(s) { var on = !isBm(s); setBm(s, on); stay[s.id] = true; ga('list_bookmark', { guide: G.id, stop: s.id, on: on ? 1 : 0 }); }
-    function celebrate() {
-      var old = document.getElementById('mwl-cheer'); if (old) old.remove();
-      var d = document.createElement('div'); d.id = 'mwl-cheer'; d.setAttribute('aria-hidden', 'true');
-      d.innerHTML = '<span>' + esc(LT.cheer) + '</span><img src="' + ERN + '" alt="" width="120" height="177">';
-      document.body.appendChild(d); setTimeout(function () { if (d.parentNode) d.remove(); }, 2100);
-    }
-    function toggle(s) { var on = !has(s); set(s, on); stay[s.id] = true; if (on) celebrate(); ga('list_collect', { guide: G.id, stop: s.id, on: on ? 1 : 0 }); }
+    function toggle(s) { var on = !has(s); set(s, on); stay[s.id] = true; ga('list_collect', { guide: G.id, stop: s.id, on: on ? 1 : 0 }); return on; }
     function rowHtml(s) {
       var on = has(s), ad = addrText(s), bm = isBm(s);
       return '<li class="mwl-row' + (on ? ' on' : '') + '"><div class="mwl-tx"><b><span>' + s.n + '.</span>' + esc(L(s.name)) + '</b><small><span class="ic" aria-hidden="true">' + ico(s) + '</span> ' + esc(meta(s)) + '</small><small>' + esc(L(s.hood)) + '</small>' +
@@ -1101,8 +1093,9 @@
     function bindErn(box) {
       box.querySelectorAll('[data-ern]').forEach(function (b) {
         b.addEventListener('click', function () {
-          var id = b.getAttribute('data-ern'), s = G.stops.filter(function (x) { return x.id === id; })[0]; toggle(s); drawBody(); drawMarks(); refreshPop();
-          var nb = root.querySelector('[data-ern="' + id + '"]'); if (nb) nb.focus();
+          var id = b.getAttribute('data-ern'), s = G.stops.filter(function (x) { return x.id === id; })[0]; var on = toggle(s); drawBody(); drawMarks(); refreshPop();
+          var nb = root.querySelector('[data-ern="' + id + '"]');
+          if (nb) { nb.focus(); if (on) { nb.classList.add('pop'); try { if (window.MWStamp) MWStamp.burst(nb, ['#1F8A43', '#FFD43B', '#E8742A', '#27302E']); } catch (e) {} } }
         });
       });
       box.querySelectorAll('[data-bm]').forEach(function (b) {
