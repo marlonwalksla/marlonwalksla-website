@@ -208,6 +208,35 @@ def hero(src, es):
 })();
 </script>
 """
+    # Dec 2, 2026 (Marlon, "h1 explore los angeles"): searchers type "Los Angeles", not "LA". One H1 reads
+    # "Explore Los Angeles with Marlon & Ernesto!"; the Ernesto badge sits between the two lines as decoration
+    # (alt="", so the heading text stays clean). The H1 is display:contents so its parts keep their old places
+    # in the hero layout (phones: stacked and centered; desktop: badge left, words right).
+    l1, l2 = ("Explora", "con Marlon") if es else ("Explore", "with Marlon")
+    los = "Los &Aacute;ngeles" if es else "Los Angeles"
+    pat = (r'<h1 class="mwh-h1">[\s\S]*?</h1>\s*(<img class="mwh-ern2"[^>]*?)alt="[^"]*"([^>]*>)\s*'
+           r'(<span class="mwh-hand"[^>]*>[^<]*</span>)')
+    s, n = re.subn(pat, lambda m: (
+        '<h1 class="mwh-h1 mwh-h1x"><span class="mwh-l1">%s <span class="mwh-blue mwh-nw">%s</span></span>\n'
+        '      %salt=""%s\n'
+        '      <span class="mwh-l2"><span class="mwh-mark">%s</span></span>\n'
+        '      %s</h1>' % (l1, los, m.group(1), m.group(2), l2, m.group(3))), s, count=1)
+    assert n == 1, "h1 explore los angeles"
+    css += """
+<style>
+  /* Dec 2, 2026: H1 "Explore Los Angeles / (badge) / with Marlon / & Ernesto!" */
+  .mwh .mwh-h1x { display: contents; }
+  .mwh .mwh-l1, .mwh .mwh-l2 { display: block; }
+  .mwh .mwh-l1 { margin: 0; }
+  .mwh .mwh-l2 { margin: 12px 0 0; }
+  .mwh .mwh-nw { white-space: nowrap; }
+  @media (min-width: 992px) {
+    .mwh .mwh-text { grid-template-areas: "badge l1" "badge l2" "badge hand" "badge rate" "tag tag" "who who"; }
+    .mwh .mwh-l1 { grid-area: l1; align-self: end; }
+    .mwh .mwh-l2 { grid-area: l2; align-self: start; margin: 6px 0 0; }
+  }
+</style>
+"""
     return s + css
 
 

@@ -214,3 +214,14 @@ svg.stamp {display: block; width: 150px; height: auto; mix-blend-mode: multiply;
     .mwh .mwh-right { align-self: center; }
   }
   @media (prefers-reduced-motion: reduce) { .mwh .mwh-tog .mwh-hl { transition: none; } }
+/* Dec 2, 2026: H1 "Explore Los Angeles / (badge) / with Marlon / & Ernesto!" */
+  .mwh .mwh-h1x { display: contents; }
+  .mwh .mwh-l1, .mwh .mwh-l2 { display: block; }
+  .mwh .mwh-l1 { margin: 0; }
+  .mwh .mwh-l2 { margin: 12px 0 0; }
+  .mwh .mwh-nw { white-space: nowrap; }
+  @media (min-width: 992px) {
+    .mwh .mwh-text { grid-template-areas: "badge l1" "badge l2" "badge hand" "badge rate" "tag tag" "who who"; }
+    .mwh .mwh-l1 { grid-area: l1; align-self: end; }
+    .mwh .mwh-l2 { grid-area: l2; align-self: start; margin: 6px 0 0; }
+  }
