@@ -290,7 +290,15 @@ def hero(src, es):
   }
 </style>
 """
+    # Dec 2, 2026 (Marlon): no ink stamps on Home anymore.
+    s, n = re.subn(r'(<div class="mwh-stamps" aria-hidden="true">)[\s\S]*?(</div>\s*</div>\s*</section>)', lambda m_: m_.group(1) + m_.group(2), s, count=1)
+    assert n == 1, "hero stamps"
     return s + css
+
+
+def nostamps(s):
+    """Dec 2, 2026 (Marlon): remove the ink stamps from a Home section."""
+    return re.sub(r'\s*<div class="mwla-fstamp[^"]*" aria-hidden="true">[\s\S]*?</svg>\s*</div>', "", s)
 
 
 def book():
@@ -312,9 +320,9 @@ def book_v2(s):
     import sys as _s2
     _s2.path.insert(0, str(PE))
     import stamps as _ST
-    EN = dict(title="Free Walking Tour: Downtown Los Angeles", tag="Historic walking tour for first-time visitors",
+    EN = dict(title="Free Walking Tour: Historic Downtown LA", tag="Historic walking tour for first-time visitors",
               line='Learn LA&#39;s history with a local guide on a <mark class="mk" data-tone="green">2.5-Hour Walk</mark> from Bunker Hill&#39;s arts district to Olvera Street (Placita Olvera), where the Spanish and Mexican pueblo began. It&#39;s <mark class="mk" data-tone="orange">Tip-Based</mark> and in <mark class="mk" data-tone="blue">English or Spanish</mark>.')
-    ES = dict(title="Free Tour: Centro Histórico de Los Ángeles", tag="Visita guiada histórica en español por el centro de LA",
+    ES = dict(title="Free Tour a Pie: Centro Histórico de LA", tag="Visita guiada histórica en español por el centro de LA",
               line='Aprende la historia de LA con un guía local en una <mark class="mk" data-tone="green">Caminata de 2,5 Horas</mark> desde Bunker Hill hasta la Placita Olvera (Olvera Street), donde nació el pueblo. Es <mark class="mk" data-tone="orange">A Base de Propinas</mark> y en <mark class="mk" data-tone="blue">Español o Inglés</mark>.')
     STOPS = "Walt Disney Concert Hall · The Broad · Angels Flight · Grand Central Market · Bradbury Building · City Hall · "
     # 1. move the head text into the left column, above the photo
@@ -929,7 +937,7 @@ CAL_NOSCROLL = """<script>
 OUT = {
     "home-hero-draft.html": hero("home-hero.html", False),
     "home-hero-es-draft.html": hero("home-hero-es.html", True),
-    "home-book-draft.html": book_v2(book_stops(book())) + CAL_NOSCROLL,
+    "home-book-draft.html": nostamps(book_v2(book_stops(book()))) + CAL_NOSCROLL,
     "home-packages-draft.html": packages("en"),
     "home-packages-es-draft.html": packages("es"),
     "home-routebreak-draft.html": guidescard(False),
