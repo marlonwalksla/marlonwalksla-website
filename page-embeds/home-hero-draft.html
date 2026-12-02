@@ -13,7 +13,7 @@
       <img class="mwh-ern2" src="https://cdn.prod.website-files.com/6a050f29c558b4d909196aad/6ae4300b0f4f05b22191d298_Circle%20Full.avif" alt="" loading="eager" width="512" height="512">
       <span class="mwh-hand" lang="en">with Marlon &amp; Ernesto!</span></h1>
       <p class="mwh-rate"><span aria-hidden="true">&#9733;</span> 4.9 &middot; 525+&nbsp;reviews &middot; 7,000+&nbsp;travelers</p>
-      <p class="mwh-tagline">Free walking tours and private tours in Los Angeles, for solo travelers, couples, friends, and families.</p>
+      <p class="mwh-tagline"><mark class="mk" data-tone="pink">Free walking tours</mark> and <mark class="mk" data-tone="orange">private tours</mark> in Los Angeles, for solo travelers, couples, friends, and families.</p>
       <div class="mwh-who mwh-tog" role="group" aria-label="Choose a tour"><button type="button" class="mwh-hl" data-tone="pink" data-i="0">Free Tour</button><button type="button" class="mwh-hl" data-tone="orange" data-i="1">Private Tour</button></div>
     </div>
     <div class="mwh-right">
@@ -335,8 +335,13 @@ svg.stamp {display: block; width: 150px; height: auto; mix-blend-mode: multiply;
   .mwh .mwh-h1x { display: contents; }
   .mwh .mwh-l1 { display: block; margin: 0; }
   .mwh .mwh-nw { white-space: nowrap; }
-  .mwh .mwh-hand { white-space: nowrap; padding: 0 6px;
-    background: linear-gradient(transparent 58%, #FFD43B 58%, #FFD43B 90%, transparent 90%); }
+  /* deeper red on a paler swipe: easier to read than red on bright yellow */
+  .mwh .mwh-hand { white-space: nowrap; padding: 0 6px; color: #D2362A !important;
+    background: linear-gradient(transparent 58%, #FFEFA3 58%, #FFEFA3 90%, transparent 90%); }
+  .mwh mark.mk { color: #27302E; font-weight: 700; padding: 1px 7px; border-radius: 5px; background: var(--tone);
+    -webkit-box-decoration-break: clone; box-decoration-break: clone; white-space: nowrap; }
+  .mwh mark.mk[data-tone="pink"] { --tone: #FF9FD0; }
+  .mwh mark.mk[data-tone="orange"] { --tone: #FFAE63; }
   .mwh .mwh-tog { display: none !important; }
   @media (max-width: 991px) {
     .mwh .mwh-wrap { padding-top: 30px !important; }
@@ -348,12 +353,18 @@ svg.stamp {display: block; width: 150px; height: auto; mix-blend-mode: multiply;
     /* the corner stamp moves down beside the badge so it never covers the headline */
     .mwh .mwh-stamps svg.stamp:nth-child(1) { top: 128px !important; right: 12px !important; width: 70px !important; }
   }
+  /* Desktop (Dec 2, Marlon: phone proportions are right): the words stack centered like on phones,
+     "Explore" over "Los Angeles", badge between, handwriting under it; the print sits to the right. */
   @media (min-width: 992px) {
-    .mwh .mwh-text { grid-template-areas: "badge l1" "badge hand" "badge rate" "badge tag"; }
-    .mwh .mwh-l1 { grid-area: l1; align-self: end; }
-    .mwh .mwh-tagline { justify-self: start; text-align: left; margin: 18px 0 0 6px !important; }
+    .mwh .mwh-text { display: flex !important; flex-direction: column; align-items: center; text-align: center !important; }
+    .mwh .mwh-l1 { font-size: clamp(3.2rem, 4.6vw, 4.5rem); line-height: .98; }
+    .mwh .mwh-l1 .mwh-blue { display: block; }
+    .mwh .mwh-ern2 { width: clamp(140px, 12.5vw, 175px) !important; margin: 12px auto 2px !important; }
+    .mwh .mwh-hand { font-size: clamp(2.2rem, 2.9vw, 2.8rem) !important; margin: 10px 0 14px !important; align-self: center !important; }
+    .mwh .mwh-rate { margin: 0 !important; }
+    .mwh .mwh-tagline { margin: 8px 0 0 !important; text-align: center; max-width: 36ch; }
     /* fixed photo column (minmax(0, ...) let the auto-width column shrink the print to about 160px) */
-    .mwh .mwh-car { grid-template-columns: 44px clamp(240px, calc((100vh - 64px - 12vh - 330px) / 1.2), 310px) 44px !important; }
+    .mwh .mwh-car { grid-template-columns: 44px clamp(250px, 23vw, 320px) 44px !important; }
     /* the bottom-right stamp sat on the tour text and button once the print grew */
     .mwh .mwh-stamps svg.stamp:nth-child(4) { display: none !important; }
   }

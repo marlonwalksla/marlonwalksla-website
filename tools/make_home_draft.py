@@ -223,6 +223,13 @@ def hero(src, es):
         '      <span class="mwh-hand"%s>%s</span></h1>' % (l1, los, m.group(1), m.group(2), m.group(3), hand)), s, count=1)
     assert n == 1, "h1 explore los angeles"
     # Keep "525+ reviews" and "7,000+ travelers" whole so the rating line wraps at a dot, never one word alone.
+    # Dec 2 (Marlon): the two offers in the tagline get the same colored highlights as the Free tour intro.
+    for a_, b_ in (('<p class="mwh-tagline">Free walking tours and private tours',
+                    '<p class="mwh-tagline"><mark class="mk" data-tone="pink">Free walking tours</mark> and <mark class="mk" data-tone="orange">private tours</mark>'),
+                   ('<p class="mwh-tagline">Free tours y excursiones privadas',
+                    '<p class="mwh-tagline"><mark class="mk" data-tone="pink">Free tours</mark> y <mark class="mk" data-tone="orange">excursiones privadas</mark>')):
+        s = s.replace(a_, b_)
+    assert '<p class="mwh-tagline"><mark' in s, "tagline"
     for a_, b_ in (("525+ reviews", "525+&nbsp;reviews"), ("7,000+ travelers", "7,000+&nbsp;travelers"),
                    ("525+ rese&ntilde;as", "525+&nbsp;rese&ntilde;as"), ("7,000+ viajeros", "7,000+&nbsp;viajeros")):
         s = s.replace(a_, b_)
@@ -232,8 +239,13 @@ def hero(src, es):
   .mwh .mwh-h1x { display: contents; }
   .mwh .mwh-l1 { display: block; margin: 0; }
   .mwh .mwh-nw { white-space: nowrap; }
-  .mwh .mwh-hand { white-space: nowrap; padding: 0 6px;
-    background: linear-gradient(transparent 58%, #FFD43B 58%, #FFD43B 90%, transparent 90%); }
+  /* deeper red on a paler swipe: easier to read than red on bright yellow */
+  .mwh .mwh-hand { white-space: nowrap; padding: 0 6px; color: #D2362A !important;
+    background: linear-gradient(transparent 58%, #FFEFA3 58%, #FFEFA3 90%, transparent 90%); }
+  .mwh mark.mk { color: #27302E; font-weight: 700; padding: 1px 7px; border-radius: 5px; background: var(--tone);
+    -webkit-box-decoration-break: clone; box-decoration-break: clone; white-space: nowrap; }
+  .mwh mark.mk[data-tone="pink"] { --tone: #FF9FD0; }
+  .mwh mark.mk[data-tone="orange"] { --tone: #FFAE63; }
   .mwh .mwh-tog { display: none !important; }
   @media (max-width: 991px) {
     .mwh .mwh-wrap { padding-top: 30px !important; }
@@ -245,12 +257,18 @@ def hero(src, es):
     /* the corner stamp moves down beside the badge so it never covers the headline */
     .mwh .mwh-stamps svg.stamp:nth-child(1) { top: 128px !important; right: 12px !important; width: 70px !important; }
   }
+  /* Desktop (Dec 2, Marlon: phone proportions are right): the words stack centered like on phones,
+     "Explore" over "Los Angeles", badge between, handwriting under it; the print sits to the right. */
   @media (min-width: 992px) {
-    .mwh .mwh-text { grid-template-areas: "badge l1" "badge hand" "badge rate" "badge tag"; }
-    .mwh .mwh-l1 { grid-area: l1; align-self: end; }
-    .mwh .mwh-tagline { justify-self: start; text-align: left; margin: 18px 0 0 6px !important; }
+    .mwh .mwh-text { display: flex !important; flex-direction: column; align-items: center; text-align: center !important; }
+    .mwh .mwh-l1 { font-size: clamp(3.2rem, 4.6vw, 4.5rem); line-height: .98; }
+    .mwh .mwh-l1 .mwh-blue { display: block; }
+    .mwh .mwh-ern2 { width: clamp(140px, 12.5vw, 175px) !important; margin: 12px auto 2px !important; }
+    .mwh .mwh-hand { font-size: clamp(2.2rem, 2.9vw, 2.8rem) !important; margin: 10px 0 14px !important; align-self: center !important; }
+    .mwh .mwh-rate { margin: 0 !important; }
+    .mwh .mwh-tagline { margin: 8px 0 0 !important; text-align: center; max-width: 36ch; }
     /* fixed photo column (minmax(0, ...) let the auto-width column shrink the print to about 160px) */
-    .mwh .mwh-car { grid-template-columns: 44px clamp(240px, calc((100vh - 64px - 12vh - 330px) / 1.2), 310px) 44px !important; }
+    .mwh .mwh-car { grid-template-columns: 44px clamp(250px, 23vw, 320px) 44px !important; }
     /* the bottom-right stamp sat on the tour text and button once the print grew */
     .mwh .mwh-stamps svg.stamp:nth-child(4) { display: none !important; }
   }
@@ -279,9 +297,9 @@ def book_v2(s):
     _s2.path.insert(0, str(PE))
     import stamps as _ST
     EN = dict(title="Free Walking Tour: Downtown Los Angeles", tag="Historic walking tour for first-time visitors",
-              line='Learn LA&#39;s history with a local guide on a <mark class="mk" data-tone="green">2.5-Hour Walk</mark> from Bunker Hill&#39;s arts district to Olvera Street (Placita Olvera), where the Spanish and Mexican pueblo began. It&#39;s <mark class="mk" data-tone="orange">Tip-Based</mark>, with an <mark class="mk" data-tone="blue">Instant Photo</mark> to remember it.')
+              line='Learn LA&#39;s history with a local guide on a <mark class="mk" data-tone="green">2.5-Hour Walk</mark> from Bunker Hill&#39;s arts district to Olvera Street (Placita Olvera), where the Spanish and Mexican pueblo began. It&#39;s <mark class="mk" data-tone="orange">Tip-Based</mark> and in <mark class="mk" data-tone="blue">English or Spanish</mark>.')
     ES = dict(title="Free Tour: Centro Histórico de Los Ángeles", tag="Visita guiada histórica en español por el centro de LA",
-              line='Aprende la historia de LA con un guía local en una <mark class="mk" data-tone="green">Caminata de 2,5 Horas</mark> desde Bunker Hill hasta la Placita Olvera (Olvera Street), donde nació el pueblo. Es <mark class="mk" data-tone="orange">A Base de Propinas</mark>, con una <mark class="mk" data-tone="blue">Foto Instantánea</mark> de recuerdo.')
+              line='Aprende la historia de LA con un guía local en una <mark class="mk" data-tone="green">Caminata de 2,5 Horas</mark> desde Bunker Hill hasta la Placita Olvera (Olvera Street), donde nació el pueblo. Es <mark class="mk" data-tone="orange">A Base de Propinas</mark> y en <mark class="mk" data-tone="blue">Español o Inglés</mark>.')
     STOPS = "Walt Disney Concert Hall · The Broad · Angels Flight · Grand Central Market · Bradbury Building · City Hall · "
     # 1. move the head text into the left column, above the photo
     m = re.search(r'<div class="mwla-book-head">\s*<div class="mwla-book-head-text">([\s\S]*?)</div>\s*</div>\s*', s)
@@ -292,7 +310,7 @@ def book_v2(s):
     pills = ('<ul class="mwla-inc-pills mwla-pills3">'
              '<li class="yes"><span aria-hidden="true">&#9201;&#65039;</span> <span data-es="2,5 horas">2.5 hours</span></li>'
              '<li class="yes"><span aria-hidden="true">&#128155;</span> <span data-es="Basado en propinas">Tip-based</span></li>'
-             '<li class="yes"><span aria-hidden="true">&#127873;</span> <span data-es="Foto instantánea">Instant photo</span></li></ul>')
+             '<li class="yes"><span aria-hidden="true">&#128172;</span> <span data-es="Español o inglés">English or Spanish</span></li></ul>')
     head, n = re.subn(r'<div class="mwla-inc-grp">[\s\S]*?</ul></div>', lambda _: pills, head, count=1); assert n == 1, "pills"
     stops = ('<p class="mwla-stops"><b data-es="Paradas:">Stops:</b> <span data-es="%sPlacita Olvera">%sOlvera Street</span></p>' % (STOPS, STOPS))
     head, n = re.subn(r'<p class="mwla-stops">[\s\S]*?</p>', lambda _: stops, head, count=1); assert n == 1, "stops"
@@ -410,17 +428,17 @@ PK = {
            img="6ae4441660c929ab6108a7d5_birthday.avif", raw=True, alt="Kara's birthday group under the neon lights with their instant photo", cap="Kara's birthday crew",
            line="Five hours eating and exploring the historic center. Great for birthdays and big groups.",
            stops="Grand Central Market &middot; Angels Flight &middot; The Broad &middot; City Hall",
-           price="$30 per person &middot; up to 35 guests", todo="", q=Q_KARA, btn="See details", href="/los-angeles-tours#group-tour"),
+           price="", todo="", q=Q_KARA, btn="Explore Tour", href="/los-angeles-tours#group-tour"),
       dict(tone="orange", name="Sunset Hikes", place="Hollywood + Griffith Observatory",
            img="6ad92a2e8aa41f8f19ce753e_guest-griffith-park-and-observatory-04.webp", raw=False, alt="Guests watching the sunset at Griffith Observatory", cap="Sunset at Griffith Observatory",
            line="Hike up to Griffith Observatory for the sunset, then dinner in Hollywood.",
            stops="Griffith Observatory &middot; Hollywood sign views &middot; Walk of Fame",
-           price="Up to 4 guests &middot; hotel pickup &middot; ask for a price", todo="", q=Q_BEA, btn="See details", href="/los-angeles-tours#private-inquiry"),
+           price="Up to 4 guests &middot; hotel pickup", todo="", q=Q_BEA, btn="Explore Tour", href="/los-angeles-tours#private-inquiry"),
       dict(tone="blue", name="Beach Day", place="Santa Monica + Venice Beach",
            img="6ad929e61c74efa5d6a35519_guest-santa-monica-01.avif", raw=False, alt="Guests smiling on the Santa Monica Pier", cap="Santa Monica Pier",
            line="The pier, the beach and the Venice Canals. Stay for the sunset.",
            stops="Santa Monica Pier &middot; Venice Beach &middot; Venice Canals",
-           price="Up to 4 guests &middot; hotel pickup &middot; ask for a price", todo="", q=Q_MATEO, btn="See details", href="/los-angeles-tours#private-inquiry"),
+           price="Up to 4 guests &middot; hotel pickup", todo="", q=Q_MATEO, btn="Explore Tour", href="/los-angeles-tours#private-inquiry"),
     ],
     custom="Want a different day? <a href=\"/los-angeles-tours#private-inquiry\">Tell Marlon where you want to go</a>."),
   "es": dict(
@@ -431,17 +449,17 @@ PK = {
            img="6ae4441660c929ab6108a7d5_birthday.avif", raw=True, alt="El grupo de cumpleaños de Kara bajo las luces de neón con su foto instantánea", cap="El cumpleaños de Kara",
            line="Cinco horas comiendo y explorando el centro histórico. Ideal para cumpleaños y grupos grandes.",
            stops="Grand Central Market &middot; Angels Flight &middot; The Broad &middot; City Hall",
-           price="$30 por persona &middot; hasta 35 personas", todo="", q=Q_KARA, btn="Ver detalles", href="/excursiones-los-angeles#group-tour"),
+           price="", todo="", q=Q_KARA, btn="Explora el tour", href="/excursiones-los-angeles#group-tour"),
       dict(tone="orange", name="Caminatas al atardecer", place="Hollywood + Observatorio Griffith",
            img="6ad92a2e8aa41f8f19ce753e_guest-griffith-park-and-observatory-04.webp", raw=False, alt="Personas viendo el atardecer en el Observatorio Griffith", cap="Atardecer en el Observatorio Griffith",
            line="Subimos al Observatorio Griffith para el atardecer y cenamos en Hollywood.",
            stops="Observatorio Griffith &middot; vistas del letrero de Hollywood &middot; Paseo de la Fama",
-           price="Hasta 4 personas &middot; te recojo en tu hotel &middot; pide tu precio", todo="", q=Q_BEA, btn="Ver detalles", href="/excursiones-los-angeles#private-inquiry"),
+           price="Hasta 4 personas &middot; te recojo en tu hotel", todo="", q=Q_BEA, btn="Explora el tour", href="/excursiones-los-angeles#private-inquiry"),
       dict(tone="blue", name="Día de playa", place="Santa Monica + Venice Beach",
            img="6ad929e61c74efa5d6a35519_guest-santa-monica-01.avif", raw=False, alt="Personas sonriendo en el muelle de Santa Monica", cap="Muelle de Santa Monica",
            line="El muelle, la playa y los canales de Venice. Quédate al atardecer.",
            stops="Muelle de Santa Monica &middot; Venice Beach &middot; canales de Venice",
-           price="Hasta 4 personas &middot; te recojo en tu hotel &middot; pide tu precio", todo="", q=Q_MATEO, btn="Ver detalles", href="/excursiones-los-angeles#private-inquiry"),
+           price="Hasta 4 personas &middot; te recojo en tu hotel", todo="", q=Q_MATEO, btn="Explora el tour", href="/excursiones-los-angeles#private-inquiry"),
     ],
     custom="¿Quieres otro plan? <a href=\"/excursiones-los-angeles#private-inquiry\">Dile a Marlon a dónde quieres ir</a>."),
 }
@@ -505,10 +523,11 @@ def packages(lang):
           '  <h3 class="pk-name">%(name)s</h3>\n  <p class="pk-place">%(place)s</p>\n'
           '  <div class="pk-photo%(raw)s" style="--rot:%(rot)s">%(tape)s<img src="%(src)s" alt="%(alt)s" loading="lazy" decoding="async"></div>\n'
           '  <p class="pk-text">%(line)s</p>\n'
-          '  <p class="pk-price">%(price)s</p>\n'
+          '%(pricehtml)s'
           '  <a class="pk-btn" href="%(href)s">%(btn)s</a>\n</article>' % dict(c,
             raw=" is-raw" if c["raw"] else "", tape="" if c["raw"] else '<span class="pk-tape" aria-hidden="true"></span>',
-            src=IMG + c["img"], rot=ROTS[i]))
+            src=IMG + c["img"], rot=ROTS[i],
+            pricehtml='  <p class="pk-price">%s</p>\n' % c["price"] if c["price"] else ""))
     html = ('<section class="pk" id="packages" aria-labelledby="pk-title">\n'
             '  <div class="pk-head"><h2 class="pk-title" id="pk-title">%s</h2><p class="pk-sub">%s</p><p class="pk-line">%s</p></div>\n'
             '  <div class="pk-grid">\n%s\n  </div>\n  <p class="pk-custom">%s</p>\n</section>\n'

@@ -42,7 +42,7 @@ def build(lang):
     o += ["<p>%s</p>" % p for p in c["free"]] + ["<p>%s</p>" % c["free_links"], "<h2>%s</h2>" % c["rev_h"], "<p>%s</p>" % c["rev"],
           "<h2>%s</h2>" % t(P["title"]), "<p>%s %s</p>" % (t(P["sub"]) + ".", t(P["line"]))]
     for card in P["cards"]:
-        o += ["<h3>%s: %s</h3>" % (t(card["name"]), t(card["place"])), '<p>%s %s. <a href="%s">%s</a></p>' % (t(card["line"]), t(card["price"]), card["href"], t(card["btn"]))]
+        o += ["<h3>%s: %s</h3>" % (t(card["name"]), t(card["place"])), '<p>%s%s <a href="%s">%s</a></p>' % (t(card["line"]), (" " + t(card["price"]) + ".") if card["price"] else "", card["href"], t(card["btn"]))]
     o += ["<h2>%s</h2>" % c["map_h"], "<p>%s</p>" % c["map"], "<h2>%s</h2>" % c["meet_h"], "<p>%s</p>" % c["meet"], "<p>%s</p>" % c["meet_links"],
           "<h2>%s</h2>" % c["ig_h"], "<p>%s</p>" % c["ig"], "<h2>%s</h2>" % TXT[lang]["title"]]
     for q, a in FAQ[lang]:
