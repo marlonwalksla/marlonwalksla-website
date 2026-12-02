@@ -219,9 +219,14 @@ def hero(src, es):
            r'<span class="mwh-hand"([^>]*)>[^<]*</span>')
     s, n = re.subn(pat, lambda m: (
         '<h1 class="mwh-h1 mwh-h1x"><span class="mwh-l1">%s <span class="mwh-blue mwh-nw">%s</span></span>\n'
-        '      %salt=""%s\n'
-        '      <span class="mwh-hand"%s>%s</span></h1>' % (l1, los, m.group(1), m.group(2), m.group(3), hand)), s, count=1)
+        '      <span class="mwh-hand"%s>%s</span></h1>' % (l1, los, m.group(3), hand)), s, count=1)
     assert n == 1, "h1 explore los angeles"
+    # Dec 2 (Marlon, "hero photo center"): the Ernesto badge leaves the hero (he is in the menu bar and on the
+    # free tour print); the print is the center image on phones; two buttons close the hero (yellow = free tour).
+    cta = ('<div class="mwh-cta"><a class="mwh-btn mwh-go" href="#book">%s</a><a class="mwh-btn mwh-go mwh-alt" href="#packages">%s</a></div>\n      '
+           % (("&Uacute;nete a un Free Tour", "Explora los tours") if es else ("Join a Free Tour", "Explore Tours")))
+    s, n = re.subn(r'(<div class="mwh-who mwh-tog")', lambda m_: cta + m_.group(1), s, count=1)
+    assert n == 1, "hero cta"
     # Keep "525+ reviews" and "7,000+ travelers" whole so the rating line wraps at a dot, never one word alone.
     # Dec 2 (Marlon): the two offers in the tagline get the same colored highlights as the Free tour intro.
     for a_, b_ in (('<p class="mwh-tagline">Free walking tours and private tours',
@@ -248,9 +253,17 @@ def hero(src, es):
   .mwh mark.mk[data-tone="pink"] { --tone: #FF9FD0; }
   .mwh mark.mk[data-tone="orange"] { --tone: #FFAE63; }
   .mwh .mwh-tog { display: none !important; }
+  /* the two hero buttons replace the caption line and button under the print */
+  .mwh .mwh-slide .mwh-sub, .mwh .mwh-slide .mwh-cbtn { display: none !important; }
+  .mwh .mwh-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 14px; margin: 20px 0 0; }
+  .mwh .mwh-go { font-size: 1.15rem; padding: 13px 24px; min-height: 48px; box-sizing: border-box; }
+  .mwh .mwh-alt { background: #FFFDF7 !important; }
   @media (max-width: 991px) {
-    .mwh .mwh-wrap { padding-top: 30px !important; }
-    .mwh .mwh-hand { margin: 12px 0 18px !important; }
+    .mwh .mwh-wrap { padding-top: 30px !important; display: flex !important; flex-direction: column; align-items: center; gap: 0 !important; text-align: center; }
+    .mwh .mwh-text { display: contents !important; }
+    .mwh .mwh-l1 { order: 1; } .mwh .mwh-hand { order: 2; } .mwh .mwh-right { order: 3; width: 100%; margin: 4px 0 18px; }
+    .mwh .mwh-rate { order: 4; } .mwh .mwh-tagline { order: 5; } .mwh .mwh-cta { order: 6; }
+    .mwh .mwh-hand { margin: 12px 0 14px !important; }
   }
   @media (max-width: 767px) {
     .mwh .mwh-wrap { padding-top: 22px !important; }
@@ -268,6 +281,8 @@ def hero(src, es):
     .mwh .mwh-hand { font-size: clamp(2.2rem, 2.9vw, 2.8rem) !important; margin: 10px 0 14px !important; align-self: center !important; }
     .mwh .mwh-rate { margin: 0 !important; }
     .mwh .mwh-tagline { margin: 8px 0 0 !important; text-align: center; max-width: 36ch; }
+    .mwh .mwh-hand { margin: 14px 0 18px !important; }
+    .mwh .mwh-cta { margin-top: 22px; }
     /* fixed photo column (minmax(0, ...) let the auto-width column shrink the print to about 160px) */
     .mwh .mwh-car { grid-template-columns: 44px clamp(250px, 23vw, 320px) 44px !important; }
     /* the bottom-right stamp sat on the tour text and button once the print grew */
@@ -427,19 +442,19 @@ PK = {
     g="Google", cards=[
       dict(tone="green", name="Downtown Food Walk", place="Grand Central Market",
            img="6ae4441660c929ab6108a7d5_birthday.avif", raw=True, alt="Kara's birthday group under the neon lights with their instant photo", cap="Kara's birthday crew",
-           line="Five hours eating and exploring the historic center. Great for birthdays and big groups.",
+           line="Eat your way through the historic center, from Grand Central Market to Angels Flight.",
            stops="Grand Central Market &middot; Angels Flight &middot; The Broad &middot; City Hall",
-           price="", todo="", q=Q_KARA, btn="Explore Tour", href="/los-angeles-tours#group-tour"),
+           price="<b>Perfect for:</b> groups, birthdays and team days", todo="", q=Q_KARA, btn="Explore Tour", href="/los-angeles-tours#group-tour"),
       dict(tone="orange", name="Sunset Hikes", place="Hollywood + Griffith Observatory",
            img="6ad92a2e8aa41f8f19ce753e_guest-griffith-park-and-observatory-04.webp", raw=False, alt="Guests watching the sunset at Griffith Observatory", cap="Sunset at Griffith Observatory",
            line="Hike up to Griffith Observatory for the sunset, then dinner in Hollywood.",
            stops="Griffith Observatory &middot; Hollywood sign views &middot; Walk of Fame",
-           price="Up to 4 guests &middot; hotel pickup", todo="", q=Q_BEA, btn="Explore Tour", href="/los-angeles-tours#private-inquiry"),
+           price="<b>Perfect for:</b> couples and friends", todo="", q=Q_BEA, btn="Explore Tour", href="/los-angeles-tours#private-inquiry"),
       dict(tone="blue", name="Beach Day", place="Santa Monica + Venice Beach",
            img="6ad929e61c74efa5d6a35519_guest-santa-monica-01.avif", raw=False, alt="Guests smiling on the Santa Monica Pier", cap="Santa Monica Pier",
            line="The pier, the beach and the Venice Canals. Stay for the sunset.",
            stops="Santa Monica Pier &middot; Venice Beach &middot; Venice Canals",
-           price="Up to 4 guests &middot; hotel pickup", todo="", q=Q_MATEO, btn="Explore Tour", href="/los-angeles-tours#private-inquiry"),
+           price="<b>Perfect for:</b> families and friends", todo="", q=Q_MATEO, btn="Explore Tour", href="/los-angeles-tours#private-inquiry"),
     ],
     custom="Want a different day? <a href=\"/los-angeles-tours#private-inquiry\">Tell Marlon where you want to go</a>."),
   "es": dict(
@@ -448,19 +463,19 @@ PK = {
     g="Google (en inglés)", cards=[
       dict(tone="green", name="Ruta de comida en el centro", place="Grand Central Market",
            img="6ae4441660c929ab6108a7d5_birthday.avif", raw=True, alt="El grupo de cumpleaños de Kara bajo las luces de neón con su foto instantánea", cap="El cumpleaños de Kara",
-           line="Cinco horas comiendo y explorando el centro histórico. Ideal para cumpleaños y grupos grandes.",
+           line="Come y explora el centro histórico, de Grand Central Market a Angels Flight.",
            stops="Grand Central Market &middot; Angels Flight &middot; The Broad &middot; City Hall",
-           price="", todo="", q=Q_KARA, btn="Explora el tour", href="/excursiones-los-angeles#group-tour"),
+           price="<b>Ideal para:</b> grupos, cumpleaños y días de equipo", todo="", q=Q_KARA, btn="Explora el tour", href="/excursiones-los-angeles#group-tour"),
       dict(tone="orange", name="Caminatas al atardecer", place="Hollywood + Observatorio Griffith",
            img="6ad92a2e8aa41f8f19ce753e_guest-griffith-park-and-observatory-04.webp", raw=False, alt="Personas viendo el atardecer en el Observatorio Griffith", cap="Atardecer en el Observatorio Griffith",
            line="Subimos al Observatorio Griffith para el atardecer y cenamos en Hollywood.",
            stops="Observatorio Griffith &middot; vistas del letrero de Hollywood &middot; Paseo de la Fama",
-           price="Hasta 4 personas &middot; te recojo en tu hotel", todo="", q=Q_BEA, btn="Explora el tour", href="/excursiones-los-angeles#private-inquiry"),
+           price="<b>Ideal para:</b> parejas y amigos", todo="", q=Q_BEA, btn="Explora el tour", href="/excursiones-los-angeles#private-inquiry"),
       dict(tone="blue", name="Día de playa", place="Santa Monica + Venice Beach",
            img="6ad929e61c74efa5d6a35519_guest-santa-monica-01.avif", raw=False, alt="Personas sonriendo en el muelle de Santa Monica", cap="Muelle de Santa Monica",
            line="El muelle, la playa y los canales de Venice. Quédate al atardecer.",
            stops="Muelle de Santa Monica &middot; Venice Beach &middot; canales de Venice",
-           price="Hasta 4 personas &middot; te recojo en tu hotel", todo="", q=Q_MATEO, btn="Explora el tour", href="/excursiones-los-angeles#private-inquiry"),
+           price="<b>Ideal para:</b> familias y amigos", todo="", q=Q_MATEO, btn="Explora el tour", href="/excursiones-los-angeles#private-inquiry"),
     ],
     custom="¿Quieres otro plan? <a href=\"/excursiones-los-angeles#private-inquiry\">Dile a Marlon a dónde quieres ir</a>."),
 }
@@ -789,12 +804,12 @@ def la_map_svg(es):
             % (L("Illustrated map of Los Angeles: Santa Monica, Hollywood, Griffith Observatory and Downtown LA",
                  "Mapa ilustrado de Los &Aacute;ngeles: Santa Monica, Hollywood, el Observatorio Griffith y el centro de LA"), "".join(parts)))
 
+GC_SCRIPT = "<script>\n(function () {\n  var r = document.querySelectorAll('.gc a');\n  for (var i = 0; i < r.length; i++) if (!r[i].getAttribute('data-ga')) { r[i].setAttribute('data-ga', '1'); r[i].addEventListener('click', function () { var hr = this.getAttribute('href'), p = (hr.match(/passport=([a-z-]+)/) || hr.match(/[/]gui(?:de|a)s[/]([a-z-]+)/) || [])[1] || 'all'; try { if (window.gtag) gtag('event', 'home_guides_click', { lang: document.documentElement.lang || '', passport: p }); } catch (e) {} }); }\n})();\n</script>\n"
+
 def guidescard(es):
-    """Nov 26, 2026 (Marlon): "Not Sure What to Do in LA?" One decision (the yellow button to the map, passport-first).
-    Right side: the real map preview tilted, two real passports overlapping it (LA Tourist, Photo Spots), a stamp."""
-    import sys as _s3
-    _s3.path.insert(0, str(PE))
-    import stamps as _ST
+    """Dec 2, 2026 (Marlon, "guides card hiking"): the guides are the focus. No map: hiking Ernesto walks toward
+    two guide rows (real photo, name, one line, arrow). Same title, text and one yellow button to the LA Guides page.
+    (Nov 26 version with the drawn map and stamp icons is in git history.)"""
     L = "es" if es else "en"
     q = ("lang=es&amp;" if es else "")
     M = lambda tone, t: '<mark class="mk" data-tone="%s">%s</mark>' % (tone, t)
@@ -804,23 +819,20 @@ def guidescard(es):
         body=(("Ernesto arm&oacute; gu&iacute;as gratis de %s, %s y %s por toda la ciudad. Elige una y explora como local." % (M("blue", "Turista en LA"), M("pink", "Lugares para Fotos"), M("orange", "comida local"))) if es else
               ("Ernesto put together free LA guides for %s must-sees, %s, and %s across the city. Pick one and explore like a local." % (M("blue", "LA Tourist"), M("pink", "Photo Spots"), M("orange", "local food")))),
         btn=("Ver Gu&iacute;as" if es else "View Guides"),
-        href=("/guias" if es else "/guides"),  # Nov 28, 2026: the LA Guides page (was /maps)
-        alt=("Vista previa del mapa de recomendaciones de Los &Aacute;ngeles de Marlon" if es else "Preview of Marlon&rsquo;s Los Angeles recommendations map"),
-        ern=("Ernesto, el burrito de pi&ntilde;ata, se&ntilde;alando las gu&iacute;as" if es else "Ernesto the pi&ntilde;ata donkey pointing to the guides"),
-        pass_=("Gu&iacute;a de LA" if es else "LA Guide"),
+        href=("/guias" if es else "/guides"),
+        hike_alt=("Ernesto listo para caminar, con gorra y mochila" if es else "Ernesto ready for a hike with a cap and backpack"),
+        kind=("Gu&iacute;a de LA" if es else "LA Guide"),
     )
-    cards = [("la-tourist", ("Turista en LA" if es else "LA Tourist"), ("Lo imperdible de LA" if es else "The must-see spots"), "#1D6F8F", "#E0F1F8", "obs", "-3deg"),
-             ("photo-spots", ("Lugares para Fotos" if es else "Photo Spots"), ("Tus mejores fotos" if es else "Your best photos"), "#D6457A", "#FFE6EF", "polaroid", "3deg")]
+    rows = [(("/guias/turista-en-la" if es else "/guides/la-tourist"), ("Turista en LA" if es else "LA Tourist"),
+             ("12 lugares imperdibles" if es else "12 must-see places"), "6ac74a88c663aaac1db05515_polaroid-angels-point-skyline.webp", "#E0F1F8"),
+            ("/maps?%spassport=photo-spots&amp;from=home" % q, ("Lugares para Fotos" if es else "Photo Spots"),
+             ("Tus mejores fotos en LA" if es else "Your best photos in LA"), "6ac75117a6fa1b95aee600c4_polaroid-team-ernesto-la-placita.webp", "#FFE6EF")]
     ch = ""
-    for i, (pid, name, n, ink, bg, icon, rot) in enumerate(cards):
-        st = _ST.stamp("gc%d" % i, name.upper().replace("&IACUTE;", "Í"), "LOS ANGELES", icon, "", ink, rot=0, seed=4 + i)
-        # Nov 28, 2026: a guide with its own page links there; the others open the LA Map on that guide
-        gl = {"la-tourist": ("/guias/turista-en-la" if es else "/guides/la-tourist")}.get(pid) or ("/maps?%spassport=%s&amp;from=home" % (q, pid))
-        ch += ('<a class="gc-card" href="%s" style="--rot:%s;--bg:%s">'
-               '<span class="gc-tape" aria-hidden="true"></span><span class="gc-art" aria-hidden="true">%s</span>'
-               '<span class="gc-kind">%s</span><span class="gc-name">%s</span><span class="gc-chip">%s</span></a>') % (gl, rot, bg, st, t["pass_"], name, n)
-    corner = _ST.stamp("gcx", "FREE GUIDES" if not es else "GU&Iacute;AS GRATIS", "LOS ANGELES", "palms3", "", "#2890B6", rot=8, seed=9)
-    html = """<!-- MARLONWALKSLA - HOME: GUIDES CARD (Nov 26, 2026). Built by tools/make_home_draft.py (guidescard). -->
+    for href, name, one, img, bg in rows:
+        ch += ('<a class="gc-row" href="%s" style="--bg:%s"><img class="gc-ph" src="%s%s" alt="" width="64" height="64" loading="lazy" decoding="async">'
+               '<span class="gc-tx"><span class="gc-kind">%s</span><span class="gc-name">%s</span><span class="gc-one">%s</span></span>'
+               '<span class="gc-go" aria-hidden="true">&rsaquo;</span></a>') % (href, bg, IMG, img, t["kind"], name, one)
+    html = """<!-- MARLONWALKSLA - HOME: GUIDES CARD (Dec 2, 2026). Built by tools/make_home_draft.py (guidescard). -->
 <section class="gc" aria-label="%(title)s" data-lang="%(lang)s">
   <div class="gc-grid">
     <div class="gc-text">
@@ -829,10 +841,8 @@ def guidescard(es):
       <p class="gc-body">%(body)s</p>
     </div>
     <div class="gc-col">
-      <div class="gc-stamp" aria-hidden="true">%(corner)s</div>
-      <a class="gc-map" href="%(href)s" tabindex="-1" aria-hidden="true">%(svgmap)s</a>
-      <img class="gc-ern" src="%(ern_src)s" alt="%(ern)s" width="541" height="800" loading="lazy" decoding="async">
-      <div class="gc-cards">%(cards)s</div>
+      <img class="gc-hike" src="%(hike)s" alt="%(hike_alt)s" width="208" height="400" loading="lazy" decoding="async">
+      <div class="gc-list">%(rows)s</div>
     </div>
     <div class="gc-act">
       <a class="gc-btn" href="%(href)s">%(btn)s</a>
@@ -842,83 +852,51 @@ def guidescard(es):
 <style>
   .gc { position: relative; box-sizing: border-box; padding: 30px 20px 26px; color: #27302E; font-family: "Nunito", system-ui, sans-serif; }
   .gc *, .gc *::before, .gc *::after { box-sizing: border-box; }
-  .gc-grid { max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "text" "col" "act"; row-gap: 18px; }
-  .gc-text { grid-area: text; } .gc-col { grid-area: col; } .gc-act { grid-area: act; }
-  .gc-title { flex: 0 1 auto; min-width: 0; margin: 0; font-family: "Lilita One", sans-serif; font-weight: 400; font-size: 30px; line-height: 1.08; color: #27302E; text-wrap: balance; }
+  .gc-grid { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "text" "col" "act"; row-gap: 20px; }
+  .gc-text { grid-area: text; } .gc-col { grid-area: col; } .gc-act { grid-area: act; display: flex; justify-content: center; }
+  .gc-title { margin: 0; font-family: "Lilita One", sans-serif; font-weight: 400; font-size: 31px; line-height: 1.08; color: #27302E; text-wrap: balance; }
   .gc-sub { margin: 8px 0 10px; font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 19px; line-height: 1.3; color: #1D6F8F; }
   .gc-body { margin: 0; font-size: 16.5px; line-height: 1.75; color: #27302E; }
   .gc mark.mk { color: #27302E; font-weight: 700; padding: 2px 7px; border-radius: 5px; background: var(--tone); white-space: nowrap; }
-  .gc mark.mk[data-tone="green"] { --tone: #B9EBC8; } .gc mark.mk[data-tone="blue"] { --tone: #C7E7F5; } .gc mark.mk[data-tone="pink"] { --tone: #FFD0E4; } .gc mark.mk[data-tone="orange"] { --tone: #FFD3A8; }
-  .gc-col { position: relative; }
-  .gc-map { display: block; position: relative; border: 2.5px solid #27302E; border-radius: 14px; box-shadow: 5px 5px 0 #27302E; overflow: hidden; background: #E0F1F8; transform: rotate(-1.5deg); aspect-ratio: 5 / 3; }
-  .gc-map .gc-svg { position: absolute; inset: 0; width: 100%%; height: 100%%; display: block; }
-  .gc-ern { position: absolute; z-index: 4; width: 46px; height: auto; left: -4px; top: 18%%; transform: scaleX(-1); pointer-events: none; }
-  .gc-title { font-size: 31px !important; }
-  .gc-cards { position: absolute; left: 4%%; right: 4%%; bottom: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  .gc-card { position: relative; display: flex; flex-direction: column; align-items: flex-start; padding: 10px 10px 12px; background: #fff; border: 2.5px solid #27302E; border-radius: 12px; box-shadow: 4px 4px 0 #27302E; transform: rotate(var(--rot)); text-decoration: none !important; color: #27302E !important; transition: transform .18s ease-out; }
-  .gc-card:hover, .gc-card:focus-visible { transform: rotate(0deg) translateY(-4px); }
-  .gc-card:focus-visible { outline: 3px solid #2890B6; outline-offset: 3px; }
-  .gc-tape { position: absolute; top: -9px; left: 50%%; width: 52px; height: 16px; transform: translateX(-50%%) rotate(-3deg); background: rgba(255, 212, 59, .7); }
-  .gc-art { display: flex; justify-content: center; width: 100%%; background: var(--bg); border-radius: 8px; padding: 6px 0; }
-  .gc-art svg.stamp { width: 46px; height: auto; display: block; mix-blend-mode: multiply; }
-  .gc-col { padding-bottom: 140px; }
-  .gc-kind { margin-top: 8px; font-family: "Fredoka", sans-serif; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #5B6663; }
-  .gc-name { font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 16px; line-height: 1.2; }
-  .gc-chip { margin-top: 6px; font-family: "Fredoka", sans-serif; font-size: 12.5px; font-weight: 500; padding: 2px 8px; border-radius: 99px; background: #F1ECE0; }
-  .gc-act { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-  .gc-btn { display: inline-flex; align-items: center; min-height: 48px; padding: 12px 22px; font-family: "Lilita One", sans-serif; font-weight: 400; font-size: 18px; line-height: 1.1; color: #27302E !important; text-decoration: none !important; background: #FFD43B; border: 2.5px solid #27302E; border-radius: 999px; box-shadow: 4px 4px 0 #27302E; transition: transform .18s ease-out, box-shadow .18s ease-out; }
+  .gc mark.mk[data-tone="blue"] { --tone: #C7E7F5; } .gc mark.mk[data-tone="pink"] { --tone: #FFD0E4; } .gc mark.mk[data-tone="orange"] { --tone: #FFD3A8; }
+  /* hiking Ernesto walks up to the guides */
+  .gc-col { display: grid; grid-template-columns: 84px minmax(0, 1fr); column-gap: 12px; align-items: end; }
+  .gc-hike { width: 84px; height: auto; display: block; filter: drop-shadow(3px 4px 0 rgba(39, 48, 46, .15)); }
+  .gc-list { display: flex; flex-direction: column; gap: 12px; }
+  .gc-row { display: grid; grid-template-columns: 60px minmax(0, 1fr) auto; column-gap: 12px; align-items: center; min-height: 76px; padding: 8px 14px 8px 8px;
+    background: #fff; border: 2.5px solid #27302E; border-radius: 14px; box-shadow: 3px 3px 0 #27302E; text-decoration: none !important; color: #27302E !important;
+    transition: transform .18s ease-out, box-shadow .18s ease-out; }
+  .gc-row:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 #27302E; }
+  .gc-row:focus-visible { outline: 3px solid #2890B6; outline-offset: 3px; }
+  .gc-ph { width: 60px; height: 60px; object-fit: cover; border-radius: 9px; background: var(--bg); display: block; }
+  .gc-tx { display: flex; flex-direction: column; min-width: 0; }
+  .gc-kind { font-family: "Fredoka", sans-serif; font-size: 11.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #5B6663; }
+  .gc-name { font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 18px; line-height: 1.2; }
+  .gc-one { font-family: "Fredoka", sans-serif; font-size: 14.5px; line-height: 1.3; color: #3B4440; }
+  .gc-go { font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 30px; line-height: 1; color: #27302E; }
+  .gc-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; min-width: 200px; padding: 12px 34px; font-family: "Lilita One", sans-serif; font-weight: 400; font-size: 18px; line-height: 1.1; white-space: nowrap;
+    color: #27302E !important; text-decoration: none !important; background: #FFD43B; border: 2.5px solid #27302E; border-radius: 999px; box-shadow: 4px 4px 0 #27302E; transition: transform .18s ease-out, box-shadow .18s ease-out; }
   .gc-btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 #27302E; }
   .gc-btn:focus-visible { outline: 3px solid #2890B6; outline-offset: 4px; }
-  .gc-head { display: flex; align-items: center; gap: 12px; }
-  .gc-badge { order: 2; }
-  .gc-badge { flex: none; width: 68px; height: 68px; border-radius: 50%%; transform: rotate(-4deg); filter: drop-shadow(3px 4px 0 rgba(39, 48, 46, .18)); }
-  .gc-btn { white-space: nowrap; }
-  @media (max-width: 899px) { .gc-act { justify-content: center; } .gc-btn { justify-content: center; } }
-  /* Nov 30, 2026 (Marlon): calmer phone layout. Map flat, guide cards sit under it as two clear rows, button not full width. */
-  @media (max-width: 899px) {
-    .gc-col { padding-bottom: 0; }
-    .gc-map { transform: none; box-shadow: 4px 4px 0 #27302E; }
-    .gc-stamp { top: -16px; right: -6px; width: 54px; }
-    .gc-ern { width: 40px; left: -6px; top: 22%%; }
-    .gc-cards { position: static; display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
-    .gc-card { transform: none; display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; grid-template-areas: "art kind go" "art name go"; column-gap: 12px; align-items: center; padding: 10px 14px 10px 10px; min-height: 64px; box-shadow: 3px 3px 0 #27302E; border-radius: 12px; }
-    .gc-card:hover, .gc-card:focus-visible { transform: none; }
-    .gc-card::after { content: "\203A"; grid-area: go; font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 28px; line-height: 1; color: #27302E; }
-    .gc-tape, .gc-chip { display: none; }
-    .gc-art { grid-area: art; width: 52px; height: 52px; padding: 0; align-items: center; border-radius: 10px; }
-    .gc-art svg.stamp { width: 40px; }
-    .gc-kind { grid-area: kind; margin: 0; align-self: end; font-size: 11.5px; }
-    .gc-name { grid-area: name; align-self: start; font-size: 17px; }
-    .gc-btn { min-width: 200px; padding: 12px 34px; }
-  }
-  .gc-stamp { position: absolute; top: -22px; right: -12px; width: 62px; pointer-events: none; z-index: 5; }
-  .gc-stamp svg.stamp { width: 100%%; height: auto; display: block; mix-blend-mode: multiply; opacity: .85; transform: rotate(var(--r, 8deg)); }
-  @media (max-width: 380px) { .gc-btn { font-size: 17px; padding: 11px 28px; } .gc-name { font-size: 16px; } }
+  @media (max-width: 380px) { .gc-col { grid-template-columns: 68px minmax(0, 1fr); } .gc-hike { width: 68px; } .gc-name { font-size: 16.5px; } }
   @media (min-width: 900px) {
     .gc { padding: 52px 56px 46px; }
-    .gc-grid { grid-template-columns: 42%% minmax(0, 1fr); column-gap: 48px; grid-template-areas: "text col" "act col"; align-items: center; row-gap: 26px; }
-    .gc-text { align-self: end; } .gc-act { align-self: start; justify-content: center; gap: 18px; }
-    .gc-title { font-size: 42px; }
+    .gc-grid { grid-template-columns: 44%% minmax(0, 1fr); column-gap: 56px; grid-template-areas: "text col" "act col"; align-items: center; row-gap: 26px; }
+    .gc-text { align-self: end; } .gc-act { align-self: start; justify-content: flex-start; }
+    .gc-title { font-size: 44px; }
     .gc-sub { font-size: 22px; margin: 10px 0 14px; }
     .gc-body { font-size: 17.5px; }
-    .gc-col { padding-bottom: 110px; }
-    .gc-cards { left: 8%%; right: 6%%; gap: 22px; }
-    .gc-art svg.stamp { width: 92px; }
-    .gc-name { font-size: 18px; }
-    .gc-btn { font-size: 20px; padding: 14px 28px; }
-    .gc-stamp { top: -34px; right: -28px; width: 88px; }
-    .gc-ern { width: 88px; left: auto; right: -24px; top: 30%%; transform: none; }
-    .gc-title { font-size: 44px !important; }
+    .gc-col { grid-template-columns: 112px minmax(0, 1fr); column-gap: 18px; }
+    .gc-hike { width: 112px; }
+    .gc-row { min-height: 92px; grid-template-columns: 74px minmax(0, 1fr) auto; }
+    .gc-ph { width: 74px; height: 74px; }
+    .gc-name { font-size: 20px; }
+    .gc-btn { font-size: 20px; }
   }
-  @media (prefers-reduced-motion: reduce) { .gc-btn, .gc-card { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .gc-btn, .gc-row { transition: none; } }
 </style>
-<script>
-(function () {
-  var r = document.querySelectorAll('.gc a');
-  for (var i = 0; i < r.length; i++) if (!r[i].getAttribute('data-ga')) { r[i].setAttribute('data-ga', '1'); r[i].addEventListener('click', function () { var hr = this.getAttribute('href'), p = (hr.match(/passport=([a-z-]+)/) || hr.match(/[/]gui(?:de|a)s[/]([a-z-]+)/) || [])[1] || 'all'; try { if (window.gtag) gtag('event', 'home_guides_click', { lang: document.documentElement.lang || '', passport: p }); } catch (e) {} }); }
-})();
-</script>
-""" % dict(t, lang=L, shot=MAPSHOT, ern_src=ERNESTO_POINT, cards=ch, corner=corner, svgmap=la_map_svg(es))
+""" + """%(script)s""" % dict(script=GC_SCRIPT)
+    html = html % dict(t, lang=L, hike=IMG + "6ae4300bb3475c17e0bb3730_Hiking.avif", rows=ch)
     return postcard(html, "#FFF6E6", "mapblue")
 
 STRIPES["mapblue"] = MAP_STRIPES
