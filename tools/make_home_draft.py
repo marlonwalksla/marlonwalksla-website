@@ -230,7 +230,8 @@ def hero(src, es):
                     '<p class="mwh-tagline"><mark class="mk" data-tone="pink">Free tours</mark> y <mark class="mk" data-tone="orange">excursiones privadas</mark>')):
         s = s.replace(a_, b_)
     assert '<p class="mwh-tagline"><mark' in s, "tagline"
-    for a_, b_ in (("525+ reviews", "525+&nbsp;reviews"), ("7,000+ travelers", "7,000+&nbsp;travelers"),
+    for a_, b_ in (("tours in Los Angeles,", "tours in Los&nbsp;Angeles,"), ("privadas</mark> en Los &Aacute;ngeles,", "privadas</mark> en Los&nbsp;&Aacute;ngeles,"),
+                   ("525+ reviews", "525+&nbsp;reviews"), ("7,000+ travelers", "7,000+&nbsp;travelers"),
                    ("525+ rese&ntilde;as", "525+&nbsp;rese&ntilde;as"), ("7,000+ viajeros", "7,000+&nbsp;viajeros")):
         s = s.replace(a_, b_)
     css += """
