@@ -11,9 +11,8 @@
     <div class="mwh-text">
       <h1 class="mwh-h1 mwh-h1x"><span class="mwh-l1">Explore <span class="mwh-blue mwh-nw">Los Angeles</span></span>
       <img class="mwh-ern2" src="https://cdn.prod.website-files.com/6a050f29c558b4d909196aad/6ae4300b0f4f05b22191d298_Circle%20Full.avif" alt="" loading="eager" width="512" height="512">
-      <span class="mwh-l2"><span class="mwh-mark">with Marlon</span></span>
-      <span class="mwh-hand" lang="en">&amp; Ernesto!</span></h1>
-      <p class="mwh-rate"><span aria-hidden="true">&#9733;</span> 4.9 &middot; 525+ reviews &middot; 7,000+ travelers</p>
+      <span class="mwh-hand" lang="en">with Marlon &amp; Ernesto!</span></h1>
+      <p class="mwh-rate"><span aria-hidden="true">&#9733;</span> 4.9 &middot; 525+&nbsp;reviews &middot; 7,000+&nbsp;travelers</p>
       <p class="mwh-tagline">Free walking tours and private tours in Los Angeles, for solo travelers, couples, friends, and families.</p>
       <div class="mwh-who mwh-tog" role="group" aria-label="Choose a tour"><button type="button" class="mwh-hl" data-tone="pink" data-i="0">Free Tour</button><button type="button" class="mwh-hl" data-tone="orange" data-i="1">Private Tour</button></div>
     </div>
@@ -332,15 +331,30 @@ svg.stamp {display: block; width: 150px; height: auto; mix-blend-mode: multiply;
 </script>
 
 <style>
-  /* Dec 2, 2026: H1 "Explore Los Angeles / (badge) / with Marlon / & Ernesto!" */
+  /* Dec 2, 2026: H1 "Explore Los Angeles / (badge) / with Marlon & Ernesto!" (hero round 2) */
   .mwh .mwh-h1x { display: contents; }
-  .mwh .mwh-l1, .mwh .mwh-l2 { display: block; }
-  .mwh .mwh-l1 { margin: 0; }
-  .mwh .mwh-l2 { margin: 12px 0 0; }
+  .mwh .mwh-l1 { display: block; margin: 0; }
   .mwh .mwh-nw { white-space: nowrap; }
+  .mwh .mwh-hand { white-space: nowrap; padding: 0 6px;
+    background: linear-gradient(transparent 58%, #FFD43B 58%, #FFD43B 90%, transparent 90%); }
+  .mwh .mwh-tog { display: none !important; }
+  @media (max-width: 991px) {
+    .mwh .mwh-wrap { padding-top: 30px !important; }
+    .mwh .mwh-hand { margin: 12px 0 18px !important; }
+  }
+  @media (max-width: 767px) {
+    .mwh .mwh-wrap { padding-top: 22px !important; }
+    .mwh .mwh-hand { font-size: clamp(1.8rem, 8.3vw, 2.5rem) !important; }
+    /* the corner stamp moves down beside the badge so it never covers the headline */
+    .mwh .mwh-stamps svg.stamp:nth-child(1) { top: 128px !important; right: 12px !important; width: 70px !important; }
+  }
   @media (min-width: 992px) {
-    .mwh .mwh-text { grid-template-areas: "badge l1" "badge l2" "badge hand" "badge rate" "tag tag" "who who"; }
+    .mwh .mwh-text { grid-template-areas: "badge l1" "badge hand" "badge rate" "badge tag"; }
     .mwh .mwh-l1 { grid-area: l1; align-self: end; }
-    .mwh .mwh-l2 { grid-area: l2; align-self: start; margin: 6px 0 0; }
+    .mwh .mwh-tagline { justify-self: start; text-align: left; margin: 18px 0 0 6px !important; }
+    /* fixed photo column (minmax(0, ...) let the auto-width column shrink the print to about 160px) */
+    .mwh .mwh-car { grid-template-columns: 44px clamp(240px, calc((100vh - 64px - 12vh - 330px) / 1.2), 310px) 44px !important; }
+    /* the bottom-right stamp sat on the tour text and button once the print grew */
+    .mwh .mwh-stamps svg.stamp:nth-child(4) { display: none !important; }
   }
 </style>

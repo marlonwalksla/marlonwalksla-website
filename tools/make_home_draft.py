@@ -208,32 +208,51 @@ def hero(src, es):
 })();
 </script>
 """
-    # Dec 2, 2026 (Marlon, "h1 explore los angeles"): searchers type "Los Angeles", not "LA". One H1 reads
-    # "Explore Los Angeles with Marlon & Ernesto!"; the Ernesto badge sits between the two lines as decoration
-    # (alt="", so the heading text stays clean). The H1 is display:contents so its parts keep their old places
-    # in the hero layout (phones: stacked and centered; desktop: badge left, words right).
-    l1, l2 = ("Explora", "con Marlon") if es else ("Explore", "with Marlon")
+    # Dec 2, 2026 (Marlon, "h1 explore los angeles"; round 2 "hero round 2"): searchers type "Los Angeles",
+    # not "LA". One H1: "Explore Los Angeles" / Ernesto badge (decoration, alt="") / "with Marlon & Ernesto!"
+    # in the handwriting font with a yellow swipe. The H1 is display:contents so its parts keep their places
+    # (phones: stacked and centered; desktop: badge left, words right). The Free Tour / Private Tour pills are
+    # hidden (the photo has arrows and swipes); their markup stays so the slider script is untouched.
+    l1, hand = ("Explora", "&iexcl;con Marlon y Ernesto!") if es else ("Explore", "with Marlon &amp; Ernesto!")
     los = "Los &Aacute;ngeles" if es else "Los Angeles"
     pat = (r'<h1 class="mwh-h1">[\s\S]*?</h1>\s*(<img class="mwh-ern2"[^>]*?)alt="[^"]*"([^>]*>)\s*'
-           r'(<span class="mwh-hand"[^>]*>[^<]*</span>)')
+           r'<span class="mwh-hand"([^>]*)>[^<]*</span>')
     s, n = re.subn(pat, lambda m: (
         '<h1 class="mwh-h1 mwh-h1x"><span class="mwh-l1">%s <span class="mwh-blue mwh-nw">%s</span></span>\n'
         '      %salt=""%s\n'
-        '      <span class="mwh-l2"><span class="mwh-mark">%s</span></span>\n'
-        '      %s</h1>' % (l1, los, m.group(1), m.group(2), l2, m.group(3))), s, count=1)
+        '      <span class="mwh-hand"%s>%s</span></h1>' % (l1, los, m.group(1), m.group(2), m.group(3), hand)), s, count=1)
     assert n == 1, "h1 explore los angeles"
+    # Keep "525+ reviews" and "7,000+ travelers" whole so the rating line wraps at a dot, never one word alone.
+    for a_, b_ in (("525+ reviews", "525+&nbsp;reviews"), ("7,000+ travelers", "7,000+&nbsp;travelers"),
+                   ("525+ rese&ntilde;as", "525+&nbsp;rese&ntilde;as"), ("7,000+ viajeros", "7,000+&nbsp;viajeros")):
+        s = s.replace(a_, b_)
     css += """
 <style>
-  /* Dec 2, 2026: H1 "Explore Los Angeles / (badge) / with Marlon / & Ernesto!" */
+  /* Dec 2, 2026: H1 "Explore Los Angeles / (badge) / with Marlon & Ernesto!" (hero round 2) */
   .mwh .mwh-h1x { display: contents; }
-  .mwh .mwh-l1, .mwh .mwh-l2 { display: block; }
-  .mwh .mwh-l1 { margin: 0; }
-  .mwh .mwh-l2 { margin: 12px 0 0; }
+  .mwh .mwh-l1 { display: block; margin: 0; }
   .mwh .mwh-nw { white-space: nowrap; }
+  .mwh .mwh-hand { white-space: nowrap; padding: 0 6px;
+    background: linear-gradient(transparent 58%, #FFD43B 58%, #FFD43B 90%, transparent 90%); }
+  .mwh .mwh-tog { display: none !important; }
+  @media (max-width: 991px) {
+    .mwh .mwh-wrap { padding-top: 30px !important; }
+    .mwh .mwh-hand { margin: 12px 0 18px !important; }
+  }
+  @media (max-width: 767px) {
+    .mwh .mwh-wrap { padding-top: 22px !important; }
+    .mwh .mwh-hand { font-size: clamp(1.8rem, 8.3vw, 2.5rem) !important; }
+    /* the corner stamp moves down beside the badge so it never covers the headline */
+    .mwh .mwh-stamps svg.stamp:nth-child(1) { top: 128px !important; right: 12px !important; width: 70px !important; }
+  }
   @media (min-width: 992px) {
-    .mwh .mwh-text { grid-template-areas: "badge l1" "badge l2" "badge hand" "badge rate" "tag tag" "who who"; }
+    .mwh .mwh-text { grid-template-areas: "badge l1" "badge hand" "badge rate" "badge tag"; }
     .mwh .mwh-l1 { grid-area: l1; align-self: end; }
-    .mwh .mwh-l2 { grid-area: l2; align-self: start; margin: 6px 0 0; }
+    .mwh .mwh-tagline { justify-self: start; text-align: left; margin: 18px 0 0 6px !important; }
+    /* fixed photo column (minmax(0, ...) let the auto-width column shrink the print to about 160px) */
+    .mwh .mwh-car { grid-template-columns: 44px clamp(240px, calc((100vh - 64px - 12vh - 330px) / 1.2), 310px) 44px !important; }
+    /* the bottom-right stamp sat on the tour text and button once the print grew */
+    .mwh .mwh-stamps svg.stamp:nth-child(4) { display: none !important; }
   }
 </style>
 """
