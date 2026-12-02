@@ -491,6 +491,7 @@ PK_CSS = """
   .pk-photo.is-raw img { object-fit: contain; box-shadow: none; filter: drop-shadow(0 6px 10px rgba(0,0,0,.18)); }
   .pk-tape { position: absolute; top: -10px; left: 50%; width: 84px; height: 22px; transform: translateX(-50%) rotate(-3deg); background: rgba(255,212,59,.6); z-index: 2; }
   .pk-cap { font-family: "Fredoka", sans-serif; font-weight: 500; font-size: .92rem; color: #4D5551; margin: 10px 0 14px; }
+  .pk-price:empty { margin: 0; }
   .pk-text { font-size: 1rem; line-height: 1.45; margin: 0 0 8px; text-align: center; }
   .pk-stops { font-family: "Fredoka", sans-serif; font-size: .95rem; line-height: 1.45; color: #3B4440; margin: 0 0 10px; text-align: left; }
   .pk-stops b { font-weight: 600; }
@@ -528,7 +529,7 @@ def packages(lang):
           '  <a class="pk-btn" href="%(href)s">%(btn)s</a>\n</article>' % dict(c,
             raw=" is-raw" if c["raw"] else "", tape="" if c["raw"] else '<span class="pk-tape" aria-hidden="true"></span>',
             src=IMG + c["img"], rot=ROTS[i],
-            pricehtml='  <p class="pk-price">%s</p>\n' % c["price"] if c["price"] else ""))
+            pricehtml=('  <p class="pk-price">%s</p>\n' % c["price"]) if c["price"] else '  <p class="pk-price" aria-hidden="true"></p>\n'))
     html = ('<section class="pk" id="packages" aria-labelledby="pk-title">\n'
             '  <div class="pk-head"><h2 class="pk-title" id="pk-title">%s</h2><p class="pk-sub">%s</p><p class="pk-line">%s</p></div>\n'
             '  <div class="pk-grid">\n%s\n  </div>\n  <p class="pk-custom">%s</p>\n</section>\n'
