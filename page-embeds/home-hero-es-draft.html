@@ -9,11 +9,11 @@
 <section class="mwh" lang="es">
   <div class="mwh-wrap">
     <div class="mwh-text">
-      <h1 class="mwh-h1">Explora <span class="mwh-blue">LA</span><br><span class="mwh-mark">con Marlon</span></h1>
-      <img class="mwh-ern2" src="https://cdn.prod.website-files.com/6a050f29c558b4d909196aad/6ae4300b0f4f05b22191d298_Circle%20Full.avif" alt="Logo de MarlonWalksLA: Ernesto, el burro pi&ntilde;ata, con una tablet y una c&aacute;mara Polaroid" loading="eager" width="512" height="512">
-      <span class="mwh-hand" lang="es">&iexcl;y Ernesto!</span>
-      <p class="mwh-rate"><span aria-hidden="true">&#9733;</span> 4.9 &middot; 525+ rese&ntilde;as &middot; 7,000+ viajeros</p>
-      <p class="mwh-tagline">Free tours y excursiones privadas en Los &Aacute;ngeles, para viajeros solos, parejas, amigos y familias.</p>
+      <h1 class="mwh-h1 mwh-h1x"><span class="mwh-l1">Explora <span class="mwh-blue mwh-nw">Los &Aacute;ngeles</span></span>
+      <span class="mwh-hand" lang="es">&iexcl;con Marlon y Ernesto!</span></h1>
+      <p class="mwh-rate"><span aria-hidden="true">&#9733;</span> 4.9 &middot; 525+&nbsp;rese&ntilde;as &middot; 7,000+&nbsp;viajeros</p>
+      <p class="mwh-tagline"><mark class="mk" data-tone="pink">Free tours</mark> y <mark class="mk" data-tone="orange">excursiones privadas</mark> en Los&nbsp;&Aacute;ngeles, para viajeros solos, parejas, amigos y familias.</p>
+      <div class="mwh-cta"><a class="mwh-btn mwh-go" href="#book">&Uacute;nete a un Free Tour</a><a class="mwh-btn mwh-go mwh-alt" href="#packages">Explora los tours</a></div>
       <div class="mwh-who mwh-tog" role="group" aria-label="Elige un tour"><button type="button" class="mwh-hl" data-tone="pink" data-i="0">Free Tour</button><button type="button" class="mwh-hl" data-tone="orange" data-i="1">Tour Privado</button></div>
     </div>
     <div class="mwh-right">
@@ -334,3 +334,53 @@ svg.stamp {display: block; width: 150px; height: auto; mix-blend-mode: multiply;
   }, true);
 })();
 </script>
+
+<style>
+  /* Dec 2, 2026: H1 "Explore Los Angeles / (badge) / with Marlon & Ernesto!" (hero round 2) */
+  .mwh .mwh-h1x { display: contents; }
+  .mwh .mwh-l1 { display: block; margin: 0; }
+  .mwh .mwh-nw { white-space: nowrap; }
+  /* deeper red on a paler swipe: easier to read than red on bright yellow */
+  .mwh .mwh-hand { white-space: nowrap; padding: 0 6px; color: #D2362A !important;
+    background: linear-gradient(transparent 58%, #FFEFA3 58%, #FFEFA3 90%, transparent 90%); }
+  .mwh mark.mk { color: #27302E; font-weight: 700; padding: 1px 7px; border-radius: 5px; background: var(--tone);
+    -webkit-box-decoration-break: clone; box-decoration-break: clone; white-space: nowrap; }
+  .mwh mark.mk[data-tone="pink"] { --tone: #FF9FD0; }
+  .mwh mark.mk[data-tone="orange"] { --tone: #FFAE63; }
+  .mwh .mwh-tog { display: none !important; }
+  /* the two hero buttons replace the caption line and button under the print */
+  .mwh .mwh-slide .mwh-sub, .mwh .mwh-slide .mwh-cbtn { display: none !important; }
+  .mwh .mwh-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 14px; margin: 20px 0 0; }
+  .mwh .mwh-go { font-size: 1.15rem; padding: 13px 24px; min-height: 48px; box-sizing: border-box; }
+  .mwh .mwh-alt { background: #FFFDF7 !important; }
+  @media (max-width: 991px) {
+    .mwh .mwh-wrap { padding-top: 30px !important; display: flex !important; flex-direction: column; align-items: center; gap: 0 !important; text-align: center; }
+    .mwh .mwh-text { display: contents !important; }
+    .mwh .mwh-l1 { order: 1; } .mwh .mwh-hand { order: 2; } .mwh .mwh-right { order: 3; width: 100%; margin: 4px 0 18px; }
+    .mwh .mwh-rate { order: 4; } .mwh .mwh-tagline { order: 5; } .mwh .mwh-cta { order: 6; }
+    .mwh .mwh-hand { margin: 12px 0 14px !important; }
+  }
+  @media (max-width: 767px) {
+    .mwh .mwh-wrap { padding-top: 22px !important; }
+    .mwh .mwh-hand { font-size: clamp(1.8rem, 8.3vw, 2.5rem) !important; }
+    /* the corner stamp moves down beside the badge so it never covers the headline */
+    .mwh .mwh-stamps svg.stamp:nth-child(1) { top: 128px !important; right: 12px !important; width: 70px !important; }
+  }
+  /* Desktop (Dec 2, Marlon: phone proportions are right): the words stack centered like on phones,
+     "Explore" over "Los Angeles", badge between, handwriting under it; the print sits to the right. */
+  @media (min-width: 992px) {
+    .mwh .mwh-text { display: flex !important; flex-direction: column; align-items: center; text-align: center !important; }
+    .mwh .mwh-l1 { font-size: clamp(3.2rem, 4.6vw, 4.5rem); line-height: .98; }
+    .mwh .mwh-l1 .mwh-blue { display: block; }
+    .mwh .mwh-ern2 { width: clamp(140px, 12.5vw, 175px) !important; margin: 12px auto 2px !important; }
+    .mwh .mwh-hand { font-size: clamp(2.2rem, 2.9vw, 2.8rem) !important; margin: 10px 0 14px !important; align-self: center !important; }
+    .mwh .mwh-rate { margin: 0 !important; }
+    .mwh .mwh-tagline { margin: 8px 0 0 !important; text-align: center; max-width: 36ch; }
+    .mwh .mwh-hand { margin: 14px 0 18px !important; }
+    .mwh .mwh-cta { margin-top: 22px; }
+    /* fixed photo column (minmax(0, ...) let the auto-width column shrink the print to about 160px) */
+    .mwh .mwh-car { grid-template-columns: 44px clamp(250px, 23vw, 320px) 44px !important; }
+    /* the bottom-right stamp sat on the tour text and button once the print grew */
+    .mwh .mwh-stamps svg.stamp:nth-child(4) { display: none !important; }
+  }
+</style>
