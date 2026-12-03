@@ -143,7 +143,7 @@ P["la-tacos"] = dict(
 P["hollywood"] = dict(
     order=6, ink="#C28A00", theme="Place", audience="visitors", slug_en="hollywood", slug_es="que-hacer-en-hollywood",
     name=("Hollywood", "Hollywood"),
-    tagline=("Things to do in Hollywood, one stamp at a time.", "Qué hacer en Hollywood, un sello a la vez."),
+    tagline=("Things to do in Hollywood, one Ernesto at a time.", "Qué hacer en Hollywood, un Ernesto a la vez."),
     intro=("Looking for things to do in Hollywood? Start here. Explore the Walk of Fame, old theaters, music landmarks and the famous sign. Ten stamps, all close together.",
            "¿Buscas qué hacer en Hollywood? Empieza aquí. Explora el Paseo de la Fama, cines antiguos, lugares de la música y el famoso letrero. Diez sellos, todos cerca."),
     seo=("Things to do in Hollywood: Walk of Fame, TCL Chinese Theatre, Capitol Records and the Hollywood Sign. A ten-stamp passport.",

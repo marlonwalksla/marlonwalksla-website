@@ -78,7 +78,7 @@ def hero(src, es):
         tag = ('<p class="mwh-tagline">Free tours y excursiones privadas en Los &Aacute;ngeles, para viajeros solos, parejas, amigos y familias.</p>\n'
                '      <div class="mwh-who mwh-tog" role="group" aria-label="Elige un tour">%s%s</div>'
                % (P(0, "pink", "Free Tour"), P(1, "orange", "Tour Privado")))
-        rate = '<p class="mwh-rate"><span aria-hidden="true">&#9733;</span> 4.9 &middot; 525+ rese&ntilde;as &middot; 7,000+ viajeros</p>'
+        rate = '<p class="mwh-rate"><span aria-hidden="true">&#9733;</span> 4,9 &middot; 525+ rese&ntilde;as &middot; 7,000+ viajeros</p>'
     else:
         tag = ('<p class="mwh-tagline">Free walking tours and private tours in Los Angeles, for solo travelers, couples, friends, and families.</p>\n'
                '      <div class="mwh-who mwh-tog" role="group" aria-label="Choose a tour">%s%s</div>'
@@ -95,16 +95,16 @@ def hero(src, es):
     S = [
       dict(tone="pink", tape="rgba(255,0,255,.45)", img="6ae4fd054a1a3af597a87125_Master%20Polaroids%20(1).avif",
            alt=("Invitados del free tour en el jard&iacute;n del Avila Adobe" if es else "Free tour guests posing together at the Avila Adobe garden"),
-           cap=("Free Tour a pie:<br>Centro Hist&oacute;rico de LA" if es else "Free Walking Tour:<br>Historic Downtown LA"),
+           cap=("Free tour a pie:<br>Centro Hist&oacute;rico de LA" if es else "Free walking tour:<br>Historic Downtown LA"),
            sub=("Para primerizos y amantes de la historia. Con propina, en espa&ntilde;ol e ingl&eacute;s." if es else
                 "For first-timers and history lovers. Tip-based, in English and Spanish."),
-           btn=("&Uacute;nete a un Free Tour" if es else "Join a Free Tour"), href="#book"),
+           btn=("&Uacute;nete a un free tour" if es else "Join a free tour"), href="#book"),
       dict(tone="orange", tape="rgba(255,140,40,.5)", img="6ac74a88ff63a23a7673ee96_polaroid-griffith-sunset.webp",
            alt=("Foto instant&aacute;nea de una invitada al atardecer en Griffith" if es else "Instant photo of a guest at sunset at Griffith"),
-           cap=("Tour Privado:<br>Hollywood, caminatas y playas" if es else "Private Tour:<br>Hollywood, Hikes &amp; Beaches"),
+           cap=("Tour privado:<br>Hollywood, caminatas y playas" if es else "Private tour:<br>Hollywood, hikes &amp; beaches"),
            sub=("Excursiones guiadas en espa&ntilde;ol para parejas, familias y grupos peque&ntilde;os, con recogida en tu hotel." if es else
                 "Guided days for couples, families, and small groups, with hotel pickup."),
-           btn=("Explora los tours" if es else "Explore Tours"), href="#packages"),
+           btn=("Explora los tours" if es else "Explore tours"), href="#packages"),
     ]
     html = []
     for k, d in enumerate(S):
@@ -224,7 +224,7 @@ def hero(src, es):
     # Dec 2 (Marlon, "hero photo center"): the Ernesto badge leaves the hero (he is in the menu bar and on the
     # free tour print); the print is the center image on phones; two buttons close the hero (yellow = free tour).
     cta = ('<div class="mwh-cta"><a class="mwh-btn mwh-go" href="#book">%s</a><a class="mwh-btn mwh-go mwh-alt" href="#packages">%s</a></div>\n      '
-           % (("&Uacute;nete a un Free Tour", "Explora los tours") if es else ("Join a Free Tour", "Explore Tours")))
+           % (("&Uacute;nete a un free tour", "Explora los tours") if es else ("Join a free tour", "Explore tours")))
     s, n = re.subn(r'(<div class="mwh-who mwh-tog")', lambda m_: cta + m_.group(1), s, count=1)
     assert n == 1, "hero cta"
     # Keep "525+ reviews" and "7,000+ travelers" whole so the rating line wraps at a dot, never one word alone.
@@ -290,7 +290,15 @@ def hero(src, es):
   }
 </style>
 """
+    # Dec 2, 2026 (Marlon): no ink stamps on Home anymore.
+    s, n = re.subn(r'(<div class="mwh-stamps" aria-hidden="true">)[\s\S]*?(</div>\s*</div>\s*</section>)', lambda m_: m_.group(1) + m_.group(2), s, count=1)
+    assert n == 1, "hero stamps"
     return s + css
+
+
+def nostamps(s):
+    """Dec 2, 2026 (Marlon): remove the ink stamps from a Home section."""
+    return re.sub(r'\s*<div class="mwla-fstamp[^"]*" aria-hidden="true">[\s\S]*?</svg>\s*</div>', "", s)
 
 
 def book():
@@ -312,10 +320,10 @@ def book_v2(s):
     import sys as _s2
     _s2.path.insert(0, str(PE))
     import stamps as _ST
-    EN = dict(title="Free Walking Tour: Downtown Los Angeles", tag="Historic walking tour for first-time visitors",
-              line='Learn LA&#39;s history with a local guide on a <mark class="mk" data-tone="green">2.5-Hour Walk</mark> from Bunker Hill&#39;s arts district to Olvera Street (Placita Olvera), where the Spanish and Mexican pueblo began. It&#39;s <mark class="mk" data-tone="orange">Tip-Based</mark> and in <mark class="mk" data-tone="blue">English or Spanish</mark>.')
-    ES = dict(title="Free Tour: Centro Histórico de Los Ángeles", tag="Visita guiada histórica en español por el centro de LA",
-              line='Aprende la historia de LA con un guía local en una <mark class="mk" data-tone="green">Caminata de 2,5 Horas</mark> desde Bunker Hill hasta la Placita Olvera (Olvera Street), donde nació el pueblo. Es <mark class="mk" data-tone="orange">A Base de Propinas</mark> y en <mark class="mk" data-tone="blue">Español o Inglés</mark>.')
+    EN = dict(title="Free walking tour: Historic Downtown LA", tag="Historic walking tour for first-time visitors",
+              line='Learn LA&#39;s history with a local guide on a <mark class="mk" data-tone="green">2.5-hour walk</mark> from Bunker Hill&#39;s arts district to Olvera Street (Placita Olvera), where the Spanish and Mexican pueblo began. It&#39;s <mark class="mk" data-tone="orange">tip-based</mark> and in <mark class="mk" data-tone="blue">English or Spanish</mark>.')
+    ES = dict(title="Free tour a pie: Centro Histórico de LA", tag="Visita guiada histórica en español por el centro de LA",
+              line='Aprende la historia de LA con un guía local en una <mark class="mk" data-tone="green">caminata de 2,5 horas</mark> desde Bunker Hill hasta la Placita Olvera (Olvera Street), donde nació el pueblo. Es <mark class="mk" data-tone="orange">a base de propinas</mark> y en <mark class="mk" data-tone="blue">español o inglés</mark>.')
     STOPS = "Walt Disney Concert Hall · The Broad · Angels Flight · Grand Central Market · Bradbury Building · City Hall · "
     # 1. move the head text into the left column, above the photo
     m = re.search(r'<div class="mwla-book-head">\s*<div class="mwla-book-head-text">([\s\S]*?)</div>\s*</div>\s*', s)
@@ -438,34 +446,34 @@ Q_MATEO = ("The guide showed us the nicest places in the city and provided the b
 PK = {
   "en": dict(
     title="Los Angeles Tours", sub="Explore LA with a local",
-    line='You already know the places. I\'ll show you how we live them: <mark class="mk" data-tone="green">where locals eat</mark>, <mark class="mk" data-tone="orange">the best views</mark> and <mark class="mk" data-tone="pink">the stories behind them</mark>. The instant camera captures the moments.',
+    line='You already know the places. I\'ll show you how we live them: <mark class="mk" data-tone="green">where locals eat</mark>, <mark class="mk" data-tone="orange">the best views</mark> and <mark class="mk" data-tone="pink">the stories behind them</mark>.',
     g="Google", cards=[
       dict(tone="green", name="Downtown Food Walk", place="Grand Central Market",
            img="6ae4441660c929ab6108a7d5_birthday.avif", raw=True, alt="Kara's birthday group under the neon lights with their instant photo", cap="Kara's birthday crew",
            line="Eat your way through the historic center, from Grand Central Market to Angels Flight.",
            stops="Grand Central Market &middot; Angels Flight &middot; The Broad &middot; City Hall",
-           price="<b>Perfect for:</b> groups, birthdays and team days", todo="", q=Q_KARA, btn="Explore Tour", href="/los-angeles-tours#group-tour"),
+           price="<b>Perfect for:</b> groups, birthdays and office outings", todo="", q=Q_KARA, btn="Explore tour", href="/los-angeles-tours#group-tour"),
       dict(tone="orange", name="Sunset Hikes", place="Hollywood + Griffith Observatory",
            img="6ad92a2e8aa41f8f19ce753e_guest-griffith-park-and-observatory-04.webp", raw=False, alt="Guests watching the sunset at Griffith Observatory", cap="Sunset at Griffith Observatory",
            line="Hike up to Griffith Observatory for the sunset, then dinner in Hollywood.",
            stops="Griffith Observatory &middot; Hollywood sign views &middot; Walk of Fame",
-           price="<b>Perfect for:</b> couples and friends", todo="", q=Q_BEA, btn="Explore Tour", href="/los-angeles-tours#private-inquiry"),
+           price="<b>Perfect for:</b> couples and friends", todo="", q=Q_BEA, btn="Explore tour", href="/los-angeles-tours#private-inquiry"),
       dict(tone="blue", name="Beach Day", place="Santa Monica + Venice Beach",
            img="6ad929e61c74efa5d6a35519_guest-santa-monica-01.avif", raw=False, alt="Guests smiling on the Santa Monica Pier", cap="Santa Monica Pier",
            line="The pier, the beach and the Venice Canals. Stay for the sunset.",
            stops="Santa Monica Pier &middot; Venice Beach &middot; Venice Canals",
-           price="<b>Perfect for:</b> families and friends", todo="", q=Q_MATEO, btn="Explore Tour", href="/los-angeles-tours#private-inquiry"),
+           price="<b>Perfect for:</b> families and friends", todo="", q=Q_MATEO, btn="Explore tour", href="/los-angeles-tours#private-inquiry"),
     ],
     custom="Want a different day? <a href=\"/los-angeles-tours#private-inquiry\">Tell Marlon where you want to go</a>."),
   "es": dict(
     title="Excursiones en Los Ángeles", sub="Explora LA con un local",
-    line='Ya conoces los lugares. Te enseño cómo los vivimos: <mark class="mk" data-tone="green">dónde comemos</mark>, <mark class="mk" data-tone="orange">las mejores vistas</mark> y <mark class="mk" data-tone="pink">las historias detrás</mark>. La cámara instantánea captura los momentos.',
+    line='Ya conoces los lugares. Te enseño cómo los vivimos: <mark class="mk" data-tone="green">dónde comemos</mark>, <mark class="mk" data-tone="orange">las mejores vistas</mark> y <mark class="mk" data-tone="pink">las historias detrás</mark>.',
     g="Google (en inglés)", cards=[
       dict(tone="green", name="Ruta de comida en el centro", place="Grand Central Market",
            img="6ae4441660c929ab6108a7d5_birthday.avif", raw=True, alt="El grupo de cumpleaños de Kara bajo las luces de neón con su foto instantánea", cap="El cumpleaños de Kara",
            line="Come y explora el centro histórico, de Grand Central Market a Angels Flight.",
            stops="Grand Central Market &middot; Angels Flight &middot; The Broad &middot; City Hall",
-           price="<b>Ideal para:</b> grupos, cumpleaños y días de equipo", todo="", q=Q_KARA, btn="Explora el tour", href="/excursiones-los-angeles#group-tour"),
+           price="<b>Ideal para:</b> grupos, cumpleaños y salidas de oficina", todo="", q=Q_KARA, btn="Explora el tour", href="/excursiones-los-angeles#group-tour"),
       dict(tone="orange", name="Caminatas al atardecer", place="Hollywood + Observatorio Griffith",
            img="6ad92a2e8aa41f8f19ce753e_guest-griffith-park-and-observatory-04.webp", raw=False, alt="Personas viendo el atardecer en el Observatorio Griffith", cap="Atardecer en el Observatorio Griffith",
            line="Subimos al Observatorio Griffith para el atardecer y cenamos en Hollywood.",
@@ -619,8 +627,8 @@ IG_PHOTOS = [
 ]
 
 def igstrip(es):
-    t = dict(eb="@marlonwalksla", title=("Capturando momentos en LA" if es else "Capturing Moments in LA"),
-             line=('<mark class="mk">Fotos instant&aacute;neas</mark> de nuestros tours y de mis aventuras por la ciudad.' if es else '<mark class="mk">Instant photos</mark> from our tours and from my own adventures around the city.'),
+    t = dict(eb="@marlonwalksla", title=("Capturando momentos en LA" if es else "Capturing moments in LA"),
+             line=('<mark class="mk">Fotos</mark> de nuestros tours y de mis aventuras por la ciudad.' if es else '<mark class="mk">Photos</mark> from our tours and from my own adventures around the city.'),
              btn=("S&iacute;gueme en Instagram" if es else "Follow on Instagram"))
     rots = ["-2deg", "1.5deg", "-1deg", "2deg", "-1.5deg", "1deg"]
     figs = []
@@ -655,7 +663,7 @@ def igstrip(es):
 
 
 # ---------------------------------------------------------------------------
-# Nov 25, 2026: Good to Know comes back (7 questions people search for), as a postcard under the Instagram strip.
+# Nov 25, 2026: Good to know comes back (7 questions people search for), as a postcard under the Instagram strip.
 import html as _h, sys as _sys
 _sys.path.insert(0, str(PE.parent / "tools"))
 from home_faq import FAQ, TXT
@@ -814,11 +822,11 @@ def guidescard(es):
     q = ("lang=es&amp;" if es else "")
     M = lambda tone, t: '<mark class="mk" data-tone="%s">%s</mark>' % (tone, t)
     t = dict(
-        title=("&iquest;No Sabes Qu&eacute; Hacer en LA?" if es else "Not Sure What to Do in LA?"),
+        title=("&iquest;No sabes qu&eacute; hacer en LA?" if es else "Not sure what to do in LA?"),
         sub=("Deja que Ernesto te gu&iacute;e." if es else "Let Ernesto show you."),
         body=(("Ernesto arm&oacute; gu&iacute;as gratis de %s, %s y %s por toda la ciudad. Elige una y explora como local." % (M("blue", "Turista en LA"), M("pink", "Lugares para Fotos"), M("orange", "comida local"))) if es else
               ("Ernesto put together free LA guides for %s must-sees, %s, and %s across the city. Pick one and explore like a local." % (M("blue", "LA Tourist"), M("pink", "Photo Spots"), M("orange", "local food")))),
-        btn=("Ver Gu&iacute;as" if es else "View Guides"),
+        btn=("Ver gu&iacute;as" if es else "View guides"),
         href=("/guias" if es else "/guides"),
         hike_alt=("Ernesto listo para caminar, con gorra y mochila" if es else "Ernesto ready for a hike with a cap and backpack"),
         kind=("Gu&iacute;a de LA" if es else "LA Guide"),
@@ -929,7 +937,7 @@ CAL_NOSCROLL = """<script>
 OUT = {
     "home-hero-draft.html": hero("home-hero.html", False),
     "home-hero-es-draft.html": hero("home-hero-es.html", True),
-    "home-book-draft.html": book_v2(book_stops(book())) + CAL_NOSCROLL,
+    "home-book-draft.html": nostamps(book_v2(book_stops(book()))) + CAL_NOSCROLL,
     "home-packages-draft.html": packages("en"),
     "home-packages-es-draft.html": packages("es"),
     "home-routebreak-draft.html": guidescard(False),
