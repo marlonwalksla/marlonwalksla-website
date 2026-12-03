@@ -1,11 +1,18 @@
-<!-- LOS ANGELES TOURS v2 (draft): short left column next to the group calendar (replaces the long team-form-intro). -->
+<!-- Tours v3: left column next to the food walk calendar. Built by tools/build_tours_v3.py. -->
 <div class="t2gi">
-  <p class="t2gi-p"><span class="tp-todo">Price: confirm $30 per person, or the calculator's sliding price</span></p>
-  <p><a href="https://wa.me/12692670410?text=Hi%20Marlon,%20question%20about%20a%20group%20walk" target="_blank" rel="noopener">Quick question? Chat on WhatsApp</a></p>
+  <p class="t2gi-price">$30<small>per person</small></p>
+  <p class="t2gi-p">About 3 hours, weekdays at 11 AM. We start and finish at Grand Central Market (317 S Broadway), with lunch as the last stop.</p>
+  <p class="t2gi-p">Lunch isn't in the price: everyone picks from 30+ stalls. Companies get an invoice, receipts and a W-9.</p>
+  <figure class="t2gi-ph"><img src="https://cdn.prod.website-files.com/6a050f29c558b4d909196aad/6ae4441660c929ab6108a7d5_birthday.avif" alt="" loading="lazy" decoding="async"></figure>
+  <p class="t2gi-wa"><a href="https://wa.me/12692670410?text=Hi%20Marlon,%20I%20have%20a%20question%20about%20the%20food%20walk" target="_blank" rel="noopener">Quick question? Chat on WhatsApp</a></p>
 </div>
 <style>
-  .t2gi { font-family: "Nunito", sans-serif; color: #27302E; }
-  .t2gi ul { list-style: none; padding: 0; margin: 0 0 12px; display: grid; gap: 8px; }
-  .t2gi li { background: #fff; border: 2px solid #27302E; border-radius: 12px; padding: 10px 12px; font-weight: 700; line-height: 1.35; }
-  .t2gi a { font-weight: 800; color: #1B6688; text-decoration: none; }
+  .t2gi { font-family: "Nunito", sans-serif; color: #27302E; background: #E8F6DF; border: 2.5px solid #27302E; border-radius: 18px; box-shadow: 4px 4px 0 #27302E; padding: 20px 20px 18px; }
+  .t2gi-price { font-family: "Lilita One", sans-serif; font-size: 2.2rem; line-height: 1; margin: 0 0 10px; }
+  .t2gi-price small { font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 1rem; margin-left: 6px; }
+  .t2gi-p { line-height: 1.55; margin: 0 0 10px; }
+  .t2gi-ph { margin: 14px auto 14px; width: 70%; background: #fff; padding: 7px 7px 20px; box-shadow: 0 6px 14px rgba(0,0,0,.18); transform: rotate(-1.5deg); }
+  .t2gi-ph img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .t2gi-wa a { font-weight: 800; color: #1B6688; text-decoration: none; }
+  @media (max-width: 767px) { .t2gi-ph { display: none; } }
 </style>
