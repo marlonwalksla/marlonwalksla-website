@@ -241,6 +241,7 @@ JS_CARDS = """<script>
     if (t && /^(sunset|beach|build)$/.test(t)) { window.mwPickTour(t); setTimeout(function () { go('book-private'); }, 400); }
     else if (t === 'food' || h === '#group-tour') setTimeout(function () { go('book-group'); }, 400);
     else if (h === '#private-inquiry') setTimeout(function () { go('book-private'); }, 400);
+    else if (/^#tour-(sunset|beach|food|build)$/.test(h)) setTimeout(function () { go(h.slice(1)); }, 400);
   }
   if (document.readyState === 'complete') fromUrl(); else window.addEventListener('load', fromUrl);
 })();
