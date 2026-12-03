@@ -22,6 +22,8 @@ class X(HTMLParser):
         a = dict(a)
         if t in SKIP: self.skip += 1; return
         if "hidden" in a or a.get("aria-hidden") == "true" and t not in ("li",): self.hid += 1; self.stack.append((t, True)); return
+        # Dec 3, 2026: red placeholders for Marlon (.tp-todo) are hidden on the live site, so crawlers skip them too.
+        if "tp-todo" in (a.get("class") or "").split(): self.hid += 1; self.stack.append((t, True)); return
         self.stack.append((t, False))
         if self.skip or self.hid: return
         if t in KEEP: self.cur = [t, ""]
@@ -30,7 +32,7 @@ class X(HTMLParser):
         if t == "a" and self.cur is not None:
             self.href = a.get("href") or ""
             if self.href.startswith(("/", "https://")): self.cur[1] += "\x01" + self.href + "\x02"; self.link_open = True
-        if t == "br" and self.cur is not None: self.cur[1] += " "
+        if t in ("br", "span") and self.cur is not None: self.cur[1] += " "
     def handle_endtag(self, t):
         if t in SKIP: self.skip = max(0, self.skip - 1); return
         while self.stack and self.stack[-1][0] != t: self.stack.pop()
@@ -132,9 +134,12 @@ OTHER = {
  "team": ["team-top", "team-form-intro", "team-bottom"], "private": ["private-top", "private-form-intro", "private-bottom"],
  "team-es": ["team-top-es", "team-form-intro-es", "team-bottom-es"], "private-es": ["private-top-es", "private-form-intro-es", "private-bottom-es"],
  "history": ["history-hub"], "history-es": ["history-hub-es"],
+ # Dec 3, 2026: the merged tours pages (EN v2 layout; ES still the first merged layout).
+ "los-angeles-tours": ["tours-v2", "tours-v2-private", "private-form-intro", "tours-v2-group-intro", "tours-v2-group", "tours-v2-faq"],
+ "excursiones-los-angeles": ["tours-top-es", "tours-private-head-es", "private-form-intro-es", "private-bottom-es", "tours-group-head-es", "team-form-intro-es", "team-bottom-es"],
 }
 # Text to leave out: placeholders and drafts that still have a question mark for Marlon to answer (see CLAUDE.md, .tp-todo).
-DRAFT = ("Deposit to book?", "how much do you keep?", "included or extra?", "Which areas:", "Loading calendar")
+DRAFT = ("Deposit to book?", "how much do you keep?", "included or extra?", "Which areas:", "Loading calendar", "hours?", "Cargando calendario")
 
 def build_other(page):
     o = ["<noscript>", "<!-- Crawler text. Built by tools/build_crawler_text.py from page-embeds/. Only shown when JavaScript is off. -->", '<div class="mw-crawler-text">']

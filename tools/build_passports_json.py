@@ -111,7 +111,7 @@ for i, t in enumerate(T):
 out = {"version": 1,
  "note": "Same fields as the Webflow CMS collections Passports and Passport Stamps. draft=true means the icon is a stand-in until the real drawing exists. legacyKey is the old saved key (no code on the end); mapId is the real map pin id.",
  "passports": [
-  {"id": "la-tourist", "order": 1, "status": "live", "name": {"en": "LA Tourist", "es": "Turista en LA"}, "tagline": {"en": "The big first-visit list. Explore the city one stamp at a time.", "es": "La lista grande para tu primera visita. Explora la ciudad un sello a la vez."}, "audience": "visitors", "ink": "#1D6F8F", "stamps": tstamps},
+  {"id": "la-tourist", "order": 1, "status": "live", "name": {"en": "LA Tourist", "es": "Turista en LA"}, "tagline": {"en": "The big first-visit list. Explore the city one Ernesto at a time.", "es": "La lista grande para tu primera visita. Explora la ciudad un Ernesto a la vez."}, "audience": "visitors", "ink": "#1D6F8F", "stamps": tstamps},
   {"id": "downtown-classic", "order": 2, "status": "live", "name": {"en": "Downtown Classic", "es": "Clásico del Centro"}, "tagline": {"en": "The stops of our free walking tour.", "es": "Las paradas de nuestro tour gratis."}, "audience": "tour guests", "ink": "#7A2A6A", "stamps": dstamps},
   ]}
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

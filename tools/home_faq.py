@@ -34,7 +34,7 @@ FAQ = {
    "El free tour sale del Walt Disney Concert Hall, 600 W 1st St. En Metro, toma la línea A o E hasta Grand Av Arts/Bunker Hill, a pocos pasos; si vienes en auto, estaciona una vez en un garaje del centro porque vamos a pie. Usa zapatos cómodos y trae agua."),
  ],
 }
-TXT = {"en": dict(title="Good to Know", sub="Quick answers before you book.", more="Still have a question?", msg="Message Marlon"),
+TXT = {"en": dict(title="Good to know", sub="Quick answers before you book.", more="Still have a question?", msg="Message Marlon"),
        "es": dict(title="Bueno saber", sub="Respuestas rápidas antes de reservar.", more="¿Tienes otra pregunta?", msg="Escríbele a Marlon")}
 
 def faq_schema(lang):
