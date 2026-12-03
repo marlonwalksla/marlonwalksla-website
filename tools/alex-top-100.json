@@ -1,0 +1,2505 @@
+{
+"credit": {
+"name": "Alex Canter",
+"url": "https://alex-canter-84751.medium.com/eating-through-los-angeles-alex-canters-top-100-restaurants-for-2027-df1819ddf9c3"
+},
+"stops": [
+{
+"id": "alex100-al-noor",
+"n": 1,
+"name": {
+"en": "Al Noor"
+},
+"coords": [
+-118.361257,
+33.880569
+],
+"addr": "15112 Inglewood Ave, Lawndale, CA 90260",
+"hood": {
+"en": "South LA, Inglewood & South Bay"
+},
+"cat": {
+"en": "Indian, Pakistani, Halal"
+},
+"grp": "Caribbean, Latin & more",
+"price": "$$",
+"ig": "@alnoor.restaurant",
+"maps": "https://www.google.com/maps/search/?api=1&query=Al%20Noor%2015112%20Inglewood%20Ave%2C%20Lawndale%2C%20CA%2090260",
+"down": false,
+"note": "",
+"icon": "pin"
+},
+{
+"id": "alex100-amboy",
+"n": 2,
+"name": {
+"en": "Amboy"
+},
+"coords": [
+-118.239245,
+34.061409
+],
+"addr": "727 N Broadway, Ste 117, Los Angeles, CA 90012",
+"hood": {
+"en": "Downtown & Chinatown"
+},
+"cat": {
+"en": "Burgers, Hot Dogs"
+},
+"grp": "BBQ & Burgers",
+"price": "$$",
+"ig": "@amboy_qualitymeats",
+"maps": "https://www.google.com/maps/search/?api=1&query=Amboy%20727%20N%20Broadway%2C%20Ste%20117%2C%20Los%20Angeles%2C%20CA%2090012",
+"down": true,
+"note": "Shares a building with: Howlin Ray's, Lasita",
+"icon": "pin"
+},
+{
+"id": "alex100-anajak-thai",
+"n": 3,
+"name": {
+"en": "Anajak Thai"
+},
+"coords": [
+-118.453395,
+34.151473
+],
+"addr": "14704 Ventura Blvd, Sherman Oaks, CA 91403",
+"hood": {
+"en": "Valley, Glendale & Burbank"
+},
+"cat": {
+"en": "Thai"
+},
+"grp": "Thai & Southeast Asian",
+"price": "$$$",
+"ig": "@anjakthaifood",
+"maps": "https://www.google.com/maps/search/?api=1&query=Anajak%20Thai%2014704%20Ventura%20Blvd%2C%20Sherman%20Oaks%2C%20CA%2091403",
+"down": false,
+"note": "Article lists Instagram as @anjakthaifood; likely a typo, verify.",
+"icon": "pin"
+},
+{
+"id": "alex100-antico-nuovo",
+"n": 4,
+"name": {
+"en": "Antico Nuovo"
+},
+"coords": [
+-118.310849,
+34.076323
+],
+"addr": "4653 Beverly Blvd, Los Angeles, CA 90004",
+"hood": {
+"en": "Mid-City, Fairfax & Larchmont"
+},
+"cat": {
+"en": "Italian"
+},
+"grp": "Italian & Pizza",
+"price": "$$$",
+"ig": "@anticonuovo___la",
+"maps": "https://www.google.com/maps/search/?api=1&query=Antico%20Nuovo%204653%20Beverly%20Blvd%2C%20Los%20Angeles%2C%20CA%2090004",
+"down": false,
+"note": "",
+"icon": "pin"
+},
+{
+"id": "alex100-apl-bbq",
+"n": 5,
+"name": {
+"en": "APL BBQ"
+},
+"coords": [
+-118.451845,
+33.988053
+],
+"addr": "822 Washington Blvd, Venice, CA 90292",
+"hood": {
+"en": "Venice"
+},
+"cat": {
+"en": "Barbecue"
+},
+"grp": "BBQ & Burgers",
+"price": "$$$",
+"ig": "@aplbarbecue_",
+"maps": "https://www.google.com/maps/search/?api=1&query=APL%20BBQ%20822%20Washington%20Blvd%2C%20Venice%2C%20CA%2090292",
+"down": false,
+"note": "",
+"icon": "pin"
+},
+{
+"id": "alex100-apollonia-s-pizzeria",
+"n": 6,
+"name": {
+"en": "Apollonia's Pizzeria"
+},
+"coords": [
+-118.342775,
+34.061854
+],
+"addr": "5176 Wilshire Blvd, Los Angeles, CA 90036",
+"hood": {
+"en": "Mid-City, Fairfax & Larchmont"
+},
+"cat": {
+"en": "Pizza"
+},
+"grp": "Italian & Pizza",
+"price": "$$",
+"ig": "@apolloniaspizza",
+"maps": "https://www.google.com/maps/search/?api=1&query=Apollonia%27s%20Pizzeria%205176%20Wilshire%20Blvd%2C%20Los%20Angeles%2C%20CA%2090036",
+"down": false,
+"note": "",
+"icon": "pin"
+},
+{
+"id": "alex100-asadero",
+"n": 7,
+"name": {
+"en": "Asadero"
+},
+"coords": [
+-118.326703,
+34.084661
+],
+"addr": "723 Vine St, Los Angeles, CA 90038",
+"hood": {
+"en": "Hollywood & East Hollywood"
+},
+"cat": {
+"en": "Tacos"
+},
+"grp": "Tacos & Mexican",
+"price": "$",
+"ig": "@asadero.losangeles",
+"maps": "https://www.google.com/maps/search/?api=1&query=Asadero%20723%20Vine%20St%2C%20Los%20Angeles%2C%20CA%2090038",
+"down": false,
+"note": "",
+"icon": "pin"
+},
+{
+"id": "alex100-a-ti",
+"n": 8,
+"name": {
+"en": "A Tí"
+},
+"coords": [
+-118.255249,
+34.075537
+],
+"addr": "1498 Sunset Blvd, Los Angeles, CA 90026",
+"hood": {
+"en": "Echo Park & Silver Lake"
+},
+"cat": {
+"en": "Mexican"
+},
+"grp": "Tacos & Mexican",
+"price": "$$$",
+"ig": "@atilosangeles",
+"maps": "https://www.google.com/maps/search/?api=1&query=A%20T%C3%AD%201498%20Sunset%20Blvd%2C%20Los%20Angeles%2C%20CA%2090026",
+"down": false,
+"note": "",
+"icon": "pin"
+},
+{
+"id": "alex100-avra-beverly-hills",
+"n": 9,
+"name": {
+"en": "Avra Beverly Hills"
+},
+"coords": [
+-118.399645,
+34.067517
+],
+"addr": "233 N Beverly Dr, Beverly Hills, CA 90210",
+"hood": {
+"en": "Westside & Beverly Hills"
+},
+"cat": {
+"en": "Mediterranean/Greek/Seafood"
+},
+"grp": "Middle Eastern & Mediterranean",
+"price": "$$$$",
+"ig": "@avrabeverlyhills",
+"maps": "https://www.google.com/maps/search/?api=1&query=Avra%20Beverly%20Hills%20233%20N%20Beverly%20Dr%2C%20Beverly%20Hills%2C%20CA%2090210",
+"down": false,
+"note": "",
+"icon": "pin"
+},
+{
+"id": "alex100-bar-di-bello",
+"n": 10,
+"name": {
+"en": "Bar di Bello"
+},
+"coords": [
+-118.275424,
+34.086446
+],
+"addr": "3300 Sunset Blvd, Los Angeles, CA 90026",
+"hood": {
+"en": "Echo Park & Silver Lake"
+},
+"cat": {
+"en": "Italian"
+},
+"grp": "Italian & Pizza",
+"price": "$$$",
+"ig": "@bar_di_bello",
+"maps": "https://www.google.com/maps/search/?api=1&query=Bar%20di%20Bello%203300%20Sunset%20Blvd%2C%20Los%20Angeles%2C%20CA%2090026",
+"down": false,
+"note": "",
+"icon": "pin"
+},
+{
+"id": "alex100-bar-sawa",
+"n": 11,
+"name": {
+"en": "Bar Sawa"
+},
+"coords": [
+-118.241391,
+34.050066
+],
+"addr": "111 San Pedro St, Ste B1, Los Angeles, CA 90012",
+"hood": {
+"en": "Downtown & Chinatown"
+},
+"cat": {
+"en": "Sushi, Cocktail Bar"
+},
+"grp": "Sushi & Japanese",
+"price": "$$$$",
+"ig": "@bar.sawa",
+"maps": "https://www.google.com/maps/search/?api=1&query=Bar%20Sawa%20111%20San%20Pedro%20St%2C%20Ste%20B1%2C%20Los%20Angeles%2C%20CA%2090012",
+"down": true,
+"note": "",
+"icon": "pin"
+},
+{
+"id": "alex100-berlin-s",
+"n": 12,
+"name": {
+"en": "Berlin's"
+},
+"coords": [
+-118.375703,
+34.073212
+],
+"addr": "8474 W. 3rd Street, Los Angeles, CA 90048",
+"hood": {
+"en": "Mid-City, Fairfax & Larchmont"
+},
+"cat": {
+"en": "Kebab / German"
+},
+"grp": "Middle Eastern & Mediterranean",
+"price": "$$",
+"ig": "@eatberlins",
+"maps": "https://www.google.com/maps/search/?api=1&query=Berlin%27s%208474%20W.%203rd%20Street%2C%20Los%20Angeles%2C%20CA%2090048",
+"down": false,
+"note": "",
+"icon": "pin"
+},
+{
+"id": "alex100-bavel",
+"n": 13,
+"name": {
+"en": "Bavel"
+},
+"coords": [
+-118.232719,
+34.041442
+],
+"addr": "500 Mateo St, Los Angeles, CA 90013",
+"hood": {
+"en": "Downtown & Chinatown"
+},
+"cat": {
+"en": "Middle Eastern/Modern"
+},
+"grp": "Middle Eastern & Mediterranean",
+"price": "$$$",
+"ig": "@baveldtla",
+"maps": "https://www.google.com/maps/search/?api=1&query=Bavel%20500%20Mateo%20St%2C%20Los%20Angeles%2C%20CA%2090013",
+"down": true,
+"note": "",
+"icon": "pin"
+},
+{
+"id": "alex100-bistro-na-s",
+"n": 14,
+"name": {
+"en": "Bistro Na's"
+},
+"coords": [
+-118.072431,
+34.104581
+],
+"addr": "9055 Las Tunas Dr #105, Temple City, CA 91780",
+"hood": {
+"en": "San Gabriel Valley"
+},
+"cat": {
+"en": "Chinese"
+},
+"grp": "Chinese & Taiwanese",
+"price": "$$$",
+"ig": "@bistronasus",
+"maps": "https://www.google.com/maps/search/?api=1&query=Bistro%20Na%27s%209055%20Las%20Tunas%20Dr%20%23105%2C%20Temple%20City%2C%20CA%2091780",
+"down": false,
+"note": "",
+"icon": "pin"
+},
+{
+"id": "alex100-bridgetown-roti",
+"n": 15,
+"name": {
+"en": "Bridgetown Roti"
+},
+"coords": [
+-118.291522,
+34.087001
+],
+"addr": "858 N Vermont Ave, Los Angeles, CA 90029",
+"hood": {
+"en": "Hollywood & East Hollywood"
+},
+"cat": {
+"en": "Caribbean"
+},
+"grp": "Caribbean, Latin & more",
+"price": "$$",
+"ig": "@bridgetownroti",
+"maps": "https://www.google.com/maps/search/?api=1&query=Bridgetown%20Roti%20858%20N%20Vermont%20Ave%2C%20Los%20Angeles%2C%20CA%2090029",
+"down": false,
+"note": "",
+"icon": "pin"
+},
+{
+"id": "alex100-budonoki",
+"n": 16,
+"name": {
+"en": "Budonoki"
+},
+"coords": [
+-118.286724,
+34.082762
+],
+"addr": "654 N Virgil Ave, Unit 101, Los Angeles, CA 90004",
+"hood": {
+"en": "Mid-City, Fairfax & Larchmont"
+},
+"cat": {
+"en": "Japanese"
+},
+"grp": "Sushi & Japanese",
+"price": "$$$",
+"ig": "@budonokila",
+"maps": "https://www.google.com/maps/search/?api=1&query=Budonoki%20654%20N%20Virgil%20Ave%2C%20Unit%20101%2C%20Los%20Angeles%2C%20CA%2090004",
+"down": false,
+"note": "",
+"icon": "pin"
+},
+{
+"id": "alex100-burritos-la-palma",
+"n": 17,
+"name": {
+"en": "Burritos La Palma"
+},
+"coords": [
+-118.011786,
+34.095793
+],
+"addr": "5120 N Peck Rd, El Monte, CA 91732",
+"hood": {
+"en": "San Gabriel Valley"
+},
+"cat": {
+"en": "Mexican"
+},
+"grp": "Tacos & Mexican",
+"price": "$",
+"ig": "@burritoslapalma",
+"maps": "https://www.google.com/maps/search/?api=1&query=Burritos%20La%20Palma%205120%20N%20Peck%20Rd%2C%20El%20Monte%2C%20CA%2091732",
+"down": false,
+"note": "",
+"icon": "pin"
+},
+{
+"id": "alex100-cafe-telegrama",
+"n": 18,
+"name": {
+"en": "Cafe Telegrama"
+},
+"coords": [
+-118.309353,
+34.084349
+],
+"addr": "737 N Western Ave, Ste A, Los Angeles CA 90029",
+"hood": {
+"en": "Hollywood & East Hollywood"
+},
+"cat": {
+"en": "Breakfast & Brunch, Coffee & Tea"
+},
+"grp": "Delis, Bakeries & Cafes",
+"price": "$$",
+"ig": "@cafetelegrama",
+"maps": "https://www.google.com/maps/search/?api=1&query=Cafe%20Telegrama%20737%20N%20Western%20Ave%2C%20Ste%20A%2C%20Los%20Angeles%20CA%2090029",
+"down": false,
+"note": "",
+"icon": "pin"
+},
+{
+"id": "alex100-camelia",
+"n": 19,
+"name": {
+"en": "Camelia"
+},
+"coords": [
+-118.232856,
+34.035453
+],
+"addr": "1850 Industrial St, Los Angeles, CA 90021",
+"hood": {
+"en": "Downtown & Chinatown"
+},
+"cat": {
+"en": "French Japanese Bistro"
+},
+"grp": "Sushi & Japanese",
+"price": "$$$",
+"ig": "@cameliadtla",
+"maps": "https://www.google.com/maps/search/?api=1&query=Camelia%201850%20Industrial%20St%2C%20Los%20Angeles%2C%20CA%2090021",
+"down": true,
+"note": "",
+"icon": "pin"
+},
+{
+"id": "alex100-canter-s-deli",
+"n": 20,
+"name": {
+"en": "Canter's Deli"
+},
+"coords": [
+-118.361707,
+34.079082
+],
+"addr": "419 N Fairfax Ave, Los Angeles, CA 90036",
+"hood": {
+"en": "Mid-City, Fairfax & Larchmont"
+},
+"cat": {
+"en": "Jewish Deli"
+},
+"grp": "Delis, Bakeries & Cafes",
+"price": "$$",
+"ig": "@canters_deli",
+"maps": "https://www.google.com/maps/search/?api=1&query=Canter%27s%20Deli%20419%20N%20Fairfax%20Ave%2C%20Los%20Angeles%2C%20CA%2090036",
+"down": false,
+"note": "",
+"icon": "pin"
+},
+{
+"id": "alex100-chengdu-taste",
+"n": 21,
+"name": {
+"en": "Chengdu Taste"
+},
+"coords": [
+-117.903621,
+33.988213
+],
+"addr": "18406 E Colima Rd, Ste A, Rowland Heights, CA 91748",
+"hood": {
+"en": "San Gabriel Valley"
+},
+"cat": {
+"en": "Szechuan"
+},
+"grp": "Chinese & Taiwanese",
+"price": "$$",
+"ig": "@chengdutaste_rh",
+"maps": "https://www.google.com/maps/search/?api=1&query=Chengdu%20Taste%2018406%20E%20Colima%20Rd%2C%20Ste%20A%2C%20Rowland%20Heights%2C%20CA%2091748",
+"down": false,
+"note": "",
+"icon": "pin"
+},
+{
+"id": "alex100-chi-spacca",
+"n": 22,
+"name": {
+"en": "Chi Spacca"
+},
+"coords": [
+-118.338811,
+34.083374
+],
+"addr": "6610 Melrose Ave, Los Angeles, CA 90038",
+"hood": {
+"en": "Hollywood & East Hollywood"
+},
+"cat": {
+"en": "Italian"
+},
+"grp": "Italian & Pizza",
+"price": "$$$$",
+"ig": "@chispacca",
+"maps": "https://www.google.com/maps/search/?api=1&query=Chi%20Spacca%206610%20Melrose%20Ave%2C%20Los%20Angeles%2C%20CA%2090038",
+"down": false,
+"note": "",
+"icon": "pin"
+},
+{
+"id": "alex100-coni-seafood",
+"n": 23,
+"name": {
+"en": "Coni' Seafood"
+},
+"coords": [
+-118.333961,
+33.930873
+],
+"addr": "3544 W Imperial Hwy Inglewood, CA 90303",
+"hood": {
+"en": "South LA, Inglewood & South Bay"
+},
+"cat": {
+"en": "Mexican/Seafood"
+},
+"grp": "Tacos & Mexican",
+"price": "$$",
+"ig": "@coniseafood",
+"maps": "https://www.google.com/maps/search/?api=1&query=Coni%27%20Seafood%203544%20W%20Imperial%20Hwy%20Inglewood%2C%20CA%2090303",
+"down": false,
+"note": "",
+"icon": "pin"
+},
+{
+"id": "alex100-courage-bagels",
+"n": 24,
+"name": {
+"en": "Courage Bagels"
+},
+"coords": [
+-118.287061,
+34.085485
+],
+"addr": "777 N Virgil Ave, Los Angeles, CA 90029",
+"hood": {
+"en": "Hollywood & East Hollywood"
+},
+"cat": {
+"en": "Bagels"
+},
+"grp": "Delis, Bakeries & Cafes",
+"price": "$$",
+"ig": "@courage_bagels",
+"maps": "https://www.google.com/maps/search/?api=1&query=Courage%20Bagels%20777%20N%20Virgil%20Ave%2C%20Los%20Angeles%2C%20CA%2090029",
+"down": false,
+"note": "",
+"icon": "pin"
+},
+{
+"id": "alex100-damian",
+"n": 25,
+"name": {
+"en": "Damian"
+},
+"coords": [
+-118.228802,
+34.033395
+],
+"addr": "2132 E 7th Pl, Los Angeles, CA 90021",
+"hood": {
+"en": "Downtown & Chinatown"
+},
+"cat": {
+"en": "Mexican"
+},
+"grp": "Tacos & Mexican",
+"price": "$$$$",
+"ig": "@damiandtla",
+"maps": "https://www.google.com/maps/search/?api=1&query=Damian%202132%20E%207th%20Pl%2C%20Los%20Angeles%2C%20CA%2090021",
+"down": true,
+"note": "",
+"icon": "pin"
+},
+{
+"id": "alex100-donna-s",
+"n": 26,
+"name": {
+"en": "Donna's"
+},
+"coords": [
+-118.256688,
+34.07628
+],
+"addr": "1538 Sunset Blvd Los Angeles, CA 90026",
+"hood": {
+"en": "Echo Park & Silver Lake"
+},
+"cat": {
+"en": "Italian"
+},
+"grp": "Italian & Pizza",
+"price": "$$$",
+"ig": "@donnas_ep",
+"maps": "https://www.google.com/maps/search/?api=1&query=Donna%27s%201538%20Sunset%20Blvd%20Los%20Angeles%2C%20CA%2090026",
+"down": false,
+"note": "",
+"icon": "pin"
+},
+{
+"id": "alex100-dover-sole-market",
+"n": 27,
+"name": {
+"en": "Dover Sole Market"
+},
+"coords": null,
+"addr": "",
+"hood": {
+"en": "Pop-up (no fixed address)"
+},
+"cat": {
+"en": "Poke / Hawaiian"
+},
+"grp": "Seafood",
+"price": "$$",
+"ig": "@doversolemarket",
+"maps": "https://www.google.com/maps/search/?api=1&query=Dover%20Sole%20Market%20Los%20Angeles",
+"down": false,
+"note": "Pop-up: no fixed address in the article. Check before publishing.",
+"icon": "pin"
+},
+{
+"id": "alex100-dunsmoor",
+"n": 28,
+"name": {
+"en": "Dunsmoor"
+},
+"coords": [
+-118.235837,
+34.114967
+],
+"addr": "3501 Eagle Rock Blvd, Los Angeles, CA 90065",
+"hood": {
+"en": "Eastside & Northeast LA"
+},
+"cat": {
+"en": "American"
+},
+"grp": "American & French",
+"price": "$$$",
+"ig": "@dunsmoor.la",
+"maps": "https://www.google.com/maps/search/?api=1&query=Dunsmoor%203501%20Eagle%20Rock%20Blvd%2C%20Los%20Angeles%2C%20CA%2090065",
+"down": false,
+"note": "",
+"icon": "pin"
+},
+{
+"id": "alex100-felix",
+"n": 29,
+"name": {
+"en": "Felix"
+},
+"coords": [
+-118.471853,
+33.992156
+],
+"addr": "1023 Abbot Kinney Blvd, Venice, CA 90291",
+"hood": {
+"en": "Venice"
+},
+"cat": {
+"en": "Italian"
+},
+"grp": "Italian & Pizza",
+"price": "$$$",
+"ig": "@felixlosangeles",
+"maps": "https://www.google.com/maps/search/?api=1&query=Felix%201023%20Abbot%20Kinney%20Blvd%2C%20Venice%2C%20CA%2090291",
+"down": false,
+"note": "",
+"icon": "pin"
+},
+{
+"id": "alex100-firstborn",
+"n": 30,
+"name": {
+"en": "Firstborn"
+},
+"coords": [
+-118.236052,
+34.066152
+],
+"addr": "978 N Broadway, Los Angeles, CA 90012",
+"hood": {
+"en": "Downtown & Chinatown"
+},
+"cat": {
+"en": "Chinese American"
+},
+"grp": "Chinese & Taiwanese",
+"price": "$$$$",
+"ig": "@firstborn.la",
+"maps": "https://www.google.com/maps/search/?api=1&query=Firstborn%20978%20N%20Broadway%2C%20Los%20Angeles%2C%20CA%2090012",
+"down": true,
+"note": "",
+"icon": "pin"
+},
+{
+"id": "alex100-fish-with-you",
+"n": 31,
+"name": {
+"en": "Fish With You"
+},
+"coords": [
+-118.297518,
+34.062911
+],
+"addr": "3470 W 6th Street, Los Angeles, CA 90020",
+"hood": {
+"en": "Koreatown & Mid-Wilshire"
+},
+"cat": {
+"en": "Chinese"
+},
+"grp": "Chinese & Taiwanese",
+"price": "$$",
+"ig": "@fishwithyouktown",
+"maps": "https://www.google.com/maps/search/?api=1&query=Fish%20With%20You%203470%20W%206th%20Street%2C%20Los%20Angeles%2C%20CA%2090020",
+"down": false,
+"note": "",
+"icon": "pin"
+},
+{
+"id": "alex100-found-oyster",
+"n": 32,
+"name": {
+"en": "Found Oyster"
+},
+"coords": [
+-118.295603,
+34.095321
+],
+"addr": "4880 Fountain Ave, Los Angeles, CA 90029",
+"hood": {
+"en": "Hollywood & East Hollywood"
+},
+"cat": {
+"en": "Seafood"
+},
+"grp": "Seafood",
+"price": "$$$",
+"ig": "@foundoyster",
+"maps": "https://www.google.com/maps/search/?api=1&query=Found%20Oyster%204880%20Fountain%20Ave%2C%20Los%20Angeles%2C%20CA%2090029",
+"down": false,
+"note": "",
+"icon": "pin"
+},
+{
+"id": "alex100-funke",
+"n": 33,
+"name": {
+"en": "Funke"
+},
+"coords": [
+-118.40151,
+34.071806
+],
+"addr": "9388 S Santa Monica Blvd, Beverly Hills, CA 90210",
+"hood": {
+"en": "Westside & Beverly Hills"
+},
+"cat": {
+"en": "Italian"
+},
+"grp": "Italian & Pizza",
+"price": "$$$$",
+"ig": "@funke_la",
+"maps": "https://www.google.com/maps/search/?api=1&query=Funke%209388%20S%20Santa%20Monica%20Blvd%2C%20Beverly%20Hills%2C%20CA%2090210",
+"down": false,
+"note": "",
+"icon": "pin"
+},
+{
+"id": "alex100-gjelina",
+"n": 34,
+"name": {
+"en": "Gjelina"
+},
+"coords": [
+-118.464958,
+33.990505
+],
+"addr": "1429 Abbot Kinney Blvd, Venice, CA 90291",
+"hood": {
+"en": "Venice"
+},
+"cat": {
+"en": "New American"
+},
+"grp": "American & French",
+"price": "$$$",
+"ig": "@gjelinarestaurant",
+"maps": "https://www.google.com/maps/search/?api=1&query=Gjelina%201429%20Abbot%20Kinney%20Blvd%2C%20Venice%2C%20CA%2090291",
+"down": false,
+"note": "",
+"icon": "pin"
+},
+{
+"id": "alex100-gjusta",
+"n": 35,
+"name": {
+"en": "Gjusta"
+},
+"coords": [
+-118.474579,
+33.995296
+],
+"addr": "320 Sunset Ave, Venice, CA 90291",
+"hood": {
+"en": "Venice"
+},
+"cat": {
+"en": "American/Bakery"
+},
+"grp": "Delis, Bakeries & Cafes",
+"price": "$$",
+"ig": "@gjustabakery",
+"maps": "https://www.google.com/maps/search/?api=1&query=Gjusta%20320%20Sunset%20Ave%2C%20Venice%2C%20CA%2090291",
+"down": false,
+"note": "",
+"icon": "pin"
+},
+{
+"id": "alex100-good-alley",
+"n": 36,
+"name": {
+"en": "Good Alley"
+},
+"coords": [
+-118.084778,
+34.080214
+],
+"addr": "8450 E Valley Blvd, Ste 108, Rosemead, CA 91770",
+"hood": {
+"en": "San Gabriel Valley"
+},
+"cat": {
+"en": "Chinese, Noodles, Soup"
+},
+"grp": "Chinese & Taiwanese",
+"price": "$$",
+"ig": "@good_alley",
+"maps": "https://www.google.com/maps/search/?api=1&query=Good%20Alley%208450%20E%20Valley%20Blvd%2C%20Ste%20108%2C%20Rosemead%2C%20CA%2091770",
+"down": false,
+"note": "",
+"icon": "pin"
+},
+{
+"id": "alex100-go-s-mart",
+"n": 37,
+"name": {
+"en": "Go's Mart"
+},
+"coords": [
+-118.61247,
+34.200921
+],
+"addr": "22330 Sherman Way, Canoga Park, CA 91303",
+"hood": {
+"en": "Valley, Glendale & Burbank"
+},
+"cat": {
+"en": "Sushi"
+},
+"grp": "Sushi & Japanese",
+"price": "$$$$",
+"ig": "",
+"maps": "https://www.google.com/maps/search/?api=1&query=Go%27s%20Mart%2022330%20Sherman%20Way%2C%20Canoga%20Park%2C%20CA%2091303",
+"down": false,
+"note": "No Instagram listed in the article.",
+"icon": "pin"
+},
+{
+"id": "alex100-heavy-handed",
+"n": 38,
+"name": {
+"en": "Heavy Handed"
+},
+"coords": [
+-118.481013,
+33.999138
+],
+"addr": "2912 Main St, Santa Monica, CA 90405",
+"hood": {
+"en": "Westside & Beverly Hills"
+},
+"cat": {
+"en": "Burgers"
+},
+"grp": "BBQ & Burgers",
+"price": "$$",
+"ig": "@heavyhanded.la",
+"maps": "https://www.google.com/maps/search/?api=1&query=Heavy%20Handed%202912%20Main%20St%2C%20Santa%20Monica%2C%20CA%2090405",
+"down": false,
+"note": "",
+"icon": "pin"
+},
+{
+"id": "alex100-holbox",
+"n": 39,
+"name": {
+"en": "Holbox"
+},
+"coords": [
+-118.278387,
+34.017354
+],
+"addr": "3655 S Grand Ave #C9, Los Angeles, CA 90007",
+"hood": {
+"en": "Near Downtown (USC, Westlake)"
+},
+"cat": {
+"en": "Latin American/Seafood"
+},
+"grp": "Seafood",
+"price": "$$",
+"ig": "@holboxlosangeles",
+"maps": "https://www.google.com/maps/search/?api=1&query=Holbox%203655%20S%20Grand%20Ave%20%23C9%2C%20Los%20Angeles%2C%20CA%2090007",
+"down": false,
+"note": "Shares a building with: Komal",
+"icon": "pin"
+},
+{
+"id": "alex100-holy-basil",
+"n": 40,
+"name": {
+"en": "Holy Basil"
+},
+"coords": [
+-118.250847,
+34.042734
+],
+"addr": "718 S Los Angeles St, Unit A, Los Angeles, CA 90014",
+"hood": {
+"en": "Downtown & Chinatown"
+},
+"cat": {
+"en": "Thai/Noodles/Seafood"
+},
+"grp": "Thai & Southeast Asian",
+"price": "$$",
+"ig": "@holybasil_la",
+"maps": "https://www.google.com/maps/search/?api=1&query=Holy%20Basil%20718%20S%20Los%20Angeles%20St%2C%20Unit%20A%2C%20Los%20Angeles%2C%20CA%2090014",
+"down": true,
+"note": "",
+"icon": "pin"
+},
+{
+"id": "alex100-howlin-ray-s",
+"n": 41,
+"name": {
+"en": "Howlin Ray's"
+},
+"coords": [
+-118.239363,
+34.061611
+],
+"addr": "727 N Broadway #128, Los Angeles, CA 90012",
+"hood": {
+"en": "Downtown & Chinatown"
+},
+"cat": {
+"en": "Southern/Fried Chicken"
+},
+"grp": "American & French",
+"price": "$$",
+"ig": "@howlinrays",
+"maps": "https://www.google.com/maps/search/?api=1&query=Howlin%20Ray%27s%20727%20N%20Broadway%20%23128%2C%20Los%20Angeles%2C%20CA%2090012",
+"down": true,
+"note": "Shares a building with: Amboy, Lasita",
+"icon": "pin"
+},
+{
+"id": "alex100-jacaranda",
+"n": 42,
+"name": {
+"en": "Jacaranda"
+},
+"coords": [
+-118.338907,
+34.083538
+],
+"addr": "6623 Melrose Ave, Los Angeles, CA 90038",
+"hood": {
+"en": "Hollywood & East Hollywood"
+},
+"cat": {
+"en": "New American"
+},
+"grp": "American & French",
+"price": "$$$$",
+"ig": "@jacaranda.la",
+"maps": "https://www.google.com/maps/search/?api=1&query=Jacaranda%206623%20Melrose%20Ave%2C%20Los%20Angeles%2C%20CA%2090038",
+"down": false,
+"note": "",
+"icon": "pin"
+},
+{
+"id": "alex100-jitlada",
+"n": 43,
+"name": {
+"en": "Jitlada"
+},
+"coords": [
+-118.304023,
+34.098604
+],
+"addr": "5233 Sunset Blvd, Los Angeles, CA 90027",
+"hood": {
+"en": "Hollywood & East Hollywood"
+},
+"cat": {
+"en": "Thai"
+},
+"grp": "Thai & Southeast Asian",
+"price": "$$",
+"ig": "@jitlada_la",
+"maps": "https://www.google.com/maps/search/?api=1&query=Jitlada%205233%20Sunset%20Blvd%2C%20Los%20Angeles%2C%20CA%2090027",
+"down": false,
+"note": "",
+"icon": "pin"
+},
+{
+"id": "alex100-kato",
+"n": 44,
+"name": {
+"en": "Kato"
+},
+"coords": [
+-118.241106,
+34.034071
+],
+"addr": "777 Alameda St Building 1, Suite 114, Los Angeles, CA 90021",
+"hood": {
+"en": "Downtown & Chinatown"
+},
+"cat": {
+"en": "Taiwanese"
+},
+"grp": "Chinese & Taiwanese",
+"price": "$$$$",
+"ig": "@katorestaurant",
+"maps": "https://www.google.com/maps/search/?api=1&query=Kato%20777%20Alameda%20St%20Building%201%2C%20Suite%20114%2C%20Los%20Angeles%2C%20CA%2090021",
+"down": true,
+"note": "",
+"icon": "pin"
+},
+{
+"id": "alex100-komal",
+"n": 45,
+"name": {
+"en": "Komal"
+},
+"coords": [
+-118.278505,
+34.017556
+],
+"addr": "3655 S Grand Ave, Los Angeles, CA 90007",
+"hood": {
+"en": "Near Downtown (USC, Westlake)"
+},
+"cat": {
+"en": "Mexican"
+},
+"grp": "Tacos & Mexican",
+"price": "$$",
+"ig": "@komalmolino",
+"maps": "https://www.google.com/maps/search/?api=1&query=Komal%203655%20S%20Grand%20Ave%2C%20Los%20Angeles%2C%20CA%2090007",
+"down": false,
+"note": "Shares a building with: Holbox",
+"icon": "pin"
+},
+{
+"id": "alex100-langer-s-delicatessen",
+"n": 46,
+"name": {
+"en": "Langer's Delicatessen"
+},
+"coords": [
+-118.276834,
+34.056255
+],
+"addr": "704 S Alvarado St, Los Angeles, CA 90057",
+"hood": {
+"en": "Near Downtown (USC, Westlake)"
+},
+"cat": {
+"en": "Jewish Deli, Sandwiches"
+},
+"grp": "Delis, Bakeries & Cafes",
+"price": "$$",
+"ig": "@langersdeli",
+"maps": "https://www.google.com/maps/search/?api=1&query=Langer%27s%20Delicatessen%20704%20S%20Alvarado%20St%2C%20Los%20Angeles%2C%20CA%2090057",
+"down": false,
+"note": "",
+"icon": "pin"
+},
+{
+"id": "alex100-larchmont-wine-and-cheese-shop",
+"n": 47,
+"name": {
+"en": "Larchmont Wine and Cheese Shop"
+},
+"coords": [
+-118.323438,
+34.074971
+],
+"addr": "223 N Larchmont Blvd, Los Angeles, CA 90004",
+"hood": {
+"en": "Mid-City, Fairfax & Larchmont"
+},
+"cat": {
+"en": "Wine/Cheese"
+},
+"grp": "Delis, Bakeries & Cafes",
+"price": "$",
+"ig": "@larchmontvillagewine",
+"maps": "https://www.google.com/maps/search/?api=1&query=Larchmont%20Wine%20and%20Cheese%20Shop%20223%20N%20Larchmont%20Blvd%2C%20Los%20Angeles%2C%20CA%2090004",
+"down": false,
+"note": "",
+"icon": "pin"
+},
+{
+"id": "alex100-lasita",
+"n": 48,
+"name": {
+"en": "Lasita"
+},
+"coords": [
+-118.239386,
+34.061158
+],
+"addr": "727 N Broadway #120, Los Angeles, CA 90012",
+"hood": {
+"en": "Downtown & Chinatown"
+},
+"cat": {
+"en": "Filipino"
+},
+"grp": "Thai & Southeast Asian",
+"price": "$$",
+"ig": "@lasita.la",
+"maps": "https://www.google.com/maps/search/?api=1&query=Lasita%20727%20N%20Broadway%20%23120%2C%20Los%20Angeles%2C%20CA%2090012",
+"down": true,
+"note": "Shares a building with: Amboy, Howlin Ray's",
+"icon": "pin"
+},
+{
+"id": "alex100-lielle",
+"n": 49,
+"name": {
+"en": "Lielle"
+},
+"coords": [
+-118.397711,
+34.055264
+],
+"addr": "9575 W Pico Blvd, Los Angeles, CA 90035",
+"hood": {
+"en": "Mid-City, Fairfax & Larchmont"
+},
+"cat": {
+"en": "American"
+},
+"grp": "American & French",
+"price": "$$$",
+"ig": "@lielle.la",
+"maps": "https://www.google.com/maps/search/?api=1&query=Lielle%209575%20W%20Pico%20Blvd%2C%20Los%20Angeles%2C%20CA%2090035",
+"down": false,
+"note": "",
+"icon": "pin"
+},
+{
+"id": "alex100-liu-s-cafe",
+"n": 50,
+"name": {
+"en": "Liu's Cafe"
+},
+"coords": [
+-118.308439,
+34.063628
+],
+"addr": "3915 1/2 W 6th St, Los Angeles, CA 90020",
+"hood": {
+"en": "Koreatown & Mid-Wilshire"
+},
+"cat": {
+"en": "Taiwanese, Cafe, Bakery"
+},
+"grp": "Chinese & Taiwanese",
+"price": "$$",
+"ig": "@liuscafe",
+"maps": "https://www.google.com/maps/search/?api=1&query=Liu%27s%20Cafe%203915%201/2%20W%206th%20St%2C%20Los%20Angeles%2C%20CA%2090020",
+"down": false,
+"note": "",
+"icon": "pin"
+},
+{
+"id": "alex100-lugya-h",
+"n": 51,
+"name": {
+"en": "Lugya'h"
+},
+"coords": [
+-118.343014,
+34.025634
+],
+"addr": "4301 W Jefferson Blvd, Los Angeles, CA 90016",
+"hood": {
+"en": "Mid-City, Fairfax & Larchmont"
+},
+"cat": {
+"en": "Mexican"
+},
+"grp": "Tacos & Mexican",
+"price": "$$",
+"ig": "@lugyah_la",
+"maps": "https://www.google.com/maps/search/?api=1&query=Lugya%27h%204301%20W%20Jefferson%20Blvd%2C%20Los%20Angeles%2C%20CA%2090016",
+"down": false,
+"note": "Shares a building with: Maydan LA",
+"icon": "pin"
+},
+{
+"id": "alex100-mae-malai",
+"n": 52,
+"name": {
+"en": "Mae Malai"
+},
+"coords": [
+-118.308143,
+34.101819
+],
+"addr": "5445 Hollywood Blvd, Unit A, Los Angeles, CA 90027",
+"hood": {
+"en": "Hollywood & East Hollywood"
+},
+"cat": {
+"en": "Noodles/Thai"
+},
+"grp": "Thai & Southeast Asian",
+"price": "$$",
+"ig": "@malai_noodles",
+"maps": "https://www.google.com/maps/search/?api=1&query=Mae%20Malai%205445%20Hollywood%20Blvd%2C%20Unit%20A%2C%20Los%20Angeles%2C%20CA%2090027",
+"down": false,
+"note": "",
+"icon": "pin"
+},
+{
+"id": "alex100-mamie",
+"n": 53,
+"name": {
+"en": "Mamie"
+},
+"coords": [
+-118.36176,
+34.090594
+],
+"addr": "7900 Santa Monica Blvd, West Hollywood, CA 90046",
+"hood": {
+"en": "Westside & Beverly Hills"
+},
+"cat": {
+"en": "Italian"
+},
+"grp": "Italian & Pizza",
+"price": "$$",
+"ig": "@mamiekitchenla",
+"maps": "https://www.google.com/maps/search/?api=1&query=Mamie%207900%20Santa%20Monica%20Blvd%2C%20West%20Hollywood%2C%20CA%2090046",
+"down": false,
+"note": "",
+"icon": "pin"
+},
+{
+"id": "alex100-majordomo",
+"n": 54,
+"name": {
+"en": "Majordomo"
+},
+"coords": [
+-118.226153,
+34.069097
+],
+"addr": "1725 Naud St, Los Angeles, CA 90012",
+"hood": {
+"en": "Downtown & Chinatown"
+},
+"cat": {
+"en": "New American/Asian"
+},
+"grp": "American & French",
+"price": "$$$",
+"ig": "@majordomola",
+"maps": "https://www.google.com/maps/search/?api=1&query=Majordomo%201725%20Naud%20St%2C%20Los%20Angeles%2C%20CA%2090012",
+"down": true,
+"note": "",
+"icon": "pin"
+},
+{
+"id": "alex100-malka",
+"n": 55,
+"name": {
+"en": "Malka"
+},
+"coords": [
+-118.396064,
+34.066982
+],
+"addr": "9360 Wilshire Blvd, Beverly Hills, CA 90212",
+"hood": {
+"en": "Westside & Beverly Hills"
+},
+"cat": {
+"en": "Mediterranean, Middle Eastern, Kosher"
+},
+"grp": "Middle Eastern & Mediterranean",
+"price": "$$$",
+"ig": "@malkausa",
+"maps": "https://www.google.com/maps/search/?api=1&query=Malka%209360%20Wilshire%20Blvd%2C%20Beverly%20Hills%2C%20CA%2090212",
+"down": false,
+"note": "",
+"icon": "pin"
+},
+{
+"id": "alex100-mariscos-jalisco",
+"n": 56,
+"name": {
+"en": "Mariscos Jalisco"
+},
+"coords": [
+-118.212827,
+34.021107
+],
+"addr": "3040 E Olympic Blvd, Los Angeles, CA 90023",
+"hood": {
+"en": "Eastside & Northeast LA"
+},
+"cat": {
+"en": "Mexican"
+},
+"grp": "Tacos & Mexican",
+"price": "$",
+"ig": "@mariscosjalisco",
+"maps": "https://www.google.com/maps/search/?api=1&query=Mariscos%20Jalisco%203040%20E%20Olympic%20Blvd%2C%20Los%20Angeles%2C%20CA%2090023",
+"down": false,
+"note": "",
+"icon": "pin"
+},
+{
+"id": "alex100-matsuhisa",
+"n": 57,
+"name": {
+"en": "Matsuhisa"
+},
+"coords": [
+-118.3766,
+34.068328
+],
+"addr": "129 N La Cienega Blvd, Beverly Hills 90211",
+"hood": {
+"en": "Westside & Beverly Hills"
+},
+"cat": {
+"en": "Sushi, Japanese"
+},
+"grp": "Sushi & Japanese",
+"price": "$$$$",
+"ig": "@matsuhisabeverlyhills",
+"maps": "https://www.google.com/maps/search/?api=1&query=Matsuhisa%20129%20N%20La%20Cienega%20Blvd%2C%20Beverly%20Hills%2090211",
+"down": false,
+"note": "",
+"icon": "pin"
+},
+{
+"id": "alex100-matu",
+"n": 58,
+"name": {
+"en": "Matu"
+},
+"coords": [
+-118.399171,
+34.063208
+],
+"addr": "239 S Beverly Dr, Suite 100, Beverly Hills, CA 90212",
+"hood": {
+"en": "Westside & Beverly Hills"
+},
+"cat": {
+"en": "Steakhouse"
+},
+"grp": "American & French",
+"price": "$$$$",
+"ig": "@matusteak",
+"maps": "https://www.google.com/maps/search/?api=1&query=Matu%20239%20S%20Beverly%20Dr%2C%20Suite%20100%2C%20Beverly%20Hills%2C%20CA%2090212",
+"down": false,
+"note": "",
+"icon": "pin"
+},
+{
+"id": "alex100-max-and-helen-s-diner",
+"n": 59,
+"name": {
+"en": "Max & Helen's Diner"
+},
+"coords": [
+-118.323432,
+34.073547
+],
+"addr": "127 N. Larchmont Blvd., Los Angeles, CA 90004",
+"hood": {
+"en": "Mid-City, Fairfax & Larchmont"
+},
+"cat": {
+"en": "Diner"
+},
+"grp": "American & French",
+"price": "$$$",
+"ig": "@maxandhelens",
+"maps": "https://www.google.com/maps/search/?api=1&query=Max%20%26%20Helen%27s%20Diner%20127%20N.%20Larchmont%20Blvd.%2C%20Los%20Angeles%2C%20CA%2090004",
+"down": false,
+"note": "",
+"icon": "pin"
+},
+{
+"id": "alex100-maydan-la",
+"n": 60,
+"name": {
+"en": "Maydan LA"
+},
+"coords": [
+-118.343132,
+34.025836
+],
+"addr": "4301 W Jefferson Blvd, Los Angeles, CA 90016",
+"hood": {
+"en": "Mid-City, Fairfax & Larchmont"
+},
+"cat": {
+"en": "Mediterranean"
+},
+"grp": "Middle Eastern & Mediterranean",
+"price": "$$$$",
+"ig": "@maydan_la",
+"maps": "https://www.google.com/maps/search/?api=1&query=Maydan%20LA%204301%20W%20Jefferson%20Blvd%2C%20Los%20Angeles%2C%20CA%2090016",
+"down": false,
+"note": "Shares a building with: Lugya'h",
+"icon": "pin"
+},
+{
+"id": "alex100-mini-kabob",
+"n": 61,
+"name": {
+"en": "Mini Kabob"
+},
+"coords": [
+-118.258585,
+34.140952
+],
+"addr": "313 1/2 Vine St, Glendale, CA 91204",
+"hood": {
+"en": "Valley, Glendale & Burbank"
+},
+"cat": {
+"en": "Armenian"
+},
+"grp": "Middle Eastern & Mediterranean",
+"price": "$$",
+"ig": "@mini_kabob",
+"maps": "https://www.google.com/maps/search/?api=1&query=Mini%20Kabob%20313%201/2%20Vine%20St%2C%20Glendale%2C%20CA%2091204",
+"down": false,
+"note": "",
+"icon": "pin"
+},
+{
+"id": "alex100-mish-delicatessen",
+"n": 62,
+"name": {
+"en": "Mish Delicatessen"
+},
+"coords": [
+-118.344129,
+34.072846
+],
+"addr": "127 S La Brea Ave, Los Angeles, CA 90036",
+"hood": {
+"en": "Mid-City, Fairfax & Larchmont"
+},
+"cat": {
+"en": "Jewish Deli, Bagels, Coffee & Tea"
+},
+"grp": "Delis, Bakeries & Cafes",
+"price": "$$",
+"ig": "@mish.deli",
+"maps": "https://www.google.com/maps/search/?api=1&query=Mish%20Delicatessen%20127%20S%20La%20Brea%20Ave%2C%20Los%20Angeles%2C%20CA%2090036",
+"down": false,
+"note": "",
+"icon": "pin"
+},
+{
+"id": "alex100-miya-miya-shawarma",
+"n": 63,
+"name": {
+"en": "Miya Miya Shawarma"
+},
+"coords": [
+-118.453886,
+34.032431
+],
+"addr": "12101 W Olympic Blvd, Los Angeles, CA 90064",
+"hood": {
+"en": "Westside & Beverly Hills"
+},
+"cat": {
+"en": "Middle Eastern"
+},
+"grp": "Middle Eastern & Mediterranean",
+"price": "$$",
+"ig": "@miyamiyashawarma",
+"maps": "https://www.google.com/maps/search/?api=1&query=Miya%20Miya%20Shawarma%2012101%20W%20Olympic%20Blvd%2C%20Los%20Angeles%2C%20CA%2090064",
+"down": false,
+"note": "",
+"icon": "pin"
+},
+{
+"id": "alex100-moo-s-craft-bbq",
+"n": 64,
+"name": {
+"en": "Moo's Craft BBQ"
+},
+"coords": [
+-118.218577,
+34.073217
+],
+"addr": "2118 N Broadway, Los Angeles, CA 90031",
+"hood": {
+"en": "Eastside & Northeast LA"
+},
+"cat": {
+"en": "Barbecue"
+},
+"grp": "BBQ & Burgers",
+"price": "$$",
+"ig": "@mooscraftbarbecue",
+"maps": "https://www.google.com/maps/search/?api=1&query=Moo%27s%20Craft%20BBQ%202118%20N%20Broadway%2C%20Los%20Angeles%2C%20CA%2090031",
+"down": false,
+"note": "",
+"icon": "pin"
+},
+{
+"id": "alex100-morihiro",
+"n": 65,
+"name": {
+"en": "Morihiro"
+},
+"coords": [
+-118.249456,
+34.065519
+],
+"addr": "1115 Sunset Blvd Ste 100, Los Angeles, CA 90012",
+"hood": {
+"en": "Downtown & Chinatown"
+},
+"cat": {
+"en": "Japanese/Sushi"
+},
+"grp": "Sushi & Japanese",
+"price": "$$$$",
+"ig": "@morihiroatwater",
+"maps": "https://www.google.com/maps/search/?api=1&query=Morihiro%201115%20Sunset%20Blvd%20Ste%20100%2C%20Los%20Angeles%2C%20CA%2090012",
+"down": true,
+"note": "",
+"icon": "pin"
+},
+{
+"id": "alex100-ohana-superette",
+"n": 66,
+"name": {
+"en": "Ohana Superette"
+},
+"coords": [
+-118.273066,
+34.082629
+],
+"addr": "2850 Sunset Blvd, Los Angeles, CA 90026",
+"hood": {
+"en": "Echo Park & Silver Lake"
+},
+"cat": {
+"en": "Hawaiian"
+},
+"grp": "Caribbean, Latin & more",
+"price": "$$",
+"ig": "@ohanasuperette",
+"maps": "https://www.google.com/maps/search/?api=1&query=Ohana%20Superette%202850%20Sunset%20Blvd%2C%20Los%20Angeles%2C%20CA%2090026",
+"down": false,
+"note": "",
+"icon": "pin"
+},
+{
+"id": "alex100-osteria-mozza",
+"n": 67,
+"name": {
+"en": "Osteria Mozza"
+},
+"coords": [
+-118.338747,
+34.083374
+],
+"addr": "6602 Melrose Ave, Los Angeles, CA 90038",
+"hood": {
+"en": "Hollywood & East Hollywood"
+},
+"cat": {
+"en": "Italian"
+},
+"grp": "Italian & Pizza",
+"price": "$$$$",
+"ig": "@osteriamozza",
+"maps": "https://www.google.com/maps/search/?api=1&query=Osteria%20Mozza%206602%20Melrose%20Ave%2C%20Los%20Angeles%2C%20CA%2090038",
+"down": false,
+"note": "",
+"icon": "pin"
+},
+{
+"id": "alex100-ototo",
+"n": 68,
+"name": {
+"en": "Ototo"
+},
+"coords": [
+-118.251587,
+34.072833
+],
+"addr": "1360 Allison Ave, Los Angeles, CA 90026",
+"hood": {
+"en": "Echo Park & Silver Lake"
+},
+"cat": {
+"en": "Japanese"
+},
+"grp": "Sushi & Japanese",
+"price": "$$$",
+"ig": "@ototo.la",
+"maps": "https://www.google.com/maps/search/?api=1&query=Ototo%201360%20Allison%20Ave%2C%20Los%20Angeles%2C%20CA%2090026",
+"down": false,
+"note": "",
+"icon": "pin"
+},
+{
+"id": "alex100-park-s-bbq",
+"n": 69,
+"name": {
+"en": "Park's BBQ"
+},
+"coords": [
+-118.292041,
+34.054002
+],
+"addr": "955 S Vermont Ave G, Los Angeles, CA 90006",
+"hood": {
+"en": "Koreatown & Mid-Wilshire"
+},
+"cat": {
+"en": "Korean Barbecue"
+},
+"grp": "Korean",
+"price": "$$$",
+"ig": "@parksbbq",
+"maps": "https://www.google.com/maps/search/?api=1&query=Park%27s%20BBQ%20955%20S%20Vermont%20Ave%20G%2C%20Los%20Angeles%2C%20CA%2090006",
+"down": false,
+"note": "",
+"icon": "pin"
+},
+{
+"id": "alex100-petit-trois",
+"n": 70,
+"name": {
+"en": "Petit Trois"
+},
+"coords": [
+-118.338485,
+34.08387
+],
+"addr": "718 N Highland Ave, Los Angeles, CA 90038",
+"hood": {
+"en": "Hollywood & East Hollywood"
+},
+"cat": {
+"en": "French"
+},
+"grp": "American & French",
+"price": "$$$",
+"ig": "@petittroisla",
+"maps": "https://www.google.com/maps/search/?api=1&query=Petit%20Trois%20718%20N%20Highland%20Ave%2C%20Los%20Angeles%2C%20CA%2090038",
+"down": false,
+"note": "",
+"icon": "pin"
+},
+{
+"id": "alex100-pho-79",
+"n": 71,
+"name": {
+"en": "Pho 79"
+},
+"coords": [
+-117.955742,
+33.752445
+],
+"addr": "9941 Hazard Ave, Garden Grove, CA 92844",
+"hood": {
+"en": "Orange County"
+},
+"cat": {
+"en": "Vietnamese"
+},
+"grp": "Thai & Southeast Asian",
+"price": "$$",
+"ig": "@pho79_",
+"maps": "https://www.google.com/maps/search/?api=1&query=Pho%2079%209941%20Hazard%20Ave%2C%20Garden%20Grove%2C%20CA%2092844",
+"down": false,
+"note": "",
+"icon": "pin"
+},
+{
+"id": "alex100-pizzeria-sei",
+"n": 72,
+"name": {
+"en": "Pizzeria Sei"
+},
+"coords": [
+-118.383312,
+34.054776
+],
+"addr": "8781 W Pico Blvd, Los Angeles, CA 90035",
+"hood": {
+"en": "Mid-City, Fairfax & Larchmont"
+},
+"cat": {
+"en": "Pizza"
+},
+"grp": "Italian & Pizza",
+"price": "$$",
+"ig": "@pizzeria.sei",
+"maps": "https://www.google.com/maps/search/?api=1&query=Pizzeria%20Sei%208781%20W%20Pico%20Blvd%2C%20Los%20Angeles%2C%20CA%2090035",
+"down": false,
+"note": "",
+"icon": "pin"
+},
+{
+"id": "alex100-pollo-a-la-brasa",
+"n": 73,
+"name": {
+"en": "Pollo a la Brasa"
+},
+"coords": [
+-118.308973,
+34.057901
+],
+"addr": "764 S Western Ave, Los Angeles, CA 90005",
+"hood": {
+"en": "Koreatown & Mid-Wilshire"
+},
+"cat": {
+"en": "Peruvian"
+},
+"grp": "Caribbean, Latin & more",
+"price": "$$",
+"ig": "",
+"maps": "https://www.google.com/maps/search/?api=1&query=Pollo%20a%20la%20Brasa%20764%20S%20Western%20Ave%2C%20Los%20Angeles%2C%20CA%2090005",
+"down": false,
+"note": "No Instagram listed in the article.",
+"icon": "pin"
+},
+{
+"id": "alex100-porto-s-bakery-and-cafe",
+"n": 74,
+"name": {
+"en": "Porto's Bakery and Cafe"
+},
+"coords": [
+-118.346554,
+34.167699
+],
+"addr": "3614 W Magnolia Blvd, Burbank, CA 91505",
+"hood": {
+"en": "Valley, Glendale & Burbank"
+},
+"cat": {
+"en": "Cuban Bakery"
+},
+"grp": "Delis, Bakeries & Cafes",
+"price": "$",
+"ig": "@portosbakery",
+"maps": "https://www.google.com/maps/search/?api=1&query=Porto%27s%20Bakery%20and%20Cafe%203614%20W%20Magnolia%20Blvd%2C%20Burbank%2C%20CA%2091505",
+"down": false,
+"note": "",
+"icon": "pin"
+},
+{
+"id": "alex100-providence",
+"n": 75,
+"name": {
+"en": "Providence"
+},
+"coords": [
+-118.330187,
+34.083625
+],
+"addr": "5955 Melrose Ave, Los Angeles, CA 90038",
+"hood": {
+"en": "Hollywood & East Hollywood"
+},
+"cat": {
+"en": "Contemporary American/Seafood"
+},
+"grp": "American & French",
+"price": "$$$$",
+"ig": "@providencela",
+"maps": "https://www.google.com/maps/search/?api=1&query=Providence%205955%20Melrose%20Ave%2C%20Los%20Angeles%2C%20CA%2090038",
+"down": false,
+"note": "",
+"icon": "pin"
+},
+{
+"id": "alex100-quarter-sheets-pizza-club",
+"n": 76,
+"name": {
+"en": "Quarter Sheets Pizza Club"
+},
+"coords": [
+-118.254298,
+34.075796
+],
+"addr": "1305 Portia St, Los Angeles, CA 90026",
+"hood": {
+"en": "Echo Park & Silver Lake"
+},
+"cat": {
+"en": "Pizza/Patisserie"
+},
+"grp": "Italian & Pizza",
+"price": "$$",
+"ig": "@quartersheets",
+"maps": "https://www.google.com/maps/search/?api=1&query=Quarter%20Sheets%20Pizza%20Club%201305%20Portia%20St%2C%20Los%20Angeles%2C%20CA%2090026",
+"down": false,
+"note": "",
+"icon": "pin"
+},
+{
+"id": "alex100-rasarumah",
+"n": 77,
+"name": {
+"en": "Rasarumah"
+},
+"coords": [
+-118.282317,
+34.071976
+],
+"addr": "3107 Beverly Blvd, Los Angeles CA",
+"hood": {
+"en": "Near Downtown (USC, Westlake)"
+},
+"cat": {
+"en": "Malaysian"
+},
+"grp": "Thai & Southeast Asian",
+"price": "$$$",
+"ig": "@rasarumah.la",
+"maps": "https://www.google.com/maps/search/?api=1&query=Rasarumah%203107%20Beverly%20Blvd%2C%20Los%20Angeles%20CA",
+"down": false,
+"note": "Article has no zip code; address looks complete otherwise.",
+"icon": "pin"
+},
+{
+"id": "alex100-republique",
+"n": 78,
+"name": {
+"en": "Republique"
+},
+"coords": [
+-118.343766,
+34.064158
+],
+"addr": "624 South La Brea Ave, Los Angeles, CA 90036",
+"hood": {
+"en": "Mid-City, Fairfax & Larchmont"
+},
+"cat": {
+"en": "Modern French"
+},
+"grp": "American & French",
+"price": "$$$",
+"ig": "@republiquerestaurantla",
+"maps": "https://www.google.com/maps/search/?api=1&query=Republique%20624%20South%20La%20Brea%20Ave%2C%20Los%20Angeles%2C%20CA%2090036",
+"down": false,
+"note": "",
+"icon": "pin"
+},
+{
+"id": "alex100-rumi-s-kitchen",
+"n": 79,
+"name": {
+"en": "Rumi's Kitchen"
+},
+"coords": [
+-118.418515,
+34.06029
+],
+"addr": "10250 Santa Monica Blvd, Ste 2010, Los Angeles, CA 90067",
+"hood": {
+"en": "Westside & Beverly Hills"
+},
+"cat": {
+"en": "Persian/Iranian"
+},
+"grp": "Middle Eastern & Mediterranean",
+"price": "$$$",
+"ig": "@rumiskitchenofficial",
+"maps": "https://www.google.com/maps/search/?api=1&query=Rumi%27s%20Kitchen%2010250%20Santa%20Monica%20Blvd%2C%20Ste%202010%2C%20Los%20Angeles%2C%20CA%2090067",
+"down": false,
+"note": "",
+"icon": "pin"
+},
+{
+"id": "alex100-rvr",
+"n": 80,
+"name": {
+"en": "RVR"
+},
+"coords": [
+-118.46781,
+33.991188
+],
+"addr": "1305 Abbot Kinney Blvd, Venice, CA 90291",
+"hood": {
+"en": "Venice"
+},
+"cat": {
+"en": "Japanese"
+},
+"grp": "Sushi & Japanese",
+"price": "$$$",
+"ig": "@rvr.venice",
+"maps": "https://www.google.com/maps/search/?api=1&query=RVR%201305%20Abbot%20Kinney%20Blvd%2C%20Venice%2C%20CA%2090291",
+"down": false,
+"note": "",
+"icon": "pin"
+},
+{
+"id": "alex100-saffy-s",
+"n": 81,
+"name": {
+"en": "Saffy's"
+},
+"coords": [
+-118.295215,
+34.095619
+],
+"addr": "4845 Fountain Ave, Los Angeles, CA 90029",
+"hood": {
+"en": "Hollywood & East Hollywood"
+},
+"cat": {
+"en": "Middle Eastern"
+},
+"grp": "Middle Eastern & Mediterranean",
+"price": "$$$",
+"ig": "@saffysla",
+"maps": "https://www.google.com/maps/search/?api=1&query=Saffy%27s%204845%20Fountain%20Ave%2C%20Los%20Angeles%2C%20CA%2090029",
+"down": false,
+"note": "",
+"icon": "pin"
+},
+{
+"id": "alex100-sea-harbor-seafood-restaurant",
+"n": 82,
+"name": {
+"en": "Sea Harbor Seafood Restaurant"
+},
+"coords": [
+-118.07347,
+34.07983
+],
+"addr": "3939 Rosemead Blvd, Rosemead, CA 91770",
+"hood": {
+"en": "San Gabriel Valley"
+},
+"cat": {
+"en": "Seafood/Dim Sum/Cantonese"
+},
+"grp": "Chinese & Taiwanese",
+"price": "$$",
+"ig": "@seaharbourseafood",
+"maps": "https://www.google.com/maps/search/?api=1&query=Sea%20Harbor%20Seafood%20Restaurant%203939%20Rosemead%20Blvd%2C%20Rosemead%2C%20CA%2091770",
+"down": false,
+"note": "",
+"icon": "pin"
+},
+{
+"id": "alex100-si-mon",
+"n": 83,
+"name": {
+"en": "Si! Mon"
+},
+"coords": [
+-118.470373,
+33.984746
+],
+"addr": "60 N Venice Blvd, Venice, CA 90291",
+"hood": {
+"en": "Venice"
+},
+"cat": {
+"en": "Latin American/Seafood"
+},
+"grp": "Seafood",
+"price": "$$$",
+"ig": "@si.monla",
+"maps": "https://www.google.com/maps/search/?api=1&query=Si%21%20Mon%2060%20N%20Venice%20Blvd%2C%20Venice%2C%20CA%2090291",
+"down": false,
+"note": "",
+"icon": "pin"
+},
+{
+"id": "alex100-soban",
+"n": 84,
+"name": {
+"en": "Soban"
+},
+"coords": [
+-118.32078,
+34.054063
+],
+"addr": "4001 W Olympic Blvd Los Angeles, CA 90019",
+"hood": {
+"en": "Koreatown & Mid-Wilshire"
+},
+"cat": {
+"en": "Korean"
+},
+"grp": "Korean",
+"price": "$$$",
+"ig": "@sobanlosangeles",
+"maps": "https://www.google.com/maps/search/?api=1&query=Soban%204001%20W%20Olympic%20Blvd%20Los%20Angeles%2C%20CA%2090019",
+"down": false,
+"note": "",
+"icon": "pin"
+},
+{
+"id": "alex100-somni",
+"n": 85,
+"name": {
+"en": "Somni"
+},
+"coords": [
+-118.388515,
+34.082364
+],
+"addr": "9045 Nemo, Los Angeles, California 90069",
+"hood": {
+"en": "Westside & Beverly Hills"
+},
+"cat": {
+"en": "Spanish/New American"
+},
+"grp": "Caribbean, Latin & more",
+"price": "$$$$",
+"ig": "@somnirestaurant",
+"maps": "https://www.google.com/maps/search/?api=1&query=Somni%209045%20Nemo%2C%20Los%20Angeles%2C%20California%2090069",
+"down": false,
+"note": "",
+"icon": "pin"
+},
+{
+"id": "alex100-soowon-galbi",
+"n": 86,
+"name": {
+"en": "Soowon Galbi"
+},
+"coords": [
+-118.291336,
+34.056393
+],
+"addr": "856 S Vermont Ave, Los Angeles CA 90005",
+"hood": {
+"en": "Koreatown & Mid-Wilshire"
+},
+"cat": {
+"en": "Korean, Barbeque"
+},
+"grp": "Korean",
+"price": "$$$",
+"ig": "@soowon_galbi",
+"maps": "https://www.google.com/maps/search/?api=1&query=Soowon%20Galbi%20856%20S%20Vermont%20Ave%2C%20Los%20Angeles%20CA%2090005",
+"down": false,
+"note": "",
+"icon": "pin"
+},
+{
+"id": "alex100-sonoratown",
+"n": 87,
+"name": {
+"en": "Sonoratown"
+},
+"coords": [
+-118.252172,
+34.041563
+],
+"addr": "208 E 8th St, Los Angeles, CA 90014",
+"hood": {
+"en": "Downtown & Chinatown"
+},
+"cat": {
+"en": "Mexican"
+},
+"grp": "Tacos & Mexican",
+"price": "$",
+"ig": "@sonoratownla",
+"maps": "https://www.google.com/maps/search/?api=1&query=Sonoratown%20208%20E%208th%20St%2C%20Los%20Angeles%2C%20CA%2090014",
+"down": true,
+"note": "",
+"icon": "pin"
+},
+{
+"id": "alex100-sushi-gen",
+"n": 88,
+"name": {
+"en": "Sushi Gen"
+},
+"coords": [
+-118.238686,
+34.046779
+],
+"addr": "422 E 2nd St, Los Angeles, CA 90012",
+"hood": {
+"en": "Downtown & Chinatown"
+},
+"cat": {
+"en": "Sushi"
+},
+"grp": "Sushi & Japanese",
+"price": "$$$",
+"ig": "@sushigendtla",
+"maps": "https://www.google.com/maps/search/?api=1&query=Sushi%20Gen%20422%20E%202nd%20St%2C%20Los%20Angeles%2C%20CA%2090012",
+"down": true,
+"note": "",
+"icon": "pin"
+},
+{
+"id": "alex100-sushi-kaneyoshi",
+"n": 89,
+"name": {
+"en": "Sushi Kaneyoshi"
+},
+"coords": [
+-118.241293,
+34.050612
+],
+"addr": "250 E 1st St B1, Los Angeles, CA 90012",
+"hood": {
+"en": "Downtown & Chinatown"
+},
+"cat": {
+"en": "Sushi"
+},
+"grp": "Sushi & Japanese",
+"price": "$$$$",
+"ig": "@sushi.kaneyoshi",
+"maps": "https://www.google.com/maps/search/?api=1&query=Sushi%20Kaneyoshi%20250%20E%201st%20St%20B1%2C%20Los%20Angeles%2C%20CA%2090012",
+"down": true,
+"note": "",
+"icon": "pin"
+},
+{
+"id": "alex100-sushi-sonagi",
+"n": 90,
+"name": {
+"en": "Sushi Sonagi"
+},
+"coords": [
+-118.30297,
+33.8731
+],
+"addr": "1425 Artesia Blvd, Ste 27, Gardena, CA 90248",
+"hood": {
+"en": "South LA, Inglewood & South Bay"
+},
+"cat": {
+"en": "Sushi"
+},
+"grp": "Sushi & Japanese",
+"price": "$$$$",
+"ig": "@sushi.sonagi",
+"maps": "https://www.google.com/maps/search/?api=1&query=Sushi%20Sonagi%201425%20Artesia%20Blvd%2C%20Ste%2027%2C%20Gardena%2C%20CA%2090248",
+"down": false,
+"note": "",
+"icon": "pin"
+},
+{
+"id": "alex100-tacos-don-cuco",
+"n": 91,
+"name": {
+"en": "Tacos Don Cuco"
+},
+"coords": [
+-118.163968,
+34.023487
+],
+"addr": "752 S Fetterly Ave East Los Angeles, CA 90022",
+"hood": {
+"en": "Eastside & Northeast LA"
+},
+"cat": {
+"en": "Tacos"
+},
+"grp": "Tacos & Mexican",
+"price": "$",
+"ig": "@tacosdoncuco_ep",
+"maps": "https://www.google.com/maps/search/?api=1&query=Tacos%20Don%20Cuco%20752%20S%20Fetterly%20Ave%20East%20Los%20Angeles%2C%20CA%2090022",
+"down": false,
+"note": "",
+"icon": "pin"
+},
+{
+"id": "alex100-tacos-royale",
+"n": 92,
+"name": {
+"en": "Tacos Royale"
+},
+"coords": [
+-118.269345,
+34.079908
+],
+"addr": "2511 W Sunset Blvd, Los Angeles, CA 90026",
+"hood": {
+"en": "Echo Park & Silver Lake"
+},
+"cat": {
+"en": "Tacos"
+},
+"grp": "Tacos & Mexican",
+"price": "$",
+"ig": "@tacosroyale",
+"maps": "https://www.google.com/maps/search/?api=1&query=Tacos%20Royale%202511%20W%20Sunset%20Blvd%2C%20Los%20Angeles%2C%20CA%2090026",
+"down": false,
+"note": "",
+"icon": "pin"
+},
+{
+"id": "alex100-tacos-y-birria-la-unica",
+"n": 93,
+"name": {
+"en": "Tacos y Birria La Unica"
+},
+"coords": [
+-118.216887,
+34.022913
+],
+"addr": "2840 E Olympic Blvd, Los Angeles, CA 90023",
+"hood": {
+"en": "Eastside & Northeast LA"
+},
+"cat": {
+"en": "Mexican/Tacos"
+},
+"grp": "Tacos & Mexican",
+"price": "$",
+"ig": "@tacosybirrialaunica",
+"maps": "https://www.google.com/maps/search/?api=1&query=Tacos%20y%20Birria%20La%20Unica%202840%20E%20Olympic%20Blvd%2C%20Los%20Angeles%2C%20CA%2090023",
+"down": false,
+"note": "",
+"icon": "pin"
+},
+{
+"id": "alex100-taqueria-frontera",
+"n": 94,
+"name": {
+"en": "Taqueria Frontera"
+},
+"coords": [
+-118.223552,
+34.090963
+],
+"addr": "700 Cypress Ave, Los Angeles CA 90065",
+"hood": {
+"en": "Eastside & Northeast LA"
+},
+"cat": {
+"en": "Tacos"
+},
+"grp": "Tacos & Mexican",
+"price": "$",
+"ig": "@taqueriafrontera",
+"maps": "https://www.google.com/maps/search/?api=1&query=Taqueria%20Frontera%20700%20Cypress%20Ave%2C%20Los%20Angeles%20CA%2090065",
+"down": false,
+"note": "",
+"icon": "pin"
+},
+{
+"id": "alex100-tev-s-kitchen",
+"n": 95,
+"name": {
+"en": "Tev's Kitchen"
+},
+"coords": [
+-118.314201,
+34.000144
+],
+"addr": "1905 W 48th St, Los Angeles, CA 90062",
+"hood": {
+"en": "South LA, Inglewood & South Bay"
+},
+"cat": {
+"en": "Caribbean/Soul Food"
+},
+"grp": "Caribbean, Latin & more",
+"price": "$$",
+"ig": "@tevs.kitchen",
+"maps": "https://www.google.com/maps/search/?api=1&query=Tev%27s%20Kitchen%201905%20W%2048th%20St%2C%20Los%20Angeles%2C%20CA%2090062",
+"down": false,
+"note": "",
+"icon": "pin"
+},
+{
+"id": "alex100-the-benjamin",
+"n": 96,
+"name": {
+"en": "The Benjamin"
+},
+"coords": [
+-118.345686,
+34.083385
+],
+"addr": "7174 Melrose Ave, Los Angeles, CA 90046",
+"hood": {
+"en": "Mid-City, Fairfax & Larchmont"
+},
+"cat": {
+"en": "American"
+},
+"grp": "American & French",
+"price": "$$$",
+"ig": "@thebenjaminhollywood",
+"maps": "https://www.google.com/maps/search/?api=1&query=The%20Benjamin%207174%20Melrose%20Ave%2C%20Los%20Angeles%2C%20CA%2090046",
+"down": false,
+"note": "",
+"icon": "pin"
+},
+{
+"id": "alex100-tire-shop-taqueria",
+"n": 97,
+"name": {
+"en": "Tire Shop Taqueria"
+},
+"coords": [
+-118.265345,
+34.009484
+],
+"addr": "4077 S Avalon Blvd, Los Angeles, CA 90011",
+"hood": {
+"en": "South LA, Inglewood & South Bay"
+},
+"cat": {
+"en": "Tacos"
+},
+"grp": "Tacos & Mexican",
+"price": "$",
+"ig": "",
+"maps": "https://www.google.com/maps/search/?api=1&query=Tire%20Shop%20Taqueria%204077%20S%20Avalon%20Blvd%2C%20Los%20Angeles%2C%20CA%2090011",
+"down": false,
+"note": "No Instagram listed in the article.",
+"icon": "pin"
+},
+{
+"id": "alex100-tonchin-la",
+"n": 98,
+"name": {
+"en": "Tonchin LA"
+},
+"coords": [
+-118.323949,
+34.083577
+],
+"addr": "5665 Melrose Ave, Los Angeles, CA 90038",
+"hood": {
+"en": "Hollywood & East Hollywood"
+},
+"cat": {
+"en": "Ramen"
+},
+"grp": "Sushi & Japanese",
+"price": "$$",
+"ig": "@tonchinlosangeles",
+"maps": "https://www.google.com/maps/search/?api=1&query=Tonchin%20LA%205665%20Melrose%20Ave%2C%20Los%20Angeles%2C%20CA%2090038",
+"down": false,
+"note": "",
+"icon": "pin"
+},
+{
+"id": "alex100-ye-rustic-inn",
+"n": 99,
+"name": {
+"en": "Ye Rustic Inn"
+},
+"coords": [
+-118.287788,
+34.104351
+],
+"addr": "1831 Hillhurst Ave, Los Angeles, CA 90027",
+"hood": {
+"en": "Hollywood & East Hollywood"
+},
+"cat": {
+"en": "American/Dive Bar"
+},
+"grp": "American & French",
+"price": "$$",
+"ig": "@yerusticinn",
+"maps": "https://www.google.com/maps/search/?api=1&query=Ye%20Rustic%20Inn%201831%20Hillhurst%20Ave%2C%20Los%20Angeles%2C%20CA%2090027",
+"down": false,
+"note": "",
+"icon": "pin"
+},
+{
+"id": "alex100-715",
+"n": 100,
+"name": {
+"en": "715"
+},
+"coords": [
+-118.236781,
+34.045606
+],
+"addr": "738 E 3rd St, Los Angeles, CA 90013",
+"hood": {
+"en": "Downtown & Chinatown"
+},
+"cat": {
+"en": "Sushi"
+},
+"grp": "Sushi & Japanese",
+"price": "$$$$",
+"ig": "@715sushi",
+"maps": "https://www.google.com/maps/search/?api=1&query=715%20738%20E%203rd%20St%2C%20Los%20Angeles%2C%20CA%2090013",
+"down": true,
+"note": "",
+"icon": "pin"
+}
+]
+}
