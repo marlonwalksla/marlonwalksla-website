@@ -177,7 +177,7 @@ CSS = """<style>
   .tv-lead q { font-weight: 700; quotes: "\\201C" "\\201D"; }
   .tv-by { font-size: .88rem; color: #5B6663; margin: 0 0 14px; }
   .tv-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0; padding: 0; list-style: none; }
-  .tv-chips li { font-family: "Fredoka", sans-serif; font-weight: 600; font-size: .95rem; background: #FFFDF7; border: 2px solid #27302E; border-radius: 999px; padding: 6px 14px; }
+  .tv-chips li { font-family: "Fredoka", sans-serif; font-weight: 600; font-size: .9rem; background: #FFFDF7; border: 2px solid #27302E; border-radius: 999px; padding: 6px 14px; }
   .tv-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
   .tv-card { display: flex; flex-direction: column; background: #FFFDF7; border: 2.5px solid #27302E; border-radius: 18px; box-shadow: 4px 4px 0 #27302E; padding: 18px 20px 20px; scroll-margin-top: 80px; }
   .tv-card[data-tone="orange"] { background: #FFE9D9; } .tv-card[data-tone="blue"] { background: #E0F1F8; } .tv-card[data-tone="green"] { background: #E8F6DF; } .tv-card[data-tone="pink"] { background: #FFE4F1; }
@@ -188,7 +188,7 @@ CSS = """<style>
   .tv-facts { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
   .tv-facts li { font-family: "Fredoka", sans-serif; font-weight: 600; font-size: .86rem; background: rgba(255,255,255,.75); border: 1.5px solid rgba(39,48,46,.35); border-radius: 999px; padding: 3px 10px; }
   .tv-ph { position: relative; margin: 4px 0 0; background: #fff; padding: 7px 7px 22px; box-shadow: 0 6px 14px rgba(0,0,0,.18); transform: rotate(var(--rot, 2deg)); }
-  .tv-ph img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+  .tv-ph img { display: block; width: 100% !important; height: auto !important; aspect-ratio: 1; object-fit: cover; }
   .tv-ph::before { content: ""; position: absolute; top: -9px; left: 50%; width: 64px; height: 18px; transform: translateX(-50%) rotate(-3deg); background: rgba(255,212,59,.65); }
   .tv-text { font-size: 1rem; line-height: 1.5; margin: 12px 0 10px; }
   .tv-q { margin: 0 0 14px; }
