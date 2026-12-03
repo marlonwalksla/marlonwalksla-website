@@ -835,9 +835,9 @@
 
   /* Nov 28, 2026: card buttons say the action; one benefit line per tour (Marlon's words) */
   var BOOK = ES ? { free: 'Únete al Free Tour', foodwalk: 'Únete a la Ruta de Comida', sunset: 'Únete al Sunset Hike', beach: 'Únete al Día de Playa', getty: 'Únete al Día en el Getty', build: 'Planea tu día con nosotros' }
-    : { free: 'Join the Free Tour', foodwalk: 'Join the Food Walk', sunset: 'Join the Sunset Hike', beach: 'Join the Beach Day', getty: 'Join the Getty Day', build: 'Plan Your Day With Us' };
-  var PERK = ES ? { sunset: 'Vistas inolvidables con un guía local y fotógrafo.', free: 'A propinas · 2.5 horas · foto instantánea' }
-    : { sunset: 'Unforgettable views with a local guide and photographer.', free: 'Tip-based · 2.5 hours · instant photo' };
+    : { free: 'Join the Free Tour', foodwalk: 'Join the Food Walk', sunset: 'Join the Sunset Hike', beach: 'Join the Beach Day', getty: 'Join the Getty Day', build: 'Plan your day with us' };
+  var PERK = ES ? { sunset: 'Vistas inolvidables con un guía local y fotógrafo.', free: 'A propinas · 2,5 horas · en español o inglés' }
+    : { sunset: 'Unforgettable views with a local guide and photographer.', free: 'Tip-based · 2.5 hours · English or Spanish' };
   function L(o) { return !o ? '' : typeof o === 'string' ? o : (ES ? (o.es || o.en) : (o.en || o.es)) || ''; }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function ga(ev, p) { try { if (window.gtag) gtag('event', ev, Object.assign({ lang: ES ? 'es' : 'en' }, p || {})); } catch (e) {} }
