@@ -463,48 +463,49 @@ IMG = C
 # Round 5 (Marlon): titles name the kind of day, the place goes under it. Every card has the same rows and sizes.
 Q_KARA = ("I booked him to lead a birthday tour for me and my friends and he went above and beyond.", "Kara F.")
 Q_BEA = ("Marlon was flexible, I had to reschedule and he was very open to it. He is very knowledgeable, he shared so much and went over time.", "Beatrice")
+Q_PAOLA = ("We loved our time and Marlon answered all of our questions.", "Paola T.")
 Q_MATEO = ("The guide showed us the nicest places in the city and provided the best advices and recommendations.", "Mateo R.")
 PK = {
   "en": dict(
     title="Los Angeles Tours", sub="Explore LA with a local",
     line='You already know the places. I\'ll show you how we live them: <mark class="mk" data-tone="green">where locals eat</mark>, <mark class="mk" data-tone="orange">the best views</mark> and <mark class="mk" data-tone="pink">the stories behind them</mark>.',
     g="Google", cards=[
-      dict(tone="green", name="Downtown Food Walk", place="Grand Central Market",
-           img="6ae4441660c929ab6108a7d5_birthday.avif", raw=True, alt="Kara's birthday group under the neon lights with their instant photo", cap="Kara's birthday crew",
-           line="Eat your way through the historic center, from Grand Central Market to Angels Flight.",
-           stops="Grand Central Market &middot; Angels Flight &middot; The Broad &middot; City Hall",
-           price="<b>$30 per person</b> &middot; about 3 hours &middot; groups and birthdays", todo="", q=Q_KARA, btn="Explore tour", href="/los-angeles-tours#tour-food"),
       dict(tone="orange", name="Sunset Hike", place="Hollywood Sign + Griffith Observatory",
            img="6ad92a2e8aa41f8f19ce753e_guest-griffith-park-and-observatory-04.webp", raw=False, alt="Guests watching the sunset at Griffith Observatory", cap="Sunset at Griffith Observatory",
            line="See the Hollywood Sign up close and hike up to Griffith Observatory for the sunset.",
            stops="Griffith Observatory &middot; Hollywood sign views &middot; Walk of Fame",
-           price="<b>$89 per person</b> &middot; from 4 PM &middot; hotel pickup", todo="", q=Q_BEA, btn="Explore tour", href="/los-angeles-tours#tour-sunset"),
+           price="<b>$69 per person</b> &middot; from 4 PM &middot; hotel pickup", todo="", q=Q_BEA, btn="Explore tour", href="/los-angeles-tours#tour-sunset"),
+      dict(tone="pink", name="Date Night", place="Beverly Hills + The Grove + Urban Light",
+           img="6ae45115ea1a111698dba65e_private%20urban%20lights.avif", raw=True, alt="A couple hugging under the lamps of Urban Light at night, on an instant photo", cap="Date night at Urban Light",
+           line="Rodeo Drive, The Grove, then Urban Light for the photo of the night.",
+           stops="Rodeo Drive &middot; The Grove &middot; Urban Light",
+           price="<b>$69 per person</b> &middot; from 6 PM &middot; hotel pickup", todo="", q=Q_PAOLA, btn="Explore tour", href="/los-angeles-tours#tour-date"),
       dict(tone="blue", name="Beach Day", place="Santa Monica + Venice Beach",
            img="6ad929e61c74efa5d6a35519_guest-santa-monica-01.avif", raw=False, alt="Guests smiling on the Santa Monica Pier", cap="Santa Monica Pier",
            line="The pier, the beach and the Venice Canals. Stay for the sunset.",
            stops="Santa Monica Pier &middot; Venice Beach &middot; Venice Canals",
-           price="<b>$89 per person</b> &middot; hotel pickup &middot; families and friends", todo="", q=Q_MATEO, btn="Explore tour", href="/los-angeles-tours#tour-beach"),
+           price="<b>$69 per person</b> &middot; hotel pickup &middot; families and friends", todo="", q=Q_MATEO, btn="Explore tour", href="/los-angeles-tours#tour-beach"),
     ],
     custom="Want a different day? <a href=\"/los-angeles-tours#tour-build\">Tell Marlon where you want to go</a>."),
   "es": dict(
     title="Excursiones en Los Ángeles", sub="Explora LA con un local",
     line='Ya conoces los lugares. Te enseño cómo los vivimos: <mark class="mk" data-tone="green">dónde comemos</mark>, <mark class="mk" data-tone="orange">las mejores vistas</mark> y <mark class="mk" data-tone="pink">las historias detrás</mark>.',
     g="Google (en inglés)", cards=[
-      dict(tone="green", name="Ruta de comida en el centro", place="Grand Central Market",
-           img="6ae4441660c929ab6108a7d5_birthday.avif", raw=True, alt="El grupo de cumpleaños de Kara bajo las luces de neón con su foto instantánea", cap="El cumpleaños de Kara",
-           line="Come y explora el centro histórico, de Grand Central Market a Angels Flight.",
-           stops="Grand Central Market &middot; Angels Flight &middot; The Broad &middot; City Hall",
-           price="<b>$30 por persona</b> &middot; unas 3 horas &middot; grupos y cumpleaños", todo="", q=Q_KARA, btn="Explora el tour", href="/excursiones-los-angeles#tour-food"),
       dict(tone="orange", name="Caminata al atardecer", place="Letrero de Hollywood + Observatorio Griffith",
            img="6ad92a2e8aa41f8f19ce753e_guest-griffith-park-and-observatory-04.webp", raw=False, alt="Personas viendo el atardecer en el Observatorio Griffith", cap="Atardecer en el Observatorio Griffith",
            line="Ve el letrero de Hollywood de cerca y sube al Observatorio Griffith para el atardecer.",
            stops="Observatorio Griffith &middot; vistas del letrero de Hollywood &middot; Paseo de la Fama",
-           price="<b>$89 por persona</b> &middot; desde las 4 PM &middot; te recogemos en tu hotel", todo="", q=Q_BEA, btn="Explora el tour", href="/excursiones-los-angeles#tour-sunset"),
+           price="<b>$69 por persona</b> &middot; desde las 4 PM &middot; te recogemos en tu hotel", todo="", q=Q_BEA, btn="Explora el tour", href="/excursiones-los-angeles#tour-sunset"),
+      dict(tone="pink", name="Noche en Beverly Hills", place="Rodeo Drive + The Grove + Urban Light",
+           img="6ae45115ea1a111698dba65e_private%20urban%20lights.avif", raw=True, alt="Una pareja abrazada bajo las lámparas de Urban Light de noche, en una foto instantánea", cap="Una noche en Urban Light",
+           line="Rodeo Drive, The Grove y luego Urban Light para la foto de la noche.",
+           stops="Rodeo Drive &middot; The Grove &middot; Urban Light",
+           price="<b>$69 por persona</b> &middot; desde las 6 PM &middot; te recogemos en tu hotel", todo="", q=Q_PAOLA, btn="Explora el tour", href="/excursiones-los-angeles#tour-date"),
       dict(tone="blue", name="Día de playa", place="Santa Monica + Venice Beach",
            img="6ad929e61c74efa5d6a35519_guest-santa-monica-01.avif", raw=False, alt="Personas sonriendo en el muelle de Santa Monica", cap="Muelle de Santa Monica",
            line="El muelle, la playa y los canales de Venice. Quédate al atardecer.",
            stops="Muelle de Santa Monica &middot; Venice Beach &middot; canales de Venice",
-           price="<b>$89 por persona</b> &middot; te recogemos en tu hotel &middot; familias y amigos", todo="", q=Q_MATEO, btn="Explora el tour", href="/excursiones-los-angeles#tour-beach"),
+           price="<b>$69 por persona</b> &middot; te recogemos en tu hotel &middot; familias y amigos", todo="", q=Q_MATEO, btn="Explora el tour", href="/excursiones-los-angeles#tour-beach"),
     ],
     custom="¿Quieres otro plan? <a href=\"/excursiones-los-angeles#tour-build\">Dile a Marlon a dónde quieres ir</a>."),
 }
@@ -526,10 +527,10 @@ PK_CSS = """
   .pk-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
   /* every card has the same 9 rows; subgrid lines them up across the three cards */
   .pk-card { display: grid; grid-template-rows: subgrid; grid-row: span 6; row-gap: 0; background: #FFFDF7; border: 2.5px solid #27302E; border-radius: 18px; box-shadow: 4px 4px 0 #27302E; padding: 18px 18px 20px; text-align: center; }
-  .pk-card[data-tone="green"] { background: #E8F6DF; } .pk-card[data-tone="orange"] { background: #FFE9D9; } .pk-card[data-tone="blue"] { background: #E0F1F8; }
+  .pk-card[data-tone="green"] { background: #E8F6DF; } .pk-card[data-tone="orange"] { background: #FFE9D9; } .pk-card[data-tone="blue"] { background: #E0F1F8; } .pk-card[data-tone="pink"] { background: #FFE6EF; }
   .pk-name { font-family: "Lilita One", sans-serif; font-weight: 400; font-size: 1.55rem; line-height: 1.1; margin: 0; align-self: end; }
   .pk-place { font-family: "Caveat", "Segoe Script", cursive; font-weight: 700; font-size: 1.3rem; line-height: 1.15; margin: 2px 0 10px; color: #3B4440; }
-  .pk-card[data-tone="green"] .pk-place { color: #1E6B3A; } .pk-card[data-tone="orange"] .pk-place { color: #B4531A; } .pk-card[data-tone="blue"] .pk-place { color: #1D6F8F; }
+  .pk-card[data-tone="green"] .pk-place { color: #1E6B3A; } .pk-card[data-tone="orange"] .pk-place { color: #B4531A; } .pk-card[data-tone="blue"] .pk-place { color: #1D6F8F; } .pk-card[data-tone="pink"] .pk-place { color: #A63470; }
   .pk-photo { position: relative; width: 64%; margin: 4px auto 14px; aspect-ratio: 4 / 5; }
   .pk-photo img { display: block; width: 100%; height: 100%; object-fit: cover; box-shadow: 0 6px 14px rgba(0,0,0,.18); transform: rotate(var(--rot, 0deg)); }
   .pk-photo.is-raw img { object-fit: contain; box-shadow: none; filter: drop-shadow(0 6px 10px rgba(0,0,0,.18)); }

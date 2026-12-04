@@ -2,28 +2,28 @@
 <section class="pk" id="packages" aria-labelledby="pk-title">
   <div class="pk-head"><h2 class="pk-title" id="pk-title">Excursiones en Los Ángeles</h2><p class="pk-sub">Explora LA con un local</p><p class="pk-line">Ya conoces los lugares. Te enseño cómo los vivimos: <mark class="mk" data-tone="green">dónde comemos</mark>, <mark class="mk" data-tone="orange">las mejores vistas</mark> y <mark class="mk" data-tone="pink">las historias detrás</mark>.</p></div>
   <div class="pk-grid">
-<article class="pk-card" data-tone="green">
-  <h3 class="pk-name">Ruta de comida en el centro</h3>
-  <p class="pk-place">Grand Central Market</p>
-  <div class="pk-photo is-raw" style="--rot:-1.2deg"><img src="https://cdn.prod.website-files.com/6a050f29c558b4d909196aad/6ae4441660c929ab6108a7d5_birthday.avif" alt="El grupo de cumpleaños de Kara bajo las luces de neón con su foto instantánea" loading="lazy" decoding="async"></div>
-  <p class="pk-text">Come y explora el centro histórico, de Grand Central Market a Angels Flight.</p>
-  <p class="pk-price"><b>$30 por persona</b> &middot; unas 3 horas &middot; grupos y cumpleaños</p>
-  <a class="pk-btn" href="/excursiones-los-angeles#tour-food">Explora el tour</a>
-</article>
 <article class="pk-card" data-tone="orange">
   <h3 class="pk-name">Caminata al atardecer</h3>
   <p class="pk-place">Letrero de Hollywood + Observatorio Griffith</p>
-  <div class="pk-photo" style="--rot:1.3deg"><span class="pk-tape" aria-hidden="true"></span><img src="https://cdn.prod.website-files.com/6a050f29c558b4d909196aad/6ad92a2e8aa41f8f19ce753e_guest-griffith-park-and-observatory-04.webp" alt="Personas viendo el atardecer en el Observatorio Griffith" loading="lazy" decoding="async"></div>
+  <div class="pk-photo" style="--rot:-1.2deg"><span class="pk-tape" aria-hidden="true"></span><img src="https://cdn.prod.website-files.com/6a050f29c558b4d909196aad/6ad92a2e8aa41f8f19ce753e_guest-griffith-park-and-observatory-04.webp" alt="Personas viendo el atardecer en el Observatorio Griffith" loading="lazy" decoding="async"></div>
   <p class="pk-text">Ve el letrero de Hollywood de cerca y sube al Observatorio Griffith para el atardecer.</p>
-  <p class="pk-price"><b>$89 por persona</b> &middot; desde las 4 PM &middot; te recogemos en tu hotel</p>
+  <p class="pk-price"><b>$69 por persona</b> &middot; desde las 4 PM &middot; te recogemos en tu hotel</p>
   <a class="pk-btn" href="/excursiones-los-angeles#tour-sunset">Explora el tour</a>
+</article>
+<article class="pk-card" data-tone="pink">
+  <h3 class="pk-name">Noche en Beverly Hills</h3>
+  <p class="pk-place">Rodeo Drive + The Grove + Urban Light</p>
+  <div class="pk-photo is-raw" style="--rot:1.3deg"><img src="https://cdn.prod.website-files.com/6a050f29c558b4d909196aad/6ae45115ea1a111698dba65e_private%20urban%20lights.avif" alt="Una pareja abrazada bajo las lámparas de Urban Light de noche, en una foto instantánea" loading="lazy" decoding="async"></div>
+  <p class="pk-text">Rodeo Drive, The Grove y luego Urban Light para la foto de la noche.</p>
+  <p class="pk-price"><b>$69 por persona</b> &middot; desde las 6 PM &middot; te recogemos en tu hotel</p>
+  <a class="pk-btn" href="/excursiones-los-angeles#tour-date">Explora el tour</a>
 </article>
 <article class="pk-card" data-tone="blue">
   <h3 class="pk-name">Día de playa</h3>
   <p class="pk-place">Santa Monica + Venice Beach</p>
   <div class="pk-photo" style="--rot:-1deg"><span class="pk-tape" aria-hidden="true"></span><img src="https://cdn.prod.website-files.com/6a050f29c558b4d909196aad/6ad929e61c74efa5d6a35519_guest-santa-monica-01.avif" alt="Personas sonriendo en el muelle de Santa Monica" loading="lazy" decoding="async"></div>
   <p class="pk-text">El muelle, la playa y los canales de Venice. Quédate al atardecer.</p>
-  <p class="pk-price"><b>$89 por persona</b> &middot; te recogemos en tu hotel &middot; familias y amigos</p>
+  <p class="pk-price"><b>$69 por persona</b> &middot; te recogemos en tu hotel &middot; familias y amigos</p>
   <a class="pk-btn" href="/excursiones-los-angeles#tour-beach">Explora el tour</a>
 </article>
   </div>
@@ -46,10 +46,10 @@
   .pk-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
   /* every card has the same 9 rows; subgrid lines them up across the three cards */
   .pk-card { display: grid; grid-template-rows: subgrid; grid-row: span 6; row-gap: 0; background: #FFFDF7; border: 2.5px solid #27302E; border-radius: 18px; box-shadow: 4px 4px 0 #27302E; padding: 18px 18px 20px; text-align: center; }
-  .pk-card[data-tone="green"] { background: #E8F6DF; } .pk-card[data-tone="orange"] { background: #FFE9D9; } .pk-card[data-tone="blue"] { background: #E0F1F8; }
+  .pk-card[data-tone="green"] { background: #E8F6DF; } .pk-card[data-tone="orange"] { background: #FFE9D9; } .pk-card[data-tone="blue"] { background: #E0F1F8; } .pk-card[data-tone="pink"] { background: #FFE6EF; }
   .pk-name { font-family: "Lilita One", sans-serif; font-weight: 400; font-size: 1.55rem; line-height: 1.1; margin: 0; align-self: end; }
   .pk-place { font-family: "Caveat", "Segoe Script", cursive; font-weight: 700; font-size: 1.3rem; line-height: 1.15; margin: 2px 0 10px; color: #3B4440; }
-  .pk-card[data-tone="green"] .pk-place { color: #1E6B3A; } .pk-card[data-tone="orange"] .pk-place { color: #B4531A; } .pk-card[data-tone="blue"] .pk-place { color: #1D6F8F; }
+  .pk-card[data-tone="green"] .pk-place { color: #1E6B3A; } .pk-card[data-tone="orange"] .pk-place { color: #B4531A; } .pk-card[data-tone="blue"] .pk-place { color: #1D6F8F; } .pk-card[data-tone="pink"] .pk-place { color: #A63470; }
   .pk-photo { position: relative; width: 64%; margin: 4px auto 14px; aspect-ratio: 4 / 5; }
   .pk-photo img { display: block; width: 100%; height: 100%; object-fit: cover; box-shadow: 0 6px 14px rgba(0,0,0,.18); transform: rotate(var(--rot, 0deg)); }
   .pk-photo.is-raw img { object-fit: contain; box-shadow: none; filter: drop-shadow(0 6px 10px rgba(0,0,0,.18)); }
