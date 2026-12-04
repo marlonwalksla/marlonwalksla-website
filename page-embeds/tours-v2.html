@@ -1,127 +1,172 @@
-<!-- LOS ANGELES TOURS v3: hero and tour cards. Built by tools/build_tours_v3.py (Dec 3, 2026). Edit the builder, not this file. -->
+<!-- LOS ANGELES TOURS v4: hero and tour cards with booking inside. Built by tools/build_tours_v4.py (Dec 4, 2026). Edit the builder, not this file. -->
 <section class="tv" id="tours">
  <div class="tv-env"><div class="tv-in">
   <div class="tv-hero">
-   <p class="tv-tag">Los Angeles tours with Marlon</p>
-   <h1 class="tv-h1">Fun Los Angeles tours<span>with a local</span></h1>
-   <p class="tv-lead">Sunset hikes, beach days and a food walk downtown, in English or Spanish. One guest called it <q>one of the most fun I've done around the world.</q></p>
-   <p class="tv-by">Scorpio Promotions, Google</p>
-   <ul class="tv-chips"><li>&#9733; 4.9 from 525+ reviews</li><li>$89 per person</li><li>Hotel pickup on private tours</li></ul>
+   <p class="tv-tag">Private tours for couples, families and friends</p>
+   <h1 class="tv-h1">Private Los Angeles tours<span>Just relax. I'll get you there.</span></h1>
+   <p class="tv-lead">Sunset hikes, date nights in Beverly Hills and beach days, in English or Spanish. Marlon picks you up, drives, parks and plans, so all you do is enjoy LA.</p>
+   <ul class="tv-chips"><li>&#9733; 4.9 from 525+ reviews</li><li>$69 per person</li><li>Hotel pickup</li><li>Up to 4 guests</li></ul>
   </div>
   <div class="tv-grid">
 <article class="tv-card" data-tone="orange" id="tour-sunset">
-  <div class="tv-top"><div><h2 class="tv-name">Hollywood Sign and Sunset Hike</h2><p class="tv-place">Lake Hollywood Park + Griffith Observatory</p><ul class="tv-facts"><li>From 4 PM</li><li>About 3 hours + drop-off</li><li>Every day</li></ul></div>
-  <figure class="tv-ph" style="--rot:2deg"><img src="https://cdn.prod.website-files.com/6a050f29c558b4d909196aad/6ad92a2e8aa41f8f19ce753e_guest-griffith-park-and-observatory-04.webp" alt="Guests at Griffith Observatory with the city behind them" loading="lazy" decoding="async" width="300" height="300"></figure></div>
-  <p class="tv-text">See the Hollywood Sign up close, hike the Boy Scout trail up to Griffith Observatory and watch the sun go down over the city. If there's time, we finish in Beverly Hills, at The Grove or at Urban Light.</p>
+  <div class="tv-top"><div><h2 class="tv-name">Hollywood Sign and Sunset Hike</h2><p class="tv-place">Lake Hollywood Park + Griffith Observatory</p><p class="tv-price">$69 <small>per person</small> </p><p class="tv-facts">From 4 PM &middot; about 3 hours &middot; hotel pickup</p><p class="tv-fit"><b>Perfect for</b> friends and families who like a walk</p></div><figure class="tv-ph" style="--rot:1.5deg"><img src="https://cdn.prod.website-files.com/6a050f29c558b4d909196aad/6ad92a2e8aa41f8f19ce753e_guest-griffith-park-and-observatory-04.webp" alt="Guests at Griffith Observatory with the city behind them" loading="lazy" decoding="async"></figure></div>
+  <p class="tv-text">See the Hollywood Sign up close, hike the Boy Scout trail up to Griffith Observatory and watch the sun go down over the city.</p>
   <figure class="tv-q"><blockquote>Marlon is a fun guide. As a lifetime resident of LA, he is very knowledgeable about the city's history and geography.</blockquote><figcaption><span>&#9733;&#9733;&#9733;&#9733;&#9733;</span> Phil G., Google</figcaption></figure>
-  <div class="tv-foot"><p class="tv-price">$89<small>per person</small></p><a class="tv-btn" href="#book-private" data-go="book-private" data-tour="sunset">Book this tour</a></div>
+  <div class="tv-foot"><a class="tv-btn" href="#tour-sunset" data-book="sunset" aria-expanded="false">Book this tour</a></div>
+  <div class="tv-slot" hidden><div class="tv-slot-form"></div></div>
+</article>
+<article class="tv-card" data-tone="pink" id="tour-date">
+  <div class="tv-top"><div><h2 class="tv-name">Date Night in Beverly Hills</h2><p class="tv-place">Rodeo Drive + The Grove + Urban Light</p><p class="tv-price">$69 <small>per person</small> </p><p class="tv-facts">From 6 PM &middot; about 3 hours &middot; hotel pickup</p><p class="tv-fit"><b>Perfect for</b> couples</p></div><figure class="tv-ph" style="--rot:-2deg"><img src="https://cdn.prod.website-files.com/6a050f29c558b4d909196aad/6ae45115ea1a111698dba65e_private%20urban%20lights.avif" alt="A couple hugging under the lamps of Urban Light at night, on an instant photo" loading="lazy" decoding="async"></figure></div>
+  <p class="tv-text">Stroll Rodeo Drive and the lights of Beverly Hills, walk The Grove, then finish under Urban Light for the photo of the night. Marlon drives, parks and takes the pictures.</p>
+  <figure class="tv-q"><blockquote>He was so friendly and patient, my husband loved the little game.</blockquote><figcaption><span>&#9733;&#9733;&#9733;&#9733;&#9733;</span> Dilek K., FreeTour.com</figcaption></figure>
+  <div class="tv-foot"><a class="tv-btn" href="#tour-date" data-book="date" aria-expanded="false">Book this tour</a></div>
+  <div class="tv-slot" hidden><div class="tv-slot-form"></div></div>
+</article>
+<article class="tv-card is-wide" data-tone="yellow" id="tour-full">
+  <div class="tv-top"><div><h2 class="tv-name">Make it a full day</h2><p class="tv-place">Sunset Hike + Date Night in Beverly Hills</p><p class="tv-price">$119 <small>per person</small> <s>instead of $138</s></p><p class="tv-facts">About 4 PM to 10 PM &middot; hotel pickup</p></div></div>
+  <p class="tv-text">Watch the sunset from Griffith Observatory, then head to Beverly Hills for the lights. Both tours in one day, and you save $19 each.</p>
+  
+  <div class="tv-foot"><a class="tv-btn" href="#tour-full" data-book="full" aria-expanded="false">Book this tour</a></div>
+  <div class="tv-slot" hidden><div class="tv-slot-form"></div></div>
 </article>
 <article class="tv-card" data-tone="blue" id="tour-beach">
-  <div class="tv-top"><div><h2 class="tv-name">Beach Day</h2><p class="tv-place">Santa Monica + Venice Beach</p><ul class="tv-facts"><li>From 12 PM</li><li>About 4 hours + drop-off</li><li>Every day</li></ul></div>
-  <figure class="tv-ph" style="--rot:-2deg"><img src="https://cdn.prod.website-files.com/6a050f29c558b4d909196aad/6ad929e61c74efa5d6a35519_guest-santa-monica-01.avif" alt="Guests smiling on the beach at Santa Monica" loading="lazy" decoding="async" width="300" height="300"></figure></div>
+  <div class="tv-top"><div><h2 class="tv-name">Beach Day</h2><p class="tv-place">Santa Monica + Venice Beach</p><p class="tv-price">$69 <small>per person</small> </p><p class="tv-facts">From 12 PM &middot; about 4 hours &middot; hotel pickup</p><p class="tv-fit"><b>Perfect for</b> families</p></div><figure class="tv-ph" style="--rot:2deg"><img src="https://cdn.prod.website-files.com/6a050f29c558b4d909196aad/6ad929e61c74efa5d6a35519_guest-santa-monica-01.avif" alt="Guests smiling on the beach at Santa Monica" loading="lazy" decoding="async"></figure></div>
   <p class="tv-text">The Santa Monica Pier, the Venice boardwalk and the quiet Venice Canals. Stay for the sunset if you want.</p>
-  <figure class="tv-q"><blockquote>He went above and beyond. He's got the best energy, he's knowledgeable and just an all around nice guy.</blockquote><figcaption><span>&#9733;&#9733;&#9733;&#9733;&#9733;</span> Kara F., Google</figcaption></figure>
-  <div class="tv-foot"><p class="tv-price">$89<small>per person</small></p><a class="tv-btn" href="#book-private" data-go="book-private" data-tour="beach">Book this tour</a></div>
+  <figure class="tv-q"><blockquote>We went with our 8 and 10-year-old children, and it was a lot of fun.</blockquote><figcaption><span>&#9733;&#9733;&#9733;&#9733;&#9733;</span> Valeria B., Google (translated from Spanish)</figcaption></figure>
+  <div class="tv-foot"><a class="tv-btn" href="#tour-beach" data-book="beach" aria-expanded="false">Book this tour</a></div>
+  <div class="tv-slot" hidden><div class="tv-slot-form"></div></div>
 </article>
-<article class="tv-card" data-tone="green" id="tour-food">
-  <div class="tv-top"><div><h2 class="tv-name">Downtown Food Walk</h2><p class="tv-place">Angels Flight + Grand Central Market</p><ul class="tv-facts"><li>Weekdays at 11 AM</li><li>About 3 hours</li><li>On foot</li></ul></div>
-  <figure class="tv-ph" style="--rot:1.5deg"><img src="https://cdn.prod.website-files.com/6a050f29c558b4d909196aad/6ae4441660c929ab6108a7d5_birthday.avif" alt="A birthday group under the neon lights at Grand Central Market" loading="lazy" decoding="async" width="300" height="300"></figure></div>
-  <p class="tv-text">Ride Angels Flight, walk the historic center and finish with lunch at Grand Central Market. Lunch isn't in the price: everyone picks from 30+ stalls.</p>
-  <figure class="tv-q"><blockquote>We are locals and still learned a ton. He also set up fun games that kept everyone engaged.</blockquote><figcaption><span>&#9733;&#9733;&#9733;&#9733;&#9733;</span> Addison R., Google</figcaption></figure>
-  <div class="tv-foot"><p class="tv-price">$30<small>per person</small></p><a class="tv-btn" href="#book-group" data-go="book-group">Pick a date</a></div>
-</article>
-<article class="tv-card" data-tone="pink" id="tour-build">
-  <div class="tv-top"><div><h2 class="tv-name">Build your own day</h2><p class="tv-place">Your stops, your pace</p><ul class="tv-facts"><li>Any day</li><li>You pick the hours</li><li>Up to 4 guests</li></ul></div>
-  <figure class="tv-ph" style="--rot:-1.5deg"><img src="https://cdn.prod.website-files.com/6a050f29c558b4d909196aad/6ad92cb571259b0be160b001_guest-la-07.webp" alt="Guests exploring Los Angeles with Marlon" loading="lazy" decoding="async" width="300" height="300"></figure></div>
-  <p class="tv-text">Date night, the Getty with the family, Rodeo Drive, tacos: tell Marlon what you want to see and he plans the day around you.</p>
+<article class="tv-card" data-tone="green" id="tour-build">
+  <div class="tv-top"><div><h2 class="tv-name">Build your own day</h2><p class="tv-place">Your stops, your pace</p><p class="tv-price is-ask">Marlon sends you a price</p><p class="tv-facts">Any day &middot; you pick the hours &middot; hotel pickup</p><p class="tv-fit"><b>Perfect for</b> birthdays and big plans</p></div><figure class="tv-ph" style="--rot:-1.5deg"><img src="https://cdn.prod.website-files.com/6a050f29c558b4d909196aad/6ad92cb571259b0be160b001_guest-la-07.webp" alt="Guests exploring Los Angeles with Marlon" loading="lazy" decoding="async"></figure></div>
+  <p class="tv-text">The Getty with the family, tacos, a birthday: tell Marlon what you want to see and he plans the day around you.</p>
   <figure class="tv-q"><blockquote>I booked him to lead a birthday tour for me and my friends and he went above and beyond.</blockquote><figcaption><span>&#9733;&#9733;&#9733;&#9733;&#9733;</span> Kara F., Google</figcaption></figure>
-  <div class="tv-foot"><p class="tv-price is-ask">Talk to Marlon for a price</p><a class="tv-btn" href="#book-private" data-go="book-private" data-tour="build">Book this tour</a></div>
+  <div class="tv-foot"><a class="tv-btn" href="#tour-build" data-book="build" aria-expanded="false">Book this tour</a></div>
+  <div class="tv-slot" hidden><div class="tv-slot-form"></div></div>
 </article>
   </div>
   <div class="tv-free"><div><b>Free walking tour of Downtown LA</b><span>Every day &middot; 9:30 AM in Spanish, 12:30 PM in English &middot; tip-based</span></div><a href="/#book">Book the free tour &rarr;</a></div>
+  <p class="tv-big">Coming with 10 or more, or planning a company outing? <a href="https://wa.me/12692670410?text=Hi%20Marlon,%20I'm%20planning%20a%20tour%20for%20a%20bigger%20group" target="_blank" rel="noopener">Message Marlon &rarr;</a></p>
  </div></div>
 </section>
 <style>
-  /* Tours page v3 (Dec 3, 2026): envelope look like Home. Built by tools/build_tours_v3.py. */
+  /* Tours page v4 (Dec 4, 2026). Built by tools/build_tours_v4.py. */
   body:has(#tours) { background: #FFF6E6; }
-  body:has(#tours) .mw-bg-private, body:has(#tours) .mw-bg-team { background: #FFF6E6 !important; padding-top: 8px !important; padding-bottom: 30px !important; }
-  body:has(#tours) .mw-bg-private::before, body:has(#tours) .mw-bg-team::before { display: none !important; }
+  /* No standalone booking sections: the form moves into the card you tap; the food walk calendar is gone */
+  body:has(#tours) .mw-bg-private, body:has(#tours) .mw-bg-team, body:has(#tours) .tv-hide { display: none !important; }
   .tv { background: #FFF6E6; padding: 22px 14px 18px; font-family: "Nunito", system-ui, sans-serif; color: #27302E; scroll-margin-top: 70px; }
-  .tv *, .tvh *, .tvq * { box-sizing: border-box; }
+  .tv *, .tvq * { box-sizing: border-box; }
   .tv-env { max-width: 1160px; margin: 0 auto; padding: 10px; border-radius: 22px; background: repeating-linear-gradient(-45deg, #D9412B 0 16px, #FFF6E6 16px 26px, #2890B6 26px 42px, #FFF6E6 42px 52px); }
-  .tv-in { background: #FFF6E6; border-radius: 14px; padding: 30px 26px 30px; }
-  .tv-hero { text-align: center; max-width: 760px; margin: 0 auto 26px; }
+  .tv-in { background: #FFF6E6; border-radius: 14px; padding: 30px 26px; }
+  .tv-hero { text-align: center; max-width: 780px; margin: 0 auto 28px; }
   .tv-tag { display: inline-block; margin: 0 0 10px; font-weight: 800; font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; background: #FFE58A; border-radius: 999px; padding: 5px 14px; }
-  .tv-h1 { font-family: "Lilita One", sans-serif; font-weight: 400; font-size: clamp(2.2rem, 5.4vw, 3.6rem); line-height: 1.02; margin: 0; }
-  .tv-h1 span { display: block; font-family: "Caveat", "Segoe Script", cursive; font-weight: 700; color: #D9412B; font-size: .72em; margin-top: 4px; }
-  .tv-lead { font-size: 1.12rem; line-height: 1.6; margin: 14px auto 6px; }
-  .tv-lead q { font-weight: 700; quotes: "\201C" "\201D"; }
-  .tv-by { font-size: .88rem; color: #5B6663; margin: 0 0 14px; }
+  .tv-h1 { font-family: "Lilita One", sans-serif; font-weight: 400; font-size: clamp(2.1rem, 5.4vw, 3.6rem); line-height: 1.02; margin: 0; }
+  .tv-h1 span { display: block; font-family: "Caveat", "Segoe Script", cursive; font-weight: 700; color: #D2362A; font-size: .7em; margin-top: 6px; }
+  .tv-lead { font-size: 1.12rem; line-height: 1.6; margin: 14px auto 14px; }
   .tv-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0; padding: 0; list-style: none; }
   .tv-chips li { font-family: "Fredoka", sans-serif; font-weight: 600; font-size: .9rem; background: #FFFDF7; border: 2px solid #27302E; border-radius: 999px; padding: 6px 14px; }
-  .tv-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
-  .tv-card { display: flex; flex-direction: column; background: #FFFDF7; border: 2.5px solid #27302E; border-radius: 18px; box-shadow: 4px 4px 0 #27302E; padding: 18px 20px 20px; scroll-margin-top: 80px; }
-  .tv-card[data-tone="orange"] { background: #FFE9D9; } .tv-card[data-tone="blue"] { background: #E0F1F8; } .tv-card[data-tone="green"] { background: #E8F6DF; } .tv-card[data-tone="pink"] { background: #FFE4F1; }
-  .tv-top { display: grid; grid-template-columns: 1fr 132px; gap: 14px; align-items: start; }
-  .tv-name { font-family: "Lilita One", sans-serif; font-weight: 400; font-size: 1.5rem; line-height: 1.1; margin: 0; }
-  .tv-place { font-family: "Caveat", "Segoe Script", cursive; font-weight: 700; font-size: 1.3rem; line-height: 1.15; margin: 4px 0 10px; }
-  .tv-card[data-tone="orange"] .tv-place { color: #B4531A; } .tv-card[data-tone="blue"] .tv-place { color: #1D6F8F; } .tv-card[data-tone="green"] .tv-place { color: #1E6B3A; } .tv-card[data-tone="pink"] .tv-place { color: #A63470; }
-  .tv-facts { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
-  .tv-facts li { font-family: "Fredoka", sans-serif; font-weight: 600; font-size: .86rem; background: rgba(255,255,255,.75); border: 1.5px solid rgba(39,48,46,.35); border-radius: 999px; padding: 3px 10px; }
-  .tv-ph { position: relative; margin: 4px 0 0; background: #fff; padding: 7px 7px 22px; box-shadow: 0 6px 14px rgba(0,0,0,.18); transform: rotate(var(--rot, 2deg)); }
-  .tv-ph img { display: block; width: 100% !important; height: auto !important; aspect-ratio: 1; object-fit: cover; }
-  .tv-ph::before { content: ""; position: absolute; top: -9px; left: 50%; width: 64px; height: 18px; transform: translateX(-50%) rotate(-3deg); background: rgba(255,212,59,.65); }
-  .tv-text { font-size: 1rem; line-height: 1.5; margin: 12px 0 10px; }
-  .tv-q { margin: 0 0 14px; }
+  .tv-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; }
+  .tv-card { display: flex; flex-direction: column; min-width: 0; background: #FFFDF7; border: 2.5px solid #27302E; border-radius: 18px; box-shadow: 4px 4px 0 #27302E; padding: 20px; scroll-margin-top: 80px; }
+  .tv-card[data-tone="orange"] { background: #FFE9D9; } .tv-card[data-tone="blue"] { background: #E0F1F8; } .tv-card[data-tone="green"] { background: #E8F6DF; } .tv-card[data-tone="pink"] { background: #FFE6EF; } .tv-card[data-tone="yellow"] { background: #FFF6D6; }
+  .tv-card.is-wide, .tv-card.is-open { grid-column: 1 / -1; }
+  .tv-top { display: grid; grid-template-columns: minmax(0, 1fr) 150px; gap: 16px; align-items: start; }
+  .tv-card.is-wide .tv-top { grid-template-columns: 1fr; }
+  .tv-name { font-family: "Lilita One", sans-serif; font-weight: 400; font-size: 1.55rem; line-height: 1.1; margin: 0; }
+  .tv-place { font-family: "Caveat", "Segoe Script", cursive; font-weight: 700; font-size: 1.3rem; line-height: 1.15; margin: 3px 0 10px; }
+  .tv-card[data-tone="orange"] .tv-place { color: #B4531A; } .tv-card[data-tone="blue"] .tv-place { color: #1D6F8F; } .tv-card[data-tone="green"] .tv-place { color: #1E6B3A; } .tv-card[data-tone="pink"] .tv-place { color: #A63470; } .tv-card[data-tone="yellow"] .tv-place { color: #8A5A00; }
+  .tv-price { font-family: "Lilita One", sans-serif; font-size: 2.3rem; line-height: 1; margin: 0 0 6px; }
+  .tv-price small { font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 1rem; margin-left: 6px; }
+  .tv-price s { font-family: "Fredoka", sans-serif; font-weight: 500; font-size: .95rem; margin-left: 8px; color: #5B6663; text-decoration: none; }
+  .tv-price.is-ask { font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 1.15rem; }
+  .tv-facts { font-family: "Fredoka", sans-serif; font-weight: 500; font-size: .95rem; margin: 0; }
+  /* Real photos keep their own shape: tape on top, a soft shadow, no frame */
+  .tv-ph { position: relative; margin: 8px 0 0; transform: rotate(var(--rot, 2deg)); }
+  .tv-ph img { display: block; width: 100% !important; height: auto !important; border-radius: 4px; box-shadow: 0 6px 14px rgba(0,0,0,.2); }
+  .tv-ph::before { content: ""; position: absolute; z-index: 1; top: -9px; left: 50%; width: 64px; height: 18px; transform: translateX(-50%) rotate(-3deg); background: rgba(255,212,59,.7); }
+  .tv-fit { font-size: .95rem; margin: 12px 0 0; } .tv-fit b { font-weight: 800; }
+  .tv-text { font-size: 1rem; line-height: 1.55; margin: 8px 0 12px; }
+  .tv-q { margin: 0 0 16px; }
   .tv-q blockquote { margin: 0; padding: 0 0 0 12px; border-left: 4px solid rgba(39,48,46,.22); font-size: .95rem; line-height: 1.5; font-style: italic; color: #3B4440; }
   .tv-q figcaption { margin-top: 4px; padding-left: 16px; font-size: .85rem; color: #5B6663; }
   .tv-q figcaption span { color: #E89B00; letter-spacing: 1px; }
-  .tv-foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-  .tv-price { font-family: "Lilita One", sans-serif; font-size: 1.7rem; line-height: 1; margin: 0; }
-  .tv-price small { font-family: "Fredoka", sans-serif; font-weight: 600; font-size: .9rem; margin-left: 4px; }
-  .tv-price.is-ask { font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 1.05rem; }
-  .tv-btn { display: inline-block; font-family: "Lilita One", sans-serif; font-size: 1.1rem; color: #27302E !important; text-decoration: none !important; background: #FFD43B; border: 2.5px solid #27302E; border-radius: 999px; padding: 11px 22px; min-height: 44px; box-shadow: 4px 4px 0 #27302E; transition: transform .18s ease-out, box-shadow .18s ease-out; cursor: pointer; }
+  .tv-foot { margin-top: auto; }
+  .tv-btn { display: inline-block; font-family: "Lilita One", sans-serif; font-size: 1.15rem; color: #27302E !important; text-decoration: none !important; background: #FFD43B; border: 2.5px solid #27302E; border-radius: 999px; padding: 11px 24px; min-height: 44px; box-shadow: 4px 4px 0 #27302E; transition: transform .18s ease-out, box-shadow .18s ease-out; cursor: pointer; }
   .tv-btn:hover { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 #27302E; }
-  .tv-btn:focus-visible, .tvp-opt:focus-within { outline: 3px solid #2890B6; outline-offset: 3px; }
+  .tv-card.is-open .tv-btn { background: #FFFDF7; }
+  .tv-btn:focus-visible { outline: 3px solid #2890B6; outline-offset: 3px; }
+  .tv-slot { margin-top: 18px; }
+  .tv-slot[hidden] { display: none; }
+  .tv-slot-h { font-family: "Lilita One", sans-serif; font-weight: 400; font-size: 1.35rem; margin: 0 0 2px; }
+  .tv-slot-p { margin: 0 0 10px; font-size: .95rem; }
+  .tv-slot .mw-form-card { margin: 0 !important; max-width: none !important; width: 100% !important; }
+  @media (max-width: 560px) { .tv-slot .mw-form-card { padding: 18px 14px !important; } .tv-slot .pc-cta-ern { height: 54px; } .tv-slot .mw-form-submit { font-size: 1.05rem !important; padding: 12px 10px !important; white-space: normal; } }
   .tv-free { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin: 26px 0 0; padding: 14px 18px; background: #FFFDF7; border: 2px dashed #27302E; border-radius: 14px; }
   .tv-free b { font-family: "Lilita One", sans-serif; font-weight: 400; font-size: 1.2rem; display: block; }
   .tv-free span { font-size: .95rem; }
-  .tv-free a { font-weight: 800; color: #1B6688 !important; text-decoration: none; white-space: nowrap; }
-  /* booking headers (old placeholders keep their names) */
-  .t2h, .tvh { scroll-margin-top: 80px; text-align: center; padding: 30px 20px 6px; font-family: "Nunito", sans-serif; color: #27302E; background: transparent !important; }
-  .t2h-tag { display: inline-block; margin: 0 0 8px; font-weight: 800; font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; background: #FFE58A; border: 0; border-radius: 999px; padding: 5px 14px; }
-  .t2h-h { font-family: "Lilita One", sans-serif; font-weight: 400; font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1.1; margin: 0 0 6px; }
-  .t2h-p { margin: 0 auto; max-width: 560px; line-height: 1.5; }
-  .t2h-picked { display: inline-block; margin-top: 10px; font-weight: 800; background: #FFD43B; border: 2px solid #27302E; border-radius: 999px; padding: 6px 14px; }
+  .tv-free a, .tv-big a { font-weight: 800; color: #1B6688 !important; text-decoration: none; white-space: nowrap; }
+  .tv-big { text-align: center; margin: 14px 0 0; font-size: .98rem; }
   @media (max-width: 860px) { .tv-grid { grid-template-columns: 1fr; } }
-  @media (max-width: 560px) { .tv { padding: 14px 8px; } .tv-env { padding: 7px; border-radius: 18px; } .tv-in { padding: 22px 14px; } .tv-top { grid-template-columns: 1fr 96px; gap: 10px; } .tv-name { font-size: 1.3rem; } .tv-card { padding: 16px 15px 18px; } .tv-free { flex-direction: column; align-items: flex-start; } }
+  @media (max-width: 560px) {
+    .tv { padding: 14px 8px; } .tv-env { padding: 7px; border-radius: 18px; } .tv-in { padding: 22px 12px; }
+    .tv-card { padding: 16px 15px 18px; }
+    .tv-top { grid-template-columns: 1fr; gap: 6px; }
+    .tv-top .tv-ph { order: -1; width: 74%; margin: 6px auto 12px; }
+    .tv-name { font-size: 1.4rem; }
+    .tv-btn { display: block; text-align: center; }
+    .tv-free { flex-direction: column; align-items: flex-start; }
+  }
   @media (prefers-reduced-motion: reduce) { .tv-btn { transition: none; } }
 </style>
 <script>
-/* Tours v3: a card's button picks that tour in the private form (or opens the food walk calendar).
-   Old links (#private-inquiry, #group-tour) and ?tour=sunset|beach|build still work. */
+/* Tours v4: booking inside each card. Tapping "Book this tour" moves the native Webflow form
+   (#private-tour-form, inside .mw-form-card) into that card and fills in the tour.
+   Old links (#private-inquiry, #book-private, #group-tour, ?tour=sunset|date|full|beach|build, #tour-*) still work. */
 (function () {
   var root = document.getElementById('tours'); if (!root || root.dataset.on) return; root.dataset.on = '1';
+  var NAMES = {"sunset": "Hollywood Sign and Sunset Hike", "date": "Date Night in Beverly Hills", "full": "Make it a full day", "beach": "Beach Day", "build": "Build your own day"}, PRICE = {"sunset": "$69 per person", "date": "$69 per person", "full": "$119 per person", "beach": "$69 per person", "build": "Marlon quotes"}, LBL = {"book": "Book this tour", "close": "Close", "send": "Send my postcard"}, LANG = 'en';
   function ga(ev, p) { try { if (window.gtag) gtag('event', ev, Object.assign({ page_path: location.pathname }, p || {})); } catch (e) {} }
-  function go(id) { var el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
-  window.mwPickTour = function (k) {
-    window.mwTourPick = k;
-    document.dispatchEvent(new CustomEvent('mw:pick', { detail: { tour: k } }));
-  };
+  function formCard() { var f = document.getElementById('private-tour-form'); return f ? (f.closest('.mw-form-card') || f.closest('.w-form')) : null; }
+  function fill(k) {
+    var f = document.getElementById('private-tour-form'); if (!f) return;
+    var h = f.querySelector('input[name="Tour Plan"]');
+    if (!h) { h = document.createElement('input'); h.type = 'hidden'; h.name = 'Tour Plan'; h.setAttribute('data-name', 'Tour Plan'); f.appendChild(h); }
+    h.value = 'Tour: ' + NAMES[k] + ' | ' + PRICE[k];
+    var o = document.getElementById('priv-occasion'); if (o && (!o.value || o.dataset.auto)) { o.value = NAMES[k]; o.dataset.auto = '1'; }
+    var s = document.getElementById('priv-size'); if (s) { s.min = 1; s.max = 4; if (!s.value) s.value = (k === 'date' ? 2 : ''); }
+    var l = document.getElementById('priv-lang'); if (l && !l.dataset.set) { [].forEach.call(l.options, function (op) { if (new RegExp(LANG === 'es' ? 'spa|esp' : 'eng|ingl', 'i').test(op.text)) l.value = op.value; }); l.dataset.set = '1'; }
+    f.querySelectorAll('.mw-form-submit').forEach(function (b) { b.value = LBL.send; });
+  }
+  function closeAll(except) {
+    root.querySelectorAll('.tv-card.is-open').forEach(function (c) {
+      if (c === except) return; c.classList.remove('is-open');
+      var s = c.querySelector('.tv-slot'); if (s) s.hidden = true;
+      var b = c.querySelector('[data-book]'); if (b) { b.textContent = LBL.book; b.setAttribute('aria-expanded', 'false'); }
+    });
+  }
+  function open(k, from) {
+    var card = document.getElementById('tour-' + k), fc = formCard(); if (!card) return;
+    var slot = card.querySelector('.tv-slot'), btn = card.querySelector('[data-book]');
+    if (card.classList.contains('is-open') && from === 'card') { closeAll(); return; }
+    closeAll(card);
+    if (fc && slot && fc.parentNode !== slot.querySelector('.tv-slot-form')) slot.querySelector('.tv-slot-form').appendChild(fc);
+    card.classList.add('is-open'); if (slot) slot.hidden = false;
+    if (btn) { btn.textContent = LBL.close; btn.setAttribute('aria-expanded', 'true'); }
+    fill(k);
+    setTimeout(function () { card.scrollIntoView({ behavior: 'smooth', block: 'start' }); var n = document.getElementById('priv-name'); if (n && from === 'card') try { n.focus({ preventScroll: true }); } catch (e) {} }, 60);
+    ga('tours_card_book', { tour: k, from: from });
+  }
+  window.mwPickTour = function (k) { open(k, 'link'); };
   root.addEventListener('click', function (e) {
-    var b = e.target.closest('[data-go]'); if (!b) return;
-    e.preventDefault();
-    var k = b.getAttribute('data-tour');
-    if (k) window.mwPickTour(k);
-    go(b.getAttribute('data-go'));
-    ga('tours_card_book', { tour: k || 'food' });
+    var b = e.target.closest('[data-book]'); if (!b) return;
+    e.preventDefault(); open(b.getAttribute('data-book'), 'card');
   });
+  var f = document.getElementById('private-tour-form');
+  if (f) f.addEventListener('submit', function () { var c = root.querySelector('.tv-card.is-open'); ga('private_form_submit', { tour: c ? c.id.slice(5) : 'none' }); });
   function fromUrl() {
     var h = location.hash, t = new URLSearchParams(location.search).get('tour');
-    if (t && /^(sunset|beach|build)$/.test(t)) { window.mwPickTour(t); setTimeout(function () { go('book-private'); }, 400); }
-    else if (t === 'food' || h === '#group-tour') setTimeout(function () { go('book-group'); }, 400);
-    else if (h === '#private-inquiry') setTimeout(function () { go('book-private'); }, 400);
-    else if (/^#tour-(sunset|beach|food|build)$/.test(h)) setTimeout(function () { go(h.slice(1)); }, 400);
+    if (t === 'food') t = null;
+    if (t && NAMES[t]) setTimeout(function () { open(t, 'url'); }, 300);
+    else if (h === '#private-inquiry' || h === '#book-private') setTimeout(function () { open('sunset', 'url'); }, 300);
+    else if (/^#tour-(sunset|date|full|beach|build)$/.test(h)) setTimeout(function () { document.getElementById(h.slice(1)).scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 300);
   }
   if (document.readyState === 'complete') fromUrl(); else window.addEventListener('load', fromUrl);
 })();

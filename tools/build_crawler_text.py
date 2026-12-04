@@ -135,8 +135,8 @@ OTHER = {
  "team-es": ["team-top-es", "team-form-intro-es", "team-bottom-es"], "private-es": ["private-top-es", "private-form-intro-es", "private-bottom-es"],
  "history": ["history-hub"], "history-es": ["history-hub-es"],
  # Dec 3, 2026: the merged tours pages (EN v2 layout; ES still the first merged layout).
- "los-angeles-tours": ["tours-v2", "tours-v2-private", "private-form-intro", "tours-v2-group-intro", "tours-v2-group", "tours-v2-faq"],
- "excursiones-los-angeles": ["tours-top-es", "tours-private-head-es", "private-form-intro-es", "private-bottom-es", "tours-group-head-es", "team-form-intro-es", "team-bottom-es"],
+ "los-angeles-tours": ["tours-v2", "tours-v2-faq"],
+ "excursiones-los-angeles": ["tours-top-es", "private-bottom-es"],
 }
 # Text to leave out: placeholders and drafts that still have a question mark for Marlon to answer (see CLAUDE.md, .tp-todo).
 DRAFT = ("Deposit to book?", "how much do you keep?", "included or extra?", "Which areas:", "Loading calendar", "hours?", "Cargando calendario")

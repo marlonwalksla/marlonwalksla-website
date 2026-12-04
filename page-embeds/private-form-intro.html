@@ -1,50 +1,5 @@
-<!-- Tours v3 (Dec 3, 2026): left column next to the native Webflow form "Private Tour Inquiry". Built by tools/build_tours_v3.py.
-     Picking a tour fills the form's Occasion field and the hidden "Tour Plan" field. -->
-<div class="tvp" id="private-build">
-  <p class="tvp-h">Which tour?</p>
-  <div class="tvp-opts" role="radiogroup"><label class="tvp-opt"><input type="radio" name="tvp" value="sunset"><span class="tvp-name">Hollywood Sign and Sunset Hike</span><span class="tvp-sub">From 4 PM &middot; about 3 hours + drop-off &middot; $89 per person</span></label><label class="tvp-opt"><input type="radio" name="tvp" value="beach"><span class="tvp-name">Beach Day</span><span class="tvp-sub">From 12 PM &middot; about 4 hours + drop-off &middot; $89 per person</span></label><label class="tvp-opt"><input type="radio" name="tvp" value="build"><span class="tvp-name">Build your own day</span><span class="tvp-sub">Your stops and hours &middot; Marlon sends a price</span></label></div>
-  <ol class="tvp-steps"><li>Pick a tour</li><li>Send your date and hotel</li><li>Marlon replies with the plan</li></ol>
-  <p class="tvp-incl">Hotel pickup, drop-off and all the driving are included. Parking and tickets at stops aren't.</p>
-  <p class="tvp-wa"><a href="https://wa.me/12692670410?text=Hi%20Marlon,%20I%20have%20a%20question%20about%20a%20private%20tour" target="_blank" rel="noopener">Quick question? Chat on WhatsApp</a></p>
-</div>
-<style>
-  .tvp { font-family: "Nunito", sans-serif; color: #27302E; }
-  .tvp-h { font-family: "Lilita One", sans-serif; font-size: 1.4rem; margin: 0 0 10px; }
-  .tvp-opts { display: grid; gap: 10px; margin: 0 0 16px; }
-  .tvp-opt { display: grid; grid-template-columns: 22px 1fr; column-gap: 10px; align-items: start; background: #FFFDF7; border: 2px solid #27302E; border-radius: 14px; padding: 12px 14px; cursor: pointer; }
-  .tvp-opt input { grid-row: span 2; width: 20px; height: 20px; margin: 2px 0 0; accent-color: #D9412B; }
-  .tvp-opt:has(input:checked) { background: #FFE58A; box-shadow: 3px 3px 0 #27302E; }
-  .tvp-name { font-weight: 800; line-height: 1.3; }
-  .tvp-sub { font-size: .9rem; color: #4D5551; line-height: 1.35; }
-  .tvp-steps { margin: 0 0 12px; padding-left: 22px; line-height: 1.7; font-weight: 700; }
-  .tvp-incl { font-size: .95rem; line-height: 1.5; margin: 0 0 10px; color: #3B4440; }
-  .tvp-wa a { font-weight: 800; color: #1B6688; text-decoration: none; }
-</style>
-<script>
-(function () {
-  var box = document.getElementById('private-build'); if (!box || box.dataset.on) return; box.dataset.on = '1';
-  var NAMES = {"sunset": "Hollywood Sign and Sunset Hike", "beach": "Beach Day", "build": "Build your own day"}, LBL = "Your tour: ";
-  var S = window.mwPrivPlan = { tour: '' };
-  function ga(ev, p) { try { if (window.gtag) gtag('event', ev, Object.assign({ page_path: location.pathname }, p || {})); } catch (e) {} }
-  function sync() {
-    var f = document.getElementById('private-tour-form'); if (!f) return;
-    var h = f.querySelector('input[name="Tour Plan"]');
-    if (!h) { h = document.createElement('input'); h.type = 'hidden'; h.name = 'Tour Plan'; h.setAttribute('data-name', 'Tour Plan'); f.appendChild(h); }
-    h.value = S.tour ? 'Tour: ' + NAMES[S.tour] + (S.tour === 'build' ? ' | price: Marlon quotes' : ' | $89 per person') : 'Tour: not picked';
-    var o = document.getElementById('priv-occasion'); if (o && S.tour && (!o.value || o.dataset.auto)) { o.value = NAMES[S.tour]; o.dataset.auto = '1'; }
-    var c = document.getElementById('t2-picked'); if (c) { c.hidden = !S.tour; c.textContent = S.tour ? LBL + NAMES[S.tour] : ''; }
-  }
-  function set(k, from) {
-    S.tour = k; var r = box.querySelector('input[value="' + k + '"]'); if (r) r.checked = true; sync();
-    if (from) ga('private_tour_pick', { tour: k, from: from });
-  }
-  box.addEventListener('change', function (e) { if (e.target.name === 'tvp') set(e.target.value, 'form'); });
-  document.addEventListener('mw:pick', function (e) { set((e.detail || {}).tour, 'card'); });
-  var o = document.getElementById('priv-occasion'); if (o) o.addEventListener('input', function () { delete o.dataset.auto; });
-  var f = document.getElementById('private-tour-form'); if (f) f.addEventListener('submit', function () { sync(); ga('private_form_submit', { tour: S.tour || 'none' }); });
-  set(window.mwTourPick || 'sunset');
-})();
-</script>
+<!-- Tours v4 (Dec 4, 2026): no tour picker here any more. The form card moves into the tour card the guest taps
+     (script in the tours top embed). This file keeps the postcard form styles and button scripts. Built by tools/build_tours_v4.py. -->
 <script>
   /* Oct 17, 2026: the inquiry form is a postcard to Marlon (styles below), so the button mails it */
   function mwBtn() {
