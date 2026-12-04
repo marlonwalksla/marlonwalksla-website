@@ -25,6 +25,8 @@ IMG = {
     "pol3": CDN + "6ae4d1ea5e1cbbadb0582116_team-ernesto-city-hall-grand-park-01.avif",
 }
 WA = "https://wa.me/12692670410"
+HREF = {"en": {"sunset": "/hollywood-sign-sunset-hike", "date": "/date-night-beverly-hills", "beach": "/santa-monica-venice-beach-day"},
+        "es": {"sunset": "/caminata-letrero-hollywood-atardecer", "date": "/noche-en-beverly-hills", "beach": "/dia-de-playa-santa-monica-venice"}}
 
 T = {
  "en": dict(
@@ -32,7 +34,7 @@ T = {
   h1a="Private Los Angeles tours", h1b="Just relax. I'll get you there.",
   lead="Sunset hikes, date nights in Beverly Hills and beach days, in English or Spanish. Marlon picks you up, drives, parks and plans, so all you do is enjoy LA.",
   proof="&#9733; 4.9 from 525+ reviews &middot; hotel pickup &middot; English or Spanish",
-  per="per person", book="Book this tour", close="Close", perfect="Perfect for",
+  per="per person", book="Learn more", build_btn="Message Marlon", buildmsg="Hi Marlon, I want to build my own LA day", close="Close", perfect="Perfect for",
   cards=[
    dict(k="sunset", tone="orange", area="Hollywood", name="Hollywood Sign and Sunset Hike", place="Lake Hollywood Park + Griffith Observatory",
         facts="From 4 PM &middot; about 3 hours &middot; hotel pickup", price="$69", fit="friends and families who like a walk",
@@ -85,7 +87,7 @@ T = {
   h1a="Tours privados en Los &Aacute;ngeles", h1b="T&uacute; rel&aacute;jate. Yo te llevo.",
   lead="Caminatas al atardecer, noches en Beverly Hills y d&iacute;as de playa, en espa&ntilde;ol o en ingl&eacute;s. Marlon te recoge, maneja, estaciona y planea, as&iacute; que t&uacute; solo disfrutas LA.",
   proof="&#9733; 4,9 en 525+ rese&ntilde;as &middot; te recogemos en tu hotel &middot; en espa&ntilde;ol o ingl&eacute;s",
-  per="por persona", book="Reserva este tour", close="Cerrar", perfect="Ideal para",
+  per="por persona", book="Conoce el tour", build_btn="Escr&iacute;bele a Marlon", buildmsg="Hola Marlon, quiero armar mi propio d&iacute;a en LA", close="Cerrar", perfect="Ideal para",
   cards=[
    dict(k="sunset", tone="orange", area="Hollywood", name="Letrero de Hollywood y caminata al atardecer", place="Lake Hollywood Park + Observatorio Griffith",
         facts="Desde las 4 PM &middot; unas 3 horas &middot; te recogemos", price="$69", fit="amigos y familias a quienes les gusta caminar",
@@ -272,6 +274,11 @@ def card(c, L, rot):
     else:
         price = '<p class="tv-price is-ask">%s</p>' % L["build_price"]
     fit = f'<p class="tv-fit"><b>{L["perfect"]}</b> {c["fit"]}</p>' if c.get("fit") else ""
+    if c["k"] in HREF[L["lang"]]:
+        btn = f'<a class="tv-btn" href="{HREF[L["lang"]][c["k"]]}">{L["book"]} &rarr;</a>'
+    else:
+        msg = L["buildmsg"].replace("&iacute;", "%C3%AD").replace(" ", "%20")
+        btn = f'<a class="tv-btn" href="{WA}?text={msg}" target="_blank" rel="noopener">{L["build_btn"]} &rarr;</a>'
     return f"""<article class="tv-card" data-tone="{c['tone']}" id="tour-{c['k']}">
   <p class="tv-area">{c['area']}</p>
   <figure class="tv-ph" style="--rot:{rot}"><img src="{IMG[c['k']]}" alt="{c['alt']}" loading="lazy" decoding="async"></figure>
@@ -283,7 +290,7 @@ def card(c, L, rot):
    {fit}
    <p class="tv-text">{c['text']}</p>
    <figure class="tv-q"><blockquote>{c['q']}</blockquote><figcaption><span>&#9733;&#9733;&#9733;&#9733;&#9733;</span>{c['qby']}</figcaption></figure>
-   <div class="tv-foot"><a class="tv-btn" href="#tour-{c['k']}" data-book="{c['k']}">{L['book']}</a></div>
+   <div class="tv-foot">{btn}</div>
   </div>
 </article>"""
 
@@ -307,12 +314,15 @@ def top(L, note):
   {big}
  </div></div>
 </section>
-<dialog class="tv-modal" id="tv-modal" aria-labelledby="tv-modal-t"><div class="tv-modal-in">
-  <div class="tv-modal-top"><p class="tv-modal-t" id="tv-modal-t"></p><button type="button" class="tv-x" aria-label="{L['close']}">&times;</button></div>
-  <div id="tv-modal-slot"></div>
-</div></dialog>
 {CSS}
-{js_cards(L)}
+<script>
+/* Tours v4c: cards link to their own tour pages. Old links (?tour=sunset|date|beach|build, #private-inquiry, #book-private) go there too. */
+(function () {{
+  var H = {json.dumps(HREF[L['lang']])}, t = new URLSearchParams(location.search).get('tour'), h = location.hash;
+  if (t && H[t]) location.replace(H[t]);
+  else if (/^#tour-(sunset|date|beach)$/.test(h) && H[h.slice(6)]) {{ /* stay: the card is on this page */ }}
+}})();
+</script>
 """
 
 

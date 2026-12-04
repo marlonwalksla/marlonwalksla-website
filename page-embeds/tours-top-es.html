@@ -18,7 +18,7 @@
    <p class="tv-fit"><b>Ideal para</b> amigos y familias a quienes les gusta caminar</p>
    <p class="tv-text">Ve el letrero de Hollywood de cerca, sube por el sendero Boy Scout hasta el Observatorio Griffith y mira c&oacute;mo se pone el sol sobre la ciudad.</p>
    <figure class="tv-q"><blockquote>Marlon es un gu&iacute;a divertido. Como vive en LA de toda la vida, sabe mucho de la historia y la geograf&iacute;a de la ciudad.</blockquote><figcaption><span>&#9733;&#9733;&#9733;&#9733;&#9733;</span>Phil G., Google (traducido del ingl&eacute;s)</figcaption></figure>
-   <div class="tv-foot"><a class="tv-btn" href="#tour-sunset" data-book="sunset">Reserva este tour</a></div>
+   <div class="tv-foot"><a class="tv-btn" href="/caminata-letrero-hollywood-atardecer">Conoce el tour &rarr;</a></div>
   </div>
 </article>
 <article class="tv-card" data-tone="pink" id="tour-date">
@@ -32,7 +32,7 @@
    <p class="tv-fit"><b>Ideal para</b> parejas</p>
    <p class="tv-text">Pasea por Rodeo Drive y las luces de Beverly Hills, camina por The Grove y termina bajo Urban Light con la foto de la noche. Marlon maneja, estaciona y les toma las fotos.</p>
    <figure class="tv-q"><blockquote>Fue muy amable y paciente, a mi esposo le encant&oacute; el juego.</blockquote><figcaption><span>&#9733;&#9733;&#9733;&#9733;&#9733;</span>Dilek K., FreeTour.com (traducido del ingl&eacute;s)</figcaption></figure>
-   <div class="tv-foot"><a class="tv-btn" href="#tour-date" data-book="date">Reserva este tour</a></div>
+   <div class="tv-foot"><a class="tv-btn" href="/noche-en-beverly-hills">Conoce el tour &rarr;</a></div>
   </div>
 </article>
 <article class="tv-card" data-tone="blue" id="tour-beach">
@@ -46,7 +46,7 @@
    <p class="tv-fit"><b>Ideal para</b> familias</p>
    <p class="tv-text">El muelle de Santa Monica, el malec&oacute;n de Venice y los tranquilos canales de Venice. Qu&eacute;date al atardecer si quieres.</p>
    <figure class="tv-q"><blockquote>Fuimos con nuestros hijos de 8 y 10 a&ntilde;os y fue muy divertido.</blockquote><figcaption><span>&#9733;&#9733;&#9733;&#9733;&#9733;</span>Valeria B., Google</figcaption></figure>
-   <div class="tv-foot"><a class="tv-btn" href="#tour-beach" data-book="beach">Reserva este tour</a></div>
+   <div class="tv-foot"><a class="tv-btn" href="/dia-de-playa-santa-monica-venice">Conoce el tour &rarr;</a></div>
   </div>
 </article>
 <article class="tv-card" data-tone="green" id="tour-build">
@@ -60,7 +60,7 @@
    <p class="tv-fit"><b>Ideal para</b> cumplea&ntilde;os y planes grandes</p>
    <p class="tv-text">El Getty en familia, tacos, un cumplea&ntilde;os: dile a Marlon qu&eacute; quieres ver y &eacute;l planea el d&iacute;a para ti.</p>
    <figure class="tv-q"><blockquote>Lo contrat&eacute; para un tour de cumplea&ntilde;os para m&iacute; y mis amigos y dio mucho m&aacute;s de lo esperado.</blockquote><figcaption><span>&#9733;&#9733;&#9733;&#9733;&#9733;</span>Kara F., Google (traducido del ingl&eacute;s)</figcaption></figure>
-   <div class="tv-foot"><a class="tv-btn" href="#tour-build" data-book="build">Reserva este tour</a></div>
+   <div class="tv-foot"><a class="tv-btn" href="https://wa.me/12692670410?text=Hola%20Marlon,%20quiero%20armar%20mi%20propio%20d%C3%ADa%20en%20LA" target="_blank" rel="noopener">Escr&iacute;bele a Marlon &rarr;</a></div>
   </div>
 </article>
   </div>
@@ -68,10 +68,6 @@
   <p class="tv-big">&iquest;Vienen 10 o m&aacute;s, o es un paseo de empresa? <a href="https://wa.me/12692670410?text=Hola%20Marlon,%20estoy%20planeando%20un%20tour%20para%20un%20grupo%20grande" target="_blank" rel="noopener">Escr&iacute;bele a Marlon &rarr;</a></p>
  </div></div>
 </section>
-<dialog class="tv-modal" id="tv-modal" aria-labelledby="tv-modal-t"><div class="tv-modal-in">
-  <div class="tv-modal-top"><p class="tv-modal-t" id="tv-modal-t"></p><button type="button" class="tv-x" aria-label="Cerrar">&times;</button></div>
-  <div id="tv-modal-slot"></div>
-</div></dialog>
 <style>
   /* Tours page v4b (Dec 4, 2026): pick a place, pick an activity. Built by tools/build_tours_v4.py. */
   body:has(#tours) { background: #FFF6E6; }
@@ -137,51 +133,10 @@
   @media (prefers-reduced-motion: reduce) { .tv-btn { transition: none; } }
 </style>
 <script>
-/* Tours v4b: "Book this tour" opens a pop-up with the native Webflow form (#private-tour-form, inside .mw-form-card)
-   moved into it and the tour filled in. Old links (#private-inquiry, #book-private, ?tour=sunset|date|beach|build, #tour-*) still work. */
+/* Tours v4c: cards link to their own tour pages. Old links (?tour=sunset|date|beach|build, #private-inquiry, #book-private) go there too. */
 (function () {
-  var root = document.getElementById('tours'); if (!root || root.dataset.on) return; root.dataset.on = '1';
-  var NAMES = {"sunset": "Letrero de Hollywood y caminata al atardecer", "date": "Noche en Beverly Hills", "beach": "Día de playa", "build": "Arma tu día"}, PRICE = {"sunset": "$69 por persona", "date": "$69 por persona", "beach": "$69 por persona", "build": "Marlon quotes"}, LBL = {"send": "Enviar mi postal", "close": "Cerrar"}, LANG = 'es';
-  var dlg = document.getElementById('tv-modal'), slot = document.getElementById('tv-modal-slot'), ttl = document.getElementById('tv-modal-t'), home = null, last = null;
-  function ga(ev, p) { try { if (window.gtag) gtag('event', ev, Object.assign({ page_path: location.pathname }, p || {})); } catch (e) {} }
-  function formCard() { var f = document.getElementById('private-tour-form'); return f ? (f.closest('.mw-form-card') || f.closest('.w-form')) : null; }
-  function fill(k) {
-    var f = document.getElementById('private-tour-form'); if (!f) return;
-    var h = f.querySelector('input[name="Tour Plan"]');
-    if (!h) { h = document.createElement('input'); h.type = 'hidden'; h.name = 'Tour Plan'; h.setAttribute('data-name', 'Tour Plan'); f.appendChild(h); }
-    h.value = 'Tour: ' + NAMES[k] + ' | ' + PRICE[k];
-    var o = document.getElementById('priv-occasion'); if (o && (!o.value || o.dataset.auto)) { o.value = NAMES[k]; o.dataset.auto = '1'; }
-    var s = document.getElementById('priv-size'); if (s) { s.min = 1; s.max = 4; if (!s.value || s.dataset.auto) { s.value = (k === 'date' ? 2 : ''); s.dataset.auto = '1'; } }
-    var l = document.getElementById('priv-lang'); if (l && !l.dataset.set) { [].forEach.call(l.options, function (op) { if (new RegExp(LANG === 'es' ? 'spa|esp' : 'eng|ingl', 'i').test(op.text)) l.value = op.value; }); l.dataset.set = '1'; }
-    f.querySelectorAll('.mw-form-submit').forEach(function (b) { b.value = LBL.send; });
-  }
-  function open(k, from, btn) {
-    var fc = formCard(); if (!dlg || !fc || !NAMES[k]) return;
-    if (!home) home = { p: fc.parentNode, n: fc.nextSibling };
-    if (fc.parentNode !== slot) slot.appendChild(fc);
-    ttl.innerHTML = NAMES[k] + '<small>' + (PRICE[k] === 'Marlon quotes' ? '' : PRICE[k]) + '</small>';
-    fill(k); last = btn || null;
-    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
-    ga('tours_card_book', { tour: k, from: from });
-  }
-  window.mwPickTour = function (k) { open(k, 'link'); };
-  root.addEventListener('click', function (e) {
-    var b = e.target.closest('[data-book]'); if (!b) return;
-    e.preventDefault(); open(b.getAttribute('data-book'), 'card', b);
-  });
-  if (dlg) {
-    dlg.querySelector('.tv-x').addEventListener('click', function () { dlg.close(); });
-    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
-    dlg.addEventListener('close', function () { if (last) try { last.focus(); } catch (e) {} });
-  }
-  var f = document.getElementById('private-tour-form');
-  if (f) f.addEventListener('submit', function () { ga('private_form_submit', { tour: (f.querySelector('input[name="Tour Plan"]') || {}).value || 'none' }); });
-  function fromUrl() {
-    var h = location.hash, t = new URLSearchParams(location.search).get('tour');
-    if (t && NAMES[t]) setTimeout(function () { document.getElementById('tour-' + t).scrollIntoView({ block: 'start' }); open(t, 'url'); }, 300);
-    else if (h === '#private-inquiry' || h === '#book-private') setTimeout(function () { open('build', 'url'); }, 300);
-    else if (/^#tour-(sunset|date|beach|build)$/.test(h)) setTimeout(function () { document.getElementById(h.slice(1)).scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 300);
-  }
-  if (document.readyState === 'complete') fromUrl(); else window.addEventListener('load', fromUrl);
+  var H = {"sunset": "/caminata-letrero-hollywood-atardecer", "date": "/noche-en-beverly-hills", "beach": "/dia-de-playa-santa-monica-venice"}, t = new URLSearchParams(location.search).get('tour'), h = location.hash;
+  if (t && H[t]) location.replace(H[t]);
+  else if (/^#tour-(sunset|date|beach)$/.test(h) && H[h.slice(6)]) { /* stay: the card is on this page */ }
 })();
 </script>
