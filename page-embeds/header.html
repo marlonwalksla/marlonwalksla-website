@@ -139,8 +139,8 @@
       ['/history', '/historia-de-los-angeles']
     ];
     var esPages = ['/es', '/ernesto-es', '/excursiones-los-angeles', '/mapa-los-angeles', '/historia-de-los-angeles', '/guias'];
-    // Blog stories: /blog/<slug> (English) and /historias/<slug> (Spanish)
-    var STORIES = { 'walt-disney-concert-hall': 'walt-disney-concert-hall', 'the-broad': 'the-broad', 'angels-flight': 'angels-flight', 'city-hall': 'city-hall', 'olvera-street': 'calle-olvera' };
+    // History stories: /history/<slug> (English, was /blog/<slug> until Dec 8, 2026) and /historias/<slug> (Spanish)
+    var STORIES = { 'walt-disney-concert-hall': 'walt-disney-concert-hall', 'the-broad': 'the-broad', 'angels-flight': 'angels-flight', 'city-hall': 'city-hall', 'olvera-street': 'calle-olvera', 'transportation': 'transporte', 'water': 'agua' };
     var ES = {
       free: ['/es#book', 'Free tour'],
       'private': ['/excursiones-los-angeles', 'Excursiones en LA'],
@@ -162,9 +162,9 @@
     function localize() {
       var isEs = isSpanish();
       var enHref = '/', esHref = '/es', storyEn = null, storyEs = null, i, j, k;
-      var bm = path.match(/^\/blog\/([^\/]+)$/), hm = path.match(/^\/historias\/([^\/]+)$/);
+      var bm = path.match(/^\/(?:blog|history)\/([^\/]+)$/), hm = path.match(/^\/historias\/([^\/]+)$/);
       if (bm && STORIES[bm[1]]) { storyEn = path; storyEs = '/historias/' + STORIES[bm[1]]; }
-      if (hm) { for (k in STORIES) { if (STORIES[k] === hm[1]) { storyEn = '/blog/' + k; storyEs = path; } } }
+      if (hm) { for (k in STORIES) { if (STORIES[k] === hm[1]) { storyEn = '/history/' + k; storyEs = path; } } }
       for (i = 0; i < pairs.length; i++) {
         if (path === pairs[i][0] || path === pairs[i][1]) { enHref = pairs[i][0]; esHref = pairs[i][1]; }
       }

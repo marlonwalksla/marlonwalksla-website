@@ -138,7 +138,7 @@ for pid, c in PC.P.items():
         "tagline": {"en": c["tagline"][0], "es": c["tagline"][1]}, "audience": c["audience"], "ink": c["ink"], "stamps": st})
 out["passports"].sort(key=lambda p: p["order"])
 
-# Nov 3, 2026: stamps whose place has a History story (Blogs EN /blog/<slug>, Blogs ES /historias/<slug>)
+# Nov 3, 2026: stamps whose place has a History story (Blogs EN /history/<slug>, was /blog/ until Dec 8, 2026; Blogs ES /historias/<slug>)
 STORIES = {
     "walt-disney-concert-hall": ("walt-disney-concert-hall", "walt-disney-concert-hall"),
     "the-broad": ("the-broad", "the-broad"),
@@ -151,7 +151,7 @@ for _p in out["passports"]:
     for _s in _p["stamps"]:
         if _s["id"] in STORIES and not _s.get("bonus"):
             _en, _es = STORIES[_s["id"]]
-            _s["history"] = {"en": "/blog/" + _en, "es": "/historias/" + _es}
+            _s["history"] = {"en": "/history/" + _en, "es": "/historias/" + _es}
 # Nov 4, 2026: one page per place. Every stamp gets a "slug" (its stamp page: /stamps/<slug>). The same place in
 # several passports shares one slug. "id" and "legacyKey" are NOT touched, so saved progress keeps working.
 import re as _re, unicodedata as _ud

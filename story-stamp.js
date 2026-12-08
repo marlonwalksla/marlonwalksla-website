@@ -1,6 +1,6 @@
 /* ==========================================================================
    story-stamp.js - MarlonWalksLA
-   Nov 3, 2026. Runs on the History story pages (/blog/<slug> and /historias/<slug>).
+   Nov 3, 2026. Runs on the History story pages (/history/<slug>, formerly /blog/<slug>, and /historias/<slug>).
    If the story is about a place that has a passport stamp, adds a postcard-style card
    under the article: the stamp, "Stamp this place", and links to the stamp page,
    the map pin and the passport. Stamp data: passports.json (field "history" on each stamp).
