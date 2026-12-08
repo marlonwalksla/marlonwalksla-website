@@ -132,6 +132,7 @@
   font-size: 1.35rem;
   margin: 1.4em 0 .4em;
 }
+[data-mw-story] .container > .w-richtext > h2:first-child { margin-top: 0; }
 [data-mw-story] .container > .w-richtext ul { padding-left: 1.3em; margin: 0 0 1.2em; }
 [data-mw-story] .container > .w-richtext li { margin-bottom: .45em; }
 [data-mw-story] .container > .w-richtext li::marker { color: var(--air-red); }
@@ -323,7 +324,7 @@
   color: var(--ink-2);
 }
 /* buttons on the left, Ernesto on the right pointing at them */
-[data-mw-story] .mw-signoff-row { display: flex; align-items: center; justify-content: flex-start; gap: 22px; margin: 10px 0 6px; }
+[data-mw-story] .mw-signoff-row { display: flex; align-items: center; justify-content: flex-start; gap: 22px; margin: 22px 0 24px; }
 [data-mw-story] .mw-signoff-btns { display: flex; flex-wrap: wrap; gap: 12px; }
 [data-mw-story] .mw-ernesto { flex: none; display: block; width: 140px; height: auto; }
 [data-mw-story] .mw-btn {
@@ -363,7 +364,8 @@
   [data-mw-story] .story-faq { margin-bottom: 34px; }
   [data-mw-story] .mw-signoff { padding: 22px 16px 20px; margin-top: 48px; box-shadow: 4px 4px 0 var(--ink); }
   [data-mw-story] .mw-signoff-in { padding: 14px 10px 4px; }
-  [data-mw-story] .mw-signoff-row { gap: 8px; justify-content: space-between; }
+  [data-mw-story] .mw-signoff-row { gap: 8px; justify-content: space-between; margin: 20px 0 22px; }
+  [data-mw-story] .mw-signoff-btns { gap: 14px; }
   [data-mw-story] .mw-signoff-btns { flex-direction: column; align-items: stretch; }
   [data-mw-story] .mw-btn { padding: 10px 16px; }
   [data-mw-story] .mw-ernesto { width: 82px; margin-right: 0; }
