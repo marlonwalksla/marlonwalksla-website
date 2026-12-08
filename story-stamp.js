@@ -7,7 +7,7 @@
    Loaded from the footer code of the Blogs and Historias templates (same branch rule as the loader).
    ========================================================================== */
 (function () {
-  var m = location.pathname.match(/^\/(blog|historias)\/([^\/?#]+)\/?$/);
+  var m = location.pathname.match(/^\/(blog|history|historias)\/([^\/?#]+)\/?$/);
   if (!m) return;
   var ES = m[1] === 'historias' || /^es/i.test(document.documentElement.lang || '');
   var slug = m[2];
