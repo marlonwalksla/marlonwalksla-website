@@ -173,6 +173,7 @@
 }
 [data-mw-story] .story-faq .w-richtext h3 {
   position: relative;
+  box-shadow: 3px 0 0 var(--ink);
   margin: 22px 0 0;
   padding: 16px 20px 6px;
   background: #fff;
@@ -215,6 +216,7 @@
 [data-mw-story] .story-faq .w-richtext h3:first-child { margin-top: 0; }
 
 /* ---------- Sign-off: airmail postcard with an Ernesto sticker ---------- */
+[data-mw-story] .container > .w-embed { width: 100%; flex: 0 0 100%; }
 [data-mw-story] .mw-signoff {
   position: relative;
   width: 100%;
@@ -274,7 +276,7 @@
 [data-mw-story] .mw-btn.is-sun { background: var(--sun); }
 [data-mw-story] .mw-btn:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
 [data-mw-story] .mw-btn:focus-visible { outline: 3px solid var(--air-blue); outline-offset: 3px; }
-[data-mw-story] .mw-sign {
+[data-mw-story] .mw-signoff .mw-sign {
   margin: 0;
   font-family: "Caveat", cursive;
   font-weight: 700;
