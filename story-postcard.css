@@ -51,6 +51,16 @@
   color: var(--ink);
 }
 [data-mw-story] .button-group { justify-content: center; gap: 14px; }
+/* Short summary under the title (Spanish template has one) */
+[data-mw-story] .heading_hero + div:not([class]) {
+  max-width: 36ch;
+  margin: -6px auto 22px;
+  font-family: "Fredoka", sans-serif;
+  font-weight: 500;
+  font-size: 1.15rem;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
 
 /* ---------- The photo: an instant photo with tape ---------- */
 [data-mw-story] .grid-item-manual {
@@ -214,6 +224,9 @@
   color: var(--ink-2);
 }
 [data-mw-story] .story-faq .w-richtext h3:first-child { margin-top: 0; }
+[data-mw-story] .story-faq .w-richtext h3 + p { position: relative; }
+/* closes the small gap where the two shadows meet */
+[data-mw-story] .story-faq .w-richtext h3 + p::after { content: ""; position: absolute; top: -1px; right: -5px; width: 3px; height: 5px; background: var(--ink); }
 
 /* ---------- Sign-off: airmail postcard with an Ernesto sticker ---------- */
 [data-mw-story] .container > .w-embed { width: 100%; flex: 0 0 100%; }
@@ -303,8 +316,8 @@
   [data-mw-story] .container > .w-richtext { padding: 28px 20px 26px; font-size: 1.0625rem; box-shadow: 4px 4px 0 var(--ink); }
   [data-mw-story] .container > .w-richtext > p:first-child { padding: 16px 16px 14px; }
   [data-mw-story] .story-faq { margin-top: 44px; }
-  [data-mw-story] .mw-signoff { padding: 26px 18px 150px; margin-top: 48px; transform: none; }
+  [data-mw-story] .mw-signoff { padding: 26px 18px 176px; margin-top: 48px; transform: none; }
   [data-mw-story] .mw-signoff-in { padding: 10px 10px 0; }
-  [data-mw-story] .mw-sticker { width: 118px; right: 16px; bottom: 14px; }
+  [data-mw-story] .mw-sticker { width: 104px; right: 18px; bottom: 16px; }
 }
 @media (prefers-reduced-motion: reduce) { [data-mw-story] .mw-btn { transition: none; } }
