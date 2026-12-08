@@ -40,7 +40,9 @@
   function txt(el, sel) { var n = el.querySelector(sel); return n ? n.textContent.trim() : ''; }
   function read(feed) {
     var lang = feed.getAttribute('data-story-feed') === 'es' ? 'es' : 'en';
-    var base = lang === 'es' ? '/historias/' : '/blog/';
+    // Dec 8, 2026: English articles moved to /history/<slug>. Pages that are ready set window.MW_HISTORY_BASE='/history/';
+    // others keep /blog/, which 301s to /history/ once the move is live.
+    var base = lang === 'es' ? '/historias/' : (window.MW_HISTORY_BASE || '/blog/');
     return [].slice.call(feed.querySelectorAll('[data-story-card]')).map(function (a) {
       var img = a.querySelector('img');
       var src = img ? (img.getAttribute('src') || '') : '';
