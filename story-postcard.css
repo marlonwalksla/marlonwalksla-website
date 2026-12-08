@@ -177,7 +177,17 @@
 [data-mw-story] .w-richtext a:hover { text-decoration-color: var(--air-red); }
 
 /* ---------- Quick answers: taped cards ---------- */
-[data-mw-story] .story-faq { width: 100%; max-width: 760px; margin: 56px auto 0; box-sizing: border-box; }
+/* Quick answers sit right under the photo (visual order only; the HTML order is unchanged),
+   answers open, so searchers ("angels flight hours") get the answer first. */
+[data-mw-story] .container > .header { order: 0; }
+[data-mw-story] .container > .grid-item-manual { order: 1; }
+[data-mw-story] .container > .story-faq { order: 2; }
+[data-mw-story] .container > .w-richtext { order: 3; }
+[data-mw-story] .container > .story-data { order: 4; }
+[data-mw-story] .container > .w-embed { order: 5; }
+[data-mw-story] .story-faq { width: 100%; max-width: 760px; margin: 0 auto 44px; padding-top: 0; border-top: 0; box-sizing: border-box; }
+/* The facts note at the top of a place article repeats these answers, so it is not shown */
+[data-mw-story] .container > .w-richtext > p.mw-dup { display: none; }
 [data-mw-story] .story-faq > h2 {
   font-family: "Lilita One", sans-serif;
   font-weight: 400;
@@ -350,7 +360,7 @@
   [data-mw-story] .grid-item-manual { padding: 10px 10px 34px; margin: 26px auto 34px; box-shadow: 4px 4px 0 var(--ink); }
   [data-mw-story] .container > .w-richtext { padding: 28px 20px 26px; font-size: 1.0625rem; box-shadow: 4px 4px 0 var(--ink); }
   [data-mw-story] .container > .w-richtext > p:first-child { padding: 16px 16px 14px; }
-  [data-mw-story] .story-faq { margin-top: 44px; }
+  [data-mw-story] .story-faq { margin-bottom: 34px; }
   [data-mw-story] .mw-signoff { padding: 22px 16px 20px; margin-top: 48px; box-shadow: 4px 4px 0 var(--ink); }
   [data-mw-story] .mw-signoff-in { padding: 14px 10px 4px; }
   [data-mw-story] .mw-signoff-row { gap: 8px; justify-content: space-between; }
