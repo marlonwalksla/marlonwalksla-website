@@ -117,7 +117,13 @@ def main():
         for i, (eid, names, m) in enumerate(parts):
             head = f"<!-- Home ({lang}) {', '.join(names)}. Words live here; look and behaviour: page-embeds/home-sections-{lang}.css/.js @ {sha[:7]}. Built by tools/build_home_text.py (Dec 9, 2026). -->\n"
             if i == 0:
-                head += f'<link rel="stylesheet" href="{gh}home-sections-{lang}.css">\n'
+                # After the section's own stylesheet links (mw-slider.css), like its <style> blocks were, so the cascade order is unchanged
+                lines = m.split("\n")
+                k = 0
+                while k < len(lines) and lines[k].lstrip().startswith(("<link", "<script")):
+                    k += 1
+                lines.insert(k, f'<link rel="stylesheet" href="{gh}home-sections-{lang}.css">')
+                m = "\n".join(lines)
             tail = f'\n<script src="{gh}home-sections-{lang}.js" defer></script>' if i == len(parts) - 1 else ""
             out = head + m + tail + "\n"
             assert len(out) < 50000, (lang, names, len(out))
