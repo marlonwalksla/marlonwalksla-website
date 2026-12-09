@@ -3,7 +3,7 @@
  <div class="tv-env"><div class="tv-in">
   <div class="tv-hero">
    <h1 class="tv-h1">Private Los Angeles tours<span>Just relax. I'll get you there.</span></h1>
-   <p class="tv-lead">Sunset hikes, date nights in Beverly Hills and beach days, in English or Spanish. Marlon picks you up, drives, parks and plans, so all you do is enjoy LA.</p>
+   <p class="tv-lead">Sunset hikes, date nights in Beverly Hills and beach walks, in English or Spanish. Marlon picks you up, drives, parks and plans, so all you do is enjoy LA.</p>
    <p class="tv-proof">&#9733; 4.9 from 525+ reviews &middot; hotel pickup &middot; English or Spanish</p>
   </div>
   <div class="tv-grid">
@@ -13,8 +13,8 @@
   <div class="tv-body">
    <h2 class="tv-name">Hollywood Sign and Sunset Hike</h2>
    <p class="tv-place">Lake Hollywood Park + Griffith Observatory</p>
-   <p class="tv-price">$69 <small>per person</small></p>
-   <p class="tv-facts">From 4 PM &middot; about 3 hours &middot; hotel pickup</p>
+   <p class="tv-price">$49 <small>per person</small></p>
+   <p class="tv-facts">About 2 hours &middot; timed for the sunset &middot; hotel pickup</p>
    <p class="tv-fit"><b>Perfect for</b> friends and families who like a walk</p>
    <p class="tv-text">See the Hollywood Sign up close, hike the Boy Scout trail up to Griffith Observatory and watch the sun go down over the city.</p>
    <figure class="tv-q"><blockquote>Marlon is a fun guide. As a lifetime resident of LA, he is very knowledgeable about the city's history and geography.</blockquote><figcaption><span>&#9733;&#9733;&#9733;&#9733;&#9733;</span>Phil G., Google</figcaption></figure>
@@ -27,8 +27,8 @@
   <div class="tv-body">
    <h2 class="tv-name">Date Night in Beverly Hills</h2>
    <p class="tv-place">Rodeo Drive + The Grove + Urban Light</p>
-   <p class="tv-price">$69 <small>per person</small></p>
-   <p class="tv-facts">From 6 PM &middot; about 3 hours &middot; hotel pickup</p>
+   <p class="tv-price">$499 <small>per couple</small></p>
+   <p class="tv-facts">From 6 PM &middot; about 4 hours &middot; hotel pickup</p>
    <p class="tv-fit"><b>Perfect for</b> couples</p>
    <p class="tv-text">Stroll Rodeo Drive and the lights of Beverly Hills, walk The Grove, then finish under Urban Light for the photo of the night. Marlon drives, parks and takes the pictures.</p>
    <figure class="tv-q"><blockquote>He was so friendly and patient, my husband loved the little game.</blockquote><figcaption><span>&#9733;&#9733;&#9733;&#9733;&#9733;</span>Dilek K., FreeTour.com</figcaption></figure>
@@ -37,16 +37,16 @@
 </article>
 <article class="tv-card" data-tone="blue" id="tour-beach">
   <p class="tv-area">Santa Monica + Venice</p>
-  <figure class="tv-ph" style="--rot:2deg"><img src="https://cdn.prod.website-files.com/6a050f29c558b4d909196aad/6ad929e61c74efa5d6a35519_guest-santa-monica-01.avif" alt="Guests smiling on the beach at Santa Monica" loading="lazy" decoding="async"></figure>
+  <figure class="tv-ph" style="--rot:2deg"><img src="https://cdn.prod.website-files.com/6a050f29c558b4d909196aad/6ad929e61c74efa5d6a35519_guest-santa-monica-01.avif" alt="Guests smiling on the pier at Santa Monica" loading="lazy" decoding="async"></figure>
   <div class="tv-body">
-   <h2 class="tv-name">Beach Day</h2>
-   <p class="tv-place">Santa Monica + Venice Beach</p>
+   <h2 class="tv-name">Santa Monica and Venice Walking Tour</h2>
+   <p class="tv-place">Santa Monica Pier to Venice Beach</p>
    <p class="tv-price">$69 <small>per person</small></p>
-   <p class="tv-facts">From 12 PM &middot; about 4 hours &middot; hotel pickup</p>
-   <p class="tv-fit"><b>Perfect for</b> families</p>
-   <p class="tv-text">The Santa Monica Pier, the Venice boardwalk and the quiet Venice Canals. Stay for the sunset if you want.</p>
+   <p class="tv-facts">About 4 hours &middot; walking &middot; starts at the Third Street Promenade</p>
+   <p class="tv-fit"><b>Perfect for</b> friends, couples and families who like to walk</p>
+   <p class="tv-text">Walk from the Pier to Venice Beach with a local guide who is also your photographer, with instant photos along the way.</p>
    <figure class="tv-q"><blockquote>We went with our 8 and 10-year-old children, and it was a lot of fun.</blockquote><figcaption><span>&#9733;&#9733;&#9733;&#9733;&#9733;</span>Valeria B., Google (translated from Spanish)</figcaption></figure>
-   <div class="tv-foot"><a class="tv-btn" href="/santa-monica-venice-beach-day">Learn more &rarr;</a></div>
+   <div class="tv-foot"><a class="tv-btn" href="/santa-monica-venice-walking-tour">Learn more &rarr;</a></div>
   </div>
 </article>
 <article class="tv-card" data-tone="green" id="tour-build">
@@ -135,7 +135,7 @@
 <script>
 /* Tours v4c: cards link to their own tour pages. Old links (?tour=sunset|date|beach|build, #private-inquiry, #book-private) go there too. */
 (function () {
-  var H = {"sunset": "/hollywood-sign-sunset-hike", "date": "/date-night-beverly-hills", "beach": "/santa-monica-venice-beach-day"}, t = new URLSearchParams(location.search).get('tour'), h = location.hash;
+  var H = {"sunset": "/hollywood-sign-sunset-hike", "date": "/date-night-beverly-hills", "beach": "/santa-monica-venice-walking-tour"}, t = new URLSearchParams(location.search).get('tour'), h = location.hash;
   if (t && H[t]) location.replace(H[t]);
   else if (/^#tour-(sunset|date|beach)$/.test(h) && H[h.slice(6)]) { /* stay: the card is on this page */ }
 })();
