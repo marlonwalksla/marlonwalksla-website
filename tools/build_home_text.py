@@ -45,6 +45,10 @@ EMBEDS = {
         ("fba131a9-a4df-7d6d-ac4d-0ecefdcdca09", ["home-ig-es-draft", "home-faq-es-draft"])],
 }
 
+# Spanish photo descriptions for the free tour card slider (Dec 9, 2026, Marlon: fix the English alt on /es)
+ALT_ES = {"Marlon taking a selfie with a large group in the Avila Adobe courtyard":
+          "Marlon tomándose una selfie con un grupo grande en el patio del Avila Adobe"}
+
 STYLE = re.compile(r"<style[^>]*>([\s\S]*?)</style>\s*", re.I)
 INLINE = re.compile(r"<script(?![^>]*\bsrc=)(?![^>]*ld\+json)[^>]*>([\s\S]*?)</script>\s*", re.I)
 SRC = re.compile(r"<script([^>]*\bsrc=[^>]*)></script>", re.I)
@@ -69,6 +73,10 @@ def es_book(m):
     m = re.sub(r'(<(\w+)[^>]*\bdata-es="([^"]*)"[^>]*>)([^<]*)(</\2>)',
                lambda mm: mm.group(0) if mm.group(2).lower() == "img" else mm.group(1) + mm.group(3) + mm.group(5), m)
     m = re.sub(r'aria-label="[^"]*"( data-aria-label-es="([^"]*)")', r'aria-label="\2"\1', m)
+    # photo descriptions in the slider (its script leaves .mws alone, so they stayed English on /es)
+    for en_alt, es_alt in ALT_ES.items():
+        m = m.replace('alt="%s"' % en_alt, 'alt="%s"' % es_alt)
+    assert not any('alt="%s"' % a in m for a in ALT_ES), "slider alt"
     # calendar card starts on Spanish (apply('es') on /es)
     m = m.replace('class="mwla-lang-opt" id="mwla-lang-es" onclick="mwlaBookSet(\'es\')" aria-pressed="false"',
                   'class="mwla-lang-opt is-active" id="mwla-lang-es" onclick="mwlaBookSet(\'es\')" aria-pressed="true"')
