@@ -1,4 +1,7 @@
-"""Nov 25, 2026: crawler text (<noscript>) for the new Home and /es (two paths, packages, FAQ).
+"""RETIRED Dec 9, 2026 (text-move step 2): Home and /es no longer use a <noscript> copy. Every section is real text in its
+Webflow embed (tools/build_home_text.py). Kept for reference only; do not paste its output.
+
+Nov 25, 2026: crawler text (<noscript>) for the new Home and /es (two paths, packages, FAQ).
 Run: python3 tools/build_home_crawler.py  ->  tools/crawler-text/home.html and home-es.html
 Paste each into that page's footer code in Webflow, replacing the old <noscript> block (keep the scripts above it)."""
 import html, io, contextlib, os, re, sys
