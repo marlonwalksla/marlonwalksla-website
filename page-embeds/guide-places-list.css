@@ -24,6 +24,10 @@
 .mwp-fl::after{content:":"}
 .mwp-f:has(.w-dyn-bind-empty){display:none}
 .mwp-know{margin:0 0 8px;font-weight:800;font-size:14.5px;line-height:1.45}
+.mwp-tipswrap{margin:0 0 8px;padding:8px 11px;border-radius:10px;background:#FFF6D6}
+.mwp-tipswrap:has(.mwp-tips.w-dyn-bind-empty){display:none}
+.mwp-tl{font:700 14.5px/1.4 "Fredoka",sans-serif;color:#27302E;margin:0 0 2px}
+.mwp-tips{margin:0;font-size:14.5px;line-height:1.5;white-space:pre-line}
 .mwp-histwrap{margin:0 0 6px}
 .mwp-histwrap:has(.mwp-hist.w-dyn-bind-empty){display:none}
 .mwp-hl{font:700 14.5px/2 "Fredoka",sans-serif;color:#1D6F8F}
