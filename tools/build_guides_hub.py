@@ -40,6 +40,22 @@ def split():
     print("guides-page.css", len(css[0]), "guides-page.js", len(js[0]))
 
 
+def drop_svgs(h):
+    """Remove every outermost <svg>...</svg> (stamps nest svgs inside svgs)."""
+    out, i, depth, start = [], 0, 0, 0
+    for m in re.finditer(r"<svg\b|</svg>", h):
+        if m.group(0) == "</svg>":
+            depth -= 1
+            if depth == 0:
+                start = m.end()
+        else:
+            if depth == 0:
+                out.append(h[start:m.start()])
+            depth += 1
+    out.append(h[start:])
+    return "".join(out)
+
+
 def build():
     sha = SHA_FILE.read_text().strip()
     gh = f"https://cdn.jsdelivr.net/gh/marlonwalksla/marlonwalksla-website@{sha}/page-embeds/"
@@ -47,8 +63,7 @@ def build():
     OUT.mkdir(exist_ok=True)
     for lang, name in (("en", "guides"), ("es", "guias")):
         h = data[lang]
-        h = re.sub(r"<svg[\s\S]*?</svg>", "", h)          # stamp and map drawings: the script draws them
-        h = h.replace("</g></span>", "</span>")            # leftover close tag after a nested svg group
+        h = drop_svgs(h)                                   # stamp and map drawings: the script draws them
         assert "<svg" not in h and "</svg>" not in h, lang
         out = (f"<!-- LA Guides hub ({lang}). Words live here (the hub as a first-time visitor sees it, drawings left out); the script "
                f"redraws it with the drawings and the visitor's progress. Look and script: page-embeds/guides-page.css/.js @ {sha[:7]}. "
