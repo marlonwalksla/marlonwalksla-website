@@ -300,20 +300,7 @@ def top(L, note):
     cards = "\n".join(card(c, L, r) for c, r in zip(L["cards"], rots))
     big = f'<p class="tv-big">{L["big"]} <a href="{WA}?text={L["bigmsg"].replace(" ", "%20")}" target="_blank" rel="noopener">{L["big_a"]} &rarr;</a></p>'
     return f"""<!-- {note} Built by tools/build_tours_v4.py (Dec 4, 2026). Edit the builder, not this file. -->
-<section class="tv" id="tours">
- <div class="tv-env"><div class="tv-in">
-  <div class="tv-hero">
-   <h1 class="tv-h1">{L['h1a']}<span>{L['h1b']}</span></h1>
-   <p class="tv-lead">{L['lead']}</p>
-   <p class="tv-proof">{L['proof']}</p>
-  </div>
-  <div class="tv-grid">
-{cards}
-  </div>
-  <div class="tv-free"><div><b>{L['free_b']}</b><span>{L['free_s']}</span></div><a href="{L['free']}">{L['free_btn']} &rarr;</a></div>
-  {big}
- </div></div>
-</section>
+{top_words(L)}
 {CSS}
 <script>
 /* Tours v4c: cards link to their own tour pages. Old links (?tour=sunset|date|beach|build, #private-inquiry, #book-private) go there too. */
@@ -326,13 +313,44 @@ def top(L, note):
 """
 
 
+def top_words(L, pages_attr=False):
+    rots = ["1.5deg", "-2deg", "2deg", "-1.5deg"]
+    cards = "\n".join(card(c, L, r) for c, r in zip(L["cards"], rots))
+    big = f'<p class="tv-big">{L["big"]} <a href="{WA}?text={L["bigmsg"].replace(" ", "%20")}" target="_blank" rel="noopener">{L["big_a"]} &rarr;</a></p>'
+    attr = f" data-tour-pages='{json.dumps(HREF[L['lang']])}'" if pages_attr else ""
+    return f"""<section class="tv" id="tours"{attr}>
+ <div class="tv-env"><div class="tv-in">
+  <div class="tv-hero">
+   <h1 class="tv-h1">{L['h1a']}<span>{L['h1b']}</span></h1>
+   <p class="tv-lead">{L['lead']}</p>
+   <p class="tv-proof">{L['proof']}</p>
+  </div>
+  <div class="tv-grid">
+{cards}
+  </div>
+  <div class="tv-free"><div><b>{L['free_b']}</b><span>{L['free_s']}</span></div><a href="{L['free']}">{L['free_btn']} &rarr;</a></div>
+  {big}
+ </div></div>
+</section>"""
+
+
 def bottom(L, note):
     why = "".join(f"<li><b>{h}</b><span>{p}</span></li>" for h, p in L["why"])
     pols = "".join(f"""<figure class="tvq-pol" style="--rot:{r}"><img src="{IMG[k]}" alt="{alt}" loading="lazy" decoding="async"><figcaption>{cap}</figcaption><blockquote>{q}</blockquote><p class="tvq-by"><span>&#9733;&#9733;&#9733;&#9733;&#9733;</span> {by}</p></figure>"""
                    for (k, cap, alt, q, by), r in zip(L["pols"], ["-2deg", "1.5deg", "-1deg"]))
     faq = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in L["faq"])
     return f"""<!-- {note} Built by tools/build_tours_v4.py (Dec 4, 2026). -->
-<section class="tvq t2q">
+{bottom_words(L)}
+{BOTTOM_CSS}
+{BOTTOM_JS}"""
+
+
+def bottom_words(L):
+    why = "".join(f"<li><b>{h}</b><span>{p}</span></li>" for h, p in L["why"])
+    pols = "".join(f"""<figure class="tvq-pol" style="--rot:{r}"><img src="{IMG[k]}" alt="{alt}" loading="lazy" decoding="async"><figcaption>{cap}</figcaption><blockquote>{q}</blockquote><p class="tvq-by"><span>&#9733;&#9733;&#9733;&#9733;&#9733;</span> {by}</p></figure>"""
+                   for (k, cap, alt, q, by), r in zip(L["pols"], ["-2deg", "1.5deg", "-1deg"]))
+    faq = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in L["faq"])
+    return f"""<section class="tvq t2q">
   <h2 class="tvq-h">{L['why_h']}</h2>
   <ul class="tvq-why">{why}</ul>
   <h2 class="tvq-h">{L['pol_h']}</h2>
@@ -341,38 +359,40 @@ def bottom(L, note):
   <h2 class="tvq-h">{L['faq_h']}</h2>
   <div class="tvq-faq">{faq}</div>
   <p class="tvq-more"><a href="#tours">&#8593; {L['more_top']}</a> &middot; <a href="{WA}" target="_blank" rel="noopener">{L['more_wa']}</a></p>
-</section>
-<style>
-  .tvq {{ max-width: 1080px; margin: 0 auto; padding: 30px 18px 44px; font-family: "Nunito", sans-serif; color: {INK}; }}
-  .tvq-h {{ font-family: "Lilita One", sans-serif; font-weight: 400; font-size: clamp(1.8rem, 4vw, 2.4rem); text-align: center; margin: 26px 0 14px; }}
-  .tvq-sub {{ text-align: center; margin: -6px 0 18px; font-family: "Caveat", cursive; font-weight: 700; font-size: 1.4rem; color: #2890B6; }}
-  .tvq-why {{ list-style: none; padding: 0; margin: 0 auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; max-width: 900px; }}
-  .tvq-why li {{ background: #FFFDF7; border: 2px solid {INK}; border-radius: 14px; padding: 16px; line-height: 1.5; }}
-  .tvq-why b {{ display: block; font-family: "Lilita One", sans-serif; font-weight: 400; font-size: 1.2rem; margin-bottom: 4px; }}
-  .tvq-pols {{ display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px; }}
-  .tvq-pol {{ position: relative; margin: 0; transform: rotate(var(--rot)); }}
-  .tvq-pol::before {{ content: ""; position: absolute; z-index: 1; top: -9px; left: 50%; width: 64px; height: 18px; transform: translateX(-50%) rotate(-3deg); background: rgba(255,212,59,.7); }}
-  .tvq-pol img {{ display: block; width: 100%; height: auto; border-radius: 4px; box-shadow: 0 8px 18px rgba(0,0,0,.2); }}
-  .tvq-pol figcaption {{ font-family: "Caveat", cursive; font-weight: 700; font-size: 1.3rem; text-align: center; margin: 10px 0 6px; }}
-  .tvq-pol blockquote {{ margin: 0; padding: 0 !important; border: 0 !important; font-size: .95rem; line-height: 1.5; font-style: italic; color: #3B4440; }}
-  .tvq-by {{ margin: 6px 0 0; font-size: .85rem; color: #5B6663; }} .tvq-by span {{ color: #E89B00; letter-spacing: 1px; }}
-  .tvq-faq {{ max-width: 760px; margin: 0 auto; }}
-  .tvq details {{ background: #FFFDF7; border: 2px solid {INK}; border-radius: 12px; margin: 0 0 10px; }}
-  .tvq summary {{ cursor: pointer; font-weight: 800; padding: 12px 14px; min-height: 44px; }}
-  .tvq details p {{ margin: 0; padding: 0 14px 14px; line-height: 1.55; }}
-  .tvq-more {{ text-align: center; font-weight: 800; margin-top: 18px; }}
-  .tvq-more a {{ color: #1B6688; text-decoration: none; }}
-  @media (max-width: 820px) {{ .tvq-why, .tvq-pols {{ grid-template-columns: 1fr; }} .tvq-pols {{ max-width: 320px; margin: 0 auto; }} }}
-</style>
-<script>
-(function () {{
+</section>"""
+
+
+BOTTOM_CSS = """<style>
+  .tvq { max-width: 1080px; margin: 0 auto; padding: 30px 18px 44px; font-family: "Nunito", sans-serif; color: __INK__; }
+  .tvq-h { font-family: "Lilita One", sans-serif; font-weight: 400; font-size: clamp(1.8rem, 4vw, 2.4rem); text-align: center; margin: 26px 0 14px; }
+  .tvq-sub { text-align: center; margin: -6px 0 18px; font-family: "Caveat", cursive; font-weight: 700; font-size: 1.4rem; color: #2890B6; }
+  .tvq-why { list-style: none; padding: 0; margin: 0 auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; max-width: 900px; }
+  .tvq-why li { background: #FFFDF7; border: 2px solid __INK__; border-radius: 14px; padding: 16px; line-height: 1.5; }
+  .tvq-why b { display: block; font-family: "Lilita One", sans-serif; font-weight: 400; font-size: 1.2rem; margin-bottom: 4px; }
+  .tvq-pols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px; }
+  .tvq-pol { position: relative; margin: 0; transform: rotate(var(--rot)); }
+  .tvq-pol::before { content: ""; position: absolute; z-index: 1; top: -9px; left: 50%; width: 64px; height: 18px; transform: translateX(-50%) rotate(-3deg); background: rgba(255,212,59,.7); }
+  .tvq-pol img { display: block; width: 100%; height: auto; border-radius: 4px; box-shadow: 0 8px 18px rgba(0,0,0,.2); }
+  .tvq-pol figcaption { font-family: "Caveat", cursive; font-weight: 700; font-size: 1.3rem; text-align: center; margin: 10px 0 6px; }
+  .tvq-pol blockquote { margin: 0; padding: 0 !important; border: 0 !important; font-size: .95rem; line-height: 1.5; font-style: italic; color: #3B4440; }
+  .tvq-by { margin: 6px 0 0; font-size: .85rem; color: #5B6663; } .tvq-by span { color: #E89B00; letter-spacing: 1px; }
+  .tvq-faq { max-width: 760px; margin: 0 auto; }
+  .tvq details { background: #FFFDF7; border: 2px solid __INK__; border-radius: 12px; margin: 0 0 10px; }
+  .tvq summary { cursor: pointer; font-weight: 800; padding: 12px 14px; min-height: 44px; }
+  .tvq details p { margin: 0; padding: 0 14px 14px; line-height: 1.55; }
+  .tvq-more { text-align: center; font-weight: 800; margin-top: 18px; }
+  .tvq-more a { color: #1B6688; text-decoration: none; }
+  @media (max-width: 820px) { .tvq-why, .tvq-pols { grid-template-columns: 1fr; } .tvq-pols { max-width: 320px; margin: 0 auto; } }
+</style>""".replace("__INK__", INK)
+BOTTOM_JS = """<script>
+(function () {
   var q = document.querySelector('.tvq'); if (!q || q.dataset.on) return; q.dataset.on = '1';
   var all = q.querySelectorAll('details');
-  all.forEach(function (d) {{ d.addEventListener('toggle', function () {{
-    if (!d.open) return; all.forEach(function (o) {{ if (o !== d) o.open = false; }});
-    try {{ if (window.gtag) gtag('event', 'tours_faq_open', {{ question: d.querySelector('summary').textContent, page_path: location.pathname }}); }} catch (e) {{}}
-  }}); }});
-}})();
+  all.forEach(function (d) { d.addEventListener('toggle', function () {
+    if (!d.open) return; all.forEach(function (o) { if (o !== d) o.open = false; });
+    try { if (window.gtag) gtag('event', 'tours_faq_open', { question: d.querySelector('summary').textContent, page_path: location.pathname }); } catch (e) {}
+  }); });
+})();
 </script>
 """
 
@@ -388,6 +408,63 @@ EMPTY = "<!-- Tours v4 (Dec 4, 2026): empty on purpose. Booking now happens insi
 FORM_HELPER = """<!-- Tours v4 (Dec 4, 2026): no tour picker here any more. The form card moves into the tour card the guest taps
      (script in the tours top embed). This file keeps the postcard form styles and button scripts. Built by tools/build_tours_v4.py. -->
 """
+
+
+# ---- New pattern (Dec 9, 2026, step 1 of claude/text-move-plan.md): words in Webflow, code in GitHub ----
+# The two Webflow embeds on each tours page hold only words (top: hero + cards + free strip; bottom: why Marlon,
+# photos, FAQ), so search engines and AI tools that don't run scripts read every sentence. The look and the small
+# script live in page-embeds/tours-page.css and tours-page.js, loaded from jsDelivr pinned to the commit in
+# tools/tours-assets-sha.txt. If the css/js change: commit, put the new hash in tours-assets-sha.txt, run again, paste.
+ROOT = PE.parent
+OUT = ROOT / "tools" / "tours-embeds"
+SLUG = {"en": "los-angeles-tours", "es": "excursiones-los-angeles"}
+TOURS_JS = """/* Los Angeles Tours / Excursiones pages (Dec 9, 2026). Words live in the two Webflow embeds; built by tools/build_tours_v4.py.
+   1) Old links ?tour=sunset|date|beach go to the tour pages (map in data-tour-pages on #tours).
+   2) FAQ: one answer open at a time, GA event tours_faq_open. */
+(function () {
+  var root = document.getElementById('tours');
+  if (root) {
+    try {
+      var H = JSON.parse(root.getAttribute('data-tour-pages') || '{}'), t = new URLSearchParams(location.search).get('tour');
+      if (t && H[t]) location.replace(H[t]);
+    } catch (e) {}
+  }
+  function faq() {
+    var q = document.querySelector('.tvq'); if (!q || q.dataset.on) return; q.dataset.on = '1';
+    var all = q.querySelectorAll('details');
+    all.forEach(function (d) { d.addEventListener('toggle', function () {
+      if (!d.open) return; all.forEach(function (o) { if (o !== d) o.open = false; });
+      try { if (window.gtag) gtag('event', 'tours_faq_open', { question: d.querySelector('summary').textContent, page_path: location.pathname }); } catch (e) {}
+    }); });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', faq); else faq();
+})();
+"""
+
+
+def write_new_pattern():
+    import re
+    css = CSS.strip()[len("<style>"):-len("</style>")] + "\n" + BOTTOM_CSS.strip()[len("<style>"):-len("</style>")]
+    css = "/* Los Angeles Tours / Excursiones pages (Dec 9, 2026): look only. Words live in the Webflow embeds.\n   Built by tools/build_tours_v4.py from CSS and BOTTOM_CSS; do not edit by hand. */" + re.sub(r"\n  /\* Tours page v4b[^\n]*\*/", "", css, count=1) + "\n"
+    (PE / "tours-page.css").write_text(css)
+    (PE / "tours-page.js").write_text(TOURS_JS)
+    sha_file = ROOT / "tools" / "tours-assets-sha.txt"
+    if not sha_file.exists():
+        print("tools/tours-assets-sha.txt missing: commit tours-page.css/.js, put the hash there, run again"); return
+    sha = sha_file.read_text().strip()
+    gh = f"https://cdn.jsdelivr.net/gh/marlonwalksla/marlonwalksla-website@{sha}/page-embeds/"
+    OUT.mkdir(exist_ok=True)
+    for lang in ("en", "es"):
+        L = T[lang]
+        top = (f"<!-- Tours page ({lang}) top: hero, tour cards, free tour strip. Words live here; look and script: page-embeds/tours-page.css/.js @ {sha[:7]}. "
+               f"Built by tools/build_tours_v4.py (Dec 9, 2026). -->\n"
+               f'<link rel="stylesheet" href="{gh}tours-page.css">\n{top_words(L, pages_attr=True)}\n'
+               f'<script src="{gh}tours-page.js" defer></script>\n')
+        bot = (f"<!-- Tours page ({lang}) bottom: why Marlon, photos, FAQ. Words live here; look: tours-page.css (loaded by the top embed). "
+               f"Built by tools/build_tours_v4.py (Dec 9, 2026). -->\n{bottom_words(L)}\n")
+        (OUT / f"{SLUG[lang]}.top.html").write_text(top)
+        (OUT / f"{SLUG[lang]}.bottom.html").write_text(bot)
+        print(SLUG[lang], "top", len(top), "bottom", len(bot), "chars")
 
 
 def main():
@@ -409,6 +486,7 @@ def main():
     w("tours-private-head-es.html", EMPTY)
     w("private-form-intro-es.html", FORM_HELPER + keep_tail("private-form-intro-es.html", MW))
     w("private-bottom-es.html", bottom(es, "EXCURSIONES v4: por qué Marlon, fotos, preguntas."))
+    write_new_pattern()
     print("ok")
 
 
