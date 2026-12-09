@@ -13,8 +13,8 @@
   <div class="tv-body">
    <h2 class="tv-name">Hollywood Sign and Sunset Hike</h2>
    <p class="tv-place">Lake Hollywood Park + Griffith Observatory</p>
-   <p class="tv-price">$49 <small>per person</small></p>
-   <p class="tv-facts">About 2 hours &middot; timed for the sunset &middot; hotel pickup</p>
+   <p class="tv-price">$189 <small>for your group</small></p>
+   <p class="tv-facts">About 3 hours &middot; timed for the sunset &middot; hotel pickup</p>
    <p class="tv-fit"><b>Perfect for</b> friends and families who like a walk</p>
    <p class="tv-text">See the Hollywood Sign up close, hike the Boy Scout trail up to Griffith Observatory and watch the sun go down over the city.</p>
    <figure class="tv-q"><blockquote>Marlon is a fun guide. As a lifetime resident of LA, he is very knowledgeable about the city's history and geography.</blockquote><figcaption><span>&#9733;&#9733;&#9733;&#9733;&#9733;</span>Phil G., Google</figcaption></figure>
@@ -27,8 +27,8 @@
   <div class="tv-body">
    <h2 class="tv-name">Date Night in Beverly Hills</h2>
    <p class="tv-place">Rodeo Drive + The Grove + Urban Light</p>
-   <p class="tv-price">$499 <small>per couple</small></p>
-   <p class="tv-facts">From 6 PM &middot; about 4 hours &middot; hotel pickup</p>
+   <p class="tv-price">$189 <small>for your group</small></p>
+   <p class="tv-facts">From 6 PM &middot; about 3 hours &middot; hotel pickup</p>
    <p class="tv-fit"><b>Perfect for</b> couples</p>
    <p class="tv-text">Stroll Rodeo Drive and the lights of Beverly Hills, walk The Grove, then finish under Urban Light for the photo of the night. Marlon drives, parks and takes the pictures.</p>
    <figure class="tv-q"><blockquote>He was so friendly and patient, my husband loved the little game.</blockquote><figcaption><span>&#9733;&#9733;&#9733;&#9733;&#9733;</span>Dilek K., FreeTour.com</figcaption></figure>
@@ -39,14 +39,14 @@
   <p class="tv-area">Santa Monica + Venice</p>
   <figure class="tv-ph" style="--rot:2deg"><img src="https://cdn.prod.website-files.com/6a050f29c558b4d909196aad/6ad929e61c74efa5d6a35519_guest-santa-monica-01.avif" alt="Guests smiling on the pier at Santa Monica" loading="lazy" decoding="async"></figure>
   <div class="tv-body">
-   <h2 class="tv-name">Santa Monica and Venice Walking Tour</h2>
+   <h2 class="tv-name">Santa Monica and Venice Beach Walking Tour</h2>
    <p class="tv-place">Santa Monica Pier to Venice Beach</p>
    <p class="tv-price">$69 <small>per person</small></p>
    <p class="tv-facts">1 to 5 PM &middot; walking &middot; ends at sunset in Venice</p>
    <p class="tv-fit"><b>Perfect for</b> friends, couples and families who like to walk</p>
    <p class="tv-text">Walk from the Pier to Venice Beach with a local guide who is also your photographer, with instant photos along the way.</p>
    <figure class="tv-q"><blockquote>We went with our 8 and 10-year-old children, and it was a lot of fun.</blockquote><figcaption><span>&#9733;&#9733;&#9733;&#9733;&#9733;</span>Valeria B., Google (translated from Spanish)</figcaption></figure>
-   <div class="tv-foot"><a class="tv-btn" href="/santa-monica-venice-walking-tour">Learn more &rarr;</a></div>
+   <div class="tv-foot"><a class="tv-btn" href="/santa-monica-venice-beach-walking-tour">Learn more &rarr;</a></div>
   </div>
 </article>
 <article class="tv-card" data-tone="green" id="tour-build">
@@ -135,7 +135,7 @@
 <script>
 /* Tours v4c: cards link to their own tour pages. Old links (?tour=sunset|date|beach|build, #private-inquiry, #book-private) go there too. */
 (function () {
-  var H = {"sunset": "/hollywood-sign-sunset-hike", "date": "/date-night-beverly-hills", "beach": "/santa-monica-venice-walking-tour"}, t = new URLSearchParams(location.search).get('tour'), h = location.hash;
+  var H = {"sunset": "/hollywood-sign-sunset-hike", "date": "/date-night-beverly-hills", "beach": "/santa-monica-venice-beach-walking-tour"}, t = new URLSearchParams(location.search).get('tour'), h = location.hash;
   if (t && H[t]) location.replace(H[t]);
   else if (/^#tour-(sunset|date|beach)$/.test(h) && H[h.slice(6)]) { /* stay: the card is on this page */ }
 })();

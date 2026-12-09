@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Los Angeles Tours page v4 (Dec 4, 2026): small private tours for couples, families and friends.
-- Dec 9: placeholder prices Sunset Hike $49 pp (2 h), Date Night $499 per couple (4 h), Santa Monica and Venice Walking Tour $69 pp (was Beach Day). Full day $549 per couple (on the tour pages).
+- Dec 9 (round 2): driving tours are one price per group: Sunset Hike $189 (about 3 h), Date Night $189 (about 3 h), both in one day $289 (on the tour pages). Santa Monica and Venice Beach Walking Tour $69 pp.
 - Booking happens inside each card: the native Webflow form ("Private Tour Inquiry") moves into the
   card you tap, with that tour filled in. No standalone booking section, no food walk calendar
   (the food walk becomes a B2B group tour later).
@@ -25,8 +25,8 @@ IMG = {
     "pol3": CDN + "6ae4d1ea5e1cbbadb0582116_team-ernesto-city-hall-grand-park-01.avif",
 }
 WA = "https://wa.me/12692670410"
-HREF = {"en": {"sunset": "/hollywood-sign-sunset-hike", "date": "/date-night-beverly-hills", "beach": "/santa-monica-venice-walking-tour"},
-        "es": {"sunset": "/caminata-letrero-hollywood-atardecer", "date": "/noche-en-beverly-hills", "beach": "/tour-a-pie-santa-monica-venice"}}
+HREF = {"en": {"sunset": "/hollywood-sign-sunset-hike", "date": "/date-night-beverly-hills", "beach": "/santa-monica-venice-beach-walking-tour"},
+        "es": {"sunset": "/caminata-letrero-hollywood-atardecer", "date": "/noche-en-beverly-hills", "beach": "/tour-a-pie-santa-monica-venice-beach"}}
 
 T = {
  "en": dict(
@@ -37,16 +37,16 @@ T = {
   per="per person", book="Learn more", build_btn="Message Marlon", buildmsg="Hi Marlon, I want to build my own LA day", close="Close", perfect="Perfect for",
   cards=[
    dict(k="sunset", tone="orange", area="Hollywood", name="Hollywood Sign and Sunset Hike", place="Lake Hollywood Park + Griffith Observatory",
-        facts="About 2 hours &middot; timed for the sunset &middot; hotel pickup", price="$49", fit="friends and families who like a walk",
+        facts="About 3 hours &middot; timed for the sunset &middot; hotel pickup", price="$189", per="for your group", fit="friends and families who like a walk",
         text="See the Hollywood Sign up close, hike the Boy Scout trail up to Griffith Observatory and watch the sun go down over the city.",
         q="Marlon is a fun guide. As a lifetime resident of LA, he is very knowledgeable about the city's history and geography.", qby="Phil G., Google",
         alt="Guests at Griffith Observatory with the city behind them"),
    dict(k="date", tone="pink", area="Beverly Hills", name="Date Night in Beverly Hills", place="Rodeo Drive + The Grove + Urban Light",
-        facts="From 6 PM &middot; about 4 hours &middot; hotel pickup", price="$499", per="per couple", fit="couples",
+        facts="From 6 PM &middot; about 3 hours &middot; hotel pickup", price="$189", per="for your group", fit="couples",
         text="Stroll Rodeo Drive and the lights of Beverly Hills, walk The Grove, then finish under Urban Light for the photo of the night. Marlon drives, parks and takes the pictures.",
         q="He was so friendly and patient, my husband loved the little game.", qby="Dilek K., FreeTour.com",
         alt="A couple hugging under the lamps of Urban Light at night, on an instant photo"),
-   dict(k="beach", tone="blue", area="Santa Monica + Venice", name="Santa Monica and Venice Walking Tour", place="Santa Monica Pier to Venice Beach",
+   dict(k="beach", tone="blue", area="Santa Monica + Venice", name="Santa Monica and Venice Beach Walking Tour", place="Santa Monica Pier to Venice Beach",
         facts="1 to 5 PM &middot; walking &middot; ends at sunset in Venice", price="$69", fit="friends, couples and families who like to walk",
         text="Walk from the Pier to Venice Beach with a local guide who is also your photographer, with instant photos along the way.",
         q="We went with our 8 and 10-year-old children, and it was a lot of fun.", qby="Valeria B., Google (translated from Spanish)",
@@ -72,7 +72,7 @@ T = {
         ("pol2", "Team Ernesto on Olvera Street", "Four friends posing with their photo on Olvera Street", "He also set up fun games that kept everyone engaged and frenzied in competition.", "Addison R., Google"),
         ("pol3", "Ernesto hides all over downtown", "An Ernesto sticker on the railing in front of Los Angeles City Hall", "Marlon is a fun guide. He also plays fun games.", "Phil G., Google")],
   faq_h="Good to know", faq=[
-   ("How much does it cost?", "The Sunset Hike is $49 per person, Date Night in Beverly Hills is $499 per couple, and the Santa Monica and Venice Walking Tour is $69 per person. For a build-your-own day, Marlon sends you a price."),
+   ("How much does it cost?", "The Sunset Hike and Date Night in Beverly Hills are $189 each for your group (up to 4 guests in the car), or $289 for both in one day. The Santa Monica and Venice Beach Walking Tour is $69 per person. For a build-your-own day, Marlon sends you a price."),
    ("What is included?", "On the driving tours: your guide, hotel pickup, drop-off, all the driving and parking. The walking tour meets at the Third Street Promenade in Santa Monica. Tickets and food are not included."),
    ("When do the tours start?", "The Sunset Hike is timed so you reach the Observatory for the sunset. Date Night starts around 6 PM. The walking tour starts at 1 PM in winter and ends at sunset in Venice. Need another time? Ask Marlon."),
    ("Can we change the stops?", "Yes. Every tour is a starting point. Tell Marlon what matters to you and he plans around it."),
@@ -90,16 +90,16 @@ T = {
   per="por persona", book="Conoce el tour", build_btn="Escr&iacute;bele a Marlon", buildmsg="Hola Marlon, quiero armar mi propio d&iacute;a en LA", close="Cerrar", perfect="Ideal para",
   cards=[
    dict(k="sunset", tone="orange", area="Hollywood", name="Letrero de Hollywood y caminata al atardecer", place="Lake Hollywood Park + Observatorio Griffith",
-        facts="Unas 2 horas &middot; a la hora del atardecer &middot; te recogemos", price="$49", fit="amigos y familias a quienes les gusta caminar",
+        facts="Unas 3 horas &middot; a la hora del atardecer &middot; te recogemos", price="$189", per="por grupo", fit="amigos y familias a quienes les gusta caminar",
         text="Ve el letrero de Hollywood de cerca, sube por el sendero Boy Scout hasta el Observatorio Griffith y mira c&oacute;mo se pone el sol sobre la ciudad.",
         q="Marlon es un gu&iacute;a divertido. Como vive en LA de toda la vida, sabe mucho de la historia y la geograf&iacute;a de la ciudad.", qby="Phil G., Google (traducido del ingl&eacute;s)",
         alt="Invitados en el Observatorio Griffith con la ciudad detr&aacute;s"),
    dict(k="date", tone="pink", area="Beverly Hills", name="Noche en Beverly Hills", place="Rodeo Drive + The Grove + Urban Light",
-        facts="Desde las 6 PM &middot; unas 4 horas &middot; te recogemos", price="$499", per="por pareja", fit="parejas",
+        facts="Desde las 6 PM &middot; unas 3 horas &middot; te recogemos", price="$189", per="por grupo", fit="parejas",
         text="Pasea por Rodeo Drive y las luces de Beverly Hills, camina por The Grove y termina bajo Urban Light con la foto de la noche. Marlon maneja, estaciona y les toma las fotos.",
         q="Fue muy amable y paciente, a mi esposo le encant&oacute; el juego.", qby="Dilek K., FreeTour.com (traducido del ingl&eacute;s)",
         alt="Una pareja abrazada bajo las l&aacute;mparas de Urban Light de noche, en una foto instant&aacute;nea"),
-   dict(k="beach", tone="blue", area="Santa Monica + Venice", name="Tour a pie por Santa Monica y Venice", place="Del muelle de Santa Monica a Venice Beach",
+   dict(k="beach", tone="blue", area="Santa Monica + Venice", name="Tour a pie por Santa Monica y Venice Beach", place="Del muelle de Santa Monica a Venice Beach",
         facts="De 1 a 5 PM &middot; a pie &middot; termina al atardecer en Venice", price="$69", fit="amigos, parejas y familias a quienes les gusta caminar",
         text="Camina del muelle a Venice Beach con un gu&iacute;a local que tambi&eacute;n es tu fot&oacute;grafo, con fotos instant&aacute;neas en el camino.",
         q="Fuimos con nuestros hijos de 8 y 10 a&ntilde;os y fue muy divertido.", qby="Valeria B., Google",
@@ -125,7 +125,7 @@ T = {
         ("pol2", "Equipo Ernesto en la calle Olvera", "Cuatro amigos posando con su foto en la calle Olvera", "Tambi&eacute;n organiz&oacute; juegos divertidos que mantuvieron a todos animados y compitiendo.", "Addison R., Google (traducido del ingl&eacute;s)"),
         ("pol3", "Ernesto se esconde por todo el centro", "Un sticker de Ernesto en el barandal frente al City Hall de Los &Aacute;ngeles", "Marlon es un gu&iacute;a divertido. Tambi&eacute;n pone juegos divertidos.", "Phil G., Google (traducido del ingl&eacute;s)")],
   faq_h="Bueno saber", faq=[
-   ("&iquest;Cu&aacute;nto cuesta?", "La caminata al atardecer cuesta $49 por persona, la Noche en Beverly Hills $499 por pareja y el tour a pie por Santa Monica y Venice $69 por persona. Si armas tu d&iacute;a, Marlon te manda un precio."),
+   ("&iquest;Cu&aacute;nto cuesta?", "La caminata al atardecer y la Noche en Beverly Hills cuestan $189 cada una por grupo (hasta 4 personas en el auto), o $289 las dos en un día. El tour a pie por Santa Monica y Venice Beach cuesta $69 por persona. Si armas tu d&iacute;a, Marlon te manda un precio."),
    ("&iquest;Qu&eacute; incluye?", "En los tours en auto: tu gu&iacute;a, la recogida, el regreso al hotel, todo el manejo y el estacionamiento. El tour a pie empieza en la Third Street Promenade de Santa Monica. Las entradas y la comida no est&aacute;n incluidas."),
    ("&iquest;A qu&eacute; hora empiezan?", "La caminata al atardecer est&aacute; pensada para llegar al Observatorio con la puesta de sol. La Noche en Beverly Hills empieza como a las 6 PM. El tour a pie empieza a la 1 PM en invierno y termina al atardecer en Venice. &iquest;Otra hora? Preg&uacute;ntale a Marlon."),
    ("&iquest;Podemos cambiar las paradas?", "S&iacute;. Cada tour es un punto de partida. Dile a Marlon qu&eacute; es importante para ti y &eacute;l lo planea."),
