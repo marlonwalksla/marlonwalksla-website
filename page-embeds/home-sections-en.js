@@ -1,0 +1,155 @@
+/* Home (en) sections below the hero: behaviour (calendar, slider text, counters, GA). Built by tools/build_home_text.py; do not edit by hand. */
+/* home-book-draft */
+try {
+(function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+
+  (function () {
+    const calEvents = {
+      en: { ns: "free-tour-dtla", link: "marlonwalksla/free-tour-dtla", el: "#mwla-cal-en" },
+      es: { ns: "free-tour-dtla-es", link: "marlonwalksla/free-tour-dtla-espanol", el: "#mwla-cal-es" }
+    };
+    const loaded = {};
+    // Oct 29, 2026 (speed): Cal.com starts after the first scroll, touch or key press (or 8 s), once the calendar is within 250 px of the screen.
+    let gateOpen = false, gateArmed = false, pendingLang = null;
+    const gateEvs = ["scroll", "touchstart", "pointerdown", "keydown", "mousemove"];
+    function openGate() {
+      gateOpen = true;
+      if (pendingLang) doLoadCal(pendingLang);
+    }
+    function armGate() {
+      if (gateArmed) return; gateArmed = true;
+      gateEvs.forEach(function (e) { window.removeEventListener(e, armGate); });
+      const box = document.getElementById("mwla-cal-" + (pendingLang || "en")) || document.getElementById("book");
+      if (!("IntersectionObserver" in window) || !box) { openGate(); return; }
+      const io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); openGate(); } }, { rootMargin: "250px 0px" });
+      io.observe(box);
+    }
+    gateEvs.forEach(function (e) { window.addEventListener(e, armGate, { passive: true, once: true }); });
+    setTimeout(armGate, 8000);
+    function loadCal(lang) {
+      pendingLang = lang;
+      if (gateOpen) doLoadCal(lang);
+    }
+    function doLoadCal(lang) {
+      if (loaded[lang] || typeof Cal !== "function") return;
+      const ev = calEvents[lang];
+      Cal("init", ev.ns, { origin: "https://app.cal.com" });
+      Cal.ns[ev.ns]("inline", { elementOrSelector: ev.el, config: { layout: "month_view", theme: "light" }, calLink: ev.link });
+      Cal.ns[ev.ns]("ui", { theme: "light", hideEventTypeDetails: true, layout: "month_view" }); // details panel hidden; the line above the calendar says length and meeting point
+      loaded[lang] = true;
+    }
+    const T = {"en": {"eyebrow": "Free DTLA Walking Tour", "title": "Free walking tour: Historic Downtown LA", "tag": "Historic walking tour for first-time visitors", "sub": "Walk back in time through 240 years of Los Angeles history with a local guide. Booking takes under a minute.", "wa": "Questions? WhatsApp Marlon", "back": "Walk backwards through LA history", "pf1": "2.5 hours", "pf2": "English and Spanish", "tip": "Tip-based", "pf4": "On foot", "line": "A free, <mark class=\"mk\" data-tone=\"green\">2.5-hour walk</mark> through Downtown LA&#39;s history, to places guests say they&#39;d never have found. We go from Bunker Hill to Olvera Street (Placita Olvera), where the Spanish and Mexican pueblo began. It&#39;s <mark class=\"mk\" data-tone=\"orange\">tip-based</mark> and in <mark class=\"mk\" data-tone=\"blue\">English or Spanish</mark>.", "qt": "Marlon nos ha llevado durante dos horas por un Los Ángeles que no conocíamos.", "qwho": "Angel · Google (in Spanish)", "p1n": "Walt Disney Concert Hall", "p1l": "Where we meet", "p2n": "City Hall", "p2l": "The 1928 tower", "p3n": "Placita Olvera", "p3l": "Where LA began", "from": "From: Marlon · MarlonWalksLA, Los Angeles", "toL": "To:", "to": "you · Walt Disney Concert Hall, 600 W 1st St", "pm": "LOS ANGELES", "cardh": "Pick your date", "meet": "2.5 hours · We meet at Walt Disney Concert Hall, 600 W 1st St · Tip-based", "maplabel": "Route map", "waHref": "https://wa.me/12692670410?text=Hi%20Marlon,%20I'm%20interested%20in%20joining%20the%20free%20Downtown%20LA%20walking%20tour!"}, "es": {"eyebrow": "Free Tour por Downtown LA", "title": "Free tour a pie: Centro Histórico de LA", "tag": "Visita guiada histórica en español por el centro de LA", "sub": "Viaja hacia atrás en el tiempo por 240 años de historia de Los Ángeles con un guía local. Reservar toma menos de un minuto.", "wa": "¿Preguntas? Escríbele a Marlon por WhatsApp", "back": "Camina hacia atrás en la historia de LA", "pf1": "2,5 horas", "pf2": "Español e inglés", "tip": "Con propina", "pf4": "A pie", "line": "Una <mark class=\"mk\" data-tone=\"green\">caminata gratis de 2,5 horas</mark> por la historia del centro de LA, a lugares que los invitados dicen que nunca habrían encontrado solos. Vamos de Bunker Hill a la Placita Olvera (Olvera Street), donde nació el pueblo. Es <mark class=\"mk\" data-tone=\"orange\">a base de propinas</mark> y en <mark class=\"mk\" data-tone=\"blue\">español o inglés</mark>.", "qt": "Marlon nos ha llevado durante dos horas por un Los Ángeles que no conocíamos.", "qwho": "Angel · Google", "p1n": "Walt Disney Concert Hall", "p1l": "Punto de encuentro", "p2n": "City Hall", "p2l": "La torre de 1928", "p3n": "La Placita Olvera", "p3l": "Donde nació LA", "from": "De: Marlon · MarlonWalksLA, Los Ángeles", "toL": "Para:", "to": "ti · Walt Disney Concert Hall, 600 W 1st St", "pm": "LOS ÁNGELES", "cardh": "Elige tu fecha", "meet": "2,5 horas · Nos vemos en Walt Disney Concert Hall, 600 W 1st St · Con propina", "maplabel": "Mapa de la ruta", "waHref": "https://wa.me/12692670410?text=Hola%20Marlon,%20me%20interesa%20el%20free%20tour%20en%20espa%C3%B1ol"}};
+    const root = document.getElementById("book");
+    const pageLang = (document.documentElement.getAttribute("lang") || "").toLowerCase().indexOf("es") === 0 ? "es" : "en";
+    // Oct 17, 2026 (Marlon): the switch changes ONLY the calendar card. The rest of the page keeps the page language.
+    (function () {
+      const t = T[pageLang];
+      root.querySelectorAll("[data-pi]").forEach(function (el) { const k = el.getAttribute("data-pi"); if (t[k] != null) { if (k === "line") el.innerHTML = t[k]; else el.textContent = t[k]; } });
+    })();
+    function apply(lang) {
+      lang = lang === "es" ? "es" : "en";
+      const t = T[lang];
+      root.querySelectorAll("[data-i18n]").forEach(function (el) { const k = el.getAttribute("data-i18n"); if (t[k] != null) el.textContent = t[k]; });
+      ["en", "es"].forEach(function (l) {
+        const b = document.getElementById("mwla-lang-" + l);
+        if (b) { b.classList.toggle("is-active", l === lang); b.setAttribute("aria-pressed", l === lang); }
+        const c = document.getElementById("mwla-cal-" + l);
+        if (c) c.style.display = l === lang ? "" : "none";
+      });
+      loadCal(lang);
+    }
+    window.mwlaBookSet = apply;
+    apply((document.documentElement.getAttribute("lang") || "").toLowerCase().indexOf("es") === 0 ? "es" : "en");
+  })();
+} catch (e) { console.error('[home-sections] home-book-draft', e); }
+;
+/* home-book-draft */
+try {
+/* Oct 21, 2026 (Marlon): the static map is gone. What's included, pills (with what is not included) and a scroll of photos from the stops. Text follows the page language. */
+(function () {
+  var root = document.getElementById("book"); if (!root) return;
+  var es = (document.documentElement.getAttribute("lang") || "").toLowerCase().indexOf("es") === 0 || /^\/es(\/|$)/.test(location.pathname);
+  if (!es) return;
+  [].slice.call(root.querySelectorAll("[data-aria-label-es]")).forEach(function (el) { el.setAttribute("aria-label", el.getAttribute("data-aria-label-es")); });
+  [].slice.call(root.querySelectorAll("[data-es]")).forEach(function (el) {
+    if (el.closest(".mws")) return;
+    if (el.tagName === "IMG") el.alt = el.getAttribute("data-es"); else el.textContent = el.getAttribute("data-es");
+  });
+})();
+} catch (e) { console.error('[home-sections] home-book-draft', e); }
+;
+/* home-book-draft */
+try {
+(function () {
+  if (window.__mwCalNoScroll) return; window.__mwCalNoScroll = true;
+  // After a date tap the calendar also scrolls its own time list into view, and the browser passes that scroll up
+  // to the page. So for 1.5 s after each tap, keep the page where it was unless the visitor scrolls on the page.
+  var holdY = 0, until = 0;
+  function release() { until = 0; }
+  ['wheel', 'touchmove', 'keydown'].forEach(function (ev) { window.addEventListener(ev, release, { passive: true }); });
+  window.addEventListener('scroll', function () {
+    if (until && Date.now() < until && Math.abs(window.scrollY - holdY) > 2) window.scrollTo({ top: holdY, behavior: 'instant' });
+  }, { passive: true });
+  window.addEventListener('message', function (e) {
+    var d = e.data;
+    if (!d || typeof d !== 'object' || typeof d.fullType !== 'string') return;
+    if (!/(^|\.)cal\.com$/.test((e.origin || '').replace(/^https?:\/\//, ''))) return;
+    if (/__routeChanged$/.test(d.fullType)) { holdY = window.scrollY; until = Date.now() + 1500; }
+    if (/__(scrollByDistance|routeChanged)$/.test(d.fullType)) e.stopImmediatePropagation();
+  }, true);
+})();
+} catch (e) { console.error('[home-sections] home-book-draft', e); }
+;
+/* home-book-draft */
+try {
+/* Dec 3, 2026: "Ver en español" bar on the English Home for Spanish-language browsers. No redirect. Dismiss is remembered. */
+(function () {
+  try {
+    if ((location.pathname.replace(/\/+$/, '') || '/') !== '/' || document.getElementById('mw-esbar')) return;
+    var langs = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || '']).join(',').toLowerCase();
+    if (!/(^|,)es/.test(langs)) return;
+    try { if (localStorage.getItem('mwEsBar') === 'no') return; } catch (e) {}
+    var b = document.createElement('div'); b.id = 'mw-esbar'; b.setAttribute('lang', 'es');
+    b.innerHTML = '<a href="/es' + (location.hash || '') + '">&iquest;Hablas espa&ntilde;ol? <b>Ver en espa&ntilde;ol &rarr;</b></a><button type="button" aria-label="Cerrar">&times;</button>';
+    var st = document.createElement('style');
+    st.textContent = '#mw-esbar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:6px;background:#27302E;color:#FFF6E6;border-radius:999px;padding:6px 6px 6px 18px;box-shadow:0 8px 24px rgba(0,0,0,.25);font:600 15px/1.3 Nunito,system-ui,sans-serif;max-width:calc(100% - 24px)}#mw-esbar a{color:#FFF6E6!important;text-decoration:none}#mw-esbar b{color:#FFD43B}#mw-esbar button{background:none;border:0;color:#FFF6E6;font-size:22px;line-height:1;width:36px;height:36px;border-radius:50%;cursor:pointer}';
+    document.head.appendChild(st); document.body.appendChild(b);
+    b.querySelector('button').addEventListener('click', function () { b.remove(); try { localStorage.setItem('mwEsBar', 'no'); } catch (e) {} });
+    b.querySelector('a').addEventListener('click', function () { try { if (window.gtag) gtag('event', 'es_bar_click', { page_path: '/' }); } catch (e) {} });
+  } catch (e) {}
+})();
+} catch (e) { console.error('[home-sections] home-book-draft', e); }
+;
+/* home-reviews-strip */
+try {
+(function () {
+    var nums = document.querySelectorAll('.rv-banner .rv-num[data-count]');
+    if (!nums.length || !('IntersectionObserver' in window)) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var banner = document.querySelector('.rv-banner');
+    var done = false;
+    new IntersectionObserver(function (entries, obs) {
+      if (done || !entries[0].isIntersecting) return;
+      done = true; obs.disconnect();
+      nums.forEach(function (el) {
+        var end = parseInt(el.getAttribute('data-count'), 10), t0 = null;
+        el.style.minWidth = el.offsetWidth + 'px';
+        function step(ts) {
+          if (!t0) t0 = ts;
+          var p = Math.min((ts - t0) / 1400, 1), e = 1 - Math.pow(1 - p, 3);
+          el.textContent = Math.round(end * e);
+          if (p < 1) requestAnimationFrame(step); else el.textContent = end;
+        }
+        requestAnimationFrame(step);
+      });
+    }, { threshold: 0.4 }).observe(banner);
+  })();
+} catch (e) { console.error('[home-sections] home-reviews-strip', e); }
+;
+/* home-routebreak-draft */
+try {
+(function () {
+  var r = document.querySelectorAll('.gc a');
+  for (var i = 0; i < r.length; i++) if (!r[i].getAttribute('data-ga')) { r[i].setAttribute('data-ga', '1'); r[i].addEventListener('click', function () { var hr = this.getAttribute('href'), p = (hr.match(/passport=([a-z-]+)/) || hr.match(/[/]gui(?:de|a)s[/]([a-z-]+)/) || [])[1] || 'all'; try { if (window.gtag) gtag('event', 'home_guides_click', { lang: document.documentElement.lang || '', passport: p }); } catch (e) {} }); }
+})();
+} catch (e) { console.error('[home-sections] home-routebreak-draft', e); }

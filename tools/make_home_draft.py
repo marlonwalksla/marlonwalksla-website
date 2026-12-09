@@ -301,6 +301,27 @@ def nostamps(s):
     return re.sub(r'\s*<div class="mwla-fstamp[^"]*" aria-hidden="true">[\s\S]*?</svg>\s*</div>', "", s)
 
 
+ES_BAR = r"""
+<script>
+/* Dec 3, 2026: "Ver en español" bar on the English Home for Spanish-language browsers. No redirect. Dismiss is remembered. */
+(function () {
+  try {
+    if ((location.pathname.replace(/\/+$/, '') || '/') !== '/' || document.getElementById('mw-esbar')) return;
+    var langs = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || '']).join(',').toLowerCase();
+    if (!/(^|,)es/.test(langs)) return;
+    try { if (localStorage.getItem('mwEsBar') === 'no') return; } catch (e) {}
+    var b = document.createElement('div'); b.id = 'mw-esbar'; b.setAttribute('lang', 'es');
+    b.innerHTML = '<a href="/es' + (location.hash || '') + '">&iquest;Hablas espa&ntilde;ol? <b>Ver en espa&ntilde;ol &rarr;</b></a><button type="button" aria-label="Cerrar">&times;</button>';
+    var st = document.createElement('style');
+    st.textContent = '#mw-esbar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:6px;background:#27302E;color:#FFF6E6;border-radius:999px;padding:6px 6px 6px 18px;box-shadow:0 8px 24px rgba(0,0,0,.25);font:600 15px/1.3 Nunito,system-ui,sans-serif;max-width:calc(100% - 24px)}#mw-esbar a{color:#FFF6E6!important;text-decoration:none}#mw-esbar b{color:#FFD43B}#mw-esbar button{background:none;border:0;color:#FFF6E6;font-size:22px;line-height:1;width:36px;height:36px;border-radius:50%;cursor:pointer}';
+    document.head.appendChild(st); document.body.appendChild(b);
+    b.querySelector('button').addEventListener('click', function () { b.remove(); try { localStorage.setItem('mwEsBar', 'no'); } catch (e) {} });
+    b.querySelector('a').addEventListener('click', function () { try { if (window.gtag) gtag('event', 'es_bar_click', { page_path: '/' }); } catch (e) {} });
+  } catch (e) {}
+})();
+</script>"""
+
+
 def book():
     s = (PE / "home-book.html").read_text()
     team = (PE / "home-team.html").read_text()
@@ -321,9 +342,9 @@ def book_v2(s):
     _s2.path.insert(0, str(PE))
     import stamps as _ST
     EN = dict(title="Free walking tour: Historic Downtown LA", tag="Historic walking tour for first-time visitors",
-              line='Learn LA&#39;s history with a local guide on a <mark class="mk" data-tone="green">2.5-hour walk</mark> from Bunker Hill&#39;s arts district to Olvera Street (Placita Olvera), where the Spanish and Mexican pueblo began. It&#39;s <mark class="mk" data-tone="orange">tip-based</mark> and in <mark class="mk" data-tone="blue">English or Spanish</mark>.')
+              line='A free, <mark class="mk" data-tone="green">2.5-hour walk</mark> through Downtown LA&#39;s history, to places guests say they&#39;d never have found. We go from Bunker Hill to Olvera Street (Placita Olvera), where the Spanish and Mexican pueblo began. It&#39;s <mark class="mk" data-tone="orange">tip-based</mark> and in <mark class="mk" data-tone="blue">English or Spanish</mark>.')
     ES = dict(title="Free tour a pie: Centro Histórico de LA", tag="Visita guiada histórica en español por el centro de LA",
-              line='Aprende la historia de LA con un guía local en una <mark class="mk" data-tone="green">caminata de 2,5 horas</mark> desde Bunker Hill hasta la Placita Olvera (Olvera Street), donde nació el pueblo. Es <mark class="mk" data-tone="orange">a base de propinas</mark> y en <mark class="mk" data-tone="blue">español o inglés</mark>.')
+              line='Una <mark class="mk" data-tone="green">caminata gratis de 2,5 horas</mark> por la historia del centro de LA, a lugares que los invitados dicen que nunca habrían encontrado solos. Vamos de Bunker Hill a la Placita Olvera (Olvera Street), donde nació el pueblo. Es <mark class="mk" data-tone="orange">a base de propinas</mark> y en <mark class="mk" data-tone="blue">español o inglés</mark>.')
     STOPS = "Walt Disney Concert Hall · The Broad · Angels Flight · Grand Central Market · Bradbury Building · City Hall · "
     # 1. move the head text into the left column, above the photo
     m = re.search(r'<div class="mwla-book-head">\s*<div class="mwla-book-head-text">([\s\S]*?)</div>\s*</div>\s*', s)
@@ -442,50 +463,51 @@ IMG = C
 # Round 5 (Marlon): titles name the kind of day, the place goes under it. Every card has the same rows and sizes.
 Q_KARA = ("I booked him to lead a birthday tour for me and my friends and he went above and beyond.", "Kara F.")
 Q_BEA = ("Marlon was flexible, I had to reschedule and he was very open to it. He is very knowledgeable, he shared so much and went over time.", "Beatrice")
+Q_PAOLA = ("We loved our time and Marlon answered all of our questions.", "Paola T.")
 Q_MATEO = ("The guide showed us the nicest places in the city and provided the best advices and recommendations.", "Mateo R.")
 PK = {
   "en": dict(
     title="Los Angeles Tours", sub="Explore LA with a local",
     line='You already know the places. I\'ll show you how we live them: <mark class="mk" data-tone="green">where locals eat</mark>, <mark class="mk" data-tone="orange">the best views</mark> and <mark class="mk" data-tone="pink">the stories behind them</mark>.',
     g="Google", cards=[
-      dict(tone="green", name="Downtown Food Walk", place="Grand Central Market",
-           img="6ae4441660c929ab6108a7d5_birthday.avif", raw=True, alt="Kara's birthday group under the neon lights with their instant photo", cap="Kara's birthday crew",
-           line="Eat your way through the historic center, from Grand Central Market to Angels Flight.",
-           stops="Grand Central Market &middot; Angels Flight &middot; The Broad &middot; City Hall",
-           price="<b>Perfect for:</b> groups, birthdays and office outings", todo="", q=Q_KARA, btn="Explore tour", href="/los-angeles-tours#group-tour"),
-      dict(tone="orange", name="Sunset Hikes", place="Hollywood + Griffith Observatory",
+      dict(tone="orange", name="Sunset Hike", place="Hollywood Sign + Griffith Observatory",
            img="6ad92a2e8aa41f8f19ce753e_guest-griffith-park-and-observatory-04.webp", raw=False, alt="Guests watching the sunset at Griffith Observatory", cap="Sunset at Griffith Observatory",
-           line="Hike up to Griffith Observatory for the sunset, then dinner in Hollywood.",
+           line="See the Hollywood Sign up close and hike up to Griffith Observatory for the sunset.",
            stops="Griffith Observatory &middot; Hollywood sign views &middot; Walk of Fame",
-           price="<b>Perfect for:</b> couples and friends", todo="", q=Q_BEA, btn="Explore tour", href="/los-angeles-tours#private-inquiry"),
-      dict(tone="blue", name="Beach Day", place="Santa Monica + Venice Beach",
+           price="<b>$189 for your group</b> &middot; about 3 hours &middot; hotel pickup", todo="", q=Q_BEA, btn="Explore tour", href="/hollywood-sign-sunset-hike"),
+      dict(tone="pink", name="Date Night", place="Beverly Hills + The Grove + Urban Light",
+           img="6ae45115ea1a111698dba65e_private%20urban%20lights.avif", raw=True, alt="A couple hugging under the lamps of Urban Light at night, on an instant photo", cap="Date night at Urban Light",
+           line="Rodeo Drive, The Grove, then Urban Light for the photo of the night.",
+           stops="Rodeo Drive &middot; The Grove &middot; Urban Light",
+           price="<b>$189 for your group</b> &middot; from 6 PM &middot; hotel pickup", todo="", q=Q_PAOLA, btn="Explore tour", href="/date-night-beverly-hills"),
+      dict(tone="blue", name="Santa Monica and Venice Beach Walk", place="Santa Monica Pier to Venice Beach",
            img="6ad929e61c74efa5d6a35519_guest-santa-monica-01.avif", raw=False, alt="Guests smiling on the Santa Monica Pier", cap="Santa Monica Pier",
-           line="The pier, the beach and the Venice Canals. Stay for the sunset.",
-           stops="Santa Monica Pier &middot; Venice Beach &middot; Venice Canals",
-           price="<b>Perfect for:</b> families and friends", todo="", q=Q_MATEO, btn="Explore tour", href="/los-angeles-tours#private-inquiry"),
+           line="Walk from the Pier to Venice Beach with a guide who is also your photographer.",
+           stops="Santa Monica Pier &middot; beach path &middot; Venice Beach",
+           price="<b>$69 per person</b> &middot; 1 to 5 PM &middot; ends at sunset", todo="", q=Q_MATEO, btn="Explore tour", href="/santa-monica-venice-beach-walking-tour"),
     ],
-    custom="Want a different day? <a href=\"/los-angeles-tours#private-inquiry\">Tell Marlon where you want to go</a>."),
+    custom="Want a different day? <a href=\"/los-angeles-tours#tour-build\">Tell Marlon where you want to go</a>."),
   "es": dict(
     title="Excursiones en Los Ángeles", sub="Explora LA con un local",
     line='Ya conoces los lugares. Te enseño cómo los vivimos: <mark class="mk" data-tone="green">dónde comemos</mark>, <mark class="mk" data-tone="orange">las mejores vistas</mark> y <mark class="mk" data-tone="pink">las historias detrás</mark>.',
     g="Google (en inglés)", cards=[
-      dict(tone="green", name="Ruta de comida en el centro", place="Grand Central Market",
-           img="6ae4441660c929ab6108a7d5_birthday.avif", raw=True, alt="El grupo de cumpleaños de Kara bajo las luces de neón con su foto instantánea", cap="El cumpleaños de Kara",
-           line="Come y explora el centro histórico, de Grand Central Market a Angels Flight.",
-           stops="Grand Central Market &middot; Angels Flight &middot; The Broad &middot; City Hall",
-           price="<b>Ideal para:</b> grupos, cumpleaños y salidas de oficina", todo="", q=Q_KARA, btn="Explora el tour", href="/excursiones-los-angeles#group-tour"),
-      dict(tone="orange", name="Caminatas al atardecer", place="Hollywood + Observatorio Griffith",
+      dict(tone="orange", name="Caminata al atardecer", place="Letrero de Hollywood + Observatorio Griffith",
            img="6ad92a2e8aa41f8f19ce753e_guest-griffith-park-and-observatory-04.webp", raw=False, alt="Personas viendo el atardecer en el Observatorio Griffith", cap="Atardecer en el Observatorio Griffith",
-           line="Subimos al Observatorio Griffith para el atardecer y cenamos en Hollywood.",
+           line="Ve el letrero de Hollywood de cerca y sube al Observatorio Griffith para el atardecer.",
            stops="Observatorio Griffith &middot; vistas del letrero de Hollywood &middot; Paseo de la Fama",
-           price="<b>Ideal para:</b> parejas y amigos", todo="", q=Q_BEA, btn="Explora el tour", href="/excursiones-los-angeles#private-inquiry"),
-      dict(tone="blue", name="Día de playa", place="Santa Monica + Venice Beach",
+           price="<b>$189 por grupo</b> &middot; unas 3 horas &middot; te recogemos en tu hotel", todo="", q=Q_BEA, btn="Explora el tour", href="/caminata-letrero-hollywood-atardecer"),
+      dict(tone="pink", name="Noche en Beverly Hills", place="Rodeo Drive + The Grove + Urban Light",
+           img="6ae45115ea1a111698dba65e_private%20urban%20lights.avif", raw=True, alt="Una pareja abrazada bajo las lámparas de Urban Light de noche, en una foto instantánea", cap="Una noche en Urban Light",
+           line="Rodeo Drive, The Grove y luego Urban Light para la foto de la noche.",
+           stops="Rodeo Drive &middot; The Grove &middot; Urban Light",
+           price="<b>$189 por grupo</b> &middot; desde las 6 PM &middot; te recogemos en tu hotel", todo="", q=Q_PAOLA, btn="Explora el tour", href="/noche-en-beverly-hills"),
+      dict(tone="blue", name="Santa Monica y Venice Beach a pie", place="Del muelle de Santa Monica a Venice Beach",
            img="6ad929e61c74efa5d6a35519_guest-santa-monica-01.avif", raw=False, alt="Personas sonriendo en el muelle de Santa Monica", cap="Muelle de Santa Monica",
-           line="El muelle, la playa y los canales de Venice. Quédate al atardecer.",
-           stops="Muelle de Santa Monica &middot; Venice Beach &middot; canales de Venice",
-           price="<b>Ideal para:</b> familias y amigos", todo="", q=Q_MATEO, btn="Explora el tour", href="/excursiones-los-angeles#private-inquiry"),
+           line="Camina del muelle a Venice Beach con un guía que también es tu fotógrafo.",
+           stops="Muelle de Santa Monica &middot; camino por la playa &middot; Venice Beach",
+           price="<b>$69 por persona</b> &middot; de 1 a 5 PM &middot; termina al atardecer", todo="", q=Q_MATEO, btn="Explora el tour", href="/tour-a-pie-santa-monica-venice-beach"),
     ],
-    custom="¿Quieres otro plan? <a href=\"/excursiones-los-angeles#private-inquiry\">Dile a Marlon a dónde quieres ir</a>."),
+    custom="¿Quieres otro plan? <a href=\"/excursiones-los-angeles#tour-build\">Dile a Marlon a dónde quieres ir</a>."),
 }
 
 PK_CSS = """
@@ -505,10 +527,10 @@ PK_CSS = """
   .pk-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
   /* every card has the same 9 rows; subgrid lines them up across the three cards */
   .pk-card { display: grid; grid-template-rows: subgrid; grid-row: span 6; row-gap: 0; background: #FFFDF7; border: 2.5px solid #27302E; border-radius: 18px; box-shadow: 4px 4px 0 #27302E; padding: 18px 18px 20px; text-align: center; }
-  .pk-card[data-tone="green"] { background: #E8F6DF; } .pk-card[data-tone="orange"] { background: #FFE9D9; } .pk-card[data-tone="blue"] { background: #E0F1F8; }
+  .pk-card[data-tone="green"] { background: #E8F6DF; } .pk-card[data-tone="orange"] { background: #FFE9D9; } .pk-card[data-tone="blue"] { background: #E0F1F8; } .pk-card[data-tone="pink"] { background: #FFE6EF; }
   .pk-name { font-family: "Lilita One", sans-serif; font-weight: 400; font-size: 1.55rem; line-height: 1.1; margin: 0; align-self: end; }
   .pk-place { font-family: "Caveat", "Segoe Script", cursive; font-weight: 700; font-size: 1.3rem; line-height: 1.15; margin: 2px 0 10px; color: #3B4440; }
-  .pk-card[data-tone="green"] .pk-place { color: #1E6B3A; } .pk-card[data-tone="orange"] .pk-place { color: #B4531A; } .pk-card[data-tone="blue"] .pk-place { color: #1D6F8F; }
+  .pk-card[data-tone="green"] .pk-place { color: #1E6B3A; } .pk-card[data-tone="orange"] .pk-place { color: #B4531A; } .pk-card[data-tone="blue"] .pk-place { color: #1D6F8F; } .pk-card[data-tone="pink"] .pk-place { color: #A63470; }
   .pk-photo { position: relative; width: 64%; margin: 4px auto 14px; aspect-ratio: 4 / 5; }
   .pk-photo img { display: block; width: 100%; height: 100%; object-fit: cover; box-shadow: 0 6px 14px rgba(0,0,0,.18); transform: rotate(var(--rot, 0deg)); }
   .pk-photo.is-raw img { object-fit: contain; box-shadow: none; filter: drop-shadow(0 6px 10px rgba(0,0,0,.18)); }
@@ -937,7 +959,7 @@ CAL_NOSCROLL = """<script>
 OUT = {
     "home-hero-draft.html": hero("home-hero.html", False),
     "home-hero-es-draft.html": hero("home-hero-es.html", True),
-    "home-book-draft.html": nostamps(book_v2(book_stops(book()))) + CAL_NOSCROLL,
+    "home-book-draft.html": nostamps(book_v2(book_stops(book()))) + CAL_NOSCROLL + ES_BAR,
     "home-packages-draft.html": packages("en"),
     "home-packages-es-draft.html": packages("es"),
     "home-routebreak-draft.html": guidescard(False),
