@@ -484,7 +484,7 @@ PK = {
            img="6ad929e61c74efa5d6a35519_guest-santa-monica-01.avif", raw=False, alt="Guests smiling on the Santa Monica Pier", cap="Santa Monica Pier",
            line="Walk from the Pier to Venice Beach with a guide who is also your photographer.",
            stops="Santa Monica Pier &middot; beach path &middot; Venice Beach",
-           price="<b>$69 per person</b> &middot; about 4 hours &middot; walking", todo="", q=Q_MATEO, btn="Explore tour", href="/santa-monica-venice-walking-tour"),
+           price="<b>$69 per person</b> &middot; 1 to 5 PM &middot; ends at sunset", todo="", q=Q_MATEO, btn="Explore tour", href="/santa-monica-venice-walking-tour"),
     ],
     custom="Want a different day? <a href=\"/los-angeles-tours#tour-build\">Tell Marlon where you want to go</a>."),
   "es": dict(
@@ -505,7 +505,7 @@ PK = {
            img="6ad929e61c74efa5d6a35519_guest-santa-monica-01.avif", raw=False, alt="Personas sonriendo en el muelle de Santa Monica", cap="Muelle de Santa Monica",
            line="Camina del muelle a Venice Beach con un guía que también es tu fotógrafo.",
            stops="Muelle de Santa Monica &middot; camino por la playa &middot; Venice Beach",
-           price="<b>$69 por persona</b> &middot; unas 4 horas &middot; a pie", todo="", q=Q_MATEO, btn="Explora el tour", href="/tour-a-pie-santa-monica-venice"),
+           price="<b>$69 por persona</b> &middot; de 1 a 5 PM &middot; termina al atardecer", todo="", q=Q_MATEO, btn="Explora el tour", href="/tour-a-pie-santa-monica-venice"),
     ],
     custom="¿Quieres otro plan? <a href=\"/excursiones-los-angeles#tour-build\">Dile a Marlon a dónde quieres ir</a>."),
 }
