@@ -30,20 +30,22 @@ GH = f"https://cdn.jsdelivr.net/gh/marlonwalksla/marlonwalksla-website@{SHA}/pag
 CDN = "https://cdn.prod.website-files.com/6a050f29c558b4d909196aad/"
 SITE = "https://www.marlonwalksla.com"
 WA = "https://wa.me/12692670410"
-DEPOSIT = None  # e.g. 50 once Marlon picks the amount and the Cal.com event types take it
+# Card payment taken by Cal.com (Stripe) at booking, per event type, as Marlon set it in Cal.com (checked Dec 9, 2026).
+# Keep in step with Cal.com: an event type not listed here takes no payment at booking.
+DEPOSIT = {"marlonwalksla/date-night-beverly-hills": 249, "marlonwalksla/full-day-la": 349}
 
 UI = {
  "en": dict(menu="/los-angeles-tours", back="All tours", book_h="Pick your date", just="Just this tour",
    wa_q="Want something different, or a bigger group?", wa_a="Message Marlon",
    pay="Pay the rest on the day: cash, card, Venmo, PayPal or Revolut. Free cancellation up to 48 hours before.",
    pay_nodep="No payment now. Pay on the day: cash, card, Venmo, PayPal or Revolut. Free cancellation up to 48 hours before.",
-   dep="Reserve with a ${d} deposit.", stops_h="What you'll do", say_h="What guests say", faq_h="Good to know", fit="Perfect for",
+   dep="Reserve with a ${d} deposit by card when you book.", stops_h="What you'll do", say_h="What guests say", faq_h="Good to know", fit="Perfect for",
    stars="5 stars", lang="en"),
  "es": dict(menu="/excursiones-los-angeles", back="Todos los tours", book_h="Elige tu fecha", just="Solo este tour",
    wa_q="¿Quieres algo distinto, o son un grupo más grande?", wa_a="Escríbele a Marlon",
    pay="El resto se paga el día del tour: efectivo, tarjeta, Venmo, PayPal o Revolut. Cancelación gratis hasta 48 horas antes.",
    pay_nodep="No pagas nada ahora. Pagas el día del tour: efectivo, tarjeta, Venmo, PayPal o Revolut. Cancelación gratis hasta 48 horas antes.",
-   dep="Reserva con un depósito de ${d}.", stops_h="Qué vas a hacer", say_h="Lo que dicen los invitados", faq_h="Bueno saber", fit="Ideal para",
+   dep="Reserva con un depósito de ${d} con tarjeta al reservar.", stops_h="Qué vas a hacer", say_h="Lo que dicen los invitados", faq_h="Bueno saber", fit="Ideal para",
    stars="5 estrellas", lang="es"),
 }
 
@@ -200,11 +202,17 @@ def embed(key, lang):
         f'<figure class="tq-q"><blockquote>{Q[q][lang][0]}</blockquote><figcaption><span aria-label="{L["stars"]}">&#9733;&#9733;&#9733;&#9733;&#9733;</span> {Q[q][lang][1]}</figcaption></figure>'
         for q in t["quotes"])
     faq = "".join(f"<details><summary>{q}</summary><p>{ans}</p></details>" for q, ans in d["faq"])
-    pay = (L["dep"].replace("{d}", str(DEPOSIT)) + " " + L["pay"]) if DEPOSIT else L["pay_nodep"]
+    def pay_for(cal):
+        d = DEPOSIT.get(cal)
+        return (L["dep"].replace("{d}", str(d)) + " " + L["pay"]) if d else L["pay_nodep"]
+    FULL_CAL = "marlonwalksla/full-day-la"
+    pay = f'<p class="tq-pay" data-for="tour">{pay_for(t["cal"])}</p>'
+    if t["full"] and pay_for(FULL_CAL) != pay_for(t["cal"]):
+        pay += f'\n   <p class="tq-pay" data-for="full">{pay_for(FULL_CAL)}</p>'
     full_attr, choice = "", ""
     if t["full"]:
         F = FULL[lang]
-        full_attr = ' data-cal-full="marlonwalksla/full-day-la"'
+        full_attr = f' data-cal-full="{FULL_CAL}"'
         choice = (f'\n   <div class="tq-choice" role="radiogroup" aria-label="{L["book_h"]}">'
                   f'<button type="button" class="tq-opt is-on" role="radio" aria-checked="true" data-cal="tour"><b>{L["just"]}</b><span>{d["name"]}</span><em>{d["price"]} {d["per"]}</em></button>'
                   f'<button type="button" class="tq-opt" role="radio" aria-checked="false" data-cal="full"><b>{F["name"]}</b><span>{F["line"]}</span><em>{F["price"]} <s>{F["was"]}</s></em></button></div>')
@@ -236,7 +244,7 @@ def embed(key, lang):
   <div class="tq-qs">{quotes}</div>
   <div class="tq-book" id="tq-book">
    <h2 class="tq-h2">{L['book_h']}</h2>{choice}
-   <p class="tq-pay">{pay}</p>
+   {pay}
    <div class="tq-cal" id="tq-cal"></div>
    <p class="tq-wa">{L['wa_q']} <a href="{WA}" target="_blank" rel="noopener">{L['wa_a']} &rarr;</a></p>
   </div>
