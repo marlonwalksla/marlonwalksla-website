@@ -89,7 +89,7 @@ T = {
          ("Medium", "7 to 12", ["ride", "metro"], ("Starting at", "<b>$300</b> half day", "<b>$500</b> full day")),
          ("Large", "13+", ["ride", "metro", "bus"], ("Starting at", "<b>$400</b> half day", "<b>$700</b> full day"))],
   rates="Transport, parking and tickets are billed at cost. Ask for agency rates for multi-day trips.",
-  q_h="Ask for a quote", q_intro="Five quick steps. I reply within a day.",
+  q_h="Ask for a quote", q_intro="Takes 60 seconds &middot; A custom outline and net agency rates within 24 hours.",
   f=dict(step="Step", back="&larr; Back", next="Next", send="Send request", wait="Sending...",
          s1="Who's asking?", s1h="Pick one.", who=[("Travel agency", "Travel agency", ""), ("Tour operator", "Tour operator", "traveling with the group"), ("Other", "Other", "")],
          s2="When is the group in LA?", s2h="Rough dates are fine.", arr="Arrival", dep="Departure", flex="Dates aren't set yet",
@@ -151,7 +151,7 @@ T = {
          ("Mediano", "7 a 12", ["ride", "metro"], ("Desde", "<b>$300</b> medio día", "<b>$500</b> día completo")),
          ("Grande", "13+", ["ride", "metro", "bus"], ("Desde", "<b>$400</b> medio día", "<b>$700</b> día completo"))],
   rates="Transporte, estacionamiento y entradas se cobran al costo. Pide tarifas de agencia para viajes de varios días.",
-  q_h="Pide una cotización", q_intro="Cinco pasos rápidos. Te respondo en un día.",
+  q_h="Pide una cotización", q_intro="Toma 60 segundos &middot; Un plan a la medida y tarifas netas de agencia en 24 horas.",
   f=dict(step="Paso", back="&larr; Atrás", next="Siguiente", send="Enviar", wait="Enviando...",
          s1="¿Quién pregunta?", s1h="Elige una.", who=[("Agencia de viajes", "Travel agency", ""), ("Operador turístico", "Tour operator", "viaja con el grupo"), ("Otro", "Other", "")],
          s2="¿Cuándo está el grupo en LA?", s2h="Fechas aproximadas están bien.", arr="Llegada", dep="Salida", flex="Aún no hay fechas",
@@ -241,9 +241,8 @@ def build(lang):
     t = T[lang]
     wa = f"https://wa.me/{WA_NUM}?text=" + quote(t["wa_msg"])
     trust = "".join(f'<li class="ag-stk"><b>{a}</b><span>{todo(b)}</span></li>' for a, b in t["trust"])
-    perch = f'<img class="ag-perch" src="{ERN_GUIDE}" alt="{t["alt_ern_guide"]}" width="541" height="800" loading="lazy">'
     steps = "".join(
-        f'<li class="ag-stk">' + (perch if k == 1 else "") + f'<h3>{h}</h3><ul class="ag-items">'
+        f'<li class="ag-stk"><h3>{h}</h3><ul class="ag-items">'
         + "".join(f"<li>{icon(i)}<span><b>{b}</b>{x}</span></li>" for i, b, x in items) + "</ul></li>"
         for k, (h, items) in enumerate(t["steps"]))
     sizes = "".join(
@@ -259,12 +258,14 @@ def build(lang):
                   f'<h3>{c["h"]}</h3><dl class="ag-facts">' + "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in c["rows"]) + "</dl>"
                   '</article>')
     guests = "".join(f'<figure class="ag-stk ag-gq"><blockquote>&ldquo;{q}&rdquo;</blockquote><figcaption>{w}' + (f' <small>({n})</small>' if n else "") + "</figcaption></figure>" for q, w, n in t["guests"])
-    faq = "".join(f'<details class="ag-stk"><summary>{q}</summary><p>{todo(a)}</p></details>' for q, a in t["faq"])
-    return f"""<!-- Agency group tours page v10 ({lang}). Words live here; look + script: page-embeds/agency-page.css/.js @ {SHA[:7]}. Built by tools/build_agency_page.py (Dec 10, 2026). -->
+    # Round 10: the two agency questions (name, backup plan) go first; the first one starts open.
+    fq = t["faq"][4:] + t["faq"][:4]
+    faq = "".join(f'<details class="ag-stk"{" open" if k == 0 else ""}><summary>{q}</summary><p>{todo(a)}</p></details>' for k, (q, a) in enumerate(fq))
+    return f"""<!-- Agency group tours page v11 ({lang}). Words live here; look + script: page-embeds/agency-page.css/.js @ {SHA[:7]}. Built by tools/build_agency_page.py (Dec 10, 2026). -->
 <link rel="stylesheet" href="{GH}agency-page.css">
 <section class="ag" id="agency" data-en="{EN}" data-es="{ES}" lang="{lang}">
  <div class="ag-card bookend">
-  <div class="ag-banner" aria-hidden="true"><img src="{BANNER}" alt="" width="1400" height="309" decoding="async"></div>
+  <div class="ag-banner" aria-hidden="true"></div>
   <div class="ag-hero">
    <div>
     <h1 class="ag-h1">{t['h1']}</h1>
@@ -300,7 +301,7 @@ def build(lang):
   <div class="ag-faq">{faq}</div></div>
 
  <div class="ag-card bookend" id="quote">
-  <div class="ag-banner" aria-hidden="true"><img src="{BANNER}" alt="" width="1400" height="309" loading="lazy" decoding="async"></div>
+  <div class="ag-banner" aria-hidden="true"></div>
   <h2 class="ag-h2">{t['q_h']}</h2>
   <p class="ag-intro">{t['q_intro']}</p>
   <div class="ag-qwrap"><div class="ag-stk ag-form-card">
