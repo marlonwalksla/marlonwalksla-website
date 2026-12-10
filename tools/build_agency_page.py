@@ -63,7 +63,7 @@ T = {
  "en": dict(
   back="All tours", back_href="/los-angeles-tours",
   h1="Your bilingual LA tour guide for agency groups", byline="Marlon, Los Angeles Local",
-  lead="You plan the trip, I take care of the LA days as your local ground partner. From the airport to the last hotel drop-off, I guide your group in English or Spanish and handle what comes up on the ground, so you're not solving problems at midnight.",
+  lead="For agencies and tour operators from Latin America, Spain and the US. You plan the trip, I take care of the LA days as your local ground partner. From airport pickup to the last hotel drop-off, I guide your group in English or Spanish and handle what comes up on the ground, so you're not solving problems at midnight.",
   cta="Ask for a quote", wa_link="Message on WhatsApp",
   wa_msg="Hi Marlon, I'm reaching out from [agency name]. We have a group of [size] coming to LA on [dates], staying near [hotel area].",
   hero_cap="Sunset at Venice Beach",
@@ -134,7 +134,7 @@ T = {
  "es": dict(
   back="Todos los tours", back_href="/excursiones-los-angeles",
   h1="Tu guía bilingüe en Los Ángeles para grupos de agencia", byline="Marlon, local de Los Ángeles",
-  lead="Tú planeas el viaje y yo me encargo de los días en LA como tu aliado local en destino. Del aeropuerto a la última parada en el hotel, guío a tu grupo en español o inglés y resuelvo lo que surja aquí, para que no estés resolviendo problemas a medianoche.",
+  lead="Para agencias y operadores de Latinoamérica, España y Estados Unidos. Tú planeas el viaje y yo me encargo de los días en LA como tu aliado local en destino. De la recogida en el aeropuerto a la última parada en el hotel, guío a tu grupo en español o inglés y resuelvo lo que surja aquí, para que no estés resolviendo problemas a medianoche.",
   cta="Pide una cotización", wa_link="Escríbeme por WhatsApp",
   wa_msg="Hola Marlon, te escribo de [nombre de la agencia]. Tenemos un grupo de [tamaño] que llega a LA el [fechas], con hotel cerca de [zona].",
   hero_cap="Atardecer en Venice Beach",
@@ -281,7 +281,7 @@ def build(lang):
     faq = "".join(f'<details{" open" if k == 0 else ""}><summary>{q}</summary><p>{todo(a)}</p></details>' for k, (q, a) in enumerate(t["faq"]))
     checks = "".join(f"<li>{c}</li>" for c in t["checks"])
     cov = "".join(f"<li>{c}</li>" for c in t["cov"])
-    return f"""<!-- Agency group tours page v12 ({lang}). Words live here; look + script: page-embeds/agency-page.css/.js @ {SHA[:7]}. Built by tools/build_agency_page.py (Dec 10, 2026). -->
+    return f"""<!-- Agency group tours page v13 ({lang}). Words live here; look + script: page-embeds/agency-page.css/.js @ {SHA[:7]}. Built by tools/build_agency_page.py (Dec 10, 2026). -->
 <link rel="stylesheet" href="{GH}agency-page.css">
 <section class="ag" id="agency" data-en="{EN}" data-es="{ES}" lang="{lang}">
  <div class="ag-card bookend">
@@ -291,7 +291,7 @@ def build(lang):
     <h1 class="ag-h1">{t['h1']}</h1>
     <p class="ag-byline">{t['byline']}</p>
     <p class="ag-lead">{t['lead']}</p>
-    <div class="ag-btns"><a class="ag-btn" href="#quote">{t['cta']}</a><a class="ag-btn wa" href="{wa}" target="_blank" rel="noopener">{icon("wa")}{t['wa_link']}</a></div>
+    <div class="ag-btns"><a class="ag-btn" href="#quote">{t['cta']}</a><a class="ag-link ag-walink" href="{wa}" target="_blank" rel="noopener">{icon("wa")}{t['wa_link']}</a></div>
    </div>
    <figure class="ag-pol" style="--rot:1.5deg"><img src="{IMG_SUNSET}" alt="{t['alt_sunset']}" decoding="async" fetchpriority="high"><figcaption>{t['hero_cap']}</figcaption></figure>
   </div>
@@ -325,8 +325,7 @@ def build(lang):
   <div class="ag-sizes">{sizes}</div>
   <p class="ag-rates-note">{t['rates']}</p></div>
 
- <div class="ag-card pcback"><div class="ag-in">
-  <div class="ag-stampbox" aria-hidden="true">Place<br>stamp<br>here</div>
+ <div class="ag-card pcback"><span class="ag-stick" aria-hidden="true"><img src="{ERN_GUIDE}" alt="" width="541" height="800" loading="lazy"></span><div class="ag-in">
   <div class="ag-pc">
    <div class="ag-pc-l">
     <p class="ag-micro" aria-hidden="true">Correspondence</p>
@@ -345,7 +344,7 @@ def build(lang):
   <div class="ag-qwrap"><div class="ag-form-card">
    {form(t, lang)}
   </div></div>
-  <div class="ag-alt"><p>{t['alt_q']}</p><div class="ag-btns"><a class="ag-btn wa" href="{wa}" target="_blank" rel="noopener">{icon("wa")}{t['alt_wa']}</a><a class="ag-btn ghost" href="mailto:{EMAIL}">{icon("mail")}{EMAIL}</a></div></div>
+  <div class="ag-alt"><p>{t['alt_q']}</p><div class="ag-btns"><a class="ag-btn quiet" href="{wa}" target="_blank" rel="noopener">{icon("wa")}{t['alt_wa']}</a><a class="ag-btn quiet" href="mailto:{EMAIL}">{icon("mail")}{EMAIL}</a></div></div>
  </div>
 
  <p class="ag-foot"><a href="{t['back_href']}">&larr; {t['back']}</a></p>
