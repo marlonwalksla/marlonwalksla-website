@@ -35,7 +35,7 @@
         rider.classList.remove('hop'); void rider.offsetWidth; rider.classList.add('hop');
       }
       lab.textContent = (cur + 1) + ' ' + L.of + ' ' + steps.length;
-      back.hidden = cur === 0; next.hidden = last; send.hidden = !last;
+      back.disabled = cur === 0; next.hidden = last; send.hidden = !last; form.classList.toggle('is-last', last);
       err.textContent = '';
       if (focus) { var lg = steps[cur].querySelector('legend'); if (lg) { lg.setAttribute('tabindex', '-1'); lg.focus({ preventScroll: true }); } }
     }
