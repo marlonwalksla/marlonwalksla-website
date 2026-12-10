@@ -280,7 +280,7 @@ def build(lang):
     # Round 11: agency name first and open; no backup-guide question.
     faq = "".join(f'<details{" open" if k == 0 else ""}><summary>{q}</summary><p>{todo(a)}</p></details>' for k, (q, a) in enumerate(t["faq"]))
     checks = "".join(f"<li>{c}</li>" for c in t["checks"])
-    cov = "".join(f"<li>{c}</li>" for c in t["cov"])
+    cov = "".join(f"<li>{c}</li>" + ('<li class="ag-br" role="presentation" aria-hidden="true"></li>' if i == 3 else "") for i, c in enumerate(t["cov"]))
     return f"""<!-- Agency group tours page v15 ({lang}). Words live here; look + script: page-embeds/agency-page.css/.js @ {SHA[:7]}. Built by tools/build_agency_page.py (Dec 10, 2026). -->
 <link rel="stylesheet" href="{GH}agency-page.css">
 <section class="ag" id="agency" data-en="{EN}" data-es="{ES}" lang="{lang}">
