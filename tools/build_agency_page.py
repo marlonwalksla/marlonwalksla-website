@@ -6,7 +6,9 @@ Each holds ONE embed (element 1a57a50a-3883-dd48-647e-cedea579fac9) with every w
 Look: page-embeds/agency-page.css. Script (header button + one-question-at-a-time form): page-embeds/agency-page.js.
 Both load from jsDelivr pinned to the commit in tools/agency-assets-sha.txt.
 
-Order (Marlon, round 4): hero + colored trust stickers, How we work together, Group sizes (transport text under the
+Order (Marlon, round 5, Dec 10, from a design critique): separate postcards on a sand backdrop, airmail border only on
+the hero and quote cards. Hero, Groups I've guided (proof first), How we work, Group sizes, FAQ, quote form last.
+Round 4 notes, still in force: hero + colored trust stickers, How we work together, Group sizes (transport text under the
 header, car only for small groups of up to 6), the quote form (higher up, one question at a time with progress),
 Groups I've guided, then the FAQ last as taped stickers like the Home page. Ernesto art in three places.
 
@@ -30,7 +32,7 @@ IMG_SUNSET = CDN + "6b19185d81f4fa6a55e01ee0_guest-santa-monica-venice-sunset-gr
 IMG_HOLLY = CDN + "6b19ff51458bdbc78f277e1c_agency-guatemala-group-ovation-hollywood.webp"
 IMG_PIER = CDN + "6b1a47ce4416b968c7099cfd_agency-puebla-group-santa-monica-pier.webp"
 ERN_GUIDE = CDN + "6ae436f5cb91c1dbb4ea1298_Tour%20Guide%20541%20x%20800.avif"
-ERN_PHOTO = CDN + "6ae43686de3b227659989aa2_Polaroid%20Photographer%20378x800.avif"
+ERN_PHOTO = CDN + "6b1a5138b95e12f6bdb885f0_ernesto-photographer-cutout.webp"  # white box removed (images/ernesto/)
 ERN_POINT = CDN + "6ae4300b53389bcda1926254_Pointing%20(Left).avif"
 ERN_PARTY = CDN + "6ae4300bde3b2276599704af_Celebrate.avif"
 WA_NUM = "12692670410"
@@ -55,8 +57,8 @@ ICON = {
 T = {
  "en": dict(
   back="All tours", back_href="/los-angeles-tours",
-  h1="Travel Agency and Tour Operators Partner Tour Guide", byline="Marlon, Los Angeles Local",
-  lead="You plan the trip, I take care of the LA days. I guide your group in English or Spanish and handle what comes up on the ground, so you're not solving problems at midnight.",
+  h1="Your bilingual LA tour guide for agency groups", byline="Marlon, Los Angeles Local",
+  lead="You plan the trip, I take care of the LA days. From the airport to the last hotel drop-off, I guide your group in English or Spanish and handle what comes up on the ground, so you're not solving problems at midnight.",
   cta="Ask for a quote", wa_link="Message on WhatsApp",
   wa_msg="Hi Marlon, I'm reaching out from [agency name]. We have a group of [size] coming to LA on [dates], staying near [hotel area].",
   hero_cap="Sunset at Venice Beach",
@@ -79,9 +81,9 @@ T = {
   size_h="Group sizes and transport",
   size_intro="How the group gets around depends on its size. I drive small groups myself. Bigger groups ride Metro and Uber together: Metro is the most affordable way (I've taken 21 guests across LA on transit), and guests who prefer not to hike take an Uber to the next stop. TODO(Already traveling with your own bus? I ride along and guide. Keep this line?)",
   modes=dict(car="Car or van, I drive", ride="Rideshare", metro="Metro", bus="Bus or vans for 20+"),
-  sizes=[("Small", "1 to 6 guests", ["car"]),
-         ("Medium", "7 to 12 guests", ["ride", "metro"]),
-         ("Large", "13+ guests", ["ride", "metro", "bus"])],
+  sizes=[("Small", "1 to 6 guests", ["car"], "Hotel pickup and drop-off."),
+         ("Medium", "7 to 12 guests", ["ride", "metro"], "Uber for anyone who'd rather not walk."),
+         ("Large", "13+ guests", ["ride", "metro", "bus"], "21 guests by Metro, nobody lost.")],
   rates_h="Rates",
   rates="Agency guiding: <b>$300 per half day</b>, <b>$500 per full day</b>. Transport, parking and tickets are billed separately, at cost. Ask for agency rates for multi-day trips.",
   q_h="Ask for a quote", q_intro="Six quick taps. I reply within a day.",
@@ -108,12 +110,14 @@ T = {
   faq=[("How far ahead should we book?", "TODO(Ideal: __ weeks ahead.) Short notice works too: the Guatemala group found me the morning they landed."),
        ("How do payment and expenses work?", "TODO(Deposit amount and payment terms. Invoice and W-9?) Transit fares, parking and tickets are billed at cost, and we settle them before the group leaves LA."),
        ("What if a flight is late or plans change?", "Plans change. If a flight is late or the hotel changes, I redo the route and tell you and the group on WhatsApp. When the Guatemala group's hotel changed the afternoon they landed, I sent a new route before they arrived."),
-       ("Do you guide outside LA?", "Yes. Santa Monica and Venice are part of most trips. TODO(Malibu, Anaheim and Disneyland, Las Vegas?)")],
+       ("Do you guide outside LA?", "Yes. Santa Monica and Venice are part of most trips. TODO(Malibu, Anaheim and Disneyland, Las Vegas?)"),
+       ("Do you work under our agency's name?", "TODO(Yes or no: you guide as part of their team and never sell to their guests directly?)"),
+       ("What if you get sick on a tour day?", "TODO(Your backup plan: who covers the group?)")],
   ask="Still have a question? <a href=\"{wa}\" target=\"_blank\" rel=\"noopener\">Message Marlon</a>"),
  "es": dict(
   back="Todos los tours", back_href="/excursiones-los-angeles",
-  h1="Guía Aliado para Agencias de Viaje y Operadores Turísticos", byline="Marlon, local de Los Ángeles",
-  lead="Tú planeas el viaje y yo me encargo de los días en LA. Guío a tu grupo en español o inglés y resuelvo lo que surja aquí, para que no estés resolviendo problemas a medianoche.",
+  h1="Tu guía bilingüe en Los Ángeles para grupos de agencia", byline="Marlon, local de Los Ángeles",
+  lead="Tú planeas el viaje y yo me encargo de los días en LA. Del aeropuerto a la última parada en el hotel, guío a tu grupo en español o inglés y resuelvo lo que surja aquí, para que no estés resolviendo problemas a medianoche.",
   cta="Pide una cotización", wa_link="Escríbeme por WhatsApp",
   wa_msg="Hola Marlon, te escribo de [nombre de la agencia]. Tenemos un grupo de [tamaño] que llega a LA el [fechas], con hotel cerca de [zona].",
   hero_cap="Atardecer en Venice Beach",
@@ -136,9 +140,9 @@ T = {
   size_h="Tamaño del grupo y transporte",
   size_intro="Cómo se mueve el grupo depende de su tamaño. A los grupos pequeños los llevo yo. Los grupos más grandes van juntos en Metro y Uber: el Metro es la opción más económica (he movido a 21 personas por LA en transporte público), y quien prefiera no subir caminando se va en Uber a la siguiente parada. TODO(¿Ya viajan con su propio autobús? Me subo y los guío. ¿Dejamos esta línea?)",
   modes=dict(car="Carro o van, yo manejo", ride="Uber", metro="Metro", bus="Autobús o vans para 20+"),
-  sizes=[("Pequeño", "1 a 6 personas", ["car"]),
-         ("Mediano", "7 a 12 personas", ["ride", "metro"]),
-         ("Grande", "13+ personas", ["ride", "metro", "bus"])],
+  sizes=[("Pequeño", "1 a 6 personas", ["car"], "Te recojo y te dejo en el hotel."),
+         ("Mediano", "7 a 12 personas", ["ride", "metro"], "Uber para quien prefiera no caminar."),
+         ("Grande", "13+ personas", ["ride", "metro", "bus"], "21 personas en Metro, nadie se perdió.")],
   rates_h="Tarifas",
   rates="Servicio para agencias: <b>$300 por medio día</b>, <b>$500 por día completo</b>. Transporte, estacionamiento y entradas se cobran aparte, al costo. Pide tarifas de agencia para viajes de varios días.",
   q_h="Pide una cotización", q_intro="Seis toques rápidos. Te respondo en un día.",
@@ -165,7 +169,9 @@ T = {
   faq=[("¿Con cuánto tiempo hay que reservar?", "TODO(Ideal: __ semanas antes.) También funciona con poco aviso: el grupo de Guatemala me encontró la mañana en que llegó."),
        ("¿Cómo funcionan el pago y los gastos?", "TODO(Monto del anticipo y forma de pago. ¿Factura y W-9?) Pasajes, estacionamiento y entradas se cobran al costo, y los cerramos antes de que el grupo salga de LA."),
        ("¿Qué pasa si el vuelo se retrasa o cambia el plan?", "Los planes cambian. Si el vuelo se retrasa o cambia el hotel, rehago la ruta y les aviso a ti y al grupo por WhatsApp. Cuando el hotel del grupo de Guatemala cambió la tarde en que llegaron, mandé la nueva ruta antes de que llegaran."),
-       ("¿Guías fuera de LA?", "Sí. Santa Mónica y Venice son parte de casi todos los viajes. TODO(¿Malibu, Anaheim y Disneyland, Las Vegas?)")],
+       ("¿Guías fuera de LA?", "Sí. Santa Mónica y Venice son parte de casi todos los viajes. TODO(¿Malibu, Anaheim y Disneyland, Las Vegas?)"),
+       ("¿Trabajas bajo el nombre de nuestra agencia?", "TODO(Sí o no: guías como parte de su equipo y nunca les vendes directo a sus clientes?)"),
+       ("¿Qué pasa si te enfermas un día de tour?", "TODO(Tu plan de respaldo: ¿quién cubre al grupo?)")],
   ask="¿Tienes otra pregunta? <a href=\"{wa}\" target=\"_blank\" rel=\"noopener\">Escríbele a Marlon</a>"),
 }
 
@@ -234,8 +240,8 @@ def build(lang):
         for h, items in t["steps"])
     sizes = "".join(
         f'<div class="ag-stk ag-size"><div class="ag-size-top"><h3>{h}</h3><span class="ag-pill">{p}</span></div><ul class="ag-modes">'
-        + "".join(f'<li>{icon(m)}{t["modes"][m]}</li>' for m in ms) + "</ul></div>"
-        for h, p, ms in t["sizes"])
+        + "".join(f'<li>{icon(m)}{t["modes"][m]}</li>' for m in ms) + f'</ul><p class="ag-note">{note}</p></div>'
+        for h, p, ms, note in t["sizes"])
     imgs = {"holly": (IMG_HOLLY, t["alt_holly"], t["holly_cap"], "-1.5deg"), "pier": (IMG_PIER, t["alt_pier"], t["pier_cap"], "1.2deg")}
     cases = ""
     for c in t["cases"]:
@@ -244,50 +250,49 @@ def build(lang):
                   f'<h3>{c["h"]}</h3><p>{c["p"]}</p>'
                   f'<figure class="ag-quote"><blockquote>{todo(c["q"])}</blockquote><figcaption>{c["who"]}</figcaption></figure></article>')
     faq = "".join(f'<details class="ag-stk"><summary>{q}</summary><p>{todo(a)}</p></details>' for q, a in t["faq"])
-    return f"""<!-- Agency group tours page v5 ({lang}). Words live here; look + script: page-embeds/agency-page.css/.js @ {SHA[:7]}. Built by tools/build_agency_page.py (Dec 10, 2026). -->
+    return f"""<!-- Agency group tours page v6 ({lang}). Words live here; look + script: page-embeds/agency-page.css/.js @ {SHA[:7]}. Built by tools/build_agency_page.py (Dec 10, 2026). -->
 <link rel="stylesheet" href="{GH}agency-page.css">
 <section class="ag" id="agency" data-en="{EN}" data-es="{ES}" lang="{lang}">
- <div class="ag-env"><div class="ag-in">
-  <p class="ag-back"><a href="{t['back_href']}">&larr; {t['back']}</a></p>
+ <div class="ag-card air"><div class="ag-in">
   <div class="ag-hero">
    <div>
     <h1 class="ag-h1">{t['h1']}</h1>
     <p class="ag-byline">{t['byline']}</p>
     <p class="ag-lead">{t['lead']}</p>
-    <div class="ag-btns"><a class="ag-btn" href="#quote">{t['cta']}</a><a class="ag-link" href="{wa}" target="_blank" rel="noopener">{t['wa_link']} &rarr;</a></div>
+    <div class="ag-btns"><a class="ag-btn" href="#quote">{t['cta']}</a><a class="ag-btn alt" href="{wa}" target="_blank" rel="noopener">{t['wa_link']}</a></div>
    </div>
    <figure class="ag-pol" style="--rot:1.5deg"><img src="{IMG_SUNSET}" alt="{t['alt_sunset']}" decoding="async" fetchpriority="high"><figcaption>{t['hero_cap']}</figcaption></figure>
   </div>
   <ul class="ag-trust">{trust}</ul>
-  <div style="height:46px"></div>
-
-  <div class="ag-band sage">
-   <div class="ag-h2wrap"><img class="ag-ern" src="{ERN_GUIDE}" alt="{t['alt_ern_guide']}" width="541" height="800" loading="lazy"><h2 class="ag-h2">{t['how_h']}</h2></div>
-   <ol class="ag-steps">{steps}</ol></div>
-
-  <div class="ag-band cream"><h2 class="ag-h2">{t['size_h']}</h2>
-   <p class="ag-intro">{todo(t['size_intro'])}</p>
-   <div class="ag-sizes">{sizes}</div>
-   <div class="ag-stk ag-rates"><h3>{t['rates_h']}</h3><p>{t['rates']}</p></div></div>
-
-  <div class="ag-band paper" id="quote"><h2 class="ag-h2">{t['q_h']}</h2>
-   <p class="ag-intro">{t['q_intro']}</p>
-   <div class="ag-qwrap"><div class="ag-stk ag-form-card">
-    {form(t, lang)}
-   </div><img class="ag-ern" src="{ERN_POINT}" alt="" width="400" height="400" loading="lazy"></div>
-   <p class="ag-alt">{t['alt_q'].format(wa=wa, em=EMAIL)}</p></div>
-
-  <div class="ag-band navy">
-   <div class="ag-h2wrap"><h2 class="ag-h2">{t['case_h']}</h2><img class="ag-ern" src="{ERN_PHOTO}" alt="{t['alt_ern_photo']}" width="378" height="800" loading="lazy"></div>
-   <div class="ag-cases">{cases}</div>
-   <p class="ag-partners"><b>{t['partners_b']}</b>{t['partners']}</p></div>
-
-  <div class="ag-band sage"><h2 class="ag-h2">{t['faq_h']}</h2>
-   <div class="ag-faq">{faq}</div>
-   <p class="ag-ask">{t['ask'].format(wa=wa)}</p></div>
-
-  <p class="ag-foot"><a href="{t['back_href']}">&larr; {t['back']}</a></p>
  </div></div>
+
+ <div class="ag-card kraft">
+  <div class="ag-h2wrap"><h2 class="ag-h2">{t['case_h']}</h2><img class="ag-ern" src="{ERN_PHOTO}" alt="{t['alt_ern_photo']}" width="374" height="800" loading="lazy"></div>
+  <div class="ag-cases">{cases}</div>
+  <p class="ag-partners"><b>{t['partners_b']}</b>{t['partners']}</p></div>
+
+ <div class="ag-card sage">
+  <div class="ag-h2wrap"><img class="ag-ern" src="{ERN_GUIDE}" alt="{t['alt_ern_guide']}" width="541" height="800" loading="lazy"><h2 class="ag-h2">{t['how_h']}</h2></div>
+  <ol class="ag-steps">{steps}</ol></div>
+
+ <div class="ag-card cream"><h2 class="ag-h2">{t['size_h']}</h2>
+  <p class="ag-intro">{todo(t['size_intro'])}</p>
+  <div class="ag-sizes">{sizes}</div>
+  <div class="ag-stk ag-rates"><h3>{t['rates_h']}</h3><p>{t['rates']}</p></div></div>
+
+ <div class="ag-card sage"><h2 class="ag-h2">{t['faq_h']}</h2>
+  <div class="ag-faq">{faq}</div></div>
+
+ <div class="ag-card air" id="quote"><div class="ag-in">
+  <h2 class="ag-h2">{t['q_h']}</h2>
+  <p class="ag-intro">{t['q_intro']}</p>
+  <div class="ag-qwrap"><div class="ag-stk ag-form-card">
+   {form(t, lang)}
+  </div><img class="ag-ern" src="{ERN_POINT}" alt="" width="400" height="400" loading="lazy"></div>
+  <p class="ag-alt">{t['alt_q'].format(wa=wa, em=EMAIL)}</p>
+ </div></div>
+
+ <p class="ag-foot"><a href="{t['back_href']}">&larr; {t['back']}</a></p>
 </section>
 <script src="{GH}agency-page.js" defer></script>
 """
