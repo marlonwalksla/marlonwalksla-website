@@ -256,8 +256,7 @@ def form(t, lang):
         <label class="full">{f['notes']}<textarea name="Notes" data-name="Notes" maxlength="2000" placeholder="{f['ph_notes']}"></textarea></label>
        </div></fieldset>
       <p class="ag-err" role="alert"></p>
-      <div class="ag-nav"><button type="button" class="ag-btn back" data-back>{f['back']}</button><button type="button" class="ag-btn" data-next>{f['next']}</button><input type="submit" class="ag-btn" data-send value="{f['send']}" data-wait="{f['wait']}" hidden></div>
-      <div class="ag-dots" aria-hidden="true"><div class="ag-dots-in"><img class="ag-rider" src="{CDN}6ae4300bde3b2276599704af_Celebrate.avif" alt="" width="266" height="400" loading="lazy"><span class="on"></span><span></span><span></span><span></span><span></span></div></div>
+      <div class="ag-nav"><button type="button" class="ag-arrow back" data-back aria-label="{f['back']}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><div class="ag-dots" aria-hidden="true"><div class="ag-dots-in"><img class="ag-rider" src="{CDN}6ae4300bde3b2276599704af_Celebrate.avif" alt="" width="266" height="400" loading="lazy"><span class="on"></span><span></span><span></span><span></span><span></span></div></div><button type="button" class="ag-arrow" data-next aria-label="{f['next']}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><input type="submit" class="ag-btn ag-send" data-send value="{f['send']}" data-wait="{f['wait']}" hidden></div>
      </form>
      <div class="w-form-done" tabindex="-1" role="region" aria-label="{f['aria']}"><img src="{ERN_PARTY}" alt="" width="266" height="400" loading="lazy"><div>{f['done']}</div></div>
      <div class="w-form-fail" tabindex="-1" role="region" aria-label="{f['aria']}"><div>{f['fail']}</div></div>
@@ -276,7 +275,7 @@ def build(lang):
         f'<div class="ag-size {"sml"[k]}"><div class="ag-size-top"><h3>{h}</h3><span class="ag-count">{icon("users")}{p}</span></div><ul class="ag-modes">'
         + "".join(f'<li>{icon(m)}{t["modes"][m]}</li>' for m in ms) + f'</ul><p class="ag-price"><small>{note[0]}</small><span>{note[1]}</span><span>{note[2]}</span></p><p class="ag-go">{go}</p></div>'
         for k, (h, p, ms, note, go) in enumerate(t["sizes"]))
-    imgs = {"holly": (IMG_HOLLY, t["alt_holly"], t["holly_cap"], "-1.5deg;--frame:#FCE0D4"), "pier": (IMG_PIER, t["alt_pier"], t["pier_cap"], "1.2deg;--frame:#FDF0C4")}
+    imgs = {"holly": (IMG_HOLLY, t["alt_holly"], t["holly_cap"], "-1.5deg;--frame:#2F5241;--cap:#FFFDF8;--tape:rgba(255,253,248,.4)"), "pier": (IMG_PIER, t["alt_pier"], t["pier_cap"], "1.2deg;--frame:#2E5372;--cap:#FFFDF8;--tape:rgba(255,253,248,.4)")}
     cases = ""
     for k, c in enumerate(t["cases"]):
         src, alt, cap, rot = imgs[c["img"]]
@@ -289,7 +288,7 @@ def build(lang):
     faq = "".join(f'<details{" open" if k == 0 else ""}><summary>{q}</summary><p>{todo(a)}</p></details>' for k, (q, a) in enumerate(t["faq"]))
     checks = "".join(f"<li>{c}</li>" for c in t["checks"])
     cov = "".join(f"<li>{c}</li>" + ('<li class="ag-br" role="presentation" aria-hidden="true"></li>' if i == 3 else "") for i, c in enumerate(t["cov"]))
-    return f"""<!-- Agency group tours page v19 ({lang}). Words live here; look + script: page-embeds/agency-page.css/.js @ {SHA[:7]}. Built by tools/build_agency_page.py (Dec 10, 2026). -->
+    return f"""<!-- Agency group tours page v20 ({lang}). Words live here; look + script: page-embeds/agency-page.css/.js @ {SHA[:7]}. Built by tools/build_agency_page.py (Dec 10, 2026). -->
 <link rel="stylesheet" href="{GH}agency-page.css">
 <section class="ag" id="agency" data-en="{EN}" data-es="{ES}" lang="{lang}">
  <div class="ag-card bookend">
@@ -301,7 +300,7 @@ def build(lang):
     <p class="ag-lead">{t['lead']}</p>
     <div class="ag-btns"><a class="ag-btn" href="#quote">{t['cta']}</a><a class="ag-btn wa" href="{wa}" target="_blank" rel="noopener">{icon("wa")}{t['wa_link']}</a></div>
    </div>
-   <figure class="ag-pol" style="--rot:1.5deg;--frame:#FAF0D7"><img src="{IMG_SUNSET}" alt="{t['alt_sunset']}" decoding="async" fetchpriority="high"><figcaption>{t['hero_cap']}</figcaption></figure>
+   <figure class="ag-pol" style="--rot:1.5deg;--frame:#F8CE9A"><img src="{IMG_SUNSET}" alt="{t['alt_sunset']}" decoding="async" fetchpriority="high"><figcaption>{t['hero_cap']}</figcaption></figure>
   </div>
   <ul class="ag-trust">{trust}</ul>
  </div>
