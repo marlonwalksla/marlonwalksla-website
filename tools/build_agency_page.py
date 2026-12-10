@@ -86,15 +86,15 @@ T = {
   size_h="Group sizes and transport",
   size_intro="Every group moves differently: whether your guests prefer walking, Metro, rideshare, or a private Sprinter van or charter bus, I adapt the logistics to fit your itinerary and pace.",
   modes=dict(car="Car or van, I drive", pin="Hotel pickup and drop-off", couple="Couples", family="Families", ride="Rideshare", metro="Metro", bus="Bus or vans for 20+"),
-  sizes=[("Small", "1 to 6", ["car", "pin"], ("Private tour rate", "<b>$89</b> per person", '<a href="/los-angeles-tours">See private tours &rarr;</a>')),
-         ("Medium", "7 to 12", ["ride", "metro"], ("Starting at", "<b>$300</b> half day", "<b>$500</b> full day")),
-         ("Large", "13+", ["ride", "metro", "bus"], ("Starting at", "<b>$400</b> half day", "<b>$700</b> full day"))],
+  sizes=[("Small", "1 to 6", ["car", "pin"], ("Private tour rate", "<b>$89</b> per person", ""), '<a href="/los-angeles-tours">See private tours &rarr;</a>'),
+         ("Medium", "7 to 12", ["ride", "metro"], ("Starting at", "<b>$300</b> half day", "<b>$500</b> full day"), '<a href="#quote" data-pick="7 to 12">Quote a medium group &rarr;</a>'),
+         ("Large", "13+", ["ride", "metro", "bus"], ("Starting at", "<b>$400</b> half day", "<b>$700</b> full day"), '<a href="#quote" data-pick="13+">Quote a large group &rarr;</a>')],
   rates="Transport, parking and tickets are billed at cost. Ask for agency rates for multi-day trips.",
   q_h="Tell me about your group", q_intro="Takes 60 seconds &middot; A custom outline and net agency rates within 24 hours.",
   f=dict(step="Step", back="&larr; Back", next="Next", send="Send request", wait="Sending...",
          s1="Who's asking?", s1h="Pick one.", who=[("Travel agency", "Travel agency", ""), ("Tour operator", "Tour operator", "traveling with the group"), ("Other", "Other", "")],
          s2="When is the group in LA?", s2h="Rough dates are fine.", arr="Arrival", dep="Departure", flex="Dates aren't set yet",
-         s3="How many guests?", s3h="Pick the closest.", sizes=["1 to 6", "7 to 12", "13+"],
+         s3="How many travelers are in the group?", s3h="Pick the closest.", sizes=["1 to 6", "7 to 12", "13+"],
          s4="Where do you want to go?", s4h="Tap all that apply.",
          places=["Hollywood Walk of Fame", "Hollywood Sign", "Griffith Observatory", "Beverly Hills and Rodeo Drive", "Santa Monica Pier", "Venice Beach", "Downtown LA", "Universal Studios", "Disneyland", "Local's choice (surprise us!)", "Other / custom stops", "Not sure yet"],
          s5="Which language?", s5h="I guide in both.", langs=[("Spanish", "Spanish"), ("English", "English"), ("Both", "Both")],
@@ -157,15 +157,15 @@ T = {
   size_h="Tamaño del grupo y transporte",
   size_intro="Cada grupo se mueve distinto: ya sea a pie, en Metro, en Uber, o en una van Sprinter privada o un autobús chárter, adapto la logística a tu itinerario y a tu ritmo.",
   modes=dict(car="Carro o van, yo manejo", pin="Recogida y regreso al hotel", couple="Parejas", family="Familias", ride="Uber", metro="Metro", bus="Autobús o vans para 20+"),
-  sizes=[("Pequeño", "1 a 6", ["car", "pin"], ("Tarifa de tour privado", "<b>$89</b> por persona", '<a href="/excursiones-los-angeles">Ver tours privados &rarr;</a>')),
-         ("Mediano", "7 a 12", ["ride", "metro"], ("Desde", "<b>$300</b> medio día", "<b>$500</b> día completo")),
-         ("Grande", "13+", ["ride", "metro", "bus"], ("Desde", "<b>$400</b> medio día", "<b>$700</b> día completo"))],
+  sizes=[("Pequeño", "1 a 6", ["car", "pin"], ("Tarifa de tour privado", "<b>$89</b> por persona", ""), '<a href="/excursiones-los-angeles">Ver tours privados &rarr;</a>'),
+         ("Mediano", "7 a 12", ["ride", "metro"], ("Desde", "<b>$300</b> medio día", "<b>$500</b> día completo"), '<a href="#quote" data-pick="7 a 12">Cotiza un grupo mediano &rarr;</a>'),
+         ("Grande", "13+", ["ride", "metro", "bus"], ("Desde", "<b>$400</b> medio día", "<b>$700</b> día completo"), '<a href="#quote" data-pick="13+">Cotiza un grupo grande &rarr;</a>')],
   rates="Transporte, estacionamiento y entradas se cobran al costo. Pide tarifas de agencia para viajes de varios días.",
   q_h="Cuéntame de tu grupo", q_intro="Toma 60 segundos &middot; Un plan a la medida y tarifas netas de agencia en 24 horas.",
   f=dict(step="Paso", back="&larr; Atrás", next="Siguiente", send="Enviar", wait="Enviando...",
          s1="¿Quién pregunta?", s1h="Elige una.", who=[("Agencia de viajes", "Travel agency", ""), ("Operador turístico", "Tour operator", "viaja con el grupo"), ("Otro", "Other", "")],
          s2="¿Cuándo está el grupo en LA?", s2h="Fechas aproximadas están bien.", arr="Llegada", dep="Salida", flex="Aún no hay fechas",
-         s3="¿Cuántas personas?", s3h="Elige la más cercana.", sizes=["1 a 6", "7 a 12", "13+"],
+         s3="¿Cuántos viajeros vienen en el grupo?", s3h="Elige la más cercana.", sizes=["1 a 6", "7 a 12", "13+"],
          s4="¿A dónde quieren ir?", s4h="Toca todas las que apliquen.",
          places=["Paseo de la Fama", "Letrero de Hollywood", "Observatorio Griffith", "Beverly Hills y Rodeo Drive", "Muelle de Santa Mónica", "Venice Beach", "Centro de LA", "Universal Studios", "Disneyland", "Tú eliges (¡sorpréndenos!)", "Otras paradas", "Aún no sé"],
          s5="¿En qué idioma?", s5h="Guío en los dos.", langs=[("Español", "Spanish"), ("Inglés", "English"), ("Los dos", "Both")],
@@ -231,11 +231,11 @@ def form(t, lang):
       <input type="hidden" name="Places" data-name="Places" value="">
       <input type="hidden" name="Language" data-name="Language" value="">
       <div class="ag-prog"><button type="button" class="ag-link" data-back>{f['back']}</button><span aria-hidden="true">{f['step']} <span class="ag-prog-n">1</span></span><div class="ag-prog-bar" aria-hidden="true"><i></i></div></div>
-      <fieldset class="ag-step"><legend>{f['s2']}</legend><p class="ag-hint">{f['s2h']}</p>
+      <fieldset class="ag-step" data-need="pick" data-field="Group size"><legend>{f['s3']}</legend><p class="ag-hint">{f['s3h']}</p>
+       <div class="ag-choices" data-field="Group size" data-auto>{s3}</div></fieldset>
+      <fieldset class="ag-step" hidden><legend>{f['s2']}</legend><p class="ag-hint">{f['s2h']}</p>
        <div class="ag-fields"><label>{f['arr']}<input type="date" name="Arrival" data-name="Arrival"></label><label>{f['dep']}<input type="date" name="Departure" data-name="Departure"></label>
        <label class="full ag-check"><input type="checkbox" name="Dates not set" data-name="Dates not set" data-flex> {f['flex']}</label></div></fieldset>
-      <fieldset class="ag-step" hidden data-need="pick" data-field="Group size"><legend>{f['s3']}</legend><p class="ag-hint">{f['s3h']}</p>
-       <div class="ag-choices" data-field="Group size" data-auto>{s3}</div></fieldset>
       <fieldset class="ag-step" hidden><legend>{f['s4']}</legend><p class="ag-hint">{f['s4h']}</p>
        <div class="ag-choices" data-field="Places" data-multi>{s4}</div></fieldset>
       <fieldset class="ag-step" hidden data-need="pick" data-field="Language"><legend>{f['s5']}</legend><p class="ag-hint">{f['s5h']}</p>
@@ -265,9 +265,9 @@ def build(lang):
         + "".join(f"<li>{icon(i)}<span><b>{b}</b>{x}</span></li>" for i, b, x in items) + "</ul></li>"
         for k, (h, items) in enumerate(t["steps"]))
     sizes = "".join(
-        f'<div class="ag-size"><div class="ag-size-top"><h3>{h}</h3><span class="ag-count">{icon("users")}{p}</span></div><ul class="ag-modes">'
-        + "".join(f'<li>{icon(m)}{t["modes"][m]}</li>' for m in ms) + f'</ul><p class="ag-price"><small>{note[0]}</small><span>{note[1]}</span><span>{note[2]}</span></p></div>'
-        for h, p, ms, note in t["sizes"])
+        f'<div class="ag-size {"sml"[k]}"><div class="ag-size-top"><h3>{h}</h3><span class="ag-count">{icon("users")}{p}</span></div><ul class="ag-modes">'
+        + "".join(f'<li>{icon(m)}{t["modes"][m]}</li>' for m in ms) + f'</ul><p class="ag-price"><small>{note[0]}</small><span>{note[1]}</span><span>{note[2]}</span></p><p class="ag-go">{go}</p></div>'
+        for k, (h, p, ms, note, go) in enumerate(t["sizes"]))
     imgs = {"holly": (IMG_HOLLY, t["alt_holly"], t["holly_cap"], "-1.5deg"), "pier": (IMG_PIER, t["alt_pier"], t["pier_cap"], "1.2deg")}
     cases = ""
     for k, c in enumerate(t["cases"]):
@@ -281,7 +281,7 @@ def build(lang):
     faq = "".join(f'<details{" open" if k == 0 else ""}><summary>{q}</summary><p>{todo(a)}</p></details>' for k, (q, a) in enumerate(t["faq"]))
     checks = "".join(f"<li>{c}</li>" for c in t["checks"])
     cov = "".join(f"<li>{c}</li>" for c in t["cov"])
-    return f"""<!-- Agency group tours page v14 ({lang}). Words live here; look + script: page-embeds/agency-page.css/.js @ {SHA[:7]}. Built by tools/build_agency_page.py (Dec 10, 2026). -->
+    return f"""<!-- Agency group tours page v15 ({lang}). Words live here; look + script: page-embeds/agency-page.css/.js @ {SHA[:7]}. Built by tools/build_agency_page.py (Dec 10, 2026). -->
 <link rel="stylesheet" href="{GH}agency-page.css">
 <section class="ag" id="agency" data-en="{EN}" data-es="{ES}" lang="{lang}">
  <div class="ag-card bookend">
@@ -316,7 +316,7 @@ def build(lang):
   <p class="ag-intro">{t['how_sub']}</p>
   <ol class="ag-steps">{steps}</ol></div></div>
 
- <div class="ag-card ticket">
+ <div class="ag-card postcard palm">
   <h2 class="ag-h2">{t['size_h']}</h2>
   <p class="ag-intro">{todo(t['size_intro'])}</p>
   <div class="ag-sizes">{sizes}</div>
@@ -325,7 +325,6 @@ def build(lang):
  <div class="ag-card pcback"><div class="ag-in">
   <div class="ag-pc">
    <div class="ag-pc-l">
-    <p class="ag-micro" aria-hidden="true">Correspondence</p>
     <h2 class="ag-h2">{t['faq_h']}</h2>
     <p class="ag-intro">{t['faq_p']}</p>
     <ul class="ag-checks">{checks}</ul>
@@ -338,7 +337,7 @@ def build(lang):
   <div class="ag-banner" aria-hidden="true"></div>
   <h2 class="ag-h2">{t['q_h']}</h2>
   <p class="ag-intro">{t['q_intro']}</p>
-  <div class="ag-qwrap"><div class="ag-form-card"><span class="ag-stick" aria-hidden="true"><img src="{ERN_GUIDE}" alt="" width="541" height="800" loading="lazy"></span>
+  <div class="ag-qwrap"><div class="ag-form-card"><img class="ag-perch" src="{CDN}6ae4300bde3b2276599704af_Celebrate.avif" alt="" aria-hidden="true" width="266" height="400" loading="lazy">
    {form(t, lang)}
   </div></div>
   <div class="ag-alt"><p>{t['alt_q']}</p><div class="ag-btns"><a class="ag-btn wa" href="{wa}" target="_blank" rel="noopener">{icon("wa")}{t['alt_wa']}</a><a class="ag-btn mail" href="mailto:{EMAIL}">{icon("mail")}{EMAIL}</a></div></div>
