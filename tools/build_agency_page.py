@@ -80,12 +80,11 @@ T = {
                              ("receipt", "Expenses settled", "Added up and paid before the group leaves LA.")])],
   size_h="Group sizes and transport",
   size_intro="How the group gets around depends on its size. I drive small groups myself. Bigger groups ride Metro and Uber together: Metro is the most affordable way (I've taken 21 guests across LA on transit), and guests who prefer not to hike take an Uber to the next stop. TODO(Already traveling with your own bus? I ride along and guide. Keep this line?)",
-  modes=dict(car="Car or van, I drive", pin="Hotel pickup and drop-off", map="Change stops on the go", ride="Rideshare", metro="Metro", bus="Bus or vans for 20+"),
-  sizes=[("Small", "1 to 6 guests", ["car", "pin", "map"], "Up to 6 in my van."),
-         ("Medium", "7 to 12 guests", ["ride", "metro"], "Uber for anyone who'd rather not walk."),
-         ("Large", "13+ guests", ["ride", "metro", "bus"], "21 guests by Metro, nobody lost.")],
-  rates_h="Rates",
-  rates="Agency guiding: <b>$300 per half day</b>, <b>$500 per full day</b>. Transport, parking and tickets are billed separately, at cost. Ask for agency rates for multi-day trips.",
+  modes=dict(car="Car or van, I drive", pin="Hotel pickup and drop-off", ride="Rideshare", metro="Metro", bus="Bus or vans for 20+"),
+  sizes=[("Small", "1 to 6", ["car", "pin"], '<b>$89</b> per person<br><a href="/los-angeles-tours">See private tours &rarr;</a>'),
+         ("Medium", "7 to 12", ["ride", "metro"], '<b>$300</b> half day<br><b>$500</b> full day'),
+         ("Large", "13+", ["ride", "metro", "bus"], '<b>$300</b> half day<br><b>$500</b> full day')],
+  rates="Transport, parking and tickets are billed at cost. Ask for agency rates for multi-day trips.",
   q_h="Ask for a quote", q_intro="Six quick taps. I reply within a day.",
   f=dict(step="Step", back="&larr; Back", next="Next", send="Send request", wait="Sending...",
          s1="Who's asking?", s1h="Pick one.", who=[("Travel agency", "Travel agency", ""), ("Tour operator", "Tour operator", "traveling with the group"), ("Other", "Other", "")],
@@ -99,15 +98,11 @@ T = {
          done="Thanks! I'll reply within a day.", fail="That didn't send. Please message me on WhatsApp instead.", aria="Quote request for travel agencies"),
   alt_q="Rather message me? <a href=\"{wa}\" target=\"_blank\" rel=\"noopener\">WhatsApp Marlon</a> or email <a href=\"mailto:{em}\">{em}</a>",
   case_h="Groups I've guided",
-  cases=[dict(h="21 guests from Guatemala, by public transit", img="holly",
-              rows=[("Group", "21 guests, ages 2 to adult. Their guide had to cancel the day they landed."),
-                    ("What I handled", "LAX pickup, Metro to dinner and the hotel after a last-minute hotel change, then 12 hours by bus from Santa Monica to the Walk of Fame."),
-                    ("Result", "Nobody got lost.")],
+  cases=[dict(h="Two days by public transit", img="holly",
+              rows=[("Group", "21 guests (5 families)"), ("Home", "Guatemala"), ("Day 1", "LAX pickup, dinner, hotel drop-off"), ("Day 2", "Santa Monica, Venice Beach, Walk of Fame, hotel drop-off")],
               q="TODO(Quote from Oscar goes here once he sends it.)", who="Oscar, Family Tour (Guatemala)"),
-         dict(h="15 guests from Puebla, Mexico, by van and Uber", img="pier",
-              rows=[("Group", "15 guests, one full day."),
-                    ("What I handled", "Hotel pickup in Downtown, then Griffith Observatory, the Walk of Fame, Beverly Hills and Santa Monica by van, with Ubers for anyone who preferred not to hike."),
-                    ("Result", "Every stop in one day, ending with sunset in Santa Monica.")],
+         dict(h="Two days by van and Uber", img="pier",
+              rows=[("Group", "15 guests"), ("Home", "Puebla, MX"), ("Day 1", "Downtown LA tour and a Lakers game"), ("Day 2", "Griffith Observatory, Walk of Fame, Beverly Hills, Santa Monica")],
               q="TODO(Quote from Ale x el Mundo goes here once they send it.)", who="Ale x el Mundo (Puebla, Mexico)")],
   guests_h="What guests say",
   guests=[("Marlon offers the tour in English and Spanish which was key for my family as some of them aren't proficient in English.", "Francisco D., GuruWalk", ""),
@@ -147,12 +142,11 @@ T = {
                                   ("receipt", "Gastos cerrados", "Sumados y pagados antes de que el grupo salga de LA.")])],
   size_h="Tamaño del grupo y transporte",
   size_intro="Cómo se mueve el grupo depende de su tamaño. A los grupos pequeños los llevo yo. Los grupos más grandes van juntos en Metro y Uber: el Metro es la opción más económica (he movido a 21 personas por LA en transporte público), y quien prefiera no subir caminando se va en Uber a la siguiente parada. TODO(¿Ya viajan con su propio autobús? Me subo y los guío. ¿Dejamos esta línea?)",
-  modes=dict(car="Carro o van, yo manejo", pin="Recogida y regreso al hotel", map="Cambiamos paradas sobre la marcha", ride="Uber", metro="Metro", bus="Autobús o vans para 20+"),
-  sizes=[("Pequeño", "1 a 6 personas", ["car", "pin", "map"], "Hasta 6 en mi van."),
-         ("Mediano", "7 a 12 personas", ["ride", "metro"], "Uber para quien prefiera no caminar."),
-         ("Grande", "13+ personas", ["ride", "metro", "bus"], "21 personas en Metro, nadie se perdió.")],
-  rates_h="Tarifas",
-  rates="Servicio para agencias: <b>$300 por medio día</b>, <b>$500 por día completo</b>. Transporte, estacionamiento y entradas se cobran aparte, al costo. Pide tarifas de agencia para viajes de varios días.",
+  modes=dict(car="Carro o van, yo manejo", pin="Recogida y regreso al hotel", ride="Uber", metro="Metro", bus="Autobús o vans para 20+"),
+  sizes=[("Pequeño", "1 a 6", ["car", "pin"], '<b>$89</b> por persona<br><a href="/excursiones-los-angeles">Ver tours privados &rarr;</a>'),
+         ("Mediano", "7 a 12", ["ride", "metro"], '<b>$300</b> medio día<br><b>$500</b> día completo'),
+         ("Grande", "13+", ["ride", "metro", "bus"], '<b>$300</b> medio día<br><b>$500</b> día completo')],
+  rates="Transporte, estacionamiento y entradas se cobran al costo. Pide tarifas de agencia para viajes de varios días.",
   q_h="Pide una cotización", q_intro="Seis toques rápidos. Te respondo en un día.",
   f=dict(step="Paso", back="&larr; Atrás", next="Siguiente", send="Enviar", wait="Enviando...",
          s1="¿Quién pregunta?", s1h="Elige una.", who=[("Agencia de viajes", "Travel agency", ""), ("Operador turístico", "Tour operator", "viaja con el grupo"), ("Otro", "Other", "")],
@@ -166,15 +160,11 @@ T = {
          done="¡Gracias! Te respondo en un día.", fail="No se envió. Escríbeme por WhatsApp, por favor.", aria="Solicitud de cotización para agencias"),
   alt_q="¿Prefieres escribirme? <a href=\"{wa}\" target=\"_blank\" rel=\"noopener\">WhatsApp</a> o correo a <a href=\"mailto:{em}\">{em}</a>",
   case_h="Grupos que he guiado",
-  cases=[dict(h="21 viajeros de Guatemala, en transporte público", img="holly",
-              rows=[("Grupo", "21 personas, de 2 años a adultos. Su guía tuvo que cancelar el día que llegaron."),
-                    ("Lo que resolví", "Recogida en LAX, Metro a cenar y al hotel tras un cambio de hotel de última hora, y luego 12 horas en autobús de Santa Mónica al Paseo de la Fama."),
-                    ("Resultado", "Nadie se perdió.")],
+  cases=[dict(h="Dos días en transporte público", img="holly",
+              rows=[("Grupo", "21 personas (5 familias)"), ("Origen", "Guatemala"), ("Día 1", "Recogida en LAX, cena y llegada al hotel"), ("Día 2", "Santa Mónica, Venice Beach, Paseo de la Fama, regreso al hotel")],
               q="TODO(Aquí va la frase de Oscar cuando la mande.)", who="Oscar, Family Tour (Guatemala)"),
-         dict(h="15 viajeros de Puebla, México, en van y Uber", img="pier",
-              rows=[("Grupo", "15 personas, un día completo."),
-                    ("Lo que resolví", "Recogida en el hotel en Downtown, y luego Observatorio Griffith, Paseo de la Fama, Beverly Hills y Santa Mónica en van, con Ubers para quien prefería no subir caminando."),
-                    ("Resultado", "Todas las paradas en un día, cerrando con el atardecer en Santa Mónica.")],
+         dict(h="Dos días en van y Uber", img="pier",
+              rows=[("Grupo", "15 personas"), ("Origen", "Puebla, MX"), ("Día 1", "Tour por el centro de LA y partido de los Lakers"), ("Día 2", "Observatorio Griffith, Paseo de la Fama, Beverly Hills, Santa Mónica")],
               q="TODO(Aquí va la frase de Ale x el Mundo cuando la mande.)", who="Ale x el Mundo (Puebla, México)")],
   guests_h="Lo que dicen los viajeros",
   guests=[("Marlon ofrece el tour en inglés y español, y eso fue clave para mi familia, porque algunos no dominan el inglés.", "Francisco D., GuruWalk", "traducido del inglés"),
@@ -255,8 +245,8 @@ def build(lang):
         + "".join(f"<li>{icon(i)}<span><b>{b}</b>{x}</span></li>" for i, b, x in items) + "</ul></li>"
         for h, items in t["steps"])
     sizes = "".join(
-        f'<div class="ag-stk ag-size"><div class="ag-size-top"><h3>{h}</h3><span class="ag-pill">{p}</span></div><ul class="ag-modes">'
-        + "".join(f'<li>{icon(m)}{t["modes"][m]}</li>' for m in ms) + f'</ul><p class="ag-note">{note}</p></div>'
+        f'<div class="ag-stk ag-size"><div class="ag-size-top"><h3>{h}</h3><span class="ag-count">{icon("users")}{p}</span></div><ul class="ag-modes">'
+        + "".join(f'<li>{icon(m)}{t["modes"][m]}</li>' for m in ms) + f'</ul><p class="ag-price">{note}</p></div>'
         for h, p, ms, note in t["sizes"])
     imgs = {"holly": (IMG_HOLLY, t["alt_holly"], t["holly_cap"], "-1.5deg"), "pier": (IMG_PIER, t["alt_pier"], t["pier_cap"], "1.2deg")}
     cases = ""
@@ -267,7 +257,7 @@ def build(lang):
                   f'<figure class="ag-quote"><blockquote>{todo(c["q"])}</blockquote><figcaption>{c["who"]}</figcaption></figure></article>')
     guests = "".join(f'<figure class="ag-stk ag-gq"><blockquote>&ldquo;{q}&rdquo;</blockquote><figcaption>{w}' + (f' <small>({n})</small>' if n else "") + "</figcaption></figure>" for q, w, n in t["guests"])
     faq = "".join(f'<details class="ag-stk"><summary>{q}</summary><p>{todo(a)}</p></details>' for q, a in t["faq"])
-    return f"""<!-- Agency group tours page v7 ({lang}). Words live here; look + script: page-embeds/agency-page.css/.js @ {SHA[:7]}. Built by tools/build_agency_page.py (Dec 10, 2026). -->
+    return f"""<!-- Agency group tours page v8 ({lang}). Words live here; look + script: page-embeds/agency-page.css/.js @ {SHA[:7]}. Built by tools/build_agency_page.py (Dec 10, 2026). -->
 <link rel="stylesheet" href="{GH}agency-page.css">
 <section class="ag" id="agency" data-en="{EN}" data-es="{ES}" lang="{lang}">
  <div class="ag-card air"><div class="ag-in">
@@ -297,7 +287,7 @@ def build(lang):
  <div class="ag-card cream"><h2 class="ag-h2">{t['size_h']}</h2>
   <p class="ag-intro">{todo(t['size_intro'])}</p>
   <div class="ag-sizes">{sizes}</div>
-  <div class="ag-stk ag-rates"><h3>{t['rates_h']}</h3><p>{t['rates']}</p></div></div>
+  <p class="ag-rates-note">{t['rates']}</p></div>
 
  <div class="ag-card sage"><h2 class="ag-h2">{t['faq_h']}</h2>
   <div class="ag-faq">{faq}</div></div>
