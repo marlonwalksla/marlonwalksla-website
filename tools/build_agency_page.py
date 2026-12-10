@@ -28,7 +28,7 @@ GH = f"https://cdn.jsdelivr.net/gh/marlonwalksla/marlonwalksla-website@{SHA}/pag
 CDN = "https://cdn.prod.website-files.com/6a050f29c558b4d909196aad/"
 SITE = "https://www.marlonwalksla.com"
 EN, ES = "/travel-agency-group-tours", "/tours-para-agencias-de-viaje"
-IMG_SUNSET = CDN + "6b19185d81f4fa6a55e01ee0_guest-santa-monica-venice-sunset-group.webp"
+IMG_SUNSET = CDN + "6b1a5990dc7f815d257d950c_agency-venice-sunset-group-bright.webp"  # brightened Dec 10 (images/agency/)
 IMG_HOLLY = CDN + "6b19ff51458bdbc78f277e1c_agency-guatemala-group-ovation-hollywood.webp"
 IMG_PIER = CDN + "6b1a47ce4416b968c7099cfd_agency-puebla-group-santa-monica-pier.webp"
 ERN_GUIDE = CDN + "6ae436f5cb91c1dbb4ea1298_Tour%20Guide%20541%20x%20800.avif"
@@ -80,8 +80,8 @@ T = {
                              ("receipt", "Expenses settled", "Added up and paid before the group leaves LA.")])],
   size_h="Group sizes and transport",
   size_intro="How the group gets around depends on its size. I drive small groups myself. Bigger groups ride Metro and Uber together: Metro is the most affordable way (I've taken 21 guests across LA on transit), and guests who prefer not to hike take an Uber to the next stop. TODO(Already traveling with your own bus? I ride along and guide. Keep this line?)",
-  modes=dict(car="Car or van, I drive", ride="Rideshare", metro="Metro", bus="Bus or vans for 20+"),
-  sizes=[("Small", "1 to 6 guests", ["car"], "Hotel pickup and drop-off."),
+  modes=dict(car="Car or van, I drive", pin="Hotel pickup and drop-off", map="Change stops on the go", ride="Rideshare", metro="Metro", bus="Bus or vans for 20+"),
+  sizes=[("Small", "1 to 6 guests", ["car", "pin", "map"], "Up to 6 in my van."),
          ("Medium", "7 to 12 guests", ["ride", "metro"], "Uber for anyone who'd rather not walk."),
          ("Large", "13+ guests", ["ride", "metro", "bus"], "21 guests by Metro, nobody lost.")],
   rates_h="Rates",
@@ -100,11 +100,19 @@ T = {
   alt_q="Rather message me? <a href=\"{wa}\" target=\"_blank\" rel=\"noopener\">WhatsApp Marlon</a> or email <a href=\"mailto:{em}\">{em}</a>",
   case_h="Groups I've guided",
   cases=[dict(h="21 guests from Guatemala, by public transit", img="holly",
-              p="Their guide had to cancel on arrival day, and the agency found me that morning. I met 21 guests at LAX, kids from 2 to adults, and got everyone to dinner and their hotel by Metro, even after a last-minute hotel change. The next day was 12 hours on buses, from Santa Monica to the Walk of Fame. Nobody got lost.",
+              rows=[("Group", "21 guests, ages 2 to adult. Their guide had to cancel the day they landed."),
+                    ("What I handled", "LAX pickup, Metro to dinner and the hotel after a last-minute hotel change, then 12 hours by bus from Santa Monica to the Walk of Fame."),
+                    ("Result", "Nobody got lost.")],
               q="TODO(Quote from Oscar goes here once he sends it.)", who="Oscar, Family Tour (Guatemala)"),
          dict(h="15 guests from Puebla, Mexico, by van and Uber", img="pier",
-              p="One day by van, with Ubers for anyone who preferred not to hike. Hotel pickup in Downtown, the hike up to Griffith Observatory, the Walk of Fame and lunch, Beverly Hills and Rodeo Drive, then sunset at Santa Monica and a walk to Venice Beach.",
+              rows=[("Group", "15 guests, one full day."),
+                    ("What I handled", "Hotel pickup in Downtown, then Griffith Observatory, the Walk of Fame, Beverly Hills and Santa Monica by van, with Ubers for anyone who preferred not to hike."),
+                    ("Result", "Every stop in one day, ending with sunset in Santa Monica.")],
               q="TODO(Quote from Ale x el Mundo goes here once they send it.)", who="Ale x el Mundo (Puebla, Mexico)")],
+  guests_h="What guests say",
+  guests=[("Marlon offers the tour in English and Spanish which was key for my family as some of them aren't proficient in English.", "Francisco D., GuruWalk", ""),
+          ("We went with our 8 and 10-year-old children, and it was a lot of fun.", "Valeria B., Google", "translated from Spanish"),
+          ("He was engaging, friendly, and perfectly paced the tour, making sure everyone felt included and comfortable.", "Nikos, GuruWalk", "")],
   partners_b="Agencies I've worked with:", partners="Family Tour (Guatemala) &middot; Ale x el Mundo (Puebla, Mexico)",
   faq_h="Good to know",
   faq=[("How far ahead should we book?", "TODO(Ideal: __ weeks ahead.) Short notice works too: the Guatemala group found me the morning they landed."),
@@ -139,8 +147,8 @@ T = {
                                   ("receipt", "Gastos cerrados", "Sumados y pagados antes de que el grupo salga de LA.")])],
   size_h="Tamaño del grupo y transporte",
   size_intro="Cómo se mueve el grupo depende de su tamaño. A los grupos pequeños los llevo yo. Los grupos más grandes van juntos en Metro y Uber: el Metro es la opción más económica (he movido a 21 personas por LA en transporte público), y quien prefiera no subir caminando se va en Uber a la siguiente parada. TODO(¿Ya viajan con su propio autobús? Me subo y los guío. ¿Dejamos esta línea?)",
-  modes=dict(car="Carro o van, yo manejo", ride="Uber", metro="Metro", bus="Autobús o vans para 20+"),
-  sizes=[("Pequeño", "1 a 6 personas", ["car"], "Te recojo y te dejo en el hotel."),
+  modes=dict(car="Carro o van, yo manejo", pin="Recogida y regreso al hotel", map="Cambiamos paradas sobre la marcha", ride="Uber", metro="Metro", bus="Autobús o vans para 20+"),
+  sizes=[("Pequeño", "1 a 6 personas", ["car", "pin", "map"], "Hasta 6 en mi van."),
          ("Mediano", "7 a 12 personas", ["ride", "metro"], "Uber para quien prefiera no caminar."),
          ("Grande", "13+ personas", ["ride", "metro", "bus"], "21 personas en Metro, nadie se perdió.")],
   rates_h="Tarifas",
@@ -159,11 +167,19 @@ T = {
   alt_q="¿Prefieres escribirme? <a href=\"{wa}\" target=\"_blank\" rel=\"noopener\">WhatsApp</a> o correo a <a href=\"mailto:{em}\">{em}</a>",
   case_h="Grupos que he guiado",
   cases=[dict(h="21 viajeros de Guatemala, en transporte público", img="holly",
-              p="Su guía tuvo que cancelar el día de la llegada y la agencia me encontró esa misma mañana. Recibí a 21 personas en LAX, de 2 años a adultos, y los llevé en Metro a cenar y a su hotel, aunque el hotel cambió a última hora. Al día siguiente fueron 12 horas en autobús, de Santa Mónica al Paseo de la Fama. Nadie se perdió.",
+              rows=[("Grupo", "21 personas, de 2 años a adultos. Su guía tuvo que cancelar el día que llegaron."),
+                    ("Lo que resolví", "Recogida en LAX, Metro a cenar y al hotel tras un cambio de hotel de última hora, y luego 12 horas en autobús de Santa Mónica al Paseo de la Fama."),
+                    ("Resultado", "Nadie se perdió.")],
               q="TODO(Aquí va la frase de Oscar cuando la mande.)", who="Oscar, Family Tour (Guatemala)"),
          dict(h="15 viajeros de Puebla, México, en van y Uber", img="pier",
-              p="Un día en van, con Ubers para quien prefería no subir caminando. Salida del hotel en Downtown, subida al Observatorio Griffith, Paseo de la Fama y comida, Beverly Hills y Rodeo Drive, y el atardecer en Santa Mónica con caminata a Venice.",
+              rows=[("Grupo", "15 personas, un día completo."),
+                    ("Lo que resolví", "Recogida en el hotel en Downtown, y luego Observatorio Griffith, Paseo de la Fama, Beverly Hills y Santa Mónica en van, con Ubers para quien prefería no subir caminando."),
+                    ("Resultado", "Todas las paradas en un día, cerrando con el atardecer en Santa Mónica.")],
               q="TODO(Aquí va la frase de Ale x el Mundo cuando la mande.)", who="Ale x el Mundo (Puebla, México)")],
+  guests_h="Lo que dicen los viajeros",
+  guests=[("Marlon ofrece el tour en inglés y español, y eso fue clave para mi familia, porque algunos no dominan el inglés.", "Francisco D., GuruWalk", "traducido del inglés"),
+          ("Fuimos con nuestros hijos de 8 y 10 años y fue muy divertido.", "Valeria B., Google", ""),
+          ("Fue ameno, amable y llevó el tour a buen ritmo, asegurándose de que todos se sintieran incluidos y cómodos.", "Nikos, GuruWalk", "traducido del inglés")],
   partners_b="Agencias con las que he trabajado:", partners="Family Tour (Guatemala) &middot; Ale x el Mundo (Puebla, México)",
   faq_h="Bueno saber",
   faq=[("¿Con cuánto tiempo hay que reservar?", "TODO(Ideal: __ semanas antes.) También funciona con poco aviso: el grupo de Guatemala me encontró la mañana en que llegó."),
@@ -247,10 +263,11 @@ def build(lang):
     for c in t["cases"]:
         src, alt, cap, rot = imgs[c["img"]]
         cases += (f'<article class="ag-stk ag-case"><figure class="ag-pol" style="--rot:{rot}"><img src="{src}" alt="{alt}" loading="lazy" decoding="async"><figcaption>{cap}</figcaption></figure>'
-                  f'<h3>{c["h"]}</h3><p>{c["p"]}</p>'
+                  f'<h3>{c["h"]}</h3><dl class="ag-facts">' + "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in c["rows"]) + "</dl>"
                   f'<figure class="ag-quote"><blockquote>{todo(c["q"])}</blockquote><figcaption>{c["who"]}</figcaption></figure></article>')
+    guests = "".join(f'<figure class="ag-stk ag-gq"><blockquote>&ldquo;{q}&rdquo;</blockquote><figcaption>{w}' + (f' <small>({n})</small>' if n else "") + "</figcaption></figure>" for q, w, n in t["guests"])
     faq = "".join(f'<details class="ag-stk"><summary>{q}</summary><p>{todo(a)}</p></details>' for q, a in t["faq"])
-    return f"""<!-- Agency group tours page v6 ({lang}). Words live here; look + script: page-embeds/agency-page.css/.js @ {SHA[:7]}. Built by tools/build_agency_page.py (Dec 10, 2026). -->
+    return f"""<!-- Agency group tours page v7 ({lang}). Words live here; look + script: page-embeds/agency-page.css/.js @ {SHA[:7]}. Built by tools/build_agency_page.py (Dec 10, 2026). -->
 <link rel="stylesheet" href="{GH}agency-page.css">
 <section class="ag" id="agency" data-en="{EN}" data-es="{ES}" lang="{lang}">
  <div class="ag-card air"><div class="ag-in">
@@ -269,6 +286,8 @@ def build(lang):
  <div class="ag-card kraft">
   <div class="ag-h2wrap"><h2 class="ag-h2">{t['case_h']}</h2><img class="ag-ern" src="{ERN_PHOTO}" alt="{t['alt_ern_photo']}" width="374" height="800" loading="lazy"></div>
   <div class="ag-cases">{cases}</div>
+  <h3 class="ag-h3c">{t['guests_h']}</h3>
+  <div class="ag-guests">{guests}</div>
   <p class="ag-partners"><b>{t['partners_b']}</b>{t['partners']}</p></div>
 
  <div class="ag-card sage">
