@@ -1,42 +1,56 @@
-<!-- Agency group tours page (en). Words live here; look: page-embeds/tour-page.css @ e86041b. Built by tools/build_agency_page.py (Dec 10, 2026). -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/marlonwalksla/marlonwalksla-website@e86041b7ae2a2fcec69bbf9bbcd1e6d4e48911a0/page-embeds/tour-page.css">
-<style>
-.tq-ag .tq-cam .tq-ph img{max-height:340px}
-.tq-ag .tq-txt-only{grid-template-columns:1fr}
-.tq-ag .tq-sizes li::before{content:none}
-.tq-ag .tq-sizes li{padding-left:16px}
-.tq-ag .tq-checks li::before{content:"\2713"}
-.tq-ag .tq-qbtns{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin:6px 0 4px}
-.tq-ag .tq-qbtns .tq-btn.alt{background:#fff}
-.tq-ag .tq-partners{text-align:center;margin:30px auto 0}
-.tq-ag .tq-partners h2{font-family:"Lilita One",sans-serif;font-weight:400;font-size:1.4rem;margin:0 0 4px}
-.tq-ag .tq-partners p{margin:0;font-weight:700}
-</style>
-<section class="tq tq-ag" id="tour" data-tone="green" data-en="/travel-agency-group-tours" data-es="/tours-para-agencias-de-viaje" lang="en">
- <div class="tq-env"><div class="tq-in">
-  <p class="tq-back"><a href="/los-angeles-tours">&larr; All tours</a></p>
-  <div class="tq-hero">
-   <div class="tq-txt">
-    <h1 class="tq-h1">Your local guide in Los Angeles, for travel agencies and tour operators</h1>
-    <p class="tq-lead">You plan the trip. I make the LA days work: I review your plan, guide the group in English or Spanish, and send you updates and photos from the ground.</p>
-    <a class="tq-btn" href="#quote">Ask for a quote</a>
+<!-- Agency group tours page v2 (en). Words live here; look + header button: page-embeds/agency-page.css/.js @ 0544011. Built by tools/build_agency_page.py (Dec 10, 2026). -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/marlonwalksla/marlonwalksla-website@05440116739ef47e997b20ab7debf2cf08b5d559/page-embeds/agency-page.css">
+<section class="ag" id="agency" data-en="/travel-agency-group-tours" data-es="/tours-para-agencias-de-viaje" lang="en">
+ <div class="ag-env"><div class="ag-in">
+  <p class="ag-back"><a href="/los-angeles-tours">&larr; All tours</a></p>
+  <div class="ag-hero">
+   <div>
+    <span class="ag-eye">For travel agencies and tour operators</span>
+    <h1 class="ag-h1">Your local guide in Los Angeles, for travel agencies and tour operators</h1>
+    <p class="ag-lead">You plan the trip. I make the LA days work: I review your plan, guide the group in English or Spanish, and send you updates and photos from the ground.</p>
+    <div class="ag-btns"><a class="ag-btn" href="#quote">Ask for a quote</a><a class="ag-link" href="https://wa.me/12692670410?text=Hi%20Marlon%2C%20I%27m%20reaching%20out%20from%20%5Bagency%20name%5D.%20We%20have%20a%20group%20of%20%5Bsize%5D%20coming%20to%20LA%20on%20%5Bdates%5D%2C%20staying%20near%20%5Bhotel%20area%5D." target="_blank" rel="noopener">Message on WhatsApp &rarr;</a></div>
    </div>
-   <figure class="tq-ph"><img src="https://cdn.prod.website-files.com/6a050f29c558b4d909196aad/6b19185d81f4fa6a55e01ee0_guest-santa-monica-venice-sunset-group.webp" alt="Marlon taking a selfie with a group of 21 travelers from Guatemala on Santa Monica beach at sunset" decoding="async" fetchpriority="high"></figure>
+   <figure class="ag-ph"><img src="https://cdn.prod.website-files.com/6a050f29c558b4d909196aad/6b19185d81f4fa6a55e01ee0_guest-santa-monica-venice-sunset-group.webp" alt="Marlon taking a selfie with a group of 21 travelers from Guatemala on Santa Monica beach at sunset" decoding="async" fetchpriority="high"></figure>
   </div>
-  <h2 class="tq-h2">1. Before the trip: I review your plan</h2>
-  <p class="tq-sub">Send me your itinerary. I check it with real drive and transit times, opening hours and sunset, so the times hold. In December the sun sets around 4:45 pm. Cross town by bus with a group and it takes about 2 hours.</p>
-  <h2 class="tq-h2">2. During the trip: I guide the group</h2>
-  <ol class="tq-stops tq-checks"><li><span>The night before, the group gets the plan on WhatsApp.</span></li><li><span>I count heads, set meeting points and keep everyone together.</span></li><li><span>You get live updates, photos and videos for your social media.</span></li><li><span>At night, a short recap of what we covered.</span></li><li><span>We settle expenses before the group leaves LA.</span></li></ol>
-  <div class="tq-cam"><figure class="tq-ph"><img src="https://cdn.prod.website-files.com/6a050f29c558b4d909196aad/6b19ff51458bdbc78f277e1c_agency-guatemala-group-ovation-hollywood.webp" alt="Marlon taking a selfie with the group from Guatemala by the Christmas tree at Ovation Hollywood" loading="lazy" decoding="async"></figure><div><h2>3. Any size, any budget</h2><ul class="tq-stops tq-sizes"><li><b>Small groups</b><em>up to 4</em><span>I drive.</span></li><li><b>Medium groups</b><em>10 to 15</em><span>Van and Ubers. Guests who don't want to hike take an Uber to the next stop.</span></li><li><b>Large groups</b><em>20+</em><span>Public transit, the most affordable way. For more than 20, we add a bus or a couple of vans.</span></li></ul></div></div>
-  <div class="tq-cam tq-txt-only"><div><h2>Case study: 21 guests from Guatemala, by public transit</h2><p>Their guide had to cancel on arrival day, and the agency found me that morning. That evening I met 21 guests at LAX, kids from 2 to adults, and got everyone to dinner and their hotel by Metro, even after a last-minute hotel change. The next day was 12 hours on buses: Santa Monica, the Pier, lunch in Venice, the beach at sunset and the Walk of Fame at night. Nobody got lost.</p></div></div>
-  <div class="tq-cam tq-txt-only"><div><h2>Case study: 15 guests from Puebla, Mexico, by van and Uber</h2><p>Hotel pickup in Downtown, the hike up to Griffith Observatory (Uber for anyone who prefers not to walk), the Walk of Fame and lunch, Beverly Hills and Rodeo Drive, then sunset at Santa Monica and a walk to Venice Beach.</p></div></div>
-  <div class="tq-partners"><h2>Agencies I've worked with</h2><p>Family Tour (Guatemala) &middot; Ale x el Mundo (Puebla, Mexico)</p></div>
-  <div class="tq-book" id="quote">
-   <h2 class="tq-h2">Ask for a quote</h2>
-   <p class="tq-pay">Tell me your dates, group size, hotel and budget. I reply within a day.</p>
-   <div class="tq-qbtns"><a class="tq-btn" href="https://wa.me/12692670410?text=Hi%20Marlon%2C%20I%27m%20with%20a%20travel%20agency%20and%20would%20like%20a%20quote%20for%20a%20group%20in%20LA.%20Dates%3A%20%2C%20group%20size%3A%20%2C%20hotel%3A%20%2C%20budget%3A%20" target="_blank" rel="noopener">WhatsApp Marlon</a><a class="tq-btn alt" href="mailto:marlonwalksla@gmail.com?subject=Group%20quote%20for%20Los%20Angeles">Email Marlon</a></div>
-   <p class="tq-wa">WhatsApp +1 269 267 0410 &middot; <a href="mailto:marlonwalksla@gmail.com">marlonwalksla@gmail.com</a></p>
-  </div>
-  <p class="tq-back tq-back-end"><a href="/los-angeles-tours">&larr; All tours</a></p>
+  <ul class="ag-card ag-trust"><li><b>English and Spanish</b>Every tour fully in either one</li><li><b>Guiding in LA since 2023</b>Free, private and group tours</li><li><b>4.9&#9733; from 525+ reviews</b>Google and tour platforms</li><li><b>Easy to pay</b>Card, PayPal, Revolut or cash. <span class="ag-todo">Invoice and W-9?</span></li></ul>
+
+  <div class="ag-sec"><span class="ag-eye">How it works</span><h2 class="ag-h2">How we work together</h2>
+   <ol class="ag-steps"><li class="ag-card"><h3>Itinerary check</h3><ul class="ag-items"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg><span><b>Send me your itinerary.</b> I check it with real drive and transit times and opening hours.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><b>Real times.</b> Cross town by bus with a group and it takes about 2 hours.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span><b>Daylight.</b> In December the sun sets around 4:45 pm, so the beach comes before Hollywood.</span></li></ul></li><li class="ag-card"><h3>On the ground</h3><ul class="ag-items"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span><b>Night before:</b> the group gets the plan on WhatsApp.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a5.5 5.5 0 0 1 3.5 6"/></svg><span><b>Headcounts:</b> I count everyone before the bus doors close.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span><b>Meeting points:</b> set before any free time, so nobody wanders off.</span></li></ul></li><li class="ag-card"><h3>Live updates and wrap-up</h3><ul class="ag-items"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span><b>Live updates:</b> photos and videos for your social media during the day.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><span><b>Every night:</b> a short recap of what we covered.</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><span><b>Expenses:</b> settled before the group leaves LA.</span></li></ul></li></ol></div>
+
+  <div class="ag-sec"><span class="ag-eye">Group sizes</span><h2 class="ag-h2">Group sizes, transport and rates</h2>
+   <div class="ag-sizes"><div class="ag-card ag-size"><span class="ag-pill">1 to 9 guests</span><h3>Small groups</h3><p>1 to 4: I drive. 5 to 9: <span class="ag-todo">private van or coordinated Ubers?</span></p></div><div class="ag-card ag-size"><span class="ag-pill">10 to 15 guests</span><h3>Medium groups</h3><p>Van and Ubers. Guests who prefer not to hike take an Uber to the next stop.</p></div><div class="ag-card ag-size"><span class="ag-pill">16+ guests</span><h3>Large groups</h3><p>Metro and buses, the most affordable way (I've taken 21 guests across LA on transit). Or a chartered bus or a couple of vans.</p></div></div>
+   <div class="ag-card ag-rates"><h3>Rates and minimums</h3><p>Agency guiding starts at <span class="ag-todo">$___ per half day</span> and <span class="ag-todo">$___ per full day</span>. Transport, parking and tickets are billed separately, at cost. Ask for agency rates for multi-day trips.</p></div></div>
+
+  <div class="ag-band"><span class="ag-eye">Recent groups</span><h2 class="ag-h2">Groups I've guided</h2>
+   <div class="ag-cases"><article class="ag-card ag-case"><figure class="ag-ph"><img src="https://cdn.prod.website-files.com/6a050f29c558b4d909196aad/6b19ff51458bdbc78f277e1c_agency-guatemala-group-ovation-hollywood.webp" alt="Marlon taking a selfie with the group from Guatemala by the Christmas tree at Ovation Hollywood" loading="lazy" decoding="async"></figure><div class="ag-pills"><span class="ag-pill">21 guests</span><span class="ag-pill">Last-minute</span><span class="ag-pill">Public transit</span><span class="ag-pill">Nobody got lost</span></div><h3>21 guests from Guatemala</h3><p>Their guide had to cancel on arrival day, and the agency found me that morning. I met 21 guests at LAX, kids from 2 to adults, and got everyone to dinner and their hotel by Metro, even after a last-minute hotel change. The next day was 12 hours on buses, from Santa Monica to the Walk of Fame. Nobody got lost.</p><figure class="ag-quote"><blockquote><span class="ag-todo">Quote from Oscar goes here once he sends it.</span></blockquote><figcaption>Oscar, Family Tour (Guatemala)</figcaption></figure></article><article class="ag-card ag-case"><div class="ag-ph"><div class="ag-slot"><span class="ag-todo-in">Puebla group photo goes here</span></div></div><div class="ag-pills"><span class="ag-pill">15 guests</span><span class="ag-pill">Van + Uber</span><span class="ag-pill">One day</span><span class="ag-pill">Griffith to Venice</span></div><h3>15 guests from Puebla, Mexico</h3><p>One day by van, with Ubers for anyone who preferred not to hike. Hotel pickup in Downtown, the hike up to Griffith Observatory, the Walk of Fame and lunch, Beverly Hills and Rodeo Drive, then sunset at Santa Monica and a walk to Venice Beach.</p><figure class="ag-quote"><blockquote><span class="ag-todo">Quote from Ale x el Mundo goes here once they send it.</span></blockquote><figcaption>Ale x el Mundo (Puebla, Mexico)</figcaption></figure></article></div>
+   <p class="ag-partners"><b>Agencies I've worked with:</b>Family Tour (Guatemala) &middot; Ale x el Mundo (Puebla, Mexico)</p></div>
+
+  <div class="ag-sec"><span class="ag-eye">Agency FAQ</span><h2 class="ag-h2">Good to know</h2>
+   <div class="ag-faq"><details class="ag-card"><summary>How far ahead should we book?</summary><p><span class="ag-todo">Ideal: __ weeks ahead.</span> Short notice works too: the Guatemala group found me the morning they landed.</p></details><details class="ag-card"><summary>How do payment and expenses work?</summary><p><span class="ag-todo">Deposit and payment terms.</span> Transit fares, parking and tickets are billed at cost, and we settle them before the group leaves LA.</p></details><details class="ag-card"><summary>What if a flight is late or plans change?</summary><p>Plans change. If a flight is late or the hotel changes, I redo the route and tell you and the group on WhatsApp. When the Guatemala group's hotel changed the afternoon they landed, I sent a new route before they arrived.</p></details><details class="ag-card"><summary>Do you guide outside LA?</summary><p>Yes. Santa Monica and Venice are part of most trips. <span class="ag-todo">Malibu, Anaheim and Disneyland, Las Vegas?</span></p></details></div></div>
+
+  <div class="ag-sec"><span class="ag-eye">Quote</span><h2 class="ag-h2">Ask for a quote</h2>
+   <div class="ag-card ag-cta" id="quote">
+    <p class="ag-cta-sub">Tell me your dates, group size, hotel and budget. I reply within a day.</p>
+    <div class="ag-btns"><a class="ag-btn" href="https://wa.me/12692670410?text=Hi%20Marlon%2C%20I%27m%20reaching%20out%20from%20%5Bagency%20name%5D.%20We%20have%20a%20group%20of%20%5Bsize%5D%20coming%20to%20LA%20on%20%5Bdates%5D%2C%20staying%20near%20%5Bhotel%20area%5D." target="_blank" rel="noopener">WhatsApp Marlon</a><a class="ag-btn alt" href="mailto:marlonwalksla@gmail.com?subject=Group%20quote%20for%20Los%20Angeles">Email Marlon</a></div>
+    <p class="ag-or">Or send the details here:</p>
+    <div class="w-form">
+     <form id="agency-quote" name="agency-quote" data-name="Agency Quote" method="get" class="ag-form" aria-label="Quote request for travel agencies">
+      <input type="hidden" name="Page" data-name="Page" value="EN agency page">
+      <div class="ag-fields">
+       <label>Agency name<input type="text" name="Agency" data-name="Agency" maxlength="120" autocomplete="organization" required></label>
+       <label>Your email or WhatsApp<input type="text" name="Contact" data-name="Contact" maxlength="160" autocomplete="email" required></label>
+       <label>Dates<input type="text" name="Dates" data-name="Dates" maxlength="120" placeholder="March 12 to 15"></label>
+       <label>Group size<input type="text" name="Group size" data-name="Group size" maxlength="60" inputmode="text" placeholder="18 guests"></label>
+       <label class="full">Notes or budget<textarea name="Notes" data-name="Notes" maxlength="2000" placeholder="Hotel area, must-sees, budget"></textarea></label>
+      </div>
+      <input type="submit" class="ag-btn" value="Send request" data-wait="Sending...">
+     </form>
+     <div class="w-form-done" tabindex="-1" role="region" aria-label="Quote request for travel agencies"><div>Thanks! I'll reply within a day. Ernesto says hi.</div></div>
+     <div class="w-form-fail" tabindex="-1" role="region" aria-label="Quote request for travel agencies"><div>That didn't send. Please message me on WhatsApp instead.</div></div>
+    </div>
+    <p class="ag-contact">WhatsApp +1 269 267 0410 &middot; <a href="mailto:marlonwalksla@gmail.com">marlonwalksla@gmail.com</a></p>
+   </div></div>
+  <p class="ag-back" style="text-align:center;margin:28px 0 0"><a href="/los-angeles-tours">&larr; All tours</a></p>
  </div></div>
 </section>
+<script src="https://cdn.jsdelivr.net/gh/marlonwalksla/marlonwalksla-website@05440116739ef47e997b20ab7debf2cf08b5d559/page-embeds/agency-page.js" defer></script>
