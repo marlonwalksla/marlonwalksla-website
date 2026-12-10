@@ -48,7 +48,7 @@ ICON = {
  "couple": '<circle cx="8" cy="7" r="3"/><circle cx="16" cy="7" r="3"/><path d="M2.5 20a5.5 5.5 0 0 1 11 0M10.5 20a5.5 5.5 0 0 1 11 0"/>',
  "family": '<circle cx="7" cy="6" r="2.6"/><circle cx="17" cy="6" r="2.6"/><circle cx="12" cy="12" r="2"/><path d="M2.5 20v-3a4.5 4.5 0 0 1 9 0M12.5 20v-3a4.5 4.5 0 0 1 9 0M9.5 20a2.5 2.5 0 0 1 5 0"/>',
  "mail": '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
- "wa": '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2z"/>',
+ "wa": '<path d="M3.6 20.4l1.2-4.1A8.4 8.4 0 1 1 8 19.3z"/><path stroke="none" fill="currentColor" d="M9.3 7.4c.3-.3.8-.2 1 .2l.8 1.7c.1.3.1.6-.1.8l-.6.7c.5 1.1 1.4 2 2.5 2.5l.7-.6c.2-.2.5-.2.8-.1l1.7.8c.4.2.5.7.2 1l-.7.8c-.5.5-1.3.7-2 .4-2.2-.9-3.9-2.6-4.8-4.8-.3-.7-.1-1.5.4-2z"/>',
  "pin": '<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
  "camera": '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
  "moon": '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
@@ -63,7 +63,7 @@ T = {
  "en": dict(
   back="All tours", back_href="/los-angeles-tours",
   h1="Your bilingual LA tour guide for agency groups", byline="Marlon, Los Angeles Local",
-  lead="For agencies and tour operators from Latin America, Spain and the US. You plan the trip, I take care of the LA days as your local ground partner. From airport pickup to the last hotel drop-off, I guide your group in English or Spanish and handle what comes up on the ground, so you're not solving problems at midnight.",
+  lead="For agencies and tour operators from Latin America, Europe and the US. I'm your local ground partner from airport pickup to the last hotel drop-off, guiding your group in English or Spanish.",
   cta="Ask for a quote", wa_link="Message on WhatsApp",
   wa_msg="Hi Marlon, I'm reaching out from [agency name]. We have a group of [size] coming to LA on [dates], staying near [hotel area].",
   hero_cap="Sunset at Venice Beach",
@@ -86,11 +86,11 @@ T = {
   size_h="Group sizes and transport",
   size_intro="Every group moves differently: whether your guests prefer walking, Metro, rideshare, or a private Sprinter van or charter bus, I adapt the logistics to fit your itinerary and pace.",
   modes=dict(car="Car or van, I drive", pin="Hotel pickup and drop-off", couple="Couples", family="Families", ride="Rideshare", metro="Metro", bus="Bus or vans for 20+"),
-  sizes=[("Small", "1 to 6", ["car", "pin", "couple", "family"], ("Private tour rate", "<b>$89</b> per person", '<a href="/los-angeles-tours">See private tours &rarr;</a>')),
+  sizes=[("Small", "1 to 6", ["car", "pin"], ("Private tour rate", "<b>$89</b> per person", '<a href="/los-angeles-tours">See private tours &rarr;</a>')),
          ("Medium", "7 to 12", ["ride", "metro"], ("Starting at", "<b>$300</b> half day", "<b>$500</b> full day")),
          ("Large", "13+", ["ride", "metro", "bus"], ("Starting at", "<b>$400</b> half day", "<b>$700</b> full day"))],
   rates="Transport, parking and tickets are billed at cost. Ask for agency rates for multi-day trips.",
-  q_h="Ask for a quote", q_intro="Takes 60 seconds &middot; A custom outline and net agency rates within 24 hours.",
+  q_h="Tell me about your group", q_intro="Takes 60 seconds &middot; A custom outline and net agency rates within 24 hours.",
   f=dict(step="Step", back="&larr; Back", next="Next", send="Send request", wait="Sending...",
          s1="Who's asking?", s1h="Pick one.", who=[("Travel agency", "Travel agency", ""), ("Tour operator", "Tour operator", "traveling with the group"), ("Other", "Other", "")],
          s2="When is the group in LA?", s2h="Rough dates are fine.", arr="Arrival", dep="Departure", flex="Dates aren't set yet",
@@ -107,17 +107,17 @@ T = {
               rows=[("Group", "21 guests (5 families)"), ("Home", "Guatemala"), ("Day 1", "LAX pickup, dinner, hotel drop-off"), ("Day 2", "Santa Monica, Venice Beach, Walk of Fame, hotel drop-off")],
               q="TODO(Quote from Oscar goes here once he sends it.)", who="Oscar, Family Tour (Guatemala)"),
          dict(h="Two days by van and Uber", img="pier",
-              rows=[("Group", "15 guests"), ("Home", "Puebla, MX"), ("Day 1", "Downtown LA tour and a Lakers game"), ("Day 2", "Griffith Observatory, Walk of Fame, Beverly Hills, Santa Monica")],
+              rows=[("Group", "15 guests (4 families)"), ("Home", "Puebla, MX"), ("Day 1", "Downtown LA tour and a Lakers game"), ("Day 2", "Griffith Observatory, Walk of Fame, Beverly Hills, Santa Monica")],
               q="TODO(Quote from Ale x el Mundo goes here once they send it.)", who="Ale x el Mundo (Puebla, Mexico)")],
   guests_h="What guests say",
   guests=[("Marlon offers the tour in English and Spanish which was key for my family as some of them aren't proficient in English.", "Francisco D., GuruWalk", ""),
           ("We went with our 8 and 10-year-old children, and it was a lot of fun.", "Valeria B., Google", "translated from Spanish"),
           ("He was engaging, friendly, and perfectly paced the tour, making sure everyone felt included and comfortable.", "Nikos, GuruWalk", "")],
   partners_b="Agencies I've worked with:", partners="Family Tour (Guatemala) &middot; Ale x el Mundo (Puebla, Mexico)",
-  faq_h="Good to know",
+  faq_h="Good to know", stars_aria="5 out of 5 stars",
   faq_p="Everything you need to feel confident handing your travelers over in Los Angeles.",
   checks=["Seamless guiding under your agency's name", "Real-time WhatsApp updates and end-of-day photo recaps", "Headcounts at every stop and smooth LA traffic pacing", "Clear itemized receipts and straightforward agency invoicing"],
-  faq_wa="Ask a quick question on WhatsApp",
+  faq_wa="Message on WhatsApp",
   faq=[("Do you work under our agency's name?", "Yes. From pickup to drop-off I work as part of your team and represent your agency, so your guests feel cared for by the company they booked with."),
        ("How do you keep our team updated while the group is out?", "We share a WhatsApp group. I send the next day's plan the night before, check in at key stops, count heads before every departure, and send an evening recap with group photos."),
        ("How far ahead should we book?", "Two to four weeks ahead is ideal, especially for multi-day groups and busy seasons. Short notice works too: the Guatemala group found me the morning they landed."),
@@ -134,7 +134,7 @@ T = {
  "es": dict(
   back="Todos los tours", back_href="/excursiones-los-angeles",
   h1="Tu guía bilingüe en Los Ángeles para grupos de agencia", byline="Marlon, local de Los Ángeles",
-  lead="Para agencias y operadores de Latinoamérica, España y Estados Unidos. Tú planeas el viaje y yo me encargo de los días en LA como tu aliado local en destino. De la recogida en el aeropuerto a la última parada en el hotel, guío a tu grupo en español o inglés y resuelvo lo que surja aquí, para que no estés resolviendo problemas a medianoche.",
+  lead="Para agencias y operadores de Latinoamérica, Europa y Estados Unidos. Soy tu aliado local en destino, de la recogida en el aeropuerto a la última parada en el hotel, guiando a tu grupo en español o inglés.",
   cta="Pide una cotización", wa_link="Escríbeme por WhatsApp",
   wa_msg="Hola Marlon, te escribo de [nombre de la agencia]. Tenemos un grupo de [tamaño] que llega a LA el [fechas], con hotel cerca de [zona].",
   hero_cap="Atardecer en Venice Beach",
@@ -157,11 +157,11 @@ T = {
   size_h="Tamaño del grupo y transporte",
   size_intro="Cada grupo se mueve distinto: ya sea a pie, en Metro, en Uber, o en una van Sprinter privada o un autobús chárter, adapto la logística a tu itinerario y a tu ritmo.",
   modes=dict(car="Carro o van, yo manejo", pin="Recogida y regreso al hotel", couple="Parejas", family="Familias", ride="Uber", metro="Metro", bus="Autobús o vans para 20+"),
-  sizes=[("Pequeño", "1 a 6", ["car", "pin", "couple", "family"], ("Tarifa de tour privado", "<b>$89</b> por persona", '<a href="/excursiones-los-angeles">Ver tours privados &rarr;</a>')),
+  sizes=[("Pequeño", "1 a 6", ["car", "pin"], ("Tarifa de tour privado", "<b>$89</b> por persona", '<a href="/excursiones-los-angeles">Ver tours privados &rarr;</a>')),
          ("Mediano", "7 a 12", ["ride", "metro"], ("Desde", "<b>$300</b> medio día", "<b>$500</b> día completo")),
          ("Grande", "13+", ["ride", "metro", "bus"], ("Desde", "<b>$400</b> medio día", "<b>$700</b> día completo"))],
   rates="Transporte, estacionamiento y entradas se cobran al costo. Pide tarifas de agencia para viajes de varios días.",
-  q_h="Pide una cotización", q_intro="Toma 60 segundos &middot; Un plan a la medida y tarifas netas de agencia en 24 horas.",
+  q_h="Cuéntame de tu grupo", q_intro="Toma 60 segundos &middot; Un plan a la medida y tarifas netas de agencia en 24 horas.",
   f=dict(step="Paso", back="&larr; Atrás", next="Siguiente", send="Enviar", wait="Enviando...",
          s1="¿Quién pregunta?", s1h="Elige una.", who=[("Agencia de viajes", "Travel agency", ""), ("Operador turístico", "Tour operator", "viaja con el grupo"), ("Otro", "Other", "")],
          s2="¿Cuándo está el grupo en LA?", s2h="Fechas aproximadas están bien.", arr="Llegada", dep="Salida", flex="Aún no hay fechas",
@@ -178,17 +178,17 @@ T = {
               rows=[("Grupo", "21 personas (5 familias)"), ("Origen", "Guatemala"), ("Día 1", "Recogida en LAX, cena y llegada al hotel"), ("Día 2", "Santa Mónica, Venice Beach, Paseo de la Fama, regreso al hotel")],
               q="TODO(Aquí va la frase de Oscar cuando la mande.)", who="Oscar, Family Tour (Guatemala)"),
          dict(h="Dos días en van y Uber", img="pier",
-              rows=[("Grupo", "15 personas"), ("Origen", "Puebla, MX"), ("Día 1", "Tour por el centro de LA y partido de los Lakers"), ("Día 2", "Observatorio Griffith, Paseo de la Fama, Beverly Hills, Santa Mónica")],
+              rows=[("Grupo", "15 personas (4 familias)"), ("Origen", "Puebla, MX"), ("Día 1", "Tour por el centro de LA y partido de los Lakers"), ("Día 2", "Observatorio Griffith, Paseo de la Fama, Beverly Hills, Santa Mónica")],
               q="TODO(Aquí va la frase de Ale x el Mundo cuando la mande.)", who="Ale x el Mundo (Puebla, México)")],
   guests_h="Lo que dicen los viajeros",
   guests=[("Marlon ofrece el tour en inglés y español, y eso fue clave para mi familia, porque algunos no dominan el inglés.", "Francisco D., GuruWalk", "traducido del inglés"),
           ("Fuimos con nuestros hijos de 8 y 10 años y fue muy divertido.", "Valeria B., Google", ""),
           ("Fue ameno, amable y llevó el tour a buen ritmo, asegurándose de que todos se sintieran incluidos y cómodos.", "Nikos, GuruWalk", "traducido del inglés")],
   partners_b="Agencias con las que he trabajado:", partners="Family Tour (Guatemala) &middot; Ale x el Mundo (Puebla, México)",
-  faq_h="Bueno saber",
+  faq_h="Bueno saber", stars_aria="5 de 5 estrellas",
   faq_p="Todo lo que necesitas para dejar a tus viajeros en buenas manos en Los Ángeles.",
   checks=["Guía bajo el nombre de tu agencia, sin costuras", "Avisos por WhatsApp en tiempo real y fotos al final del día", "Conteo en cada parada y un ritmo que respeta el tráfico de LA", "Recibos claros y detallados, y facturación sencilla para agencias"],
-  faq_wa="Hazme una pregunta rápida por WhatsApp",
+  faq_wa="Escríbeme por WhatsApp",
   faq=[("¿Trabajas bajo el nombre de nuestra agencia?", "Sí. De la recogida a la última parada trabajo como parte de tu equipo y represento a tu agencia, para que tus viajeros se sientan cuidados por la empresa con la que reservaron."),
        ("¿Cómo mantienes informado a nuestro equipo mientras el grupo está fuera?", "Compartimos un grupo de WhatsApp. Mando el plan del día siguiente la noche anterior, aviso en las paradas clave, cuento al grupo antes de cada salida y mando un resumen por la noche con fotos del grupo."),
        ("¿Con cuánto tiempo hay que reservar?", "Lo ideal es de dos a cuatro semanas antes, sobre todo para grupos de varios días y temporadas altas. También funciona con poco aviso: el grupo de Guatemala me encontró la mañana en que llegó."),
@@ -276,12 +276,12 @@ def build(lang):
         cases += (f'<article class="ag-case"><figure class="ag-pol" style="--rot:{rot}"><img src="{src}" alt="{alt}" loading="lazy" decoding="async"><figcaption>{cap}</figcaption>{stick}</figure>'
                   f'<h3>{c["h"]}</h3><dl class="ag-facts">' + "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in c["rows"]) + "</dl>"
                   '</article>')
-    guests = "".join(f'<figure class="ag-gq"><blockquote>&ldquo;{q}&rdquo;</blockquote><figcaption>{w}' + (f' <small>({n})</small>' if n else "") + "</figcaption></figure>" for q, w, n in t["guests"])
+    guests = "".join(f'<figure class="ag-gq"><p class="ag-stars" role="img" aria-label="{t["stars_aria"]}">&#9733;&#9733;&#9733;&#9733;&#9733;</p><blockquote>&ldquo;{q}&rdquo;</blockquote><figcaption>{w}' + (f' <small>({n})</small>' if n else "") + "</figcaption></figure>" for q, w, n in t["guests"])
     # Round 11: agency name first and open; no backup-guide question.
     faq = "".join(f'<details{" open" if k == 0 else ""}><summary>{q}</summary><p>{todo(a)}</p></details>' for k, (q, a) in enumerate(t["faq"]))
     checks = "".join(f"<li>{c}</li>" for c in t["checks"])
     cov = "".join(f"<li>{c}</li>" for c in t["cov"])
-    return f"""<!-- Agency group tours page v13 ({lang}). Words live here; look + script: page-embeds/agency-page.css/.js @ {SHA[:7]}. Built by tools/build_agency_page.py (Dec 10, 2026). -->
+    return f"""<!-- Agency group tours page v14 ({lang}). Words live here; look + script: page-embeds/agency-page.css/.js @ {SHA[:7]}. Built by tools/build_agency_page.py (Dec 10, 2026). -->
 <link rel="stylesheet" href="{GH}agency-page.css">
 <section class="ag" id="agency" data-en="{EN}" data-es="{ES}" lang="{lang}">
  <div class="ag-card bookend">
@@ -291,7 +291,7 @@ def build(lang):
     <h1 class="ag-h1">{t['h1']}</h1>
     <p class="ag-byline">{t['byline']}</p>
     <p class="ag-lead">{t['lead']}</p>
-    <div class="ag-btns"><a class="ag-btn" href="#quote">{t['cta']}</a><a class="ag-link ag-walink" href="{wa}" target="_blank" rel="noopener">{icon("wa")}{t['wa_link']}</a></div>
+    <div class="ag-btns"><a class="ag-btn" href="#quote">{t['cta']}</a><a class="ag-btn wa" href="{wa}" target="_blank" rel="noopener">{icon("wa")}{t['wa_link']}</a></div>
    </div>
    <figure class="ag-pol" style="--rot:1.5deg"><img src="{IMG_SUNSET}" alt="{t['alt_sunset']}" decoding="async" fetchpriority="high"><figcaption>{t['hero_cap']}</figcaption></figure>
   </div>
@@ -299,7 +299,6 @@ def build(lang):
  </div>
 
  <div class="ag-card postcard"><div class="ag-in">
-  <p class="ag-micro" aria-hidden="true">Post card &bull; Los Angeles, CA</p>
   <h2 class="ag-h2">{t['case_h']}</h2>
   <p class="ag-intro">{t['groups_sub']}</p>
   <div class="ag-cases">{cases}</div>
@@ -313,19 +312,17 @@ def build(lang):
   <ul class="ag-pills">{cov}</ul></div>
 
  <div class="ag-card postcard sage"><div class="ag-in">
-  <p class="ag-micro" aria-hidden="true">Post card &bull; Los Angeles, CA</p>
   <h2 class="ag-h2">{t['how_h']}</h2>
   <p class="ag-intro">{t['how_sub']}</p>
   <ol class="ag-steps">{steps}</ol></div></div>
 
  <div class="ag-card ticket">
-  <p class="ag-micro" aria-hidden="true">{t['pass_meta']}</p>
   <h2 class="ag-h2">{t['size_h']}</h2>
   <p class="ag-intro">{todo(t['size_intro'])}</p>
   <div class="ag-sizes">{sizes}</div>
   <p class="ag-rates-note">{t['rates']}</p></div>
 
- <div class="ag-card pcback"><span class="ag-stick" aria-hidden="true"><img src="{ERN_GUIDE}" alt="" width="541" height="800" loading="lazy"></span><div class="ag-in">
+ <div class="ag-card pcback"><div class="ag-in">
   <div class="ag-pc">
    <div class="ag-pc-l">
     <p class="ag-micro" aria-hidden="true">Correspondence</p>
@@ -341,13 +338,12 @@ def build(lang):
   <div class="ag-banner" aria-hidden="true"></div>
   <h2 class="ag-h2">{t['q_h']}</h2>
   <p class="ag-intro">{t['q_intro']}</p>
-  <div class="ag-qwrap"><div class="ag-form-card">
+  <div class="ag-qwrap"><div class="ag-form-card"><span class="ag-stick" aria-hidden="true"><img src="{ERN_GUIDE}" alt="" width="541" height="800" loading="lazy"></span>
    {form(t, lang)}
   </div></div>
-  <div class="ag-alt"><p>{t['alt_q']}</p><div class="ag-btns"><a class="ag-btn quiet" href="{wa}" target="_blank" rel="noopener">{icon("wa")}{t['alt_wa']}</a><a class="ag-btn quiet" href="mailto:{EMAIL}">{icon("mail")}{EMAIL}</a></div></div>
+  <div class="ag-alt"><p>{t['alt_q']}</p><div class="ag-btns"><a class="ag-btn wa" href="{wa}" target="_blank" rel="noopener">{icon("wa")}{t['alt_wa']}</a><a class="ag-btn mail" href="mailto:{EMAIL}">{icon("mail")}{EMAIL}</a></div></div>
  </div>
 
- <p class="ag-foot"><a href="{t['back_href']}">&larr; {t['back']}</a></p>
 </section>
 <script src="{GH}agency-page.js" defer></script>
 """
