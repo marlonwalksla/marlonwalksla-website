@@ -228,8 +228,9 @@ body:has(#agency) { background: #F6EFE4; }
 .ag-count svg { stroke: var(--acc); }
 .ag-go { margin: 10px 0 0 !important; min-height: 30px; display: flex; align-items: center; font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 1rem; }
 .ag-go a { color: var(--deep) !important; text-decoration: underline !important; text-underline-offset: 3px; }
-.ag-pills { max-width: 620px; margin: 0 auto; }
+.ag-pills { max-width: 780px; margin: 0 auto; }
+.ag-pills li.ag-br { flex-basis: 100%; height: 0; padding: 0; border: 0; background: none; margin: -5px 0; }
 .ag-qwrap { padding-top: 34px; }
 .ag-perch { position: absolute; z-index: 2; top: -56px; right: 22px; height: 72px; width: auto; transform: rotate(8deg); filter: drop-shadow(0 4px 5px rgba(38,29,18,.2)); pointer-events: none; }
 .ag-choice[aria-pressed="true"] { background: var(--sun); border-color: var(--sun-h); box-shadow: 0 4px 12px rgba(244,196,48,.3); transform: none; }
-@media (max-width: 560px) { .ag-perch { height: 60px; top: -46px; right: 14px; } }
+@media (max-width: 560px) { .ag-perch { height: 60px; top: -46px; right: 14px; } .ag-pills li.ag-br { display: none; } }
