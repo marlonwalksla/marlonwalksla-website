@@ -128,8 +128,25 @@ body:has(#agency) { background: #FFF6E6; }
 .ag-case .ag-pol { margin: 8px 6px 20px; }
 .ag-case .ag-slot { margin: 8px 0 20px; }
 
+
+/* v4 (Dec 10, round 3) */
+.ag-byline { font-family: "Fredoka", sans-serif; font-weight: 500; font-size: 1.25rem; color: #1B6688; margin: -2px 0 14px !important; }
+.ag-trust li { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.ag-trust b { font-size: 1.6rem; line-height: 1.1; }
+.ag-trust span { font-family: "Fredoka", sans-serif; font-weight: 500; font-size: .98rem; }
+.ag-items li > span { display: flex; flex-direction: column; }
+.ag-items li > span b { font-weight: 800; line-height: 1.35; }
+.ag-size { display: grid; grid-template-rows: auto auto 1fr; }
+.ag-size-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: 0 0 12px; }
+.ag-size-top h3 { margin: 0; }
+.ag-size-top .ag-pill { margin: 0; }
+.ag-modes { flex-direction: column; gap: 6px; margin: 0 0 14px; padding: 0 0 14px; border-bottom: 2px dashed #D9D2C3; }
+.ag-modes li.off { opacity: .38; text-decoration: line-through; }
+.ag-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.ag-size p { margin: 0; }
+
 /* placeholder for facts Marlon still has to fill in */
-.ag-todo { color: #B3261E; background: #FFF1EE; border: 1.5px dashed #D2362A; border-radius: 6px; padding: 0 4px; font-weight: 700; }
+.ag-todo { color: #9E1F17; background: #F9D3CD; border: 1.5px dashed #D2362A; border-radius: 6px; padding: 1px 6px; font-weight: 700; }
 
 @media (max-width: 900px) {
   .ag-hero { grid-template-columns: 1fr; gap: 22px; } .ag-hero .ag-pol { order: -1; max-width: 520px; width: calc(100% - 12px); margin: 10px auto 0; }
@@ -142,7 +159,7 @@ body:has(#agency) { background: #FFF6E6; }
   .ag { padding: 14px 8px 24px; } .ag-env { padding: 7px; border-radius: 18px; } .ag-in { padding: 18px 14px 24px; }
   .ag-band { margin: 48px -14px 0; padding: 36px 14px; }
   .ag-btns { flex-direction: column; align-items: stretch; } .ag-btns .ag-link { justify-content: center; }
-  .ag-trust { grid-template-columns: 1fr; } .ag-trust li { border-left: 0; border-top: 2px dashed #C9C2B4; padding: 10px 4px 0; } .ag-trust li:first-child { border-top: 0; padding-top: 0; }
+  .ag-trust { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 14px; } .ag-trust li { padding: 4px 6px; } .ag-trust b { font-size: 1.35rem; }
   .ag-rates { grid-template-columns: 1fr; }
   .ag-fields { grid-template-columns: 1fr; }
   .ag-card { padding: 18px 16px; }
