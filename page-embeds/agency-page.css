@@ -14,7 +14,7 @@ body:has(#agency) { background: #FFF6E6; }
 .ag-card { background: #fff; border: 2.5px solid var(--ink); border-radius: 16px; box-shadow: 4px 4px 0 var(--ink); padding: 20px 22px; }
 
 /* section headers: eyebrow + H2, always centered */
-.ag-sec { margin: 56px 0 0; }
+.ag-sec { margin: 60px 0 0; }
 .ag-eye { display: block; text-align: center; font-family: "Fredoka", sans-serif; font-weight: 500; font-size: .9rem; letter-spacing: .12em; text-transform: uppercase; color: #1B6688; margin: 0 0 6px; }
 .ag-h2 { font-family: "Lilita One", sans-serif; font-weight: 400; font-size: clamp(1.8rem, 4vw, 2.4rem); line-height: 1.1; text-align: center; margin: 0 0 22px; }
 .ag h3 { font-family: "Lilita One", sans-serif; font-weight: 400; font-size: 1.3rem; line-height: 1.2; margin: 0 0 8px; }
@@ -101,20 +101,42 @@ body:has(#agency) { background: #FFF6E6; }
 .ag textarea { min-height: 92px; resize: vertical; }
 .ag input:focus-visible, .ag textarea:focus-visible, .ag-btn:focus-visible, .ag summary:focus-visible { outline: 3px solid #2890B6; outline-offset: 2px; }
 .ag-form .ag-btn { margin: 18px auto 0; display: flex; -webkit-appearance: none; appearance: none; width: auto; min-width: 220px; }
-.ag-ph:has(.ag-slot)::before { display: none; }
+
 .ag .w-form-done, .ag .w-form-fail { display: none; margin-top: 14px; padding: 14px 16px; border-radius: 12px; border: 2px solid var(--ink); text-align: center; }
 .ag .w-form-done { background: #E8F6DF; } .ag .w-form-fail { background: #FFF1EE; }
 .ag-contact { text-align: center; margin: 14px 0 0 !important; font-size: .98rem; } .ag-contact a { color: #1B6688; font-weight: 700; }
+
+
+/* Polaroid with a handwritten caption (same Caveat style as the tours pages) */
+.ag-pol { position: relative; margin: 0; background: #fff; padding: 12px 12px 10px; border-radius: 3px; box-shadow: 0 10px 22px rgba(0,0,0,.22); transform: rotate(var(--rot, 1.5deg)); }
+.ag-pol::before { content: ""; position: absolute; z-index: 1; top: -11px; left: 50%; width: 80px; height: 22px; transform: translateX(-50%) rotate(-3deg); background: rgba(255,212,59,.8); }
+.ag-pol img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.ag-pol figcaption { font-family: "Caveat", "Segoe Script", cursive; font-weight: 700; font-size: 1.7rem; line-height: 1.1; text-align: center; color: var(--ink); margin: 10px 4px 2px; }
+.ag-pol figcaption small { display: block; font-weight: 600; font-size: 1.15rem; color: #2890B6; margin-top: 4px; }
+
+/* pain points */
+.ag-pains { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+.ag-pain h3 { color: #B3261E; }
+.ag-pain p { margin: 0; }
+
+/* transport chips under each group size */
+.ag-modes { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0 0 12px; padding: 0; }
+.ag-modes li { list-style: none; display: inline-flex; align-items: center; gap: 6px; font-family: "Fredoka", sans-serif; font-weight: 500; font-size: .95rem; }
+.ag-modes svg { width: 20px; height: 20px; stroke: #1B6688; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ag-size h3 { margin-bottom: 8px; }
+.ag-rates b { font-weight: 800; }
+.ag-case .ag-pol { margin: 8px 6px 20px; }
+.ag-case .ag-slot { margin: 8px 0 20px; }
 
 /* placeholder for facts Marlon still has to fill in */
 .ag-todo { color: #B3261E; background: #FFF1EE; border: 1.5px dashed #D2362A; border-radius: 6px; padding: 0 4px; font-weight: 700; }
 
 @media (max-width: 900px) {
-  .ag-hero { grid-template-columns: 1fr; gap: 22px; } .ag-hero .ag-ph { order: -1; max-width: 520px; margin: 0 auto; }
+  .ag-hero { grid-template-columns: 1fr; gap: 22px; } .ag-hero .ag-pol { order: -1; max-width: 520px; width: calc(100% - 12px); margin: 10px auto 0; }
   .ag-trust { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 14px; }
   .ag-trust li:nth-child(3) { border-left: 0; }
   .ag-steps, .ag-sizes { grid-template-columns: 1fr; gap: 30px; } .ag-sizes { gap: 18px; }
-  .ag-cases { grid-template-columns: 1fr; }
+  .ag-cases, .ag-pains { grid-template-columns: 1fr; }
 }
 @media (max-width: 560px) {
   .ag { padding: 14px 8px 24px; } .ag-env { padding: 7px; border-radius: 18px; } .ag-in { padding: 18px 14px 24px; }
