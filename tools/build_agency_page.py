@@ -52,7 +52,7 @@ ICON = {
  "pin": '<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
  "camera": '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
  "moon": '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
- "receipt": '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',
+ "receipt": '<path d="M6 3h12v19l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',
  "car": '<path d="M5 16V11l2-5h10l2 5v5M3 16h18v2H3zM5 11h14"/><circle cx="7.5" cy="18.5" r="1.5"/><circle cx="16.5" cy="18.5" r="1.5"/>',
  "ride": '<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
  "metro": '<rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M9 21l-2-4M15 21l2-4"/><circle cx="9" cy="14" r=".7"/><circle cx="15" cy="14" r=".7"/>',
@@ -91,14 +91,14 @@ T = {
          ("Large", "13+", ["ride", "metro", "bus"], ("Starting at", "<b>$400</b> half day", "<b>$700</b> full day"), '<a href="#quote" data-pick="13+">Quote a large group &rarr;</a>')],
   rates="Transport, parking and tickets are billed at cost. Ask for agency rates for multi-day trips.",
   q_h="Tell me about your group", q_intro="Takes 60 seconds &middot; A custom outline and net agency rates within 24 hours.",
-  f=dict(step="Step", back="&larr; Back", next="Next", send="Send request", wait="Sending...",
+  f=dict(step="Step", back="Back", next="Next", send="Send request", wait="Sending...",
          s1="Who's asking?", s1h="Pick one.", who=[("Travel agency", "Travel agency", ""), ("Tour operator", "Tour operator", "traveling with the group"), ("Other", "Other", "")],
-         s2="When is the group in LA?", s2h="Rough dates are fine.", arr="Arrival", dep="Departure", flex="Dates aren't set yet",
-         s3="How many travelers are in the group?", s3h="Pick the closest.", sizes=["1 to 6", "7 to 12", "13+"],
-         s4="Where do you want to go?", s4h="Tap all that apply.",
+         s2="Which dates?", s2h="Rough dates are fine.", arr="Arrival", dep="Departure", flex="Dates aren't set yet",
+         s3="How many travelers?", s3h="Pick the closest.", sizes=["1 to 6", "7 to 12", "13+"],
+         s4="Where to?", s4h="Tap all that apply.",
          places=["Hollywood Walk of Fame", "Hollywood Sign", "Griffith Observatory", "Beverly Hills and Rodeo Drive", "Santa Monica Pier", "Venice Beach", "Downtown LA", "Universal Studios", "Disneyland", "Local's choice (surprise us!)", "Other / custom stops", "Not sure yet"],
          s5="Which language?", s5h="I guide in both.", langs=[("Spanish", "Spanish"), ("English", "English"), ("Both", "Both")],
-         s6="Where should I send the quote?", s6h="Last step.", name="Your name", agency="Agency name", email="Email", whatsapp="<span>WhatsApp <small>(optional)</small></span>", notes="Notes or budget",
+         s6="Where do I send the quote?", s6h="Last step.", name="Your name", agency="Agency name", email="Email", whatsapp="<span>WhatsApp <small>(optional)</small></span>", notes="Notes or budget",
          ph_notes="Hotel area, must-sees, budget",
          done="Thanks! I'll reply within a day.", fail="That didn't send. Please message me on WhatsApp instead.", aria="Quote request for travel agencies"),
   alt_q="Contact me directly", alt_wa="WhatsApp Marlon",
@@ -162,14 +162,14 @@ T = {
          ("Grande", "13+", ["ride", "metro", "bus"], ("Desde", "<b>$400</b> medio día", "<b>$700</b> día completo"), '<a href="#quote" data-pick="13+">Cotiza un grupo grande &rarr;</a>')],
   rates="Transporte, estacionamiento y entradas se cobran al costo. Pide tarifas de agencia para viajes de varios días.",
   q_h="Cuéntame de tu grupo", q_intro="Toma 60 segundos &middot; Un plan a la medida y tarifas netas de agencia en 24 horas.",
-  f=dict(step="Paso", back="&larr; Atrás", next="Siguiente", send="Enviar", wait="Enviando...",
+  f=dict(step="Paso", back="Atrás", next="Siguiente", send="Enviar", wait="Enviando...",
          s1="¿Quién pregunta?", s1h="Elige una.", who=[("Agencia de viajes", "Travel agency", ""), ("Operador turístico", "Tour operator", "viaja con el grupo"), ("Otro", "Other", "")],
-         s2="¿Cuándo está el grupo en LA?", s2h="Fechas aproximadas están bien.", arr="Llegada", dep="Salida", flex="Aún no hay fechas",
-         s3="¿Cuántos viajeros vienen en el grupo?", s3h="Elige la más cercana.", sizes=["1 a 6", "7 a 12", "13+"],
-         s4="¿A dónde quieren ir?", s4h="Toca todas las que apliquen.",
+         s2="¿Qué fechas?", s2h="Fechas aproximadas están bien.", arr="Llegada", dep="Salida", flex="Aún no hay fechas",
+         s3="¿Cuántos viajeros?", s3h="Elige la más cercana.", sizes=["1 a 6", "7 a 12", "13+"],
+         s4="¿A dónde?", s4h="Toca todas las que apliquen.",
          places=["Paseo de la Fama", "Letrero de Hollywood", "Observatorio Griffith", "Beverly Hills y Rodeo Drive", "Muelle de Santa Mónica", "Venice Beach", "Centro de LA", "Universal Studios", "Disneyland", "Tú eliges (¡sorpréndenos!)", "Otras paradas", "Aún no sé"],
-         s5="¿En qué idioma?", s5h="Guío en los dos.", langs=[("Español", "Spanish"), ("Inglés", "English"), ("Los dos", "Both")],
-         s6="¿A dónde te mando la cotización?", s6h="Último paso.", name="Tu nombre", agency="Nombre de la agencia", email="Correo", whatsapp="<span>WhatsApp <small>(opcional)</small></span>", notes="Notas o presupuesto",
+         s5="¿Qué idioma?", s5h="Guío en los dos.", langs=[("Español", "Spanish"), ("Inglés", "English"), ("Los dos", "Both")],
+         s6="¿Dónde te mando la cotización?", s6h="Último paso.", name="Tu nombre", agency="Nombre de la agencia", email="Correo", whatsapp="<span>WhatsApp <small>(opcional)</small></span>", notes="Notas o presupuesto",
          ph_notes="Zona del hotel, lugares clave, presupuesto",
          done="¡Gracias! Te respondo en un día.", fail="No se envió. Escríbeme por WhatsApp, por favor.", aria="Solicitud de cotización para agencias"),
   alt_q="Contáctame directamente", alt_wa="WhatsApp a Marlon",
@@ -237,7 +237,7 @@ def form(t, lang):
       <input type="hidden" name="Group size" data-name="Group size" value="">
       <input type="hidden" name="Places" data-name="Places" value="">
       <input type="hidden" name="Language" data-name="Language" value="">
-      <div class="ag-prog"><span aria-hidden="true">{f['step']} <span class="ag-prog-n">1</span></span><div class="ag-prog-bar" aria-hidden="true"><i></i><img class="ag-rider" src="{CDN}6ae4300bde3b2276599704af_Celebrate.avif" alt="" width="266" height="400" loading="lazy"></div></div>
+      <p class="ag-sr" aria-live="polite">{f['step']} <span class="ag-prog-n">1</span></p>
       <fieldset class="ag-step" data-need="pick" data-field="Group size"><legend>{f['s3']}</legend><p class="ag-hint">{f['s3h']}</p>
        <div class="ag-choices" data-field="Group size" data-auto>{s3}</div></fieldset>
       <fieldset class="ag-step" hidden><legend>{f['s2']}</legend><p class="ag-hint">{f['s2h']}</p>
@@ -257,6 +257,7 @@ def form(t, lang):
        </div></fieldset>
       <p class="ag-err" role="alert"></p>
       <div class="ag-nav"><button type="button" class="ag-btn back" data-back>{f['back']}</button><button type="button" class="ag-btn" data-next>{f['next']}</button><input type="submit" class="ag-btn" data-send value="{f['send']}" data-wait="{f['wait']}" hidden></div>
+      <div class="ag-dots" aria-hidden="true"><div class="ag-dots-in"><img class="ag-rider" src="{CDN}6ae4300bde3b2276599704af_Celebrate.avif" alt="" width="266" height="400" loading="lazy"><span class="on"></span><span></span><span></span><span></span><span></span></div></div>
      </form>
      <div class="w-form-done" tabindex="-1" role="region" aria-label="{f['aria']}"><img src="{ERN_PARTY}" alt="" width="266" height="400" loading="lazy"><div>{f['done']}</div></div>
      <div class="w-form-fail" tabindex="-1" role="region" aria-label="{f['aria']}"><div>{f['fail']}</div></div>
@@ -275,7 +276,7 @@ def build(lang):
         f'<div class="ag-size {"sml"[k]}"><div class="ag-size-top"><h3>{h}</h3><span class="ag-count">{icon("users")}{p}</span></div><ul class="ag-modes">'
         + "".join(f'<li>{icon(m)}{t["modes"][m]}</li>' for m in ms) + f'</ul><p class="ag-price"><small>{note[0]}</small><span>{note[1]}</span><span>{note[2]}</span></p><p class="ag-go">{go}</p></div>'
         for k, (h, p, ms, note, go) in enumerate(t["sizes"]))
-    imgs = {"holly": (IMG_HOLLY, t["alt_holly"], t["holly_cap"], "-1.5deg"), "pier": (IMG_PIER, t["alt_pier"], t["pier_cap"], "1.2deg")}
+    imgs = {"holly": (IMG_HOLLY, t["alt_holly"], t["holly_cap"], "-1.5deg;--frame:#FCE0D4"), "pier": (IMG_PIER, t["alt_pier"], t["pier_cap"], "1.2deg;--frame:#FDF0C4")}
     cases = ""
     for k, c in enumerate(t["cases"]):
         src, alt, cap, rot = imgs[c["img"]]
@@ -288,7 +289,7 @@ def build(lang):
     faq = "".join(f'<details{" open" if k == 0 else ""}><summary>{q}</summary><p>{todo(a)}</p></details>' for k, (q, a) in enumerate(t["faq"]))
     checks = "".join(f"<li>{c}</li>" for c in t["checks"])
     cov = "".join(f"<li>{c}</li>" + ('<li class="ag-br" role="presentation" aria-hidden="true"></li>' if i == 3 else "") for i, c in enumerate(t["cov"]))
-    return f"""<!-- Agency group tours page v18 ({lang}). Words live here; look + script: page-embeds/agency-page.css/.js @ {SHA[:7]}. Built by tools/build_agency_page.py (Dec 10, 2026). -->
+    return f"""<!-- Agency group tours page v19 ({lang}). Words live here; look + script: page-embeds/agency-page.css/.js @ {SHA[:7]}. Built by tools/build_agency_page.py (Dec 10, 2026). -->
 <link rel="stylesheet" href="{GH}agency-page.css">
 <section class="ag" id="agency" data-en="{EN}" data-es="{ES}" lang="{lang}">
  <div class="ag-card bookend">
@@ -300,7 +301,7 @@ def build(lang):
     <p class="ag-lead">{t['lead']}</p>
     <div class="ag-btns"><a class="ag-btn" href="#quote">{t['cta']}</a><a class="ag-btn wa" href="{wa}" target="_blank" rel="noopener">{icon("wa")}{t['wa_link']}</a></div>
    </div>
-   <figure class="ag-pol" style="--rot:1.5deg"><img src="{IMG_SUNSET}" alt="{t['alt_sunset']}" decoding="async" fetchpriority="high"><figcaption>{t['hero_cap']}</figcaption></figure>
+   <figure class="ag-pol" style="--rot:1.5deg;--frame:#FAF0D7"><img src="{IMG_SUNSET}" alt="{t['alt_sunset']}" decoding="async" fetchpriority="high"><figcaption>{t['hero_cap']}</figcaption></figure>
   </div>
   <ul class="ag-trust">{trust}</ul>
  </div>
