@@ -34,6 +34,7 @@ IMG_PIER = CDN + "6b1a47ce4416b968c7099cfd_agency-puebla-group-santa-monica-pier
 ERN_GUIDE = CDN + "6ae436f5cb91c1dbb4ea1298_Tour%20Guide%20541%20x%20800.avif"
 ERN_PHOTO = CDN + "6b1a5138b95e12f6bdb885f0_ernesto-photographer-cutout.webp"  # white box removed (images/ernesto/)
 ERN_POINT = CDN + "6ae4300b53389bcda1926254_Pointing%20(Left).avif"
+BANNER = CDN + "6b1a72af965a0c17fceef94d_agency-papel-picado-ernesto.webp"  # Marlon's papel picado banner (images/agency/)
 ERN_PARTY = CDN + "6ae4300bde3b2276599704af_Celebrate.avif"
 WA_NUM = "12692670410"
 EMAIL = "marlonwalksla@gmail.com"
@@ -84,9 +85,9 @@ T = {
   size_h="Group sizes and transport",
   size_intro="Every group moves differently: whether your guests prefer walking, Metro, rideshare, or a private Sprinter van or charter bus, I adapt the logistics to fit your itinerary and pace.",
   modes=dict(car="Car or van, I drive", pin="Hotel pickup and drop-off", couple="Couples", family="Families", ride="Rideshare", metro="Metro", bus="Bus or vans for 20+"),
-  sizes=[("Small", "1 to 6", ["car", "pin", "couple", "family"], '<b>$89</b> per person<br><a href="/los-angeles-tours">See private tours &rarr;</a>'),
-         ("Medium", "7 to 12", ["ride", "metro"], '<b>$300</b> half day<br><b>$500</b> full day'),
-         ("Large", "13+", ["ride", "metro", "bus"], '<small>Starting at</small><b>$400</b> half day<br><b>$700</b> full day')],
+  sizes=[("Small", "1 to 6", ["car", "pin", "couple", "family"], ("Private tour rate", "<b>$89</b> per person", '<a href="/los-angeles-tours">See private tours &rarr;</a>')),
+         ("Medium", "7 to 12", ["ride", "metro"], ("Starting at", "<b>$300</b> half day", "<b>$500</b> full day")),
+         ("Large", "13+", ["ride", "metro", "bus"], ("Starting at", "<b>$400</b> half day", "<b>$700</b> full day"))],
   rates="Transport, parking and tickets are billed at cost. Ask for agency rates for multi-day trips.",
   q_h="Ask for a quote", q_intro="Five quick steps. I reply within a day.",
   f=dict(step="Step", back="&larr; Back", next="Next", send="Send request", wait="Sending...",
@@ -146,9 +147,9 @@ T = {
   size_h="Tamaño del grupo y transporte",
   size_intro="Cada grupo se mueve distinto: ya sea a pie, en Metro, en Uber, o en una van Sprinter privada o un autobús chárter, adapto la logística a tu itinerario y a tu ritmo.",
   modes=dict(car="Carro o van, yo manejo", pin="Recogida y regreso al hotel", couple="Parejas", family="Familias", ride="Uber", metro="Metro", bus="Autobús o vans para 20+"),
-  sizes=[("Pequeño", "1 a 6", ["car", "pin", "couple", "family"], '<b>$89</b> por persona<br><a href="/excursiones-los-angeles">Ver tours privados &rarr;</a>'),
-         ("Mediano", "7 a 12", ["ride", "metro"], '<b>$300</b> medio día<br><b>$500</b> día completo'),
-         ("Grande", "13+", ["ride", "metro", "bus"], '<small>Desde</small><b>$400</b> medio día<br><b>$700</b> día completo')],
+  sizes=[("Pequeño", "1 a 6", ["car", "pin", "couple", "family"], ("Tarifa de tour privado", "<b>$89</b> por persona", '<a href="/excursiones-los-angeles">Ver tours privados &rarr;</a>')),
+         ("Mediano", "7 a 12", ["ride", "metro"], ("Desde", "<b>$300</b> medio día", "<b>$500</b> día completo")),
+         ("Grande", "13+", ["ride", "metro", "bus"], ("Desde", "<b>$400</b> medio día", "<b>$700</b> día completo"))],
   rates="Transporte, estacionamiento y entradas se cobran al costo. Pide tarifas de agencia para viajes de varios días.",
   q_h="Pide una cotización", q_intro="Cinco pasos rápidos. Te respondo en un día.",
   f=dict(step="Paso", back="&larr; Atrás", next="Siguiente", send="Enviar", wait="Enviando...",
@@ -240,27 +241,30 @@ def build(lang):
     t = T[lang]
     wa = f"https://wa.me/{WA_NUM}?text=" + quote(t["wa_msg"])
     trust = "".join(f'<li class="ag-stk"><b>{a}</b><span>{todo(b)}</span></li>' for a, b in t["trust"])
+    perch = f'<img class="ag-perch" src="{ERN_GUIDE}" alt="{t["alt_ern_guide"]}" width="541" height="800" loading="lazy">'
     steps = "".join(
-        f'<li class="ag-stk"><h3>{h}</h3><ul class="ag-items">'
+        f'<li class="ag-stk">' + (perch if k == 1 else "") + f'<h3>{h}</h3><ul class="ag-items">'
         + "".join(f"<li>{icon(i)}<span><b>{b}</b>{x}</span></li>" for i, b, x in items) + "</ul></li>"
-        for h, items in t["steps"])
+        for k, (h, items) in enumerate(t["steps"]))
     sizes = "".join(
         f'<div class="ag-stk ag-size"><div class="ag-size-top"><h3>{h}</h3><span class="ag-count">{icon("users")}{p}</span></div><ul class="ag-modes">'
-        + "".join(f'<li>{icon(m)}{t["modes"][m]}</li>' for m in ms) + f'</ul><p class="ag-price">{note}</p></div>'
+        + "".join(f'<li>{icon(m)}{t["modes"][m]}</li>' for m in ms) + f'</ul><p class="ag-price"><small>{note[0]}</small><span>{note[1]}</span><span>{note[2]}</span></p></div>'
         for h, p, ms, note in t["sizes"])
     imgs = {"holly": (IMG_HOLLY, t["alt_holly"], t["holly_cap"], "-1.5deg"), "pier": (IMG_PIER, t["alt_pier"], t["pier_cap"], "1.2deg")}
     cases = ""
-    for c in t["cases"]:
+    for k, c in enumerate(t["cases"]):
         src, alt, cap, rot = imgs[c["img"]]
-        cases += (f'<article class="ag-stk ag-case"><figure class="ag-pol" style="--rot:{rot}"><img src="{src}" alt="{alt}" loading="lazy" decoding="async"><figcaption>{cap}</figcaption></figure>'
+        stick = f'<img class="ag-sticker" src="{ERN_PHOTO}" alt="{t["alt_ern_photo"]}" width="374" height="800" loading="lazy">' if k == 0 else ""
+        cases += (f'<article class="ag-stk ag-case"><figure class="ag-pol" style="--rot:{rot}"><img src="{src}" alt="{alt}" loading="lazy" decoding="async"><figcaption>{cap}</figcaption>{stick}</figure>'
                   f'<h3>{c["h"]}</h3><dl class="ag-facts">' + "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in c["rows"]) + "</dl>"
                   '</article>')
     guests = "".join(f'<figure class="ag-stk ag-gq"><blockquote>&ldquo;{q}&rdquo;</blockquote><figcaption>{w}' + (f' <small>({n})</small>' if n else "") + "</figcaption></figure>" for q, w, n in t["guests"])
     faq = "".join(f'<details class="ag-stk"><summary>{q}</summary><p>{todo(a)}</p></details>' for q, a in t["faq"])
-    return f"""<!-- Agency group tours page v9 ({lang}). Words live here; look + script: page-embeds/agency-page.css/.js @ {SHA[:7]}. Built by tools/build_agency_page.py (Dec 10, 2026). -->
+    return f"""<!-- Agency group tours page v10 ({lang}). Words live here; look + script: page-embeds/agency-page.css/.js @ {SHA[:7]}. Built by tools/build_agency_page.py (Dec 10, 2026). -->
 <link rel="stylesheet" href="{GH}agency-page.css">
 <section class="ag" id="agency" data-en="{EN}" data-es="{ES}" lang="{lang}">
- <div class="ag-card picado">
+ <div class="ag-card bookend">
+  <div class="ag-banner" aria-hidden="true"><img src="{BANNER}" alt="" width="1400" height="309" decoding="async"></div>
   <div class="ag-hero">
    <div>
     <h1 class="ag-h1">{t['h1']}</h1>
@@ -274,14 +278,15 @@ def build(lang):
  </div>
 
  <div class="ag-card postcard">
-  <div class="ag-h2wrap"><h2 class="ag-h2">{t['case_h']}</h2><img class="ag-ern" src="{ERN_PHOTO}" alt="{t['alt_ern_photo']}" width="374" height="800" loading="lazy"></div>
+  <h2 class="ag-h2">{t['case_h']}</h2>
   <div class="ag-cases">{cases}</div>
   <h3 class="ag-h3c">{t['guests_h']}</h3>
   <div class="ag-guests">{guests}</div>
   <p class="ag-partners"><b>{t['partners_b']}</b>{t['partners']}</p></div>
 
- <div class="ag-card sage ink">
-  <div class="ag-h2wrap"><img class="ag-ern" src="{ERN_GUIDE}" alt="{t['alt_ern_guide']}" width="541" height="800" loading="lazy"><h2 class="ag-h2">{t['how_h']}</h2></div>
+ <div class="ag-card postcard sage">
+  <p class="ag-micro" aria-hidden="true">POST CARD &bull; LOS ANGELES, CA</p>
+  <h2 class="ag-h2">{t['how_h']}</h2>
   <ol class="ag-steps">{steps}</ol></div>
 
  <div class="ag-card ticket"><h2 class="ag-h2">{t['size_h']}</h2>
@@ -289,10 +294,13 @@ def build(lang):
   <div class="ag-sizes">{sizes}</div>
   <p class="ag-rates-note">{t['rates']}</p></div>
 
- <div class="ag-card sage ink"><h2 class="ag-h2">{t['faq_h']}</h2>
+ <div class="ag-card pcback">
+  <p class="ag-micro left" aria-hidden="true">CORRESPONDENCE</p><div class="ag-stampbox" aria-hidden="true">PLACE<br>STAMP<br>HERE</div>
+  <h2 class="ag-h2">{t['faq_h']}</h2>
   <div class="ag-faq">{faq}</div></div>
 
- <div class="ag-card tile" id="quote">
+ <div class="ag-card bookend" id="quote">
+  <div class="ag-banner" aria-hidden="true"><img src="{BANNER}" alt="" width="1400" height="309" loading="lazy" decoding="async"></div>
   <h2 class="ag-h2">{t['q_h']}</h2>
   <p class="ag-intro">{t['q_intro']}</p>
   <div class="ag-qwrap"><div class="ag-stk ag-form-card">
