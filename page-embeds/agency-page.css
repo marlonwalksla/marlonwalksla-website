@@ -97,10 +97,11 @@ body:has(#agency) { background: #FFF6E6; }
 .ag-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; }
 .ag-fields label { display: flex; flex-direction: column; gap: 4px; font-family: "Fredoka", sans-serif; font-weight: 500; font-size: .98rem; }
 .ag-fields .full { grid-column: 1 / -1; }
-.ag input, .ag textarea { font: inherit; font-family: "Nunito", system-ui, sans-serif; font-size: 16px; color: var(--ink); background: #FFFDF8; border: 2px solid var(--ink); border-radius: 10px; padding: 10px 12px; min-height: 46px; width: 100%; margin: 0; }
+.ag input:not([type=submit]), .ag textarea { font: inherit; font-family: "Nunito", system-ui, sans-serif; font-size: 16px; color: var(--ink); background: #FFFDF8; border: 2px solid var(--ink); border-radius: 10px; padding: 10px 12px; min-height: 46px; width: 100%; margin: 0; }
 .ag textarea { min-height: 92px; resize: vertical; }
 .ag input:focus-visible, .ag textarea:focus-visible, .ag-btn:focus-visible, .ag summary:focus-visible { outline: 3px solid #2890B6; outline-offset: 2px; }
-.ag-form .ag-btn { margin: 16px auto 0; display: flex; }
+.ag-form .ag-btn { margin: 18px auto 0; display: flex; -webkit-appearance: none; appearance: none; width: auto; min-width: 220px; }
+.ag-ph:has(.ag-slot)::before { display: none; }
 .ag .w-form-done, .ag .w-form-fail { display: none; margin-top: 14px; padding: 14px 16px; border-radius: 12px; border: 2px solid var(--ink); text-align: center; }
 .ag .w-form-done { background: #E8F6DF; } .ag .w-form-fail { background: #FFF1EE; }
 .ag-contact { text-align: center; margin: 14px 0 0 !important; font-size: .98rem; } .ag-contact a { color: #1B6688; font-weight: 700; }
