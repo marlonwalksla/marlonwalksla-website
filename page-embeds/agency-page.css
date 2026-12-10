@@ -200,6 +200,7 @@ body:has(#agency) { background: #F6EFE4; }
 .ag-btn.mail:hover { background: #CFE7F4; }
 .ag-stars { margin: 0 0 8px !important; color: #E5B420; font-size: 1.05rem; letter-spacing: .14em; line-height: 1; }
 .ag-form-card { position: relative; }
+.ag-form-card .ag-prog { padding-right: 46px; }
 
 @media (max-width: 860px) {
   .ag-card { padding: 44px 24px; } .ag-card.bookend { padding-top: 80px; }
@@ -216,6 +217,7 @@ body:has(#agency) { background: #F6EFE4; }
   .ag-card.postcard::after, .ag-card.pcback::after { inset: 6px; border-radius: 11px; }
   .ag-card.postcard, .ag-card.pcback { padding: 28px 18px; }
   .ag-stick { width: 56px; height: 56px; top: -26px; right: -4px; padding: 5px; border-width: 3px; }
+  .ag-form-card .ag-prog { padding-right: 40px; }
   .ag-card.bookend { padding-top: 74px; } .ag-banner { height: 56px; background-size: auto 52px; left: 6px; right: 6px; }
   .ag-card.postcard .ag-micro { font-size: .62rem; letter-spacing: .16em; }
   .ag-card.ticket::before, .ag-card.ticket::after { width: 16px; height: 16px; top: calc(50% - 8px); }
