@@ -1,4 +1,4 @@
-/* Agency group tours page, v6 (Dec 10, 2026, round 5: separate postcards). Words live in the Webflow embed (tools/build_agency_page.py);
+/* Agency group tours page, v7 (Dec 10, 2026, round 6: airmail border on every card on desktop, guest quotes). Words live in the Webflow embed (tools/build_agency_page.py);
    this file holds the look only. Loaded from jsDelivr pinned to a commit (tools/agency-assets-sha.txt).
    Fonts: Lilita One = headlines and buttons, Fredoka = short labels, Nunito = reading text, Caveat = handwriting.
    Layout: each section is its own postcard on a sand "table". Airmail border only on the hero and quote cards.
@@ -17,6 +17,12 @@ body:has(#agency) { background: #F3EADB; }
 .ag-card.sage { background: var(--sage); }
 .ag-card.kraft { background: #EAD9BD; }
 #quote .ag-in { background: #FFF3CF; }
+/* desktop: every postcard gets the airmail border (Marlon, round 6); phones keep plain cards */
+@media (min-width: 901px) {
+  .ag-card.cream, .ag-card.sage, .ag-card.kraft { --pc: var(--cream); border: 10px solid transparent; padding: 42px 34px;
+    background: linear-gradient(var(--pc), var(--pc)) padding-box, repeating-linear-gradient(-45deg, #D9412B 0 16px, #FFF6E6 16px 26px, #2890B6 26px 42px, #FFF6E6 42px 52px) border-box; }
+  .ag-card.sage { --pc: var(--sage); } .ag-card.kraft { --pc: #EAD9BD; }
+}
 .ag p { margin: 0 0 10px; }
 .ag h3 { font-family: "Lilita One", sans-serif; font-weight: 400; font-size: 1.3rem; line-height: 1.2; margin: 0 0 8px; }
 
@@ -141,6 +147,20 @@ body:has(#agency) { background: #F3EADB; }
 .ag-quote { margin: auto 0 0; padding: 12px 14px 10px; border-left: 4px solid var(--sun); background: #FFF6D6; border-radius: 0 10px 10px 0; }
 .ag-quote blockquote { margin: 0; padding: 0 !important; border: 0 !important; font-size: 1rem; font-weight: 600; }
 .ag-quote figcaption { font-family: "Fredoka", sans-serif; font-weight: 500; font-size: .9rem; margin-top: 4px; }
+.ag-facts { margin: 4px 0 16px; display: grid; gap: 10px; }
+.ag-facts > div { display: grid; grid-template-columns: 118px minmax(0, 1fr); gap: 12px; align-items: baseline; }
+.ag-facts dt { font-family: "Fredoka", sans-serif; font-weight: 600; font-size: .92rem; text-transform: none; color: var(--deep); }
+.ag-facts dd { margin: 0; font-size: 1.04rem; line-height: 1.45; }
+.ag-facts > div:last-child dd { font-weight: 800; }
+.ag-h3c { text-align: center; font-size: 1.5rem !important; margin: 34px 0 20px !important; }
+.ag-guests { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; align-items: stretch; }
+.ag-gq { margin: 0; padding: 22px 18px 16px; display: flex; flex-direction: column; background: #FFFDF6; }
+.ag-gq:nth-child(1) { --r: -.8deg; --t: rgba(255,212,59,.8); }
+.ag-gq:nth-child(2) { --r: .6deg; --t: rgba(255,0,255,.38); }
+.ag-gq:nth-child(3) { --r: -.4deg; --t: rgba(40,144,182,.5); }
+.ag-gq blockquote { margin: 0 0 12px; padding: 0 !important; border: 0 !important; font-size: 1.05rem; line-height: 1.5; font-weight: 600; }
+.ag-gq figcaption { margin-top: auto; font-family: "Fredoka", sans-serif; font-weight: 500; font-size: .95rem; }
+.ag-gq figcaption small { font-size: .82rem; color: #5A625F; }
 .ag-partners { text-align: center; margin: 26px 0 0 !important; font-family: "Fredoka", sans-serif; font-weight: 500; }
 .ag-partners b { font-family: "Lilita One", sans-serif; font-weight: 400; margin-right: 6px; }
 
@@ -170,13 +190,14 @@ body:has(#agency) { background: #F3EADB; }
   .ag-hero { grid-template-columns: 1fr; gap: 22px; } .ag-hero .ag-pol { order: -1; max-width: 520px; width: calc(100% - 12px); margin: 10px auto 0; }
   .ag-trust { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ag-steps, .ag-sizes { grid-template-columns: 1fr; gap: 26px; }
-  .ag-cases { grid-template-columns: 1fr; }
+  .ag-cases, .ag-guests { grid-template-columns: 1fr; }
 }
 @media (max-width: 560px) {
   .ag { padding: 14px 8px 6px; } .ag-card { padding: 38px 14px; margin-bottom: 20px; border-radius: 16px; } .ag-card.air { padding: 7px; } .ag-in { padding: 22px 14px 26px; }
   .ag-btns { flex-direction: column; align-items: stretch; } .ag-btns .ag-link { justify-content: center; }
   .ag-trust { gap: 14px; } .ag-trust b { font-size: 1.3rem; }
   .ag-rates { grid-template-columns: 1fr; }
+  .ag-facts > div { grid-template-columns: 1fr; gap: 0; }
   .ag-fields { grid-template-columns: 1fr; }
   .ag-form-card { padding: 22px 16px 18px; }
   .ag-step legend { font-size: 1.3rem; }
