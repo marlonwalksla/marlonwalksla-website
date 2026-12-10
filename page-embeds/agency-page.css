@@ -1,4 +1,4 @@
-/* Agency group tours page, v7 (Dec 10, 2026, round 6: airmail border on every card on desktop, guest quotes). Words live in the Webflow embed (tools/build_agency_page.py);
+/* Agency group tours page, v8 (Dec 10, 2026, round 7: Ernesto beside headings, one tape per group card, price per size card). Words live in the Webflow embed (tools/build_agency_page.py);
    this file holds the look only. Loaded from jsDelivr pinned to a commit (tools/agency-assets-sha.txt).
    Fonts: Lilita One = headlines and buttons, Fredoka = short labels, Nunito = reading text, Caveat = handwriting.
    Layout: each section is its own postcard on a sand "table". Airmail border only on the hero and quote cards.
@@ -67,8 +67,8 @@ body:has(#agency) { background: #F3EADB; }
 
 /* Ernesto art */
 .ag-ern { display: block; height: auto; pointer-events: none; }
-.ag-h2wrap { display: flex; align-items: flex-end; justify-content: center; gap: 14px; margin: 0 0 10px; }
-.ag-h2wrap .ag-h2 { margin: 0 0 6px; }
+.ag-h2wrap { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 0 0 10px; }
+.ag-h2wrap .ag-h2 { margin: 0; }
 .ag-h2wrap .ag-ern { width: 74px; }
 
 /* how we work: 3 steps */
@@ -95,7 +95,12 @@ body:has(#agency) { background: #F3EADB; }
 .ag-pill { display: inline-block; font-family: "Fredoka", sans-serif; font-weight: 500; font-size: .92rem; line-height: 1.3; padding: 3px 12px; border-radius: 999px; background: var(--sage); border: 2px solid var(--ink); white-space: nowrap; }
 .ag-size { display: flex; flex-direction: column; padding: 26px 20px 18px; }
 .ag-modes { display: flex; flex-direction: column; gap: 8px; margin: 0 0 14px; padding: 0; }
-.ag-note { margin: auto 0 0 !important; padding-top: 12px; border-top: 2px dashed #D9D2C2; font-family: "Caveat", "Segoe Script", cursive; font-weight: 700; font-size: 1.45rem; line-height: 1.15; color: var(--deep); }
+.ag-count { display: inline-flex; align-items: center; gap: 6px; font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 1.05rem; white-space: nowrap; }
+.ag-count svg { width: 22px; height: 22px; stroke: var(--deep); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ag-price { margin: auto 0 0 !important; padding-top: 12px; border-top: 2px dashed #D9D2C2; font-family: "Fredoka", sans-serif; font-weight: 500; font-size: 1rem; line-height: 1.5; }
+.ag-price b { font-family: "Lilita One", sans-serif; font-weight: 400; font-size: 1.35rem; }
+.ag-price a { color: var(--deep) !important; font-weight: 600; text-decoration: underline !important; text-underline-offset: 3px; }
+.ag-rates-note { text-align: center; margin: 22px auto 0 !important; max-width: 720px; font-size: 1rem; color: #3B4440; }
 .ag-modes li { list-style: none; display: flex; align-items: center; gap: 8px; font-family: "Fredoka", sans-serif; font-weight: 500; font-size: 1.02rem; }
 .ag-rates { margin: 26px auto 0; max-width: 900px; background: #FFF6D6; padding: 16px 22px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 18px; align-items: start; --r: 0deg; --t: rgba(255,0,255,.35); }
 .ag-rates h3 { margin: 0; } .ag-rates p { margin: 0; } .ag-rates b { font-weight: 800; }
@@ -140,6 +145,7 @@ body:has(#agency) { background: #F3EADB; }
 
 /* recent groups (kraft card) */
 .ag-cases { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; align-items: stretch; }
+.ag-case::before { display: none; }
 .ag-case { color: var(--ink); display: flex; flex-direction: column; padding: 18px 20px 20px; }
 .ag-cases .ag-case:nth-child(1) { --r: -.5deg; --t: rgba(255,0,255,.4); }
 .ag-cases .ag-case:nth-child(2) { --r: .5deg; --t: rgba(96,200,96,.6); }
@@ -148,10 +154,9 @@ body:has(#agency) { background: #F3EADB; }
 .ag-quote blockquote { margin: 0; padding: 0 !important; border: 0 !important; font-size: 1rem; font-weight: 600; }
 .ag-quote figcaption { font-family: "Fredoka", sans-serif; font-weight: 500; font-size: .9rem; margin-top: 4px; }
 .ag-facts { margin: 4px 0 16px; display: grid; gap: 10px; }
-.ag-facts > div { display: grid; grid-template-columns: 118px minmax(0, 1fr); gap: 12px; align-items: baseline; }
+.ag-facts > div { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 12px; align-items: baseline; }
 .ag-facts dt { font-family: "Fredoka", sans-serif; font-weight: 600; font-size: .92rem; text-transform: none; color: var(--deep); }
 .ag-facts dd { margin: 0; font-size: 1.04rem; line-height: 1.45; }
-.ag-facts > div:last-child dd { font-weight: 800; }
 .ag-h3c { text-align: center; font-size: 1.5rem !important; margin: 34px 0 20px !important; }
 .ag-guests { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; align-items: stretch; }
 .ag-gq { margin: 0; padding: 22px 18px 16px; display: flex; flex-direction: column; background: #FFFDF6; }
