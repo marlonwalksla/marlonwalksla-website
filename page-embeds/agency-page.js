@@ -1,6 +1,6 @@
 /* Agency group tours page (Dec 10, 2026). Pinned via tools/agency-assets-sha.txt.
    1) Header button says "Ask for a quote" on this page only and jumps to the quote form.
-   2) Quote form (5 steps; Dec 10 v15: group size first, then dates; email required, WhatsApp optional), one question at a time with a progress bar. Choice buttons write into hidden Webflow form
+   2) Quote form (5 steps; Dec 10 v15: group size first, then dates; email required, WhatsApp optional), one question at a time with a 5-dot tracker (Ernesto hops above the active dot). Choice buttons write into hidden Webflow form
       fields; the last step submits the native Webflow form "Agency Quote". */
 (function () {
   var es = (document.documentElement.lang || '').indexOf('es') === 0;
@@ -20,7 +20,7 @@
     var form = document.getElementById('agency-quote');
     if (!form) return;
     var steps = [].slice.call(form.querySelectorAll('.ag-step'));
-    var bar = form.querySelector('.ag-prog-bar i'), lab = form.querySelector('.ag-prog-n');
+    var dots = [].slice.call(form.querySelectorAll('.ag-dots span')), dotsIn = form.querySelector('.ag-dots-in'), rider = form.querySelector('.ag-rider'), lab = form.querySelector('.ag-prog-n');
     var back = form.querySelector('[data-back]'), next = form.querySelector('[data-next]'), send = form.querySelector('[data-send]');
     var err = form.querySelector('.ag-err');
     var cur = 0;
@@ -29,8 +29,11 @@
       cur = Math.max(0, Math.min(i, steps.length - 1));
       steps.forEach(function (s, k) { s.hidden = k !== cur; });
       var last = cur === steps.length - 1;
-      var pct = Math.round(((cur + 1) / steps.length) * 100) + '%';
-      bar.style.width = pct; bar.parentNode.style.setProperty('--p', pct);
+      dots.forEach(function (d, k) { d.className = k < cur ? 'done' : (k === cur ? 'on' : ''); });
+      if (dotsIn.style.getPropertyValue('--i') !== String(cur)) {
+        dotsIn.style.setProperty('--i', cur);
+        rider.classList.remove('hop'); void rider.offsetWidth; rider.classList.add('hop');
+      }
       lab.textContent = (cur + 1) + ' ' + L.of + ' ' + steps.length;
       back.hidden = cur === 0; next.hidden = last; send.hidden = !last;
       err.textContent = '';
