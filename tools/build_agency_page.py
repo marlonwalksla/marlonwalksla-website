@@ -101,13 +101,13 @@ T = {
          s6="Where should I send the quote?", s6h="Last step.", name="Your name", agency="Agency name", email="Email", whatsapp="<span>WhatsApp <small>(optional)</small></span>", notes="Notes or budget",
          ph_notes="Hotel area, must-sees, budget",
          done="Thanks! I'll reply within a day.", fail="That didn't send. Please message me on WhatsApp instead.", aria="Quote request for travel agencies"),
-  alt_q="Rather message me?", alt_wa="WhatsApp Marlon",
+  alt_q="Contact me directly", alt_wa="WhatsApp Marlon",
   case_h="Groups I've guided",
   cases=[dict(h="Family Tour (Guatemala)", img="holly",
-              rows=[("Group", "21 guests (5 families)"), ("Getting around", "Public transit, a few rideshares"), ("Day 1", "LAX pickup, dinner, hotel drop-off"), ("Day 2", "Santa Monica, Venice Beach, Walk of Fame, hotel drop-off")],
+              rows=[("Group", "21 guests (5 families)"), ("Transport", "@metro Public transit|@ride Rideshare"), ("Day 1", "LAX pickup, dinner, hotel drop-off"), ("Day 2", "Santa Monica, Venice Beach, Walk of Fame, hotel drop-off")],
               q="TODO(Quote from Oscar goes here once he sends it.)", who="Oscar, Family Tour (Guatemala)"),
          dict(h="Ale x el Mundo Viajes (Puebla, Mexico)", img="pier",
-              rows=[("Group", "15 guests (4 families)"), ("Getting around", "Van and rideshare"), ("Day 1", "Downtown LA tour and a Lakers game"), ("Day 2", "Griffith Observatory, Walk of Fame, Beverly Hills, Santa Monica")],
+              rows=[("Group", "15 guests (4 families)"), ("Transport", "@car Van|@ride Rideshare"), ("Day 1", "Downtown LA tour and a Lakers game"), ("Day 2", "Griffith Observatory, Walk of Fame, Beverly Hills, Santa Monica")],
               q="TODO(Quote from Ale x el Mundo goes here once they send it.)", who="Ale x el Mundo (Puebla, Mexico)")],
   guests_h="What guests say",
   guests=[("Marlon offers the tour in English and Spanish which was key for my family as some of them aren't proficient in English.", "Francisco D., GuruWalk", ""),
@@ -172,13 +172,13 @@ T = {
          s6="¿A dónde te mando la cotización?", s6h="Último paso.", name="Tu nombre", agency="Nombre de la agencia", email="Correo", whatsapp="<span>WhatsApp <small>(opcional)</small></span>", notes="Notas o presupuesto",
          ph_notes="Zona del hotel, lugares clave, presupuesto",
          done="¡Gracias! Te respondo en un día.", fail="No se envió. Escríbeme por WhatsApp, por favor.", aria="Solicitud de cotización para agencias"),
-  alt_q="¿Prefieres escribirme?", alt_wa="WhatsApp a Marlon",
+  alt_q="Contáctame directamente", alt_wa="WhatsApp a Marlon",
   case_h="Grupos que he guiado",
   cases=[dict(h="Family Tour (Guatemala)", img="holly",
-              rows=[("Grupo", "21 personas (5 familias)"), ("Transporte", "Transporte público y algunos Uber"), ("Día 1", "Recogida en LAX, cena y llegada al hotel"), ("Día 2", "Santa Mónica, Venice Beach, Paseo de la Fama, regreso al hotel")],
+              rows=[("Grupo", "21 personas (5 familias)"), ("Transporte", "@metro Transporte público|@ride Uber"), ("Día 1", "Recogida en LAX, cena y llegada al hotel"), ("Día 2", "Santa Mónica, Venice Beach, Paseo de la Fama, regreso al hotel")],
               q="TODO(Aquí va la frase de Oscar cuando la mande.)", who="Oscar, Family Tour (Guatemala)"),
          dict(h="Ale x el Mundo Viajes (Puebla, México)", img="pier",
-              rows=[("Grupo", "15 personas (4 familias)"), ("Transporte", "Van y Uber"), ("Día 1", "Tour por el centro de LA y partido de los Lakers"), ("Día 2", "Observatorio Griffith, Paseo de la Fama, Beverly Hills, Santa Mónica")],
+              rows=[("Grupo", "15 personas (4 familias)"), ("Transporte", "@car Van|@ride Uber"), ("Día 1", "Tour por el centro de LA y partido de los Lakers"), ("Día 2", "Observatorio Griffith, Paseo de la Fama, Beverly Hills, Santa Mónica")],
               q="TODO(Aquí va la frase de Ale x el Mundo cuando la mande.)", who="Ale x el Mundo (Puebla, México)")],
   guests_h="Lo que dicen los viajeros",
   guests=[("Marlon ofrece el tour en inglés y español, y eso fue clave para mi familia, porque algunos no dominan el inglés.", "Francisco D., GuruWalk", "traducido del inglés"),
@@ -213,6 +213,13 @@ def icon(k):
     return f'<svg viewBox="0 0 24 24" aria-hidden="true">{ICON[k]}</svg>'
 
 
+def tx(v):
+    """"@metro Public transit|@ride Rideshare" -> icon + label lines, same look as the tier cards."""
+    if not v.startswith("@"):
+        return v
+    return "".join(f'<span class="ag-tx">{icon(p.split(" ", 1)[0][1:])}{p.split(" ", 1)[1]}</span>' for p in v.split("|"))
+
+
 def choice(label, value, sub="", check=False):
     return (f'<button type="button" class="ag-choice" aria-pressed="false" data-v="{value}">'
             + ('<span class="ck" aria-hidden="true"></span>' if check else "")
@@ -230,7 +237,7 @@ def form(t, lang):
       <input type="hidden" name="Group size" data-name="Group size" value="">
       <input type="hidden" name="Places" data-name="Places" value="">
       <input type="hidden" name="Language" data-name="Language" value="">
-      <div class="ag-prog"><button type="button" class="ag-link" data-back>{f['back']}</button><span aria-hidden="true">{f['step']} <span class="ag-prog-n">1</span></span><div class="ag-prog-bar" aria-hidden="true"><i></i></div></div>
+      <div class="ag-prog"><button type="button" class="ag-link" data-back>{f['back']}</button><span aria-hidden="true">{f['step']} <span class="ag-prog-n">1</span></span><div class="ag-prog-bar" aria-hidden="true"><i></i></div><img class="ag-hdr-ern" src="{CDN}6ae4300bde3b2276599704af_Celebrate.avif" alt="" aria-hidden="true" width="266" height="400" loading="lazy"></div>
       <fieldset class="ag-step" data-need="pick" data-field="Group size"><legend>{f['s3']}</legend><p class="ag-hint">{f['s3h']}</p>
        <div class="ag-choices" data-field="Group size" data-auto>{s3}</div></fieldset>
       <fieldset class="ag-step" hidden><legend>{f['s2']}</legend><p class="ag-hint">{f['s2h']}</p>
@@ -274,14 +281,14 @@ def build(lang):
         src, alt, cap, rot = imgs[c["img"]]
         stick = f'<img class="ag-sticker" src="{ERN_PHOTO}" alt="{t["alt_ern_photo"]}" width="374" height="800" loading="lazy">' if k == 0 else ""
         cases += (f'<article class="ag-case"><figure class="ag-pol" style="--rot:{rot}"><img src="{src}" alt="{alt}" loading="lazy" decoding="async"><figcaption>{cap}</figcaption>{stick}</figure>'
-                  f'<h3>{c["h"]}</h3><dl class="ag-facts">' + "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in c["rows"]) + "</dl>"
+                  f'<h3>{c["h"]}</h3><dl class="ag-facts">' + "".join(f"<div><dt>{k}</dt><dd>{tx(v)}</dd></div>" for k, v in c["rows"]) + "</dl>"
                   '</article>')
     guests = "".join(f'<figure class="ag-gq"><p class="ag-stars" role="img" aria-label="{t["stars_aria"]}">&#9733;&#9733;&#9733;&#9733;&#9733;</p><blockquote>&ldquo;{q}&rdquo;</blockquote><figcaption>{w}' + (f' <small>({n})</small>' if n else "") + "</figcaption></figure>" for q, w, n in t["guests"])
     # Round 11: agency name first and open; no backup-guide question.
     faq = "".join(f'<details{" open" if k == 0 else ""}><summary>{q}</summary><p>{todo(a)}</p></details>' for k, (q, a) in enumerate(t["faq"]))
     checks = "".join(f"<li>{c}</li>" for c in t["checks"])
     cov = "".join(f"<li>{c}</li>" + ('<li class="ag-br" role="presentation" aria-hidden="true"></li>' if i == 3 else "") for i, c in enumerate(t["cov"]))
-    return f"""<!-- Agency group tours page v16 ({lang}). Words live here; look + script: page-embeds/agency-page.css/.js @ {SHA[:7]}. Built by tools/build_agency_page.py (Dec 10, 2026). -->
+    return f"""<!-- Agency group tours page v17 ({lang}). Words live here; look + script: page-embeds/agency-page.css/.js @ {SHA[:7]}. Built by tools/build_agency_page.py (Dec 10, 2026). -->
 <link rel="stylesheet" href="{GH}agency-page.css">
 <section class="ag" id="agency" data-en="{EN}" data-es="{ES}" lang="{lang}">
  <div class="ag-card bookend">
@@ -304,7 +311,7 @@ def build(lang):
   <div class="ag-cases">{cases}</div>
   <h3 class="ag-h3c">{t['guests_h']}</h3>
   <div class="ag-guests">{guests}</div>
-  <p class="ag-partners"><b>{t['partners_b']}</b>{t['partners']}</p></div></div>
+</div></div>
 
  <div class="ag-cov">
   <h2 class="ag-h2">{t['cov_h']}</h2>
@@ -340,7 +347,7 @@ def build(lang):
   <div class="ag-qwrap"><div class="ag-form-card">
    {form(t, lang)}
   </div></div>
-  <div class="ag-alt"><p>{t['alt_q']}</p><div class="ag-btns"><a class="ag-btn wa" href="{wa}" target="_blank" rel="noopener">{icon("wa")}{t['alt_wa']}</a><a class="ag-btn mail" href="mailto:{EMAIL}">{icon("mail")}{EMAIL}</a><img class="ag-signoff" src="{CDN}6ae4300bde3b2276599704af_Celebrate.avif" alt="" aria-hidden="true" width="266" height="400" loading="lazy"></div></div>
+  <div class="ag-alt"><p>{t['alt_q']}</p><div class="ag-btns"><a class="ag-btn wa" href="{wa}" target="_blank" rel="noopener">{icon("wa")}{t['alt_wa']}</a><a class="ag-btn mail" href="mailto:{EMAIL}">{icon("mail")}{EMAIL}</a></div></div>
  </div>
 
 </section>
