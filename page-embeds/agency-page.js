@@ -29,7 +29,8 @@
       cur = Math.max(0, Math.min(i, steps.length - 1));
       steps.forEach(function (s, k) { s.hidden = k !== cur; });
       var last = cur === steps.length - 1;
-      bar.style.width = Math.round(((cur + 1) / steps.length) * 100) + '%';
+      var pct = Math.round(((cur + 1) / steps.length) * 100) + '%';
+      bar.style.width = pct; bar.parentNode.style.setProperty('--p', pct);
       lab.textContent = (cur + 1) + ' ' + L.of + ' ' + steps.length;
       back.hidden = cur === 0; next.hidden = last; send.hidden = !last;
       err.textContent = '';
