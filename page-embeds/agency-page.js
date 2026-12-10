@@ -1,6 +1,6 @@
 /* Agency group tours page (Dec 10, 2026). Pinned via tools/agency-assets-sha.txt.
    1) Header button says "Ask for a quote" on this page only and jumps to the quote form.
-   2) Quote form (5 steps, Dec 10 round 8: email required, WhatsApp optional), one question at a time with a progress bar. Choice buttons write into hidden Webflow form
+   2) Quote form (5 steps; Dec 10 v15: group size first, then dates; email required, WhatsApp optional), one question at a time with a progress bar. Choice buttons write into hidden Webflow form
       fields; the last step submits the native Webflow form "Agency Quote". */
 (function () {
   var es = (document.documentElement.lang || '').indexOf('es') === 0;
@@ -84,6 +84,21 @@
     });
 
     show(0, false);
+
+    // Tier links ("Quote a medium group") jump to the form, go back to step 1 and pre-select that size.
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest('a[data-pick]');
+      if (!a) return;
+      e.preventDefault();
+      var v = a.getAttribute('data-pick'), grp = form.querySelector('.ag-choices[data-field="Group size"]');
+      var input = form.querySelector('input[name="Group size"]');
+      show(0, false);
+      grp.querySelectorAll('.ag-choice').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-v') === v ? 'true' : 'false'); });
+      input.value = v;
+      var q = document.getElementById('quote');
+      if (q) q.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      var lg = steps[0].querySelector('legend'); if (lg) { lg.setAttribute('tabindex', '-1'); lg.focus({ preventScroll: true }); }
+    });
   }
 
   function run() { swap(); setTimeout(swap, 600); setTimeout(swap, 1800); stepper(); }

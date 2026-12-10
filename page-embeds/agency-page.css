@@ -102,16 +102,14 @@ body:has(#agency) { background: #F6EFE4; }
 .ag-items li > span { display: flex; flex-direction: column; }
 .ag-items b { font-weight: 800; color: var(--ink); }
 
-/* group sizes: white transit ticket, linen notches, dashed tear lines */
-.ag-card.ticket { background: #fff; }
-.ag-card.ticket::before, .ag-card.ticket::after { content: ""; position: absolute; top: calc(50% - 11px); width: 22px; height: 22px; border-radius: 50%; background: var(--linen); box-shadow: inset 0 0 0 1px var(--line); }
-.ag-card.ticket::before { left: -11px; } .ag-card.ticket::after { right: -11px; }
-.ag-card.ticket .ag-micro { color: var(--coral); }
+/* group sizes: palm-green postcard, white tier cards with colored top bars */
+.ag-card.postcard.palm { --fill: #DFF0E3; }
 .ag-sizes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-.ag-size { display: flex; flex-direction: column; background: #FAF8F3; border-radius: 14px; border: 1px solid rgba(29,36,43,.06); padding: 22px 20px 18px; }
+.ag-size { --acc: #E07A5F; --tint: #FCE3DA; display: flex; flex-direction: column; background: #fff; border-radius: 14px; border: 1px solid rgba(29,36,43,.06); border-top: 4px solid var(--acc); box-shadow: var(--inner); padding: 20px 20px 18px; }
+.ag-size.m { --acc: #3A86A8; --tint: #DDEFF7; } .ag-size.l { --acc: #E5B420; --tint: #FCEFC6; }
 .ag-size-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: 0 0 14px; }
 .ag-size-top h3 { margin: 0; }
-.ag-count { display: inline-flex; align-items: center; gap: 6px; font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 1.05rem; white-space: nowrap; }
+.ag-count { display: inline-flex; align-items: center; gap: 6px; background: var(--tint); border-radius: 999px; padding: 4px 12px 4px 10px; font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 1.05rem; white-space: nowrap; }
 .ag-modes { display: flex; flex-direction: column; gap: 8px; margin: 0 0 14px; padding: 0; }
 .ag-modes li { list-style: none; display: flex; align-items: center; gap: 8px; font-family: "Fredoka", sans-serif; font-weight: 500; font-size: 1.02rem; }
 .ag-price { margin: auto 0 0 !important; padding-top: 12px; border-top: 1.5px dashed rgba(29,36,43,.18); display: grid; grid-template-rows: 22px 32px 30px; align-items: center; font-family: "Fredoka", sans-serif; font-weight: 500; font-size: 1rem; line-height: 1.2; }
@@ -193,14 +191,11 @@ body:has(#agency) { background: #F6EFE4; }
 .ag-todo { color: #9E1F17; background: #F9D3CD; border: 1.5px dashed #D2362A; border-radius: 6px; padding: 1px 6px; font-weight: 700; }
 
 /* Dec 10 (Gemini final pass): one round Ernesto sticker on Good to know (stickers replace stamps) */
-.ag-stick { position: absolute; z-index: 2; top: -30px; right: -34px; width: 78px; height: 78px; padding: 7px; border-radius: 50%; background: #FFFDF8; border: 4px solid #fff; transform: rotate(7deg); box-shadow: 0 5px 12px rgba(84,62,40,.14); pointer-events: none; display: grid; place-items: center; overflow: hidden; }
-.ag-stick img { width: 100%; height: 100%; object-fit: contain; }
 /* Dec 10 v14: contact row colors, stars, sticker on the form card */
 .ag-btn.mail { background: #E1F1FA; color: var(--ink) !important; box-shadow: 0 4px 12px rgba(58,134,168,.16); font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 1.02rem; }
 .ag-btn.mail:hover { background: #CFE7F4; }
 .ag-stars { margin: 0 0 8px !important; color: #E5B420; font-size: 1.05rem; letter-spacing: .14em; line-height: 1; }
 .ag-form-card { position: relative; }
-.ag-form-card .ag-prog { padding-right: 46px; }
 
 @media (max-width: 860px) {
   .ag-card { padding: 44px 24px; } .ag-card.bookend { padding-top: 80px; }
@@ -216,12 +211,8 @@ body:has(#agency) { background: #F6EFE4; }
   .ag { padding: 16px 8px 6px; } .ag-card { padding: 40px 16px 32px; margin-bottom: 24px; border-radius: 16px; }
   .ag-card.postcard::after, .ag-card.pcback::after { inset: 6px; border-radius: 11px; }
   .ag-card.postcard, .ag-card.pcback { padding: 28px 18px; }
-  .ag-stick { width: 56px; height: 56px; top: -26px; right: -4px; padding: 5px; border-width: 3px; }
-  .ag-form-card .ag-prog { padding-right: 40px; }
-  .ag-card.bookend { padding-top: 74px; } .ag-banner { height: 56px; background-size: auto 52px; left: 6px; right: 6px; }
+    .ag-card.bookend { padding-top: 74px; } .ag-banner { height: 56px; background-size: auto 52px; left: 6px; right: 6px; }
   .ag-card.postcard .ag-micro { font-size: .62rem; letter-spacing: .16em; }
-  .ag-card.ticket::before, .ag-card.ticket::after { width: 16px; height: 16px; top: calc(50% - 8px); }
-  .ag-card.ticket::before { left: -8px; } .ag-card.ticket::after { right: -8px; }
   .ag-btns { flex-direction: column; align-items: stretch; }
   .ag-trust { gap: 12px; } .ag-trust b { font-size: 1.28rem; }
   .ag-facts > div { grid-template-columns: 1fr; gap: 0; }
@@ -232,3 +223,13 @@ body:has(#agency) { background: #F6EFE4; }
   .ag-alt .ag-btn.ghost { font-size: .95rem; }
 }
 @media (prefers-reduced-motion: reduce) { .ag-btn, .ag-choice, .ag-prog-bar i { transition: none; } }
+
+/* Dec 10 v15: tier links, pills 4 + 4, perched Ernesto, soft selected choice */
+.ag-count svg { stroke: var(--acc); }
+.ag-go { margin: 10px 0 0 !important; min-height: 30px; display: flex; align-items: center; font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 1rem; }
+.ag-go a { color: var(--deep) !important; text-decoration: underline !important; text-underline-offset: 3px; }
+.ag-pills { max-width: 620px; margin: 0 auto; }
+.ag-qwrap { padding-top: 34px; }
+.ag-perch { position: absolute; z-index: 2; top: -56px; right: 22px; height: 72px; width: auto; transform: rotate(8deg); filter: drop-shadow(0 4px 5px rgba(38,29,18,.2)); pointer-events: none; }
+.ag-choice[aria-pressed="true"] { background: var(--sun); border-color: var(--sun-h); box-shadow: 0 4px 12px rgba(244,196,48,.3); transform: none; }
+@media (max-width: 560px) { .ag-perch { height: 60px; top: -46px; right: 14px; } }
