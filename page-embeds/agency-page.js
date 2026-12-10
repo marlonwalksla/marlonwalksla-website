@@ -1,11 +1,11 @@
 /* Agency group tours page (Dec 10, 2026). Pinned via tools/agency-assets-sha.txt.
    1) Header button says "Ask for a quote" on this page only and jumps to the quote form.
-   2) Quote form, one question at a time with a progress bar. Choice buttons write into hidden Webflow form
+   2) Quote form (5 steps, Dec 10 round 8: email required, WhatsApp optional), one question at a time with a progress bar. Choice buttons write into hidden Webflow form
       fields; the last step submits the native Webflow form "Agency Quote". */
 (function () {
   var es = (document.documentElement.lang || '').indexOf('es') === 0;
-  var L = es ? { long: 'Pide una cotización', short: 'Cotizar', of: 'de', need: 'Elige una opción para seguir.', contact: 'Déjame tu correo o WhatsApp para responderte.' }
-             : { long: 'Ask for a quote', short: 'Quote', of: 'of', need: 'Pick one to keep going.', contact: 'Add your email or WhatsApp so I can reply.' };
+  var L = es ? { long: 'Pide una cotización', short: 'Cotizar', of: 'de', need: 'Elige una opción para seguir.', contact: 'Déjame tu correo para mandarte la cotización.' }
+             : { long: 'Ask for a quote', short: 'Quote', of: 'of', need: 'Pick one to keep going.', contact: 'Add your email so I can send the quote.' };
 
   function swap() {
     var b = document.getElementById('mwhd-book');
@@ -43,8 +43,8 @@
         if (!f || !f.value) { err.textContent = L.need; return false; }
       }
       if (need === 'contact') {
-        var c = form.querySelector('input[name="Contact"]');
-        if (!c.value.trim()) { err.textContent = L.contact; c.focus(); return false; }
+        var c = form.querySelector('input[name="Email"]');
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.value.trim())) { err.textContent = L.contact; c.focus(); return false; }
       }
       return true;
     }
