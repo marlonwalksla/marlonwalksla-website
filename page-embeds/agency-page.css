@@ -193,14 +193,13 @@ body:has(#agency) { background: #F6EFE4; }
 .ag-todo { color: #9E1F17; background: #F9D3CD; border: 1.5px dashed #D2362A; border-radius: 6px; padding: 1px 6px; font-weight: 700; }
 
 /* Dec 10 (Gemini final pass): one round Ernesto sticker on Good to know (stickers replace stamps) */
-.ag-stick { position: absolute; z-index: 2; top: 18px; right: 22px; width: 78px; height: 78px; padding: 7px; border-radius: 50%; background: #FFFDF8; border: 4px solid #fff; transform: rotate(7deg); box-shadow: 0 5px 12px rgba(84,62,40,.14); pointer-events: none; display: grid; place-items: center; overflow: hidden; }
+.ag-stick { position: absolute; z-index: 2; top: -30px; right: -34px; width: 78px; height: 78px; padding: 7px; border-radius: 50%; background: #FFFDF8; border: 4px solid #fff; transform: rotate(7deg); box-shadow: 0 5px 12px rgba(84,62,40,.14); pointer-events: none; display: grid; place-items: center; overflow: hidden; }
 .ag-stick img { width: 100%; height: 100%; object-fit: contain; }
-/* hero WhatsApp as a quiet text link, so the gold quote button is the one action */
-.ag-walink { gap: 6px; padding: 8px 4px; color: #2B6A4B !important; text-underline-offset: 4px; }
-.ag-walink svg { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
-/* contact row under the form: quiet cardstock pills */
-.ag-btn.quiet { background: #FFFDF8; border: 1.5px solid rgba(92,69,45,.18); color: #3D2B1F !important; box-shadow: 0 4px 12px rgba(84,62,40,.06); font-family: "Fredoka", sans-serif; font-weight: 500; font-size: 1.02rem; }
-.ag-btn.quiet:hover { background: #FFF6E6; }
+/* Dec 10 v14: contact row colors, stars, sticker on the form card */
+.ag-btn.mail { background: #E1F1FA; color: var(--ink) !important; box-shadow: 0 4px 12px rgba(58,134,168,.16); font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 1.02rem; }
+.ag-btn.mail:hover { background: #CFE7F4; }
+.ag-stars { margin: 0 0 8px !important; color: #E5B420; font-size: 1.05rem; letter-spacing: .14em; line-height: 1; }
+.ag-form-card { position: relative; }
 
 @media (max-width: 860px) {
   .ag-card { padding: 44px 24px; } .ag-card.bookend { padding-top: 80px; }
@@ -216,7 +215,7 @@ body:has(#agency) { background: #F6EFE4; }
   .ag { padding: 16px 8px 6px; } .ag-card { padding: 40px 16px 32px; margin-bottom: 24px; border-radius: 16px; }
   .ag-card.postcard::after, .ag-card.pcback::after { inset: 6px; border-radius: 11px; }
   .ag-card.postcard, .ag-card.pcback { padding: 28px 18px; }
-  .ag-stick { width: 56px; height: 56px; top: -16px; right: 14px; padding: 5px; border-width: 3px; }
+  .ag-stick { width: 56px; height: 56px; top: -26px; right: -4px; padding: 5px; border-width: 3px; }
   .ag-card.bookend { padding-top: 74px; } .ag-banner { height: 56px; background-size: auto 52px; left: 6px; right: 6px; }
   .ag-card.postcard .ag-micro { font-size: .62rem; letter-spacing: .16em; }
   .ag-card.ticket::before, .ag-card.ticket::after { width: 16px; height: 16px; top: calc(50% - 8px); }
