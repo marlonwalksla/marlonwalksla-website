@@ -1,4 +1,4 @@
-/* Agency group tours page, v10 (round 9: postcard collection, papel picado bookends). Was v9 (round 8: border test, 5-step form). Was v8 (Dec 10, 2026, round 7: Ernesto beside headings, one tape per group card, price per size card). Words live in the Webflow embed (tools/build_agency_page.py);
+/* Agency group tours page, v11 (round 10: sunny palette, petite papel picado row, 2-color stamps). Was v10 (round 9: postcard collection, papel picado bookends). Was v9 (round 8: border test, 5-step form). Was v8 (Dec 10, 2026, round 7: Ernesto beside headings, one tape per group card, price per size card). Words live in the Webflow embed (tools/build_agency_page.py);
    this file holds the look only. Loaded from jsDelivr pinned to a commit (tools/agency-assets-sha.txt).
    Fonts: Lilita One = headlines and buttons, Fredoka = short labels, Nunito = reading text, Caveat = handwriting.
    Layout: each section is its own postcard on a sand "table". Airmail border only on the hero and quote cards.
@@ -14,31 +14,31 @@ body:has(#agency) { background: #F3EADB; }
 /* Round 8 border test (Marlon, Dec 10): six sections, four styles, pick one system after. */
 /* Round 9 (Marlon, Dec 10): one postcard collection.
    Bookends (hero, quote): cream cardstock, thin edge, soft paper shadow, Marlon's papel picado banner hanging over the top edge. */
-.ag-card.bookend { background: var(--cream); border: 1px solid rgba(58,67,63,.16); box-shadow: 0 2px 4px rgba(39,48,46,.05), 0 20px 40px -20px rgba(39,48,46,.38); padding-top: calc(min(22.1%, 252px) + 8px); }
-.ag-banner { position: absolute; top: -12px; left: 0; right: 0; padding-bottom: 10px; overflow: hidden; pointer-events: none; user-select: none; -webkit-user-select: none; z-index: 1; border-radius: 18px 18px 0 0; }
-.ag-banner img { display: block; width: 100%; height: auto; filter: drop-shadow(0 4px 3px rgba(39,48,46,.18)); }
+.ag-card.bookend { background: var(--cream); border: 1px solid rgba(58,67,63,.16); box-shadow: 0 2px 4px rgba(39,48,46,.05), 0 20px 40px -20px rgba(39,48,46,.38); padding-top: 84px; }
+.ag-banner { position: absolute; top: -9px; left: 10px; right: 10px; height: 64px; pointer-events: none; user-select: none; -webkit-user-select: none; z-index: 1;
+  background: url("https://cdn.prod.website-files.com/6a050f29c558b4d909196aad/6b1a72af965a0c17fceef94d_agency-papel-picado-ernesto.webp") repeat-x center top / auto 60px; filter: drop-shadow(0 3px 2px rgba(39,48,46,.16)); }
 /* 2) groups: vintage postcard, double line + faded LA postmark */
-.ag-card.postcard { background: #EAF1F5; border: 1.5px solid #3F6F8F; box-shadow: 0 18px 36px -22px rgba(39,48,46,.35); }
+.ag-card.postcard { background: #CFE8F6; border: 1.5px solid #3F6F8F; box-shadow: 0 18px 36px -22px rgba(39,48,46,.35); }
 .ag-card.postcard::after { content: ""; position: absolute; inset: 7px; border: 1px solid rgba(63,111,143,.7); border-radius: 12px; pointer-events: none; }
-.ag-card.postcard::before { content: ""; position: absolute; top: 18px; right: 22px; width: 190px; height: 110px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='190' height='110' viewBox='0 0 190 110'%3E%3Cg fill='none' stroke='%233F6F8F' stroke-width='2'%3E%3Ccircle cx='135' cy='55' r='44'/%3E%3Ccircle cx='135' cy='55' r='36'/%3E%3Cpath d='M2 35q10-8 20 0t20 0t20 0t20 0M2 55q10-8 20 0t20 0t20 0t20 0M2 75q10-8 20 0t20 0t20 0t20 0'/%3E%3C/g%3E%3Cpath id='r' d='M135 55m-40 0a40 40 0 1 1 80 0a40 40 0 1 1 -80 0' fill='none'/%3E%3Ctext font-family='Arial, sans-serif' font-size='9.5' font-weight='700' letter-spacing='2' fill='%233F6F8F'%3E%3CtextPath href='%2523r' startOffset='2'%3ELOS ANGELES . CALIFORNIA . %3C/textPath%3E%3C/text%3E%3Ctext x='135' y='62' text-anchor='middle' font-family='Arial, sans-serif' font-size='20' font-weight='700' fill='%233F6F8F'%3ELA%3C/text%3E%3C/svg%3E") no-repeat center / contain; opacity: .38; transform: rotate(-8deg); pointer-events: none; }
+.ag-card.postcard::before { content: ""; position: absolute; top: 14px; right: 18px; width: 250px; height: 150px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='250' height='150' viewBox='0 0 250 150'%3E%3Cg transform='translate(140 20) rotate(3 46 55)'%3E%3Crect x='0' y='0' width='92' height='110' fill='%23fff'/%3E%3Crect x='0' y='0' width='92' height='110' fill='none' stroke='%23fff' stroke-width='7' stroke-dasharray='0.1 7' stroke-linecap='round'/%3E%3Crect x='8' y='8' width='76' height='80' fill='%23C8643B'/%3E%3Cg fill='%23F6E7CC'%3E%3Ccircle cx='46' cy='38' r='15' opacity='.9'/%3E%3C/g%3E%3Cpath d='M30 80h32M46 80c1-14 0-26-3-36' stroke='%232F6E9E' stroke-width='3' fill='none'/%3E%3Cpath d='M43 44c-8-6-16-6-22-2M43 44c-2-9-8-14-15-15M43 44c5-8 13-11 20-9M43 44c8-4 16-2 20 3M43 44c1-9 6-14 12-16' stroke='%232F6E9E' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Ctext x='46' y='102' text-anchor='middle' font-family='Arial, sans-serif' font-size='9' font-weight='700' letter-spacing='.8' fill='%232F6E9E'%3ELOS ANGELES%3C/text%3E%3C/g%3E%3Cg fill='none' stroke='%232F6E9E' stroke-width='2.4' opacity='.85'%3E%3Ccircle cx='122' cy='68' r='34'/%3E%3Ccircle cx='122' cy='68' r='27'/%3E%3Cpath d='M4 46q11-9 22 0t22 0t22 0t22 0M4 68q11-9 22 0t22 0t22 0t22 0M4 90q11-9 22 0t22 0t22 0t22 0'/%3E%3C/g%3E%3Ctext x='122' y='72' text-anchor='middle' font-family='Arial, sans-serif' font-size='11' font-weight='700' fill='%232F6E9E' opacity='.85'%3EL.A.%3C/text%3E%3C/svg%3E") no-repeat center / contain; pointer-events: none; }
 /* 3) how we work: sage postcard, cream rim, sage double line, LA stamp + cancel */
-.ag-card.postcard.sage { background: var(--sage); border: 6px solid #FBF5E6; outline: 1px solid rgba(58,67,63,.14); }
-.ag-card.postcard.sage::after { inset: 10px; border-color: rgba(79,107,58,.55); box-shadow: 0 0 0 4px var(--sage), 0 0 0 5px rgba(79,107,58,.4); }
-.ag-card.postcard.sage::before { width: 200px; height: 110px; top: 16px; right: 20px; transform: rotate(4deg); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='110' viewBox='0 0 200 110'%3E%3Cg fill='none' stroke='%234F6B3A' stroke-width='2'%3E%3Cpath d='M2 32q10-8 20 0t20 0t20 0t20 0t20 0M2 52q10-8 20 0t20 0t20 0t20 0t20 0M2 72q10-8 20 0t20 0t20 0t20 0t20 0'/%3E%3C/g%3E%3Cg transform='translate(118 8)'%3E%3Crect x='0' y='0' width='74' height='92' fill='%23F7F1E1' stroke='%234F6B3A' stroke-width='2' stroke-dasharray='3 3'/%3E%3Crect x='7' y='7' width='60' height='64' fill='none' stroke='%234F6B3A' stroke-width='1.5'/%3E%3Cpath d='M12 62h50M18 62v-10h38v10M24 52v-8h26v8M37 44c-9 0-11-9-11-9h22s-2 9-11 9zM37 26v9M20 52v-6M54 52v-6' fill='none' stroke='%234F6B3A' stroke-width='1.6'/%3E%3Cpath d='M26 35a11 11 0 0 1 22 0' fill='%234F6B3A' opacity='.5'/%3E%3Ctext x='37' y='84' text-anchor='middle' font-family='Arial, sans-serif' font-size='7.5' font-weight='700' letter-spacing='.6' fill='%234F6B3A'%3ELOS ANGELES%3C/text%3E%3C/g%3E%3C/svg%3E") no-repeat center / contain; opacity: .38; }
+.ag-card.postcard.sage { background: #FFE19A; border: 6px solid #FFF8E8; outline: 1px solid rgba(58,67,63,.14); }
+.ag-card.postcard.sage::after { inset: 10px; border-color: rgba(176,104,24,.55); box-shadow: 0 0 0 4px #FFE19A, 0 0 0 5px rgba(176,104,24,.4); }
+.ag-card.postcard.sage::before { width: 250px; height: 150px; top: 14px; right: 18px; transform: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='250' height='150' viewBox='0 0 250 150'%3E%3Cg transform='translate(140 20) rotate(3 46 55)'%3E%3Crect x='0' y='0' width='92' height='110' fill='%23fff'/%3E%3Crect x='0' y='0' width='92' height='110' fill='none' stroke='%23fff' stroke-width='7' stroke-dasharray='0.1 7' stroke-linecap='round'/%3E%3Crect x='8' y='8' width='76' height='80' fill='%23C8643B'/%3E%3Cpath d='M14 78h64M20 78v-14h52v14M28 64v-10h36v10' fill='none' stroke='%232F6E9E' stroke-width='2.6'/%3E%3Cpath d='M28 54a18 18 0 0 1 36 0z' fill='%232F6E9E'/%3E%3Cpath d='M24 64v-8M68 64v-8M24 56a3 3 0 0 1 6 0M62 56a3 3 0 0 1 6 0' stroke='%232F6E9E' stroke-width='2.2' fill='none'/%3E%3Ctext x='46' y='102' text-anchor='middle' font-family='Arial, sans-serif' font-size='9' font-weight='700' letter-spacing='.8' fill='%232F6E9E'%3EGRIFFITH PARK%3C/text%3E%3C/g%3E%3Cg fill='none' stroke='%232F6E9E' stroke-width='2.4' opacity='.85'%3E%3Ccircle cx='122' cy='68' r='34'/%3E%3Ccircle cx='122' cy='68' r='27'/%3E%3Cpath d='M4 46q11-9 22 0t22 0t22 0t22 0M4 68q11-9 22 0t22 0t22 0t22 0M4 90q11-9 22 0t22 0t22 0t22 0'/%3E%3C/g%3E%3Ctext x='122' y='72' text-anchor='middle' font-family='Arial, sans-serif' font-size='11' font-weight='700' fill='%232F6E9E' opacity='.85'%3EL.A.%3C/text%3E%3C/svg%3E") no-repeat center / contain; opacity: 1; }
 .ag-micro { position: relative; z-index: 1; text-align: center; margin: -22px 0 18px !important; font-family: "Fredoka", sans-serif; font-weight: 600; font-size: .72rem; line-height: 1; letter-spacing: .32em; color: rgba(39,48,46,.55); }
 .ag-micro.left { position: absolute; top: 24px; left: 28px; margin: 0 !important; text-align: left; }
-.ag-card.postcard.sage .ag-steps { margin-top: 70px; }
-.ag-perch { position: absolute; z-index: 2; top: -66px; right: 18px; width: 50px; height: auto; pointer-events: none; transform: rotate(4deg); }
+.ag-card.postcard.sage .ag-steps { margin-top: 60px; }
+.ag-card.postcard:not(.sage) .ag-cases { margin-top: 56px; }
 /* FAQ: back of a postcard, warm ivory, faint writing lines, stamp box */
-.ag-card.pcback { background: #FAF6EC repeating-linear-gradient(to bottom, transparent 0 33px, rgba(140,110,70,.10) 33px 34px); border: 1px solid rgba(160,130,90,.35); box-shadow: 0 18px 36px -22px rgba(39,48,46,.35); }
-.ag-card.pcback::after { content: ""; position: absolute; inset: 9px; border: 1px solid rgba(160,130,90,.5); border-radius: 12px; box-shadow: 0 0 0 4px #FAF6EC, 0 0 0 5px rgba(160,130,90,.35); pointer-events: none; }
-.ag-stampbox { position: absolute; top: 22px; right: 26px; width: 64px; height: 76px; display: grid; place-items: center; text-align: center; border: 1.5px dashed rgba(120,95,60,.5); font-family: "Fredoka", sans-serif; font-weight: 600; font-size: .55rem; line-height: 1.5; letter-spacing: .14em; color: rgba(120,95,60,.6); }
+.ag-card.pcback { background: #D3EFE8 repeating-linear-gradient(to bottom, transparent 0 33px, rgba(30,110,98,.12) 33px 34px); border: 1px solid rgba(42,122,110,.4); box-shadow: 0 18px 36px -22px rgba(39,48,46,.35); }
+.ag-card.pcback::after { content: ""; position: absolute; inset: 9px; border: 1px solid rgba(42,122,110,.55); border-radius: 12px; box-shadow: 0 0 0 4px #D3EFE8, 0 0 0 5px rgba(42,122,110,.4); pointer-events: none; }
+.ag-stampbox { position: absolute; top: 22px; right: 26px; width: 64px; height: 76px; display: grid; place-items: center; text-align: center; border: 2px dashed #C8643B; background: rgba(255,255,255,.45); font-family: "Fredoka", sans-serif; font-weight: 600; font-size: .55rem; line-height: 1.5; letter-spacing: .14em; color: #B4532E; }
 .ag-card.pcback .ag-faq { position: relative; z-index: 1; }
 /* 4) group sizes: transit ticket with notches and a tear line */
-.ag-card.ticket { background: var(--cream); border: 2px solid var(--ink); border-radius: 14px; box-shadow: 0 8px 22px -14px rgba(39,48,46,.35); }
-.ag-card.ticket::before, .ag-card.ticket::after { content: ""; position: absolute; top: calc(50% - 21px); width: 21px; height: 42px; background: #F3EADB; border: 2px solid var(--ink); }
-.ag-card.ticket::before { left: -2px; border-left: 0; border-radius: 0 42px 42px 0; }
-.ag-card.ticket::after { right: -2px; border-right: 0; border-radius: 42px 0 0 42px; }
+.ag-card.ticket { background: #FFFDF8; border: 1px solid rgba(58,67,63,.16); border-radius: 18px; box-shadow: 0 2px 4px rgba(39,48,46,.05), 0 20px 40px -20px rgba(39,48,46,.38); }
+.ag-card.ticket::before, .ag-card.ticket::after { content: ""; position: absolute; top: calc(50% - 21px); width: 21px; height: 42px; background: #F3EADB; border: 1px solid rgba(58,67,63,.22); }
+.ag-card.ticket::before { left: -1px; border-left: 0; border-radius: 0 42px 42px 0; }
+.ag-card.ticket::after { right: -1px; border-right: 0; border-radius: 42px 0 0 42px; }
   .ag-card.sage { --pc: var(--sage); } .ag-card.kraft { --pc: #EAD9BD; }
 }
 .ag p { margin: 0 0 10px; }
@@ -216,8 +216,8 @@ body:has(#agency) { background: #F3EADB; }
 
 @media (max-width: 1060px) { .ag-qwrap > .ag-ern { display: none; } }
 @media (max-width: 900px) {
-  .ag-card { padding: 42px 24px; } .ag-card.bookend { padding-top: calc(22.1% + 6px); }
-  .ag-card.postcard::before { width: 130px; height: 76px; top: 12px; right: 14px; }
+  .ag-card { padding: 42px 24px; } .ag-card.bookend { padding-top: 80px; }
+  .ag-card.postcard::before { width: 160px; height: 90px; top: 12px; right: 14px; }
   .ag-hero { grid-template-columns: 1fr; gap: 22px; } .ag-hero .ag-pol { order: -1; max-width: 520px; width: calc(100% - 12px); margin: 10px auto 0; }
   .ag-trust { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ag-steps, .ag-sizes { grid-template-columns: 1fr; gap: 26px; }
@@ -225,12 +225,12 @@ body:has(#agency) { background: #F3EADB; }
 }
 @media (max-width: 560px) {
   .ag { padding: 14px 8px 6px; } .ag-card { padding: 38px 16px; margin-bottom: 22px; border-radius: 16px; }
-  .ag-card.bookend { padding-top: 150px; } .ag-banner img { width: 640px; max-width: none; margin-left: 50%; transform: translateX(-50%); }
+  .ag-card.bookend { padding-top: 74px; } .ag-banner { height: 56px; background-size: auto 52px; left: 6px; right: 6px; }
   .ag-micro.left { top: 18px; left: 18px; } .ag-stampbox { top: 14px; right: 16px; width: 50px; height: 60px; font-size: .48rem; }
-  .ag-card.pcback .ag-h2 { margin-top: 44px; } .ag-card.postcard.sage::before { width: 120px; height: 66px; top: 10px; right: 10px; }
-  .ag-steps { gap: 44px; } .ag-perch { top: -48px; width: 40px; }
-  .ag-micro { font-size: .6rem; letter-spacing: .2em; text-align: left; } .ag-card.postcard.sage .ag-h2 { margin-top: 48px; } .ag-card.postcard.sage .ag-steps { margin-top: 30px; }
-  .ag-card.postcard::before { width: 96px; height: 56px; opacity: .25; }
+  .ag-card.pcback .ag-h2 { margin-top: 44px; } .ag-card.postcard.sage::before { width: 140px; height: 79px; top: 8px; right: 8px; }
+  .ag-steps { gap: 28px; }
+  .ag-micro { font-size: .6rem; letter-spacing: .2em; text-align: left; } .ag-card.postcard.sage .ag-h2 { margin-top: 48px; } .ag-card.postcard.sage .ag-steps { margin-top: 30px; } .ag-card.postcard:not(.sage) .ag-cases { margin-top: 20px; }
+  .ag-card.postcard::before { width: 140px; height: 79px; top: 8px; right: 8px; } .ag-card.postcard > .ag-h2 { margin-top: 62px; }
   .ag-card.ticket::before, .ag-card.ticket::after { width: 15px; height: 30px; top: calc(50% - 15px); }
   .ag-btns { flex-direction: column; align-items: stretch; } .ag-btns .ag-link { justify-content: center; }
   .ag-trust { gap: 14px; } .ag-trust b { font-size: 1.3rem; }
