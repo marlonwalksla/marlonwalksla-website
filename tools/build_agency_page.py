@@ -103,17 +103,17 @@ T = {
          done="Thanks! I'll reply within a day.", fail="That didn't send. Please message me on WhatsApp instead.", aria="Quote request for travel agencies"),
   alt_q="Rather message me?", alt_wa="WhatsApp Marlon",
   case_h="Groups I've guided",
-  cases=[dict(h="Two days by public transit", img="holly",
-              rows=[("Group", "21 guests (5 families)"), ("Home", "Guatemala"), ("Day 1", "LAX pickup, dinner, hotel drop-off"), ("Day 2", "Santa Monica, Venice Beach, Walk of Fame, hotel drop-off")],
+  cases=[dict(h="Family Tour (Guatemala)", img="holly",
+              rows=[("Group", "21 guests (5 families)"), ("Getting around", "Public transit, a few rideshares"), ("Day 1", "LAX pickup, dinner, hotel drop-off"), ("Day 2", "Santa Monica, Venice Beach, Walk of Fame, hotel drop-off")],
               q="TODO(Quote from Oscar goes here once he sends it.)", who="Oscar, Family Tour (Guatemala)"),
-         dict(h="Two days by van and Uber", img="pier",
-              rows=[("Group", "15 guests (4 families)"), ("Home", "Puebla, MX"), ("Day 1", "Downtown LA tour and a Lakers game"), ("Day 2", "Griffith Observatory, Walk of Fame, Beverly Hills, Santa Monica")],
+         dict(h="Ale x el Mundo Viajes (Puebla, Mexico)", img="pier",
+              rows=[("Group", "15 guests (4 families)"), ("Getting around", "Van and rideshare"), ("Day 1", "Downtown LA tour and a Lakers game"), ("Day 2", "Griffith Observatory, Walk of Fame, Beverly Hills, Santa Monica")],
               q="TODO(Quote from Ale x el Mundo goes here once they send it.)", who="Ale x el Mundo (Puebla, Mexico)")],
   guests_h="What guests say",
   guests=[("Marlon offers the tour in English and Spanish which was key for my family as some of them aren't proficient in English.", "Francisco D., GuruWalk", ""),
           ("We went with our 8 and 10-year-old children, and it was a lot of fun.", "Valeria B., Google", "translated from Spanish"),
           ("He was engaging, friendly, and perfectly paced the tour, making sure everyone felt included and comfortable.", "Nikos, GuruWalk", "")],
-  partners_b="Agencies I've worked with:", partners="Family Tour (Guatemala) &middot; Ale x el Mundo (Puebla, Mexico)",
+  partners_b="Agencies I've worked with:", partners="Family Tour (Guatemala) &middot; Ale x el Mundo Viajes (Puebla, Mexico)",
   faq_h="Good to know", stars_aria="5 out of 5 stars",
   faq_p="Everything you need to feel confident handing your travelers over in Los Angeles.",
   checks=["Seamless guiding under your agency's name", "Real-time WhatsApp updates and end-of-day photo recaps", "Headcounts at every stop and smooth LA traffic pacing", "Clear itemized receipts and straightforward agency invoicing"],
@@ -174,17 +174,17 @@ T = {
          done="¡Gracias! Te respondo en un día.", fail="No se envió. Escríbeme por WhatsApp, por favor.", aria="Solicitud de cotización para agencias"),
   alt_q="¿Prefieres escribirme?", alt_wa="WhatsApp a Marlon",
   case_h="Grupos que he guiado",
-  cases=[dict(h="Dos días en transporte público", img="holly",
-              rows=[("Grupo", "21 personas (5 familias)"), ("Origen", "Guatemala"), ("Día 1", "Recogida en LAX, cena y llegada al hotel"), ("Día 2", "Santa Mónica, Venice Beach, Paseo de la Fama, regreso al hotel")],
+  cases=[dict(h="Family Tour (Guatemala)", img="holly",
+              rows=[("Grupo", "21 personas (5 familias)"), ("Transporte", "Transporte público y algunos Uber"), ("Día 1", "Recogida en LAX, cena y llegada al hotel"), ("Día 2", "Santa Mónica, Venice Beach, Paseo de la Fama, regreso al hotel")],
               q="TODO(Aquí va la frase de Oscar cuando la mande.)", who="Oscar, Family Tour (Guatemala)"),
-         dict(h="Dos días en van y Uber", img="pier",
-              rows=[("Grupo", "15 personas (4 familias)"), ("Origen", "Puebla, MX"), ("Día 1", "Tour por el centro de LA y partido de los Lakers"), ("Día 2", "Observatorio Griffith, Paseo de la Fama, Beverly Hills, Santa Mónica")],
+         dict(h="Ale x el Mundo Viajes (Puebla, México)", img="pier",
+              rows=[("Grupo", "15 personas (4 familias)"), ("Transporte", "Van y Uber"), ("Día 1", "Tour por el centro de LA y partido de los Lakers"), ("Día 2", "Observatorio Griffith, Paseo de la Fama, Beverly Hills, Santa Mónica")],
               q="TODO(Aquí va la frase de Ale x el Mundo cuando la mande.)", who="Ale x el Mundo (Puebla, México)")],
   guests_h="Lo que dicen los viajeros",
   guests=[("Marlon ofrece el tour en inglés y español, y eso fue clave para mi familia, porque algunos no dominan el inglés.", "Francisco D., GuruWalk", "traducido del inglés"),
           ("Fuimos con nuestros hijos de 8 y 10 años y fue muy divertido.", "Valeria B., Google", ""),
           ("Fue ameno, amable y llevó el tour a buen ritmo, asegurándose de que todos se sintieran incluidos y cómodos.", "Nikos, GuruWalk", "traducido del inglés")],
-  partners_b="Agencias con las que he trabajado:", partners="Family Tour (Guatemala) &middot; Ale x el Mundo (Puebla, México)",
+  partners_b="Agencias con las que he trabajado:", partners="Family Tour (Guatemala) &middot; Ale x el Mundo Viajes (Puebla, México)",
   faq_h="Bueno saber", stars_aria="5 de 5 estrellas",
   faq_p="Todo lo que necesitas para dejar a tus viajeros en buenas manos en Los Ángeles.",
   checks=["Guía bajo el nombre de tu agencia, sin costuras", "Avisos por WhatsApp en tiempo real y fotos al final del día", "Conteo en cada parada y un ritmo que respeta el tráfico de LA", "Recibos claros y detallados, y facturación sencilla para agencias"],
@@ -281,7 +281,7 @@ def build(lang):
     faq = "".join(f'<details{" open" if k == 0 else ""}><summary>{q}</summary><p>{todo(a)}</p></details>' for k, (q, a) in enumerate(t["faq"]))
     checks = "".join(f"<li>{c}</li>" for c in t["checks"])
     cov = "".join(f"<li>{c}</li>" + ('<li class="ag-br" role="presentation" aria-hidden="true"></li>' if i == 3 else "") for i, c in enumerate(t["cov"]))
-    return f"""<!-- Agency group tours page v15 ({lang}). Words live here; look + script: page-embeds/agency-page.css/.js @ {SHA[:7]}. Built by tools/build_agency_page.py (Dec 10, 2026). -->
+    return f"""<!-- Agency group tours page v16 ({lang}). Words live here; look + script: page-embeds/agency-page.css/.js @ {SHA[:7]}. Built by tools/build_agency_page.py (Dec 10, 2026). -->
 <link rel="stylesheet" href="{GH}agency-page.css">
 <section class="ag" id="agency" data-en="{EN}" data-es="{ES}" lang="{lang}">
  <div class="ag-card bookend">
@@ -337,10 +337,10 @@ def build(lang):
   <div class="ag-banner" aria-hidden="true"></div>
   <h2 class="ag-h2">{t['q_h']}</h2>
   <p class="ag-intro">{t['q_intro']}</p>
-  <div class="ag-qwrap"><div class="ag-form-card"><img class="ag-perch" src="{CDN}6ae4300bde3b2276599704af_Celebrate.avif" alt="" aria-hidden="true" width="266" height="400" loading="lazy">
+  <div class="ag-qwrap"><div class="ag-form-card">
    {form(t, lang)}
   </div></div>
-  <div class="ag-alt"><p>{t['alt_q']}</p><div class="ag-btns"><a class="ag-btn wa" href="{wa}" target="_blank" rel="noopener">{icon("wa")}{t['alt_wa']}</a><a class="ag-btn mail" href="mailto:{EMAIL}">{icon("mail")}{EMAIL}</a></div></div>
+  <div class="ag-alt"><p>{t['alt_q']}</p><div class="ag-btns"><a class="ag-btn wa" href="{wa}" target="_blank" rel="noopener">{icon("wa")}{t['alt_wa']}</a><a class="ag-btn mail" href="mailto:{EMAIL}">{icon("mail")}{EMAIL}</a><img class="ag-signoff" src="{CDN}6ae4300bde3b2276599704af_Celebrate.avif" alt="" aria-hidden="true" width="266" height="400" loading="lazy"></div></div>
  </div>
 
 </section>
