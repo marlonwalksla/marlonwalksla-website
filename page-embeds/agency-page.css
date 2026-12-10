@@ -1,13 +1,13 @@
 /* Agency group tours page, v12 (round 11, Dec 10 2026): Gemini's softer "sunlit" layout with brand fonts.
-   Was v11 (round 10: sunny palette, petite papel picado row, 2-color stamps).
+   Dec 10 later: stamps removed site-wide (stickers instead). Was v11 (round 10).
    This file holds the look only. Loaded from jsDelivr pinned to a commit (tools/agency-assets-sha.txt).
    Fonts: Lilita One = headlines and buttons, Fredoka = short labels, Nunito = reading text, Caveat = Polaroid captions.
-   Kept: real photos, Polaroid Ernesto sticker, petite papel picado banner (hero + quote), 2-color LA stamps.
+   Kept: real photos, Polaroid Ernesto sticker, petite papel picado banner (hero + quote).
    Soft cards: no black outlines or offset shadows. .ag-todo = red placeholder for facts Marlon still has to fill in. */
 body:has(#agency) { background: #F6EFE4; }
 .ag { --ink: #1D242B; --text: #3A4148; --linen: #F6EFE4; --sun: #F4C430; --sun-h: #E5B420; --wa: #1C9B4B; --wa-h: #16823E;
   --pacific: #3A86A8; --deep: #2A6C8A; --coral: #E07A5F; --sagec: #5A9367; --line: rgba(29,36,43,.08);
-  --soft: 0 12px 32px rgba(38,29,18,.07), 0 2px 6px rgba(38,29,18,.04); --inner: 0 4px 14px rgba(29,36,43,.06);
+  --soft: 0 10px 28px rgba(84,62,40,.08); --inner: 0 4px 14px rgba(29,36,43,.06);
   background: var(--linen); padding: 30px 16px 10px; font-family: "Nunito", system-ui, sans-serif; color: var(--ink); font-size: 1.05rem; line-height: 1.6; }
 .ag * { box-sizing: border-box; }
 .ag [hidden] { display: none !important; }
@@ -23,10 +23,7 @@ body:has(#agency) { background: #F6EFE4; }
 .ag-card.postcard, .ag-card.pcback { --fill: #DDF0F9; --frame: #8ABED7; background: var(--fill); }
 .ag-card.postcard.sage { --fill: #FDEFC8; --frame: #DFBE6A; }
 .ag-card.pcback { --fill: #FCEADE; --frame: #DEB095; }
-.ag-card.postcard::after, .ag-card.pcback::after { content: ""; position: absolute; inset: 10px; border: 1.5px solid var(--frame); border-radius: 14px; pointer-events: none; }
-/* 2-color LA stamps with wavy cancels (kept from v11) */
-.ag-card.postcard::before { content: ""; position: absolute; z-index: 0; top: 18px; right: 22px; width: 210px; height: 126px; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='250' height='150' viewBox='0 0 250 150'%3E%3Cg transform='translate(140 20) rotate(3 46 55)'%3E%3Crect x='0' y='0' width='92' height='110' fill='%23fff'/%3E%3Crect x='0' y='0' width='92' height='110' fill='none' stroke='%23fff' stroke-width='7' stroke-dasharray='0.1 7' stroke-linecap='round'/%3E%3Crect x='8' y='8' width='76' height='80' fill='%23C8643B'/%3E%3Cg fill='%23F6E7CC'%3E%3Ccircle cx='46' cy='38' r='15' opacity='.9'/%3E%3C/g%3E%3Cpath d='M30 80h32M46 80c1-14 0-26-3-36' stroke='%232F6E9E' stroke-width='3' fill='none'/%3E%3Cpath d='M43 44c-8-6-16-6-22-2M43 44c-2-9-8-14-15-15M43 44c5-8 13-11 20-9M43 44c8-4 16-2 20 3M43 44c1-9 6-14 12-16' stroke='%232F6E9E' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Ctext x='46' y='102' text-anchor='middle' font-family='Arial, sans-serif' font-size='9' font-weight='700' letter-spacing='.8' fill='%232F6E9E'%3ELOS ANGELES%3C/text%3E%3C/g%3E%3Cg fill='none' stroke='%232F6E9E' stroke-width='2.4' opacity='.85'%3E%3Ccircle cx='122' cy='68' r='34'/%3E%3Ccircle cx='122' cy='68' r='27'/%3E%3Cpath d='M4 46q11-9 22 0t22 0t22 0t22 0M4 68q11-9 22 0t22 0t22 0t22 0M4 90q11-9 22 0t22 0t22 0t22 0'/%3E%3C/g%3E%3Ctext x='122' y='72' text-anchor='middle' font-family='Arial, sans-serif' font-size='11' font-weight='700' fill='%232F6E9E' opacity='.85'%3EL.A.%3C/text%3E%3C/svg%3E") no-repeat center / contain; }
-.ag-card.postcard.sage::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='250' height='150' viewBox='0 0 250 150'%3E%3Cg transform='translate(140 20) rotate(3 46 55)'%3E%3Crect x='0' y='0' width='92' height='110' fill='%23fff'/%3E%3Crect x='0' y='0' width='92' height='110' fill='none' stroke='%23fff' stroke-width='7' stroke-dasharray='0.1 7' stroke-linecap='round'/%3E%3Crect x='8' y='8' width='76' height='80' fill='%23C8643B'/%3E%3Cpath d='M14 78h64M20 78v-14h52v14M28 64v-10h36v10' fill='none' stroke='%232F6E9E' stroke-width='2.6'/%3E%3Cpath d='M28 54a18 18 0 0 1 36 0z' fill='%232F6E9E'/%3E%3Cpath d='M24 64v-8M68 64v-8M24 56a3 3 0 0 1 6 0M62 56a3 3 0 0 1 6 0' stroke='%232F6E9E' stroke-width='2.2' fill='none'/%3E%3Ctext x='46' y='102' text-anchor='middle' font-family='Arial, sans-serif' font-size='9' font-weight='700' letter-spacing='.8' fill='%232F6E9E'%3EGRIFFITH PARK%3C/text%3E%3C/g%3E%3Cg fill='none' stroke='%232F6E9E' stroke-width='2.4' opacity='.85'%3E%3Ccircle cx='122' cy='68' r='34'/%3E%3Ccircle cx='122' cy='68' r='27'/%3E%3Cpath d='M4 46q11-9 22 0t22 0t22 0t22 0M4 68q11-9 22 0t22 0t22 0t22 0M4 90q11-9 22 0t22 0t22 0t22 0'/%3E%3C/g%3E%3Ctext x='122' y='72' text-anchor='middle' font-family='Arial, sans-serif' font-size='11' font-weight='700' fill='%232F6E9E' opacity='.85'%3EL.A.%3C/text%3E%3C/svg%3E"); }
+.ag-card.postcard::after, .ag-card.pcback::after { content: ""; position: absolute; inset: 10px; border: 1.5px solid rgba(92,69,45,.14); border-radius: 14px; pointer-events: none; }
 .ag-card.postcard .ag-micro { margin-top: -18px !important; }
 
 /* papel picado banner (hero + quote) */
@@ -124,7 +121,6 @@ body:has(#agency) { background: #F6EFE4; }
 .ag-rates-note { text-align: center; margin: 26px 0 0 !important; padding-top: 18px; border-top: 1.5px dashed rgba(29,36,43,.18); font-size: 1rem; color: var(--text); }
 
 /* good to know: back of a postcard, two columns */
-.ag-stampbox { position: absolute; z-index: 1; top: -26px; right: -14px; width: 62px; height: 74px; display: grid; place-items: center; text-align: center; border: 1.5px dashed var(--coral); border-radius: 4px; background: rgba(255,255,255,.5); font-family: "Fredoka", sans-serif; font-weight: 600; font-size: .58rem; line-height: 1.25; letter-spacing: .1em; text-transform: uppercase; color: var(--coral); }
 .ag-pc { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: 40px; align-items: start; }
 .ag-pc-l { padding-right: 36px; border-right: 1.5px solid rgba(154,110,86,.28); }
 .ag-pc-l .ag-micro, .ag-pc-l .ag-h2, .ag-pc-l .ag-intro { text-align: left; margin-left: 0 !important; }
@@ -196,6 +192,16 @@ body:has(#agency) { background: #F6EFE4; }
 /* placeholder for facts Marlon still has to fill in */
 .ag-todo { color: #9E1F17; background: #F9D3CD; border: 1.5px dashed #D2362A; border-radius: 6px; padding: 1px 6px; font-weight: 700; }
 
+/* Dec 10 (Gemini final pass): one round Ernesto sticker on Good to know (stickers replace stamps) */
+.ag-stick { position: absolute; z-index: 2; top: 18px; right: 22px; width: 78px; height: 78px; padding: 7px; border-radius: 50%; background: #FFFDF8; border: 4px solid #fff; transform: rotate(7deg); box-shadow: 0 5px 12px rgba(84,62,40,.14); pointer-events: none; display: grid; place-items: center; overflow: hidden; }
+.ag-stick img { width: 100%; height: 100%; object-fit: contain; }
+/* hero WhatsApp as a quiet text link, so the gold quote button is the one action */
+.ag-walink { gap: 6px; padding: 8px 4px; color: #2B6A4B !important; text-underline-offset: 4px; }
+.ag-walink svg { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+/* contact row under the form: quiet cardstock pills */
+.ag-btn.quiet { background: #FFFDF8; border: 1.5px solid rgba(92,69,45,.18); color: #3D2B1F !important; box-shadow: 0 4px 12px rgba(84,62,40,.06); font-family: "Fredoka", sans-serif; font-weight: 500; font-size: 1.02rem; }
+.ag-btn.quiet:hover { background: #FFF6E6; }
+
 @media (max-width: 860px) {
   .ag-card { padding: 44px 24px; } .ag-card.bookend { padding-top: 80px; }
   .ag-hero { grid-template-columns: 1fr; gap: 22px; } .ag-hero .ag-pol { order: -1; max-width: 520px; width: calc(100% - 12px); margin: 10px auto 0; }
@@ -204,19 +210,15 @@ body:has(#agency) { background: #F6EFE4; }
   .ag-pc { grid-template-columns: 1fr; gap: 26px; }
   .ag-pc-l { padding-right: 0; border-right: 0; padding-bottom: 26px; border-bottom: 1.5px solid rgba(154,110,86,.28); }
   .ag-faq { padding-top: 0; }
-  .ag-card.postcard::before { width: 150px; height: 90px; top: 14px; right: 14px; }
-  .ag-card.postcard .ag-micro { margin-top: 0 !important; text-align: left; padding-right: 150px; }
-  .ag-card.postcard .ag-micro + .ag-h2 { margin-top: 44px; }
+  .ag-card.postcard .ag-micro { margin-top: 0 !important; }
 }
 @media (max-width: 560px) {
   .ag { padding: 16px 8px 6px; } .ag-card { padding: 40px 16px 32px; margin-bottom: 24px; border-radius: 16px; }
-  .ag-card.postcard::after, .ag-card.pcback::after { inset: 7px; border-radius: 11px; }
+  .ag-card.postcard::after, .ag-card.pcback::after { inset: 6px; border-radius: 11px; }
+  .ag-card.postcard, .ag-card.pcback { padding: 28px 18px; }
+  .ag-stick { width: 56px; height: 56px; top: -16px; right: 14px; padding: 5px; border-width: 3px; }
   .ag-card.bookend { padding-top: 74px; } .ag-banner { height: 56px; background-size: auto 52px; left: 6px; right: 6px; }
-  .ag-card.postcard::before { width: 124px; height: 74px; top: 10px; right: 10px; }
-  .ag-card.postcard .ag-micro { font-size: .62rem; letter-spacing: .16em; padding-right: 124px; }
-  .ag-card.postcard .ag-micro + .ag-h2 { margin-top: 34px; }
-  .ag-stampbox { top: -24px; right: -4px; width: 48px; height: 58px; font-size: .46rem; }
-  .ag-pc-l .ag-micro { padding-right: 60px; }
+  .ag-card.postcard .ag-micro { font-size: .62rem; letter-spacing: .16em; }
   .ag-card.ticket::before, .ag-card.ticket::after { width: 16px; height: 16px; top: calc(50% - 8px); }
   .ag-card.ticket::before { left: -8px; } .ag-card.ticket::after { right: -8px; }
   .ag-btns { flex-direction: column; align-items: stretch; }
