@@ -237,7 +237,7 @@ def form(t, lang):
       <input type="hidden" name="Group size" data-name="Group size" value="">
       <input type="hidden" name="Places" data-name="Places" value="">
       <input type="hidden" name="Language" data-name="Language" value="">
-      <div class="ag-prog"><button type="button" class="ag-link" data-back>{f['back']}</button><span aria-hidden="true">{f['step']} <span class="ag-prog-n">1</span></span><div class="ag-prog-bar" aria-hidden="true"><i></i></div><img class="ag-hdr-ern" src="{CDN}6ae4300bde3b2276599704af_Celebrate.avif" alt="" aria-hidden="true" width="266" height="400" loading="lazy"></div>
+      <div class="ag-prog"><span aria-hidden="true">{f['step']} <span class="ag-prog-n">1</span></span><div class="ag-prog-bar" aria-hidden="true"><i></i><img class="ag-rider" src="{CDN}6ae4300bde3b2276599704af_Celebrate.avif" alt="" width="266" height="400" loading="lazy"></div></div>
       <fieldset class="ag-step" data-need="pick" data-field="Group size"><legend>{f['s3']}</legend><p class="ag-hint">{f['s3h']}</p>
        <div class="ag-choices" data-field="Group size" data-auto>{s3}</div></fieldset>
       <fieldset class="ag-step" hidden><legend>{f['s2']}</legend><p class="ag-hint">{f['s2h']}</p>
@@ -256,7 +256,7 @@ def form(t, lang):
         <label class="full">{f['notes']}<textarea name="Notes" data-name="Notes" maxlength="2000" placeholder="{f['ph_notes']}"></textarea></label>
        </div></fieldset>
       <p class="ag-err" role="alert"></p>
-      <div class="ag-nav"><button type="button" class="ag-btn" data-next>{f['next']}</button><input type="submit" class="ag-btn" data-send value="{f['send']}" data-wait="{f['wait']}" hidden></div>
+      <div class="ag-nav"><button type="button" class="ag-btn back" data-back>{f['back']}</button><button type="button" class="ag-btn" data-next>{f['next']}</button><input type="submit" class="ag-btn" data-send value="{f['send']}" data-wait="{f['wait']}" hidden></div>
      </form>
      <div class="w-form-done" tabindex="-1" role="region" aria-label="{f['aria']}"><img src="{ERN_PARTY}" alt="" width="266" height="400" loading="lazy"><div>{f['done']}</div></div>
      <div class="w-form-fail" tabindex="-1" role="region" aria-label="{f['aria']}"><div>{f['fail']}</div></div>
@@ -288,7 +288,7 @@ def build(lang):
     faq = "".join(f'<details{" open" if k == 0 else ""}><summary>{q}</summary><p>{todo(a)}</p></details>' for k, (q, a) in enumerate(t["faq"]))
     checks = "".join(f"<li>{c}</li>" for c in t["checks"])
     cov = "".join(f"<li>{c}</li>" + ('<li class="ag-br" role="presentation" aria-hidden="true"></li>' if i == 3 else "") for i, c in enumerate(t["cov"]))
-    return f"""<!-- Agency group tours page v17 ({lang}). Words live here; look + script: page-embeds/agency-page.css/.js @ {SHA[:7]}. Built by tools/build_agency_page.py (Dec 10, 2026). -->
+    return f"""<!-- Agency group tours page v18 ({lang}). Words live here; look + script: page-embeds/agency-page.css/.js @ {SHA[:7]}. Built by tools/build_agency_page.py (Dec 10, 2026). -->
 <link rel="stylesheet" href="{GH}agency-page.css">
 <section class="ag" id="agency" data-en="{EN}" data-es="{ES}" lang="{lang}">
  <div class="ag-card bookend">
