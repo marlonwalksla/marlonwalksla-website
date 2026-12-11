@@ -243,7 +243,7 @@ def hero(t, lang):
     <div class="hm-btns"><a class="hm-btn" href="#packages">{e(t["hero_b1"])}</a><a class="hm-btn is-outline" href="#book">{e(t["hero_b2"])}</a></div>
    </div>
    <div class="hm-hero-photo">
-    {frame(P["hero"], t["hero_alt"], t["hero_cap"], "is-sun", "1.5deg", " hm-hero-frame", eager=True)}
+    {frame(P["hero"], t["hero_alt"], t["hero_cap"], "is-pink", "1.5deg", " hm-hero-frame", eager=True)}
     <button type="button" class="hm-ernesto-cam" aria-label="{e(t["cam_label"])}"><img src="{P["cam"]}" alt="" width="92" loading="lazy" decoding="async"><span class="hm-cam-flash" aria-hidden="true"></span></button>
    </div>
   </div>
@@ -265,7 +265,7 @@ def hub(t, lang):
    <a class="hm-btn is-full" href="{d["href"]}">{e(d["btn"])}</a>
   </article>''')
     return f'''<section class="hm hm-hub" id="packages" lang="{lang}" aria-labelledby="hm-hub-h">
- <div class="hm-surf hm-pc is-sky">
+ <div class="hm-surf hm-pc is-sand">
   <h2 class="hm-h2" id="hm-hub-h">{e(t["hub_h2"])}</h2>
   <p class="hm-hand">{e(t["hub_hand"])}</p>
   <p class="hm-intro">{e(t["hub_intro"])}</p>
@@ -316,7 +316,7 @@ def book(t, lang):
 <script src="{SLIDER_JS}" defer></script>
 <!-- Free tour booking: Cal.com inline calendars (EN cal.com/marlonwalksla/free-tour-dtla, ES .../free-tour-dtla-espanol). Live times and calendar logic unchanged; script in home-sunlit.js. -->
 <section class="hm hm-book" lang="{lang}" aria-labelledby="hm-book-h">
- <div class="hm-surf hm-pc is-sun">
+ <div class="hm-surf hm-pc is-sky">
   <div class="mwla-book" id="book">
    <div class="mwla-fgrid">
     <div class="mwla-fleft">
@@ -354,7 +354,7 @@ def guides(t, lang):
         pos = {"food": ' style="object-position:50% 20%"', "tourist": ' style="object-position:50% 30%"'}.get(img, "")
         cards.append(f'''   <a class="hm-gcard" href="{href}"><img src="{P[img]}" alt="{e(alt)}" width="112" height="112"{pos} loading="lazy" decoding="async"><span><span class="hm-h3" style="display:block">{e(title)}</span><p>{e(teaser)}</p><span class="hm-gcue">{e(t["g_cue"])} &rarr;</span></span></a>''')
     return f'''<section class="hm hm-guides-sec" lang="{lang}" aria-labelledby="hm-g-h">
- <div class="hm-surf hm-pc is-palm">
+ <div class="hm-surf hm-pc is-blush">
   <div class="hm-guides">
    <div class="hm-guides-l">
     <h2 class="hm-h2" id="hm-g-h">{e(t["g_h2"])}</h2>
@@ -377,7 +377,7 @@ def meet(t, lang):
     return f'''<section class="hm hm-meet-sec" lang="{lang}" aria-labelledby="hm-m-h">
  <div class="hm-surf hm-pc is-peach">
   <div class="hm-meet">
-   <figure class="hm-frame is-sun" style="--rot:1.5deg;--zoom:1;--pos:50% 85%"><span class="hm-crop"><img src="{P["meet"]}" alt="{e(t["m_alt"])}" loading="lazy" decoding="async"></span><figcaption>{e(t["m_cap"])}</figcaption></figure>
+   <figure class="hm-frame is-pink" style="--rot:1.5deg;--zoom:1;--pos:50% 85%"><span class="hm-crop"><img src="{P["meet"]}" alt="{e(t["m_alt"])}" loading="lazy" decoding="async"></span><figcaption>{e(t["m_cap"])}</figcaption></figure>
    <div class="hm-meet-r">
     <h2 class="hm-h2" id="hm-m-h">{e(t["m_h2"])}</h2>
     <p class="hm-hand">{e(t["m_hand"])}</p>
@@ -414,7 +414,7 @@ def igfaq(t, lang):
     <img class="hm-faq-ern" src="{P["faqern"]}" alt="" width="84" loading="lazy" decoding="async">
     <div class="hm-faq-ctas">
      <a class="hm-btn" href="{t["f_b1"][1]}">{e(t["f_b1"][0])}</a>
-     <a class="hm-btn is-sky" href="{t["f_b2"][1]}">{e(t["f_b2"][0])}</a>
+     <a class="hm-btn is-outline" href="{t["f_b2"][1]}">{e(t["f_b2"][0])}</a>
      <a class="hm-link" href="{t["f_link"][1]}">{e(t["f_link"][0])}</a>
     </div>
    </div>
