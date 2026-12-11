@@ -73,7 +73,7 @@ body:has(.hm-hero) #team-split, body:has(.hm-hero) #private-split { display: non
 .hm-btn.is-outline:hover { background: #FFF8E6; }
 .hm-btn.is-soft { background: var(--blush); color: var(--ink); border: 1px solid rgba(29,36,43,.10); box-shadow: none; }
 .hm-btn.is-soft:hover { background: #F7DCE3; }
-.hm-btn.is-sky { background: var(--sky); box-shadow: 0 4px 12px rgba(58,134,168,.14); }
+.hm-btn.is-sky { background: var(--sky); color: var(--ink); border: 1px solid rgba(42,108,138,.22); box-shadow: 0 4px 12px rgba(58,134,168,.14); }
 .hm-btn.is-sky:hover { background: #CDE7F4; }
 .hm-btn.is-wa { background: var(--wa); color: #fff !important; box-shadow: 0 4px 12px rgba(28,155,75,.25); }
 .hm-btn.is-wa:hover { background: var(--wa-h); }
@@ -92,7 +92,7 @@ body:has(.hm-hero) #team-split, body:has(.hm-hero) #private-split { display: non
 .hm-frame.is-pink { --fr: #8E4157; --cap: #FFFDF8; --tape: rgba(248,206,154,.9); } /* Marlon and Ernesto: frames that are not a tour card */
 .hm-frame.is-pine { --fr: #2F5241; --cap: #FFFDF8; --tape: rgba(244,196,48,.8); }
 .hm-frame.is-twilight { --fr: #2E5372; --cap: #FFFDF8; --tape: rgba(248,206,154,.85); }
-.hm-frame.is-orange { --fr: #F8CE9A; --cap: #1D242B; --tape: rgba(224,122,95,.7); } /* warm apricot */
+.hm-frame.is-orange { --fr: #B85A3E; --cap: #FFFDF8; --tape: rgba(248,206,154,.9); } /* deep terracotta, white caption (Marlon, Dec 11) */
 .hm-frame.is-green { --fr: #2F5241; --cap: #FFFDF8; --tape: rgba(244,196,48,.8); } /* deep pine */
 .hm-frame.is-blue { --fr: #2E5372; --cap: #FFFDF8; --tape: rgba(248,206,154,.9); } /* twilight blue */
 .hm-frame.is-sage { --fr: #5A9367; --cap: #FFFDF8; --tape: rgba(244,196,48,.8); }
@@ -122,8 +122,7 @@ body:has(.hm-hero) #team-split, body:has(.hm-hero) #private-split { display: non
 /* ---------- 2. three-door hub ---------- */
 .hm-doors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; align-items: stretch; }
 .hm-door { --ac: #E07A5F; --ck: #E07A5F; --pill: #FCEADE; --pill-ink: #9E442C; position: relative; display: flex; flex-direction: column; overflow: visible;
-  background: #fff; border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--soft); padding: 26px 22px 22px; }
-.hm-door::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; border-radius: 20px 20px 0 0; background: var(--ac); }
+  background: #fff; border: 2px solid var(--ac); border-radius: 20px; box-shadow: var(--soft); padding: 26px 22px 22px; } /* thin service-color outline all the way round (Dec 11) */
 .hm-door.is-gold { --ac: #5A9367; --ck: #5A9367; --pill: #DFF0E3; --pill-ink: #2E5C3A; }
 .hm-door.is-pacific { --ac: #3A86A8; --ck: #3A86A8; --pill: #DDF0F9; --pill-ink: #2A6C8A; }
 .hm-door .hm-frame { margin: 14px 6px 18px; --ar: 3 / 2; }
@@ -216,6 +215,7 @@ body:has(.hm-hero) #team-split, body:has(.hm-hero) #private-split { display: non
   box-shadow: 0 10px 24px rgba(84,62,40,.12); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .2s ease, transform .2s ease, visibility .2s ease; z-index: 10; }
 .hm-tip-bubble.is-open { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
 .hm-gcards { display: grid; gap: 16px; }
+.hm-guides-more { text-align: center; margin: 22px 0 0 !important; }
 .hm-gcard { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 16px; align-items: center; padding: 14px; background: #fff; border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--soft);
   text-decoration: none !important; color: var(--ink) !important; transition: transform .18s ease-out; }
 .hm-gcard:hover { transform: translateY(-2px); }
@@ -280,6 +280,7 @@ body:has(.hm-hero) footer.custom-footer { border-top: 0 !important; }
   .hm-doors { row-gap: 0; }
   .hm-door { display: grid; grid-row: span 6; grid-template-rows: subgrid; align-content: start; }
   .hm-door .hm-btn { margin-top: 0; align-self: end; }
+  .hm .mwla-fgrid { align-items: center; }
 }
 @media (max-width: 1024px) {
   .hm-surf { padding: 46px 30px; }
