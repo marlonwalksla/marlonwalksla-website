@@ -83,6 +83,11 @@ body:has(.hm-hero) #team-split, body:has(.hm-hero) #private-split { display: non
 .hm-frame.is-sun { --fr: #F8CE9A; --cap: #1D242B; --tape: rgba(224,122,95,.7); }
 .hm-frame.is-pine { --fr: #2F5241; --cap: #FFFDF8; --tape: rgba(244,196,48,.8); }
 .hm-frame.is-twilight { --fr: #2E5372; --cap: #FFFDF8; --tape: rgba(248,206,154,.85); }
+.hm-frame.is-sage { --fr: #5A9367; --cap: #FFFDF8; --tape: rgba(244,196,48,.8); }
+.hm-frame.is-pacific { --fr: #3A86A8; --cap: #FFFDF8; --tape: rgba(248,206,154,.85); }
+/* zoomed crop: the photo is scaled inside a clipped box (no new image file needed) */
+.hm-crop { display: block; overflow: hidden; border-radius: 2px; aspect-ratio: var(--ar, 4 / 3); }
+.hm-crop img { width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; object-position: var(--pos, 50% 50%); transform: scale(var(--zoom, 1)); transform-origin: var(--origin, 50% 50%); }
 
 /* ---------- 1. hero ---------- */
 .hm-hero-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 44px; align-items: center; }
@@ -92,7 +97,7 @@ body:has(.hm-hero) #team-split, body:has(.hm-hero) #private-split { display: non
 .hm-lead { font-size: 1.12rem; line-height: 1.65; color: var(--text); margin: 0 0 22px !important; max-width: 520px; text-wrap: balance; }
 .hm-hero-photo { position: relative; max-width: 440px; justify-self: center; width: 100%; }
 .hm-hero-photo .mws, .hm-hero-photo .hm-frame { width: 100%; }
-.hm-ernesto-cam { position: absolute; right: -14px; bottom: -14px; z-index: 4; width: 92px; padding: 0; margin: 0; background: transparent; border: 0; cursor: pointer;
+.hm-ernesto-cam { position: absolute; right: -12px; bottom: -12px; z-index: 4; width: 68px; padding: 0; margin: 0; background: transparent; border: 0; cursor: pointer;
   transition: transform .25s ease-out; -webkit-tap-highlight-color: transparent; }
 .hm-ernesto-cam img { display: block; width: 100%; height: auto; filter: drop-shadow(0 4px 6px rgba(0,0,0,.22)); pointer-events: none; }
 .hm-ernesto-cam:focus-visible { outline: 2px solid #F4C430; outline-offset: 4px; border-radius: 10px; }
@@ -112,6 +117,8 @@ body:has(.hm-hero) #team-split, body:has(.hm-hero) #private-split { display: non
 .hm-door .hm-frame { margin: 14px 6px 18px; --ar: 3 / 2; }
 .hm-door .hm-frame figcaption { font-size: 1.4rem; }
 .hm-pills { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; padding: 0; list-style: none; }
+.hm-door .hm-h3 { text-align: center; }
+.hm-door .hm-pills { justify-content: center; }
 .hm-pills li { font-family: "Fredoka", sans-serif; font-weight: 500; font-size: .9rem; line-height: 1.2; padding: 5px 11px; border-radius: 999px; background: var(--pill); color: var(--pill-ink); }
 .hm-door .hm-body { font-size: 1rem; line-height: 1.55; margin: 0 0 14px !important; }
 .hm-checks { list-style: none; margin: 0 0 20px; padding: 0; display: grid; gap: 8px; }
@@ -182,7 +189,8 @@ body:has(.hm-hero) #team-split, body:has(.hm-hero) #private-split { display: non
 /* ---------- 5. guides ---------- */
 .hm-guides { display: grid; grid-template-columns: minmax(0, 42fr) minmax(0, 58fr); gap: 40px; align-items: center; }
 .hm-guides .hm-h2 { text-align: left; }
-.hm-guide-act { display: flex; align-items: flex-end; gap: 18px; flex-wrap: wrap; margin-top: 6px; }
+.hm-guide-act { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; margin-top: 6px; }
+.hm-guide-act .hm-ernesto-guide-wrap { order: -1; margin-left: 30px; }
 .hm-ernesto-guide-wrap { position: relative; display: inline-flex; align-items: flex-end; }
 .hm-ernesto-guide-btn { display: block; width: 92px; padding: 0; margin: 0; background: transparent; border: 0; cursor: pointer; transition: transform .22s ease-out; -webkit-tap-highlight-color: transparent; }
 .hm-ernesto-guide-btn img { display: block; width: 100%; height: auto; filter: drop-shadow(0 4px 6px rgba(0,0,0,.18)); pointer-events: none; }
@@ -192,7 +200,7 @@ body:has(.hm-hero) #team-split, body:has(.hm-hero) #private-split { display: non
   box-shadow: 0 10px 24px rgba(84,62,40,.12); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .2s ease, transform .2s ease, visibility .2s ease; z-index: 10; }
 .hm-tip-bubble.is-open { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
 .hm-gcards { display: grid; gap: 16px; }
-.hm-gcard { display: grid; grid-template-columns: 112px minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 14px; background: #fff; border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--soft);
+.hm-gcard { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 16px; align-items: center; padding: 14px; background: #fff; border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--soft);
   text-decoration: none !important; color: var(--ink) !important; transition: transform .18s ease-out; }
 .hm-gcard:hover { transform: translateY(-2px); }
 .hm-gcard img { display: block; width: 112px; height: 112px; object-fit: cover; border-radius: 14px; }
@@ -204,15 +212,16 @@ body:has(.hm-hero) #team-split, body:has(.hm-hero) #private-split { display: non
 
 /* ---------- 6. meet ---------- */
 .hm-meet { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 44px; align-items: center; }
-.hm-meet .hm-frame { --rot: 1.5deg; --ar: 1 / 1; --pos: 50% 72%; max-width: 340px; justify-self: center; width: 100%; }
+.hm-meet .hm-frame { --rot: 1.5deg; --ar: 1 / 1; --pos: 50% 100%; --zoom: 1.43; --origin: 50% 100%; max-width: 340px; justify-self: center; width: 100%; }
 .hm-meet .hm-h2 { text-align: left; margin-bottom: 4px; }
 
 /* ---------- 7. instagram (open on linen) ---------- */
 .hm-ig-handle { display: block; text-align: center; font-family: "Caveat", "Segoe Script", cursive; font-weight: 700; font-size: 1.8rem; color: var(--deep) !important; text-decoration: none !important; margin: 0 0 22px; }
 .hm-ig-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px; margin: 0 0 30px; padding: 12px 6px 0; }
-.hm-ig-grid .hm-frame { padding: 8px 8px 8px; --ar: 1 / 1; display: block; text-decoration: none; }
-.hm-ig-grid .hm-frame::before { width: 54px; height: 18px; top: -9px; }
-.hm-ig-grid a.hm-frame:hover { transform: rotate(0deg) translateY(-3px); }
+.hm-ig-grid { align-items: center; }
+.hm-print { display: block; transform: rotate(var(--rot, 1deg)); transition: transform .25s ease-out; filter: drop-shadow(0 8px 14px rgba(38,29,18,.18)); }
+.hm-print img { display: block; width: 100%; height: auto; }
+.hm-print:hover { transform: rotate(0deg) translateY(-3px); }
 .hm-center { text-align: center; }
 
 /* ---------- 8. good to know (strict single-open FAQ) ---------- */
@@ -283,8 +292,8 @@ body:has(.hm-hero) footer.custom-footer { border-top: 0 !important; }
   .hm-rv-big { justify-content: center; }
   .hm-rv-tags { display: grid; grid-template-columns: 1fr 1fr; }
   .hm-rv-tags li { text-align: center; white-space: nowrap; font-size: .86rem; padding: 6px 8px; }
-  .hm-guide-act { flex-direction: column; align-items: center; gap: 10px; }
-  .hm-ernesto-guide-wrap { order: -1; }
+  .hm-guide-act { align-items: center; }
+  .hm-guide-act .hm-ernesto-guide-wrap { margin-left: 0; }
   .hm-ernesto-guide-btn { width: 76px; }
 }
 
@@ -308,7 +317,7 @@ body:has(.hm-hero) footer.custom-footer { border-top: 0 !important; }
   .hm-arrow { display: none; }
   .hm-ig-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; }
   .hm-ernesto-cam { width: 62px; right: -10px; bottom: -14px; }
-  .hm-meet .hm-frame { --ar: 4 / 3; margin-top: 14px; }
+  .hm-meet .hm-frame { --ar: 4 / 3; --zoom: 1.12; margin-top: 14px; }
   .hm .mwla-lang-opt { padding: 8px 14px; }
   .hm-trust { font-size: .88rem; gap: 2px 7px; }
   .hm-meet .hm-frame { max-width: 320px; }

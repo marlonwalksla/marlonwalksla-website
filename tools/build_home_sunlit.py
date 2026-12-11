@@ -50,19 +50,19 @@ P = {  # photos (all real, permission per CANON Dec 9)
     "private": IMG + "6b19185d81f4fa6a55e01ee0_guest-santa-monica-venice-sunset-group.webp",
     "free": IMG + "6ae446ba02954dd0f02d26ec_team%20photo%20olvera%20street.avif",
     "book": IMG + "6ae44416b7a5edc5b105a689_Team%20800x600.avif",
-    "tourist": IMG + "6ac74a88c663aaac1db05515_polaroid-angels-point-skyline.webp",
+    "tourist": IMG + "6adb03edb08e740b3dabf25f_e237189913d193cf4795440d85d3fc9a_hollywood-sign-11.webp",
     "food": IMG + "6ae44416fcf6b9e32bb6aa97_tacos.avif",
     "meet": IMG + "6b19185d16040ae0b2c6471f_marlon-santa-monica-pier-camera.webp",
     "cam": IMG + "6b1a5138b95e12f6bdb885f0_ernesto-photographer-cutout.webp",
     "hike": IMG + "6ae4300bb3475c17e0bb3730_Hiking.avif",
 }
-IG = [  # (src, alt en, alt es, frame, rotation). Dec 11: raw photos; the old six had instant-print borders baked in (frames inside frames).
-    ("6ad930028ccefce1fdda010c_guest-olvera-street-and-avila-adobe-24.avif", "Marlon and free tour guests by the kiosk on Olvera Street", "Marlon e invitados del free tour junto al kiosco de la Placita Olvera", "is-sun", "-1.5deg"),
-    ("6adf98c026b7ea00ea01ffbb_DJI_20240829_121901_487_1200x900.webp", "Walt Disney Concert Hall and its garden in the sun", "El Walt Disney Concert Hall y su jardín bajo el sol", "is-pine", "1.2deg"),
-    ("6adb03edb08e740b3dabf25f_e237189913d193cf4795440d85d3fc9a_hollywood-sign-11.webp", "Marlon with open arms below the Hollywood Sign", "Marlon con los brazos abiertos bajo el letrero de Hollywood", "is-twilight", "-1deg"),
-    ("6ad93001137bdbc510c8ea27_guest-olvera-street-and-avila-adobe-26.avif", "Marlon and guests smiling near Avila Adobe", "Marlon e invitados sonriendo cerca del Avila Adobe", "is-sun", "1.5deg"),
-    ("6adf974fbfdfda71429e6c59_9dbd36483de5b91f8a3ed8958dc5605a_image13.webp", "Sunset over Venice Beach and a lifeguard tower", "Atardecer en Venice Beach con una torre de salvavidas", "is-pine", "-1.2deg"),
-    ("6adf983ed04d1f66cf57fc00_PXL_20241218_182845477_2_904x1200.webp", "Bunker Hill towers and a fountain walk in Downtown LA", "Torres y fuente de Bunker Hill en el centro de LA", "is-twilight", "1deg"),
+IG = [  # (src, alt en, alt es, unused, rotation). Dec 11 round 3: Marlon's own instant prints, shown as they are (no CSS frame, no tape).
+    ("6ae444160f4f05b221979a15_walt%20disney%20polaroid.avif", "Instant photo of guests at Walt Disney Concert Hall", "Foto instantánea de invitados en el Walt Disney Concert Hall", "", "-1.5deg"),
+    ("6ad92cb3add8991e783fc5d8_guest-angels-flight-02.avif", "Instant photo of guests riding Angels Flight", "Foto instantánea de invitados en Angels Flight", "", "1.2deg"),
+    ("6ae45115ea1a111698dba65e_private%20urban%20lights.avif", "Instant photo of guests at Urban Light", "Foto instantánea de invitados en Urban Light", "", "-1deg"),
+    ("6ac74a88ff63a23a7673ee96_polaroid-griffith-sunset.webp", "Instant photo of a guest at sunset at Griffith", "Foto instantánea de una invitada al atardecer en Griffith", "", "1.5deg"),
+    ("6ac75117a6fa1b95aee600c4_polaroid-team-ernesto-la-placita.webp", "Instant photo of a group with Ernesto at La Placita", "Foto instantánea de un grupo con Ernesto en La Placita", "", "-1.2deg"),
+    ("6ae451a4a161d7286632251d_free%20group%20polaroid.avif", "Instant photo of a free tour group with Ernesto", "Foto instantánea de un grupo del free tour con Ernesto", "", "1deg"),
 ]
 IGURL = "https://www.instagram.com/marlonwalksla/"
 WA = "https://wa.me/12692670410"
@@ -75,7 +75,7 @@ T = {
   "hero_b1": "Explore tours", "hero_b2": "Book free tour",
   "hero_alt": "Free tour guests together in the Avila Adobe garden on Olvera Street", "hero_cap": "Olvera Street, Downtown LA",
   "cam_label": "Ernesto with his camera. Tap for a photo flash.",
-  "hub_h2": "How I guide in Los Angeles",
+  "hub_h2": "Explore LA your way",
   "doors": [
     {"cls": "", "title": "Travel Agency Partner", "pills": ["Travel Agencies", "Tour Operators"],
      "body": "I consult with your agency, build a realistic LA itinerary together, and deliver a smooth day on the ground for your guests.",
@@ -103,7 +103,7 @@ T = {
   "stars_label": "5 out of 5 stars",
   "book_h2": "Free Tour Downtown LA", "book_tag": "Historic Downtown LA on foot",
   "book_line": "A free 2.5-hour walk through Downtown LA's history, to places guests say they'd never have found on their own. We go from Bunker Hill to Olvera Street, where the Spanish and Mexican pueblo began. Tip-based, in English or Spanish.",
-  "book_alt": "Marlon taking a selfie with a large group in the Avila Adobe courtyard", "book_cap": "The whole crew at Avila Adobe",
+  "book_alt": "Marlon taking a selfie with a large group in the Avila Adobe courtyard", "book_cap": "Avila Adobe, LA's Oldest Home",
   "stops": [("pin", "<b>Meet:</b> <span>Walt Disney Concert Hall, 600&nbsp;W&nbsp;1st&nbsp;St</span>"), ("clock", "<b>2.5 hours</b> <span>on foot, easy pace</span>"),
             ("route", "<b>Stops:</b> <span>The Broad, Angels Flight, Grand Central Market, Bradbury Building, City Hall, Olvera Street</span>"),
             ("heart", "<b>Tip-based:</b> <span>pay what feels right at the end</span>")],
@@ -113,7 +113,7 @@ T = {
   "g_body": "Practical LA tips on transit, neighborhoods, and where to eat before you land.",
   "g_btn": "Explore all guides", "g_href": "/guides", "g_ern_label": "Ernesto with his backpack. Tap for a local LA tip.", "g_cue": "Read guide",
   "gcards": [
-    ("Start Here", "#DDF0F9", "#2A6C8A", "First Time in LA Guide", "Getting around without a car, what to skip, and how to plan your first days.", "/guides/la-tourist", "tourist", "Los Angeles skyline from Angels Point"),
+    ("Start Here", "#DDF0F9", "#2A6C8A", "First Time in LA Guide", "Getting around without a car, what to skip, and how to plan your first days.", "/guides/la-tourist", "tourist", "Marlon with open arms below the Hollywood Sign"),
     ("Food", "#FCEADE", "#9E442C", "Alex Canter's Top 100 LA Restaurants Guide", "Classic delis, neighborhood tacos, and local favorites across Los Angeles.", "/guides/alex-canters-top-100-la-restaurants", "food", "Marlon and guests with plates of tacos"),
   ],
   "m_h2": "Meet your local guide", "m_hand": "Hi, I'm Marlon",
@@ -140,7 +140,7 @@ T = {
   "hero_b1": "Explorar tours", "hero_b2": "Reservar Free Tour",
   "hero_alt": "Invitados del free tour juntos en el jardín del Avila Adobe en la Placita Olvera", "hero_cap": "Placita Olvera, Downtown LA",
   "cam_label": "Ernesto con su cámara. Tócalo para un flash.",
-  "hub_h2": "Cómo guío en Los Ángeles",
+  "hub_h2": "Explora LA a tu manera",
   "doors": [
     {"cls": "", "title": "Socio para Agencias de Viaje", "pills": ["Agencias de Viaje", "Operadores Turísticos"],
      "body": "Te asesoro antes del viaje, armamos juntos un itinerario real para LA y cuido cada detalle en persona con tus viajeros.",
@@ -168,7 +168,7 @@ T = {
   "stars_label": "5 de 5 estrellas",
   "book_h2": "Free Tour Downtown LA", "book_tag": "El Centro Histórico de LA a pie",
   "book_line": "Una caminata gratis de 2,5 horas por la historia del centro de LA, a lugares que los invitados dicen que nunca habrían encontrado solos. Vamos de Bunker Hill a la Placita Olvera, donde nació el pueblo. Con propina, en español o inglés.",
-  "book_alt": "Marlon tomándose una selfie con un grupo grande en el patio del Avila Adobe", "book_cap": "Todo el grupo en el Avila Adobe",
+  "book_alt": "Marlon tomándose una selfie con un grupo grande en el patio del Avila Adobe", "book_cap": "Avila Adobe, la casa más antigua de LA",
   "stops": [("pin", "<b>Punto de encuentro:</b> <span>Walt Disney Concert Hall, 600&nbsp;W&nbsp;1st&nbsp;St</span>"), ("clock", "<b>2,5 horas</b> <span>a pie, paso tranquilo</span>"),
             ("route", "<b>Paradas:</b> <span>The Broad, Angels Flight, Grand Central Market, Bradbury Building, City Hall, Placita Olvera</span>"),
             ("heart", "<b>Con propina:</b> <span>al final decides tu aporte</span>")],
@@ -178,7 +178,7 @@ T = {
   "g_body": "Consejos prácticos sobre transporte, barrios y lugares para comer antes de tu viaje.",
   "g_btn": "Explorar todas las guías", "g_href": "/guias", "g_ern_label": "Ernesto con su mochila. Tócalo para un consejo local.", "g_cue": "Leer guía",
   "gcards": [
-    ("Empieza aquí", "#DDF0F9", "#2A6C8A", "Guía para tu Primera Vez en LA", "Cómo moverte sin auto, qué evitar y cómo organizar tus primeros días.", "/guias/turista-en-la", "tourist", "El horizonte de Los Ángeles desde Angels Point"),
+    ("Empieza aquí", "#DDF0F9", "#2A6C8A", "Guía para tu Primera Vez en LA", "Cómo moverte sin auto, qué evitar y cómo organizar tus primeros días.", "/guias/turista-en-la", "tourist", "Marlon con los brazos abiertos bajo el letrero de Hollywood"),
     ("Comida", "#FCEADE", "#9E442C", "Guía de los 100 Mejores Restaurantes de LA (en inglés)", "Clásicos locales, tacos de barrio y favoritos en todo Los Ángeles.", "/guides/alex-canters-top-100-la-restaurants", "food", "Marlon e invitados con platos de tacos"),
   ],
   "m_h2": "Conoce a tu guía local", "m_hand": "Hola, soy Marlon",
@@ -317,7 +317,7 @@ def book(t, lang):
      <p class="mwla-book-tag">{e(t["book_tag"])}</p>
      <p class="pc-line">{e(t["book_line"])}</p>
      <div class="mwla-inc" id="mwla-inc">
-      <div class="mws" data-mws aria-label="{e(t["book_alt"])}"><div class="mws-stage"><div class="mws-slide">{frame(P["book"], t["book_alt"], t["book_cap"], "is-pine", "-1.2deg", " mwla-photo")}</div></div></div>
+      <div class="mws" data-mws aria-label="{e(t["book_alt"])}"><div class="mws-stage"><div class="mws-slide">{frame(P["book"], t["book_alt"], t["book_cap"], "is-sage", "-1.2deg", " mwla-photo")}</div></div></div>
      </div>
      <ul class="mwla-stops">{stops}</ul>
     </div>
@@ -344,8 +344,8 @@ def book(t, lang):
 def guides(t, lang):
     cards = []
     for tag, tb, tc, title, teaser, href, img, alt in t["gcards"]:
-        pos = ' style="object-position:50% 20%"' if img == "food" else ""
-        cards.append(f'''   <a class="hm-gcard" href="{href}"><img src="{P[img]}" alt="{e(alt)}" width="112" height="112"{pos} loading="lazy" decoding="async"><span><span class="hm-tag" style="--tb:{tb};--tc:{tc}">{e(tag)}</span><span class="hm-h3" style="display:block">{e(title)}</span><p>{e(teaser)}</p><span class="hm-gcue">{e(t["g_cue"])} &rarr;</span></span><span class="hm-arrow" aria-hidden="true">&rsaquo;</span></a>''')
+        pos = {"food": ' style="object-position:50% 20%"', "tourist": ' style="object-position:50% 18%"'}.get(img, "")
+        cards.append(f'''   <a class="hm-gcard" href="{href}"><img src="{P[img]}" alt="{e(alt)}" width="112" height="112"{pos} loading="lazy" decoding="async"><span><span class="hm-h3" style="display:block">{e(title)}</span><p>{e(teaser)}</p><span class="hm-gcue">{e(t["g_cue"])} &rarr;</span></span></a>''')
     return f'''<section class="hm hm-guides-sec" lang="{lang}" aria-labelledby="hm-g-h">
  <div class="hm-surf hm-pc is-palm">
   <div class="hm-guides">
@@ -370,7 +370,7 @@ def meet(t, lang):
     return f'''<section class="hm hm-meet-sec" lang="{lang}" aria-labelledby="hm-m-h">
  <div class="hm-surf hm-pc is-peach">
   <div class="hm-meet">
-   {frame(P["meet"], t["m_alt"], t["m_cap"], "is-twilight", "1.5deg", "")}
+   <figure class="hm-frame is-pacific" style="--rot:1.5deg"><span class="hm-crop"><img src="{P["meet"]}" alt="{e(t["m_alt"])}" loading="lazy" decoding="async"></span><figcaption>{e(t["m_cap"])}</figcaption></figure>
    <div class="hm-meet-r">
     <h2 class="hm-h2" id="hm-m-h">{e(t["m_h2"])}</h2>
     <p class="hm-hand">{e(t["m_hand"])}</p>
@@ -384,8 +384,8 @@ def meet(t, lang):
 
 def igfaq(t, lang):
     i = 1 if lang == "en" else 2
-    ph = "".join('<a class="hm-frame %s" style="--rot:%s" href="%s" target="_blank" rel="noopener"><img src="%s" alt="%s" loading="lazy" decoding="async"></a>'
-                 % (fr, rot, IGURL, IMG + src, e(alts[i - 1])) for src, *alts, fr, rot in IG)
+    ph = "".join('<a class="hm-print" style="--rot:%s" href="%s" target="_blank" rel="noopener"><img src="%s" alt="%s" loading="lazy" decoding="async"></a>'
+                 % (rot, IGURL, IMG + src, e(alts[i - 1])) for src, *alts, fr, rot in IG)
     items = []
     for k, (q, a) in enumerate(t["faq"]):
         items.append(f'''    <div class="hm-faq-item"><h3><button type="button" class="hm-faq-trigger" id="hm-fq{k}" aria-controls="hm-fa{k}" aria-expanded="false"><span>{e(q)}</span><span class="hm-faq-ico" aria-hidden="true"></span></button></h3><div class="hm-faq-panel" id="hm-fa{k}" role="region" aria-labelledby="hm-fq{k}"><div class="hm-faq-panel-inner"><p>{e(a)}</p></div></div></div>''')
