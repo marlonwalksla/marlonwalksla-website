@@ -2,9 +2,10 @@
    Look only. Built and pinned by tools/build_home_sunlit.py (tools/home-sunlit-sha.txt). Every rule is scoped under .hm or
    body:has(.hm-hero), so pages still on site.css / global-vars.css are untouched.
    Fonts: Lilita One = headlines and buttons, Fredoka = short pills and labels, Nunito = reading text, Caveat = handwriting and photo captions.
-   Surfaces: hero and FAQ = cream bookends with papel picado; hub sand (neutral: it holds all three tours), free tour pale blue, guides pale pink, meet peach = postcards;
-   reviews and Instagram = open on the linen page.
-   Color rule (Dec 11, Marlon): one color, one job. Gold = things you tap (buttons, selected date, active pill). Orange = agencies,
+   Surfaces: hero and FAQ = cream bookends with papel picado; hub warm sunshine, free tour pale blue, guides and meet soft bougainvillea = postcards;
+   reviews and Instagram = open on the linen page (Instagram sits between the two pink cards).
+   Palette: "Sunlit Colors of Ernesto" (Gemini pass, Dec 11), matching the agency page saturation.
+   Color rule (Dec 11, Marlon): one color, one job. Gold = things you tap (buttons, selected date, active pill) plus the pale hub surface. Orange = agencies,
    green = private, blue = free tour (strong shade on frames/pills/checks, pale shade for that section's background).
    Pink = Marlon and Ernesto (photo frames that are not a tour, handwriting ink, Ernesto's guides). Ink/cream/linen = text and calm space. */
 
@@ -23,7 +24,7 @@ body:has(.hm-hero) #team-split, body:has(.hm-hero) #private-split { display: non
 
 /* ---------- tokens ---------- */
 .hm { --ink: #1D242B; --text: #3A4148; --linen: #F6EFE4; --cream: #FFFDF8; --sun: #F4C430; --sun-h: #E5B420; --wa: #1C9B4B; --wa-h: #16823E;
-  --coral: #E07A5F; --pacific: #3A86A8; --deep: #2A6C8A; --sage: #5A9367; --sky: #DDF0F9; --butter: #FDEFC8; --palm: #DFF0E3; --peach: #FCEADE; --pink: #D94F8C; --pen: #C2306E; --blush: #FCE6EF; --sand: #F1E6D4;
+  --coral: #E07A5F; --pacific: #3A86A8; --deep: #2A6C8A; --sage: #5A9367; --sky: #DDF0F9; --butter: #FDEFC8; --palm: #DFF0E3; --peach: #FCEADE; --pink: #8E4157; --pen: #B84E68; --blush: #FBE8EC; --sand: #F1E6D4;
   --line: rgba(29,36,43,.08); --soft: 0 10px 28px rgba(84,62,40,.08); --pad-x: 20px;
   box-sizing: border-box; width: 100%; max-width: 1100px; margin: 0 auto 34px; padding: 0 var(--pad-x);
   font-family: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); font-size: 1.05rem; line-height: 1.6; }
@@ -68,8 +69,10 @@ body:has(.hm-hero) #team-split, body:has(.hm-hero) #private-split { display: non
   color: var(--ink) !important; background: var(--sun); box-shadow: 0 4px 12px rgba(244,196,48,.28); cursor: pointer;
   transition: transform .18s ease-out, background-color .18s ease-out; -webkit-appearance: none; appearance: none; }
 .hm-btn:hover { background: var(--sun-h); transform: translateY(-1px); }
-.hm-btn.is-outline { background: var(--cream); border: 1.5px solid rgba(29,36,43,.18); box-shadow: none; }
+.hm-btn.is-outline { background: #FFFFFF; color: var(--ink); border: 1.5px solid rgba(29,36,43,.24); box-shadow: none; }
 .hm-btn.is-outline:hover { background: #FFF8E6; }
+.hm-btn.is-soft { background: var(--blush); color: var(--ink); border: 1px solid rgba(29,36,43,.10); box-shadow: none; }
+.hm-btn.is-soft:hover { background: #F7DCE3; }
 .hm-btn.is-sky { background: var(--sky); box-shadow: 0 4px 12px rgba(58,134,168,.14); }
 .hm-btn.is-sky:hover { background: #CDE7F4; }
 .hm-btn.is-wa { background: var(--wa); color: #fff !important; box-shadow: 0 4px 12px rgba(28,155,75,.25); }
@@ -86,12 +89,12 @@ body:has(.hm-hero) #team-split, body:has(.hm-hero) #private-split { display: non
 .hm-frame img { display: block; width: 100%; height: auto; aspect-ratio: var(--ar, 4 / 3); object-fit: cover; object-position: var(--pos, 50% 50%); border-radius: 2px; }
 .hm-frame figcaption { font-family: "Caveat", "Segoe Script", cursive; font-weight: 700; font-size: clamp(1.25rem, 2.3vw, 1.6rem); overflow-wrap: anywhere; line-height: 1.1; text-align: center; color: var(--cap, #1D242B); margin: 8px 4px 2px; }
 .hm-frame.is-sun { --fr: #FDB515; --cap: #1D242B; --tape: rgba(255,253,248,.8); } /* California Gold: not used on Home now (gold = buttons) */
-.hm-frame.is-pink { --fr: #D94F8C; --cap: #FFFDF8; --tape: rgba(255,253,248,.8); } /* Marlon and Ernesto: frames that are not a tour card */
+.hm-frame.is-pink { --fr: #8E4157; --cap: #FFFDF8; --tape: rgba(248,206,154,.9); } /* Marlon and Ernesto: frames that are not a tour card */
 .hm-frame.is-pine { --fr: #2F5241; --cap: #FFFDF8; --tape: rgba(244,196,48,.8); }
 .hm-frame.is-twilight { --fr: #2E5372; --cap: #FFFDF8; --tape: rgba(248,206,154,.85); }
-.hm-frame.is-orange { --fr: #E0701B; --cap: #FFFDF8; --tape: rgba(255,253,248,.75); }
-.hm-frame.is-green { --fr: #2E9A5C; --cap: #FFFDF8; --tape: rgba(255,253,248,.75); }
-.hm-frame.is-blue { --fr: #2F8FCF; --cap: #FFFDF8; --tape: rgba(248,206,154,.9); }
+.hm-frame.is-orange { --fr: #F8CE9A; --cap: #1D242B; --tape: rgba(224,122,95,.7); } /* warm apricot */
+.hm-frame.is-green { --fr: #2F5241; --cap: #FFFDF8; --tape: rgba(244,196,48,.8); } /* deep pine */
+.hm-frame.is-blue { --fr: #2E5372; --cap: #FFFDF8; --tape: rgba(248,206,154,.9); } /* twilight blue */
 .hm-frame.is-sage { --fr: #5A9367; --cap: #FFFDF8; --tape: rgba(244,196,48,.8); }
 .hm-frame.is-pacific { --fr: #3A86A8; --cap: #FFFDF8; --tape: rgba(248,206,154,.85); }
 /* zoomed crop: the photo is scaled inside a clipped box (no new image file needed) */
@@ -118,11 +121,11 @@ body:has(.hm-hero) #team-split, body:has(.hm-hero) #private-split { display: non
 
 /* ---------- 2. three-door hub ---------- */
 .hm-doors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; align-items: stretch; }
-.hm-door { --ac: #F28C28; --ck: #B85A00; --pill: #FFE6CC; --pill-ink: #9A4A00; position: relative; display: flex; flex-direction: column; overflow: visible;
+.hm-door { --ac: #E07A5F; --ck: #E07A5F; --pill: #FCEADE; --pill-ink: #9E442C; position: relative; display: flex; flex-direction: column; overflow: visible;
   background: #fff; border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--soft); padding: 26px 22px 22px; }
 .hm-door::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; border-radius: 20px 20px 0 0; background: var(--ac); }
-.hm-door.is-gold { --ac: #34B36A; --ck: #1E7A43; --pill: #DCF5E5; --pill-ink: #1E7A43; }
-.hm-door.is-pacific { --ac: #2F9BDB; --ck: #1F6FA3; --pill: #DDF0FB; --pill-ink: #1F6FA3; }
+.hm-door.is-gold { --ac: #5A9367; --ck: #5A9367; --pill: #DFF0E3; --pill-ink: #2E5C3A; }
+.hm-door.is-pacific { --ac: #3A86A8; --ck: #3A86A8; --pill: #DDF0F9; --pill-ink: #2A6C8A; }
 .hm-door .hm-frame { margin: 14px 6px 18px; --ar: 3 / 2; }
 .hm-hub .hm-hand { text-align: center; margin: 0 0 6px !important; }
 .hm-hub .hm-intro { margin-bottom: 22px !important; }
@@ -200,7 +203,8 @@ body:has(.hm-hero) #team-split, body:has(.hm-hero) #private-split { display: non
 
 /* ---------- 5. guides ---------- */
 .hm-guides { display: grid; grid-template-columns: minmax(0, 42fr) minmax(0, 58fr); gap: 40px; align-items: center; }
-.hm-guides .hm-h2 { text-align: left; }
+.hm-guides-l { text-align: center; }
+.hm-guides .hm-h2 { text-align: center; }
 .hm-guide-act { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 6px; }
 .hm-guide-act .hm-ernesto-guide-wrap { order: -1; }
 .hm-ernesto-guide-wrap { position: relative; display: inline-flex; align-items: flex-end; }
@@ -238,7 +242,8 @@ body:has(.hm-hero) #team-split, body:has(.hm-hero) #private-split { display: non
 
 /* ---------- 8. good to know (strict single-open FAQ) ---------- */
 .hm-faq { display: grid; grid-template-columns: minmax(0, 38fr) minmax(0, 62fr); gap: 40px; align-items: start; }
-.hm-faq-l .hm-h2 { text-align: left; margin-top: 0; }
+.hm-faq-l { text-align: center; }
+.hm-faq-l .hm-h2 { text-align: center; margin-top: 0; }
 .hm-faq-l .hm-body { margin-bottom: 22px !important; }
 .hm-faq-ern { display: block; width: 84px; height: auto; margin: 0 auto 12px; filter: drop-shadow(0 4px 6px rgba(0,0,0,.16)); }
 .hm-faq-ctas { display: flex; flex-direction: column; align-items: center; gap: 12px; }
