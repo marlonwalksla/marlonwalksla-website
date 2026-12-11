@@ -349,7 +349,7 @@ def book(t, lang):
 def guides(t, lang):
     cards = []
     for tag, tb, tc, title, teaser, href, img, alt in t["gcards"]:
-        pos = {"food": ' style="object-position:50% 20%"'}.get(img, "")
+        pos = {"food": ' style="object-position:50% 20%"', "tourist": ' style="object-position:50% 30%"'}.get(img, "")
         cards.append(f'''   <a class="hm-gcard" href="{href}"><img src="{P[img]}" alt="{e(alt)}" width="112" height="112"{pos} loading="lazy" decoding="async"><span><span class="hm-h3" style="display:block">{e(title)}</span><p>{e(teaser)}</p><span class="hm-gcue">{e(t["g_cue"])} &rarr;</span></span></a>''')
     return f'''<section class="hm hm-guides-sec" lang="{lang}" aria-labelledby="hm-g-h">
  <div class="hm-surf hm-pc is-palm">
