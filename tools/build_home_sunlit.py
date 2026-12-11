@@ -48,11 +48,11 @@ P = {  # photos (all real, permission per CANON Dec 9)
     "hero": IMG + "6ae4d7ffa01ffea16b716426_6ad93001bc01c3dd86fb3bd8_guest-olvera-street-and-avila-adobe-22.avif",
     "agency": IMG + "6b19ff51458bdbc78f277e1c_agency-guatemala-group-ovation-hollywood.webp",
     "venice": IMG + "6b19185d81f4fa6a55e01ee0_guest-santa-monica-venice-sunset-group.webp",
-    "private": IMG + "6ad92fef59b1d5ccebe9ec9a_guest-hollywood-sign-03.webp",
+    "private": IMG + "6adb03edb08e740b3dabf25f_e237189913d193cf4795440d85d3fc9a_hollywood-sign-11.webp",
     "faqern": IMG + "6ae436f5cb91c1dbb4ea1298_Tour%20Guide%20541%20x%20800.avif",
     "free": IMG + "6ae446ba02954dd0f02d26ec_team%20photo%20olvera%20street.avif",
     "book": IMG + "6ae44416b7a5edc5b105a689_Team%20800x600.avif",
-    "tourist": IMG + "6adb03edb08e740b3dabf25f_e237189913d193cf4795440d85d3fc9a_hollywood-sign-11.webp",
+    "tourist": IMG + "6b19185d16040ae0b2c6471f_marlon-santa-monica-pier-camera.webp",
     "food": IMG + "6ae44416fcf6b9e32bb6aa97_tacos.avif",
     "meet": IMG + "6b19185d16040ae0b2c6471f_marlon-santa-monica-pier-camera.webp",
     "cam": IMG + "6b1a5138b95e12f6bdb885f0_ernesto-photographer-cutout.webp",
@@ -75,7 +75,7 @@ T = {
   "trust": ["4.9 stars", "525+ reviews", "7,000+ travelers"],
   "hero_body": "Walk with a local guide in English or Spanish. Explore Downtown LA on foot, plan a private day across the city, or partner with me for your travel agency group.",
   "hero_b1": "Explore tours", "hero_b2": "Book free tour",
-  "hero_alt": "Free tour guests together in the Avila Adobe garden on Olvera Street", "hero_cap": "Olvera Street, Downtown LA",
+  "hero_alt": "Free tour guests together in the Avila Adobe garden on Olvera Street", "hero_cap": "Welcome to my city",
   "cam_label": "Ernesto with his camera. Tap for a photo flash.",
   "hub_h2": "Join me in exploring LA",
   "doors": [
@@ -83,17 +83,17 @@ T = {
      "body": "I consult with your agency, build a realistic LA itinerary together, and deliver a smooth day on the ground for your guests.",
      "checks": ["Itinerary planning together", "Bilingual guide, English and Spanish", "Live WhatsApp updates"],
      "btn": "Agency partner page", "href": "/travel-agency-group-tours",
-     "img": "venice", "frame": "is-orange", "rot": "-1.2deg", "alt": "Marlon and a group at sunset on Venice Beach", "cap": "See the sunset at Venice Beach"},
+     "img": "venice", "frame": "is-orange", "rot": "-1.2deg", "alt": "Marlon and a group at sunset on Venice Beach", "cap": "Group sunset"},
     {"cls": "is-gold", "title": "Private LA Tours", "pills": ["Couples", "Families", "Friends"],
      "body": "Custom routes paced around your group, or pick a favorite walk across the city.",
      "checks": ["Date Night in Beverly Hills", "Santa Monica and Venice Walk", "Hollywood Sign and Sunset Hike"],
      "btn": "Explore private tours", "href": "/los-angeles-tours",
-     "img": "private", "frame": "is-green", "rot": "1.2deg", "alt": "Marlon and two guests with the Hollywood Sign behind them", "cap": "Hike to the Hollywood Sign"},
+     "img": "private", "frame": "is-green", "rot": "1.2deg", "alt": "Marlon with open arms below the Hollywood Sign", "cap": "Photos at the Hollywood Sign", "pos": "50% 25%"},
     {"cls": "is-pacific", "title": "Free Tour Downtown LA", "pills": ["Solo", "Couples", "Families"],
      "body": "A lively 2.5-hour tip-based walk through Historic Downtown LA in English or Spanish. Pay what feels right at the end.",
      "checks": ["English and Spanish departures", "2.5 hours, easy walking pace", "Book in under a minute"],
      "btn": "Reserve a spot", "href": "#book",
-     "img": "free", "frame": "is-blue", "rot": "-1deg", "alt": "Marlon taking a selfie with a free tour group on Olvera Street", "cap": "Visit El Pueblo"},
+     "img": "free", "frame": "is-blue", "rot": "-1deg", "alt": "Marlon taking a selfie with a free tour group on Olvera Street", "cap": "Visit Olvera Street"},
   ],
   "rv_label": "Guest reviews", "rv_word": "reviews", "rv_avg": "4.9 average", "rv_five": "five-star reviews",
   "rv_sub": "525 reviews on 5 platforms · 295 in Spanish", "rv_g": "Google reviews", "rv_g2": "4.95 out of 5 · Read them",
@@ -103,7 +103,7 @@ T = {
     ("Marlon offers the tour in English and Spanish which was key for my family as some of them aren't proficient in English.", "Francisco D.", "GuruWalk", ""),
   ],
   "stars_label": "5 out of 5 stars",
-  "book_h2": "Free Tour Downtown LA", "book_tag": "Historic Downtown LA on foot",
+  "book_h2": "Free Tour Downtown LA", "book_tag": "Historic Downtown LA",
   "book_line": "A free 2.5-hour walk through Downtown LA's history, to places guests say they'd never have found on their own. We go from Bunker Hill to Olvera Street, where the Spanish and Mexican pueblo began. Tip-based, in English or Spanish.",
   "book_alt": "Marlon taking a selfie with a large group in the Avila Adobe courtyard", "book_cap": "Walk Historic Downtown LA",
   "stops": [("pin", "<b>Meet:</b> <span>Walt Disney Concert Hall, 600&nbsp;W&nbsp;1st&nbsp;St</span>"), ("clock", "<b>2.5 hours</b> <span>on foot, easy pace</span>"),
@@ -115,11 +115,12 @@ T = {
   "g_body": "Practical LA tips on transit, neighborhoods, and where to eat before you land.",
   "g_btn": "Explore all guides", "g_href": "/guides", "g_ern_label": "Ernesto with his backpack. Tap for a local LA tip.", "g_cue": "Read guide",
   "gcards": [
-    ("Start Here", "#DDF0F9", "#2A6C8A", "First Time in LA (12 Places to See)", "Getting around without a car, what to skip, and how to plan your first days.", "/guides/la-tourist", "tourist", "Marlon with open arms below the Hollywood Sign"),
+    ("Start Here", "#DDF0F9", "#2A6C8A", "First Time in LA (12 Places to See)", "Getting around without a car, what to skip, and how to plan your first days.", "/guides/la-tourist", "tourist", "Marlon smiling on the Santa Monica Pier"),
     ("Food", "#FCEADE", "#9E442C", "Alex Canter's Top 100 LA Restaurants", "Classic delis, neighborhood tacos, and local favorites across Los Angeles.", "/guides/alex-canters-top-100-la-restaurants", "food", "Marlon and guests with plates of tacos"),
   ],
   "m_h2": "Meet your local guide", "m_hand": "Hi, I'm Marlon",
-  "m_body": "I was born a few minutes from where my free tour starts, and I grew up speaking Spanish at home. Today I guide solo travelers, families and travel agency groups from Latin America and around the world, in English and Spanish, with my sidekick Ernesto.",
+  "m_body": ["I was born 5 minutes from Downtown LA, and I grew up speaking Spanish at home. In college I studied abroad in China for a year (<span lang=\"zh\">大家好，我叫马龙！</span> D\u00e0ji\u0101 h\u01ceo, w\u01d2 ji\u00e0o M\u01ce L\u00f3ng!), and just like you, I love to travel, get to know new places and explore the world.",
+             "Welcome to my city! Welcome to LA! I want you and your group to see the best of what LA has to offer. Today I guide solo travelers, families and travel agency groups from Latin America, the US, Canada and Europe, in English and Spanish, with my mascot Ernesto leading the way."],
   "m_link": "Read my story", "m_alt": "Marlon smiling on the Santa Monica Pier with his camera", "m_cap": "Santa Monica Pier",
   "ig_h2": "Capturing moments in LA", "ig_intro": "Photos from our tours and from my own adventures around the city.", "ig_btn": "Follow on Instagram",
   "f_h2": "Good to know", "f_intro": "Quick answers before you book. Still deciding what fits your trip?",
@@ -140,7 +141,7 @@ T = {
   "trust": ["4.9 estrellas", "525+ reseñas", "7,000+ viajeros"],
   "hero_body": "Recorre la ciudad con un guía local en español o inglés. Haz el Free Tour en Downtown LA, arma un día privado o trabaja conmigo para tu grupo de agencia.",
   "hero_b1": "Explorar tours", "hero_b2": "Reservar Free Tour",
-  "hero_alt": "Invitados del free tour juntos en el jardín del Avila Adobe en la Placita Olvera", "hero_cap": "Placita Olvera, Downtown LA",
+  "hero_alt": "Invitados del free tour juntos en el jardín del Avila Adobe en la Placita Olvera", "hero_cap": "Bienvenidos a mi ciudad",
   "cam_label": "Ernesto con su cámara. Tócalo para un flash.",
   "hub_h2": "Acompáñame a explorar LA",
   "doors": [
@@ -148,17 +149,17 @@ T = {
      "body": "Te asesoro antes del viaje, armamos juntos un itinerario real para LA y cuido cada detalle en persona con tus viajeros.",
      "checks": ["Planeación de itinerario juntos", "Guía bilingüe, español e inglés", "Actualizaciones en vivo por WhatsApp"],
      "btn": "Ver página de agencias", "href": "/tours-para-agencias-de-viaje",
-     "img": "venice", "frame": "is-orange", "rot": "-1.2deg", "alt": "Marlon y un grupo al atardecer en Venice Beach", "cap": "Mira el atardecer en Venice Beach"},
+     "img": "venice", "frame": "is-orange", "rot": "-1.2deg", "alt": "Marlon y un grupo al atardecer en Venice Beach", "cap": "Atardecer en grupo"},
     {"cls": "is-gold", "title": "Tours Privados en LA", "pills": ["Parejas", "Familias", "Amigos"],
      "body": "Rutas a medida al ritmo de tu grupo, o elige uno de mis recorridos favoritos por la ciudad.",
      "checks": ["Noche en Beverly Hills", "Santa Mónica y Venice Beach", "Caminata al Letrero de Hollywood"],
      "btn": "Explorar tours privados", "href": "/excursiones-los-angeles",
-     "img": "private", "frame": "is-green", "rot": "1.2deg", "alt": "Marlon y dos invitadas con el letrero de Hollywood detrás", "cap": "Camina hasta el letrero de Hollywood"},
+     "img": "private", "frame": "is-green", "rot": "1.2deg", "alt": "Marlon con los brazos abiertos bajo el letrero de Hollywood", "cap": "Fotos en el letrero de Hollywood", "pos": "50% 25%"},
     {"cls": "is-pacific", "title": "Free Tour Downtown LA", "pills": ["Viajeros solos", "Parejas", "Familias"],
      "body": "Un recorrido de 2,5 horas por el Centro Histórico de LA en español o inglés. Al final decides tu aporte.",
      "checks": ["Salidas en español e inglés", "2,5 horas, paso tranquilo", "Reservar toma menos de un minuto"],
      "btn": "Reservar lugar", "href": "#book",
-     "img": "free", "frame": "is-blue", "rot": "-1deg", "alt": "Marlon tomándose una selfie con un grupo del free tour en la Placita Olvera", "cap": "Visita El Pueblo"},
+     "img": "free", "frame": "is-blue", "rot": "-1deg", "alt": "Marlon tomándose una selfie con un grupo del free tour en la Placita Olvera", "cap": "Visita la Placita Olvera"},
   ],
   "rv_label": "Reseñas de invitados", "rv_word": "reseñas", "rv_avg": "4,9 de promedio", "rv_five": "reseñas de cinco estrellas",
   "rv_sub": "525 reseñas en 5 plataformas · 295 en español", "rv_g": "reseñas en Google", "rv_g2": "4,95 de 5 · Léelas",
@@ -168,7 +169,7 @@ T = {
     ("Marlon offers the tour in English and Spanish which was key for my family as some of them aren't proficient in English.", "Francisco D.", "GuruWalk", "en inglés"),
   ],
   "stars_label": "5 de 5 estrellas",
-  "book_h2": "Free Tour Downtown LA", "book_tag": "El Centro Histórico de LA a pie",
+  "book_h2": "Free Tour Downtown LA", "book_tag": "El Centro Histórico de LA",
   "book_line": "Una caminata gratis de 2,5 horas por la historia del centro de LA, a lugares que los invitados dicen que nunca habrían encontrado solos. Vamos de Bunker Hill a la Placita Olvera, donde nació el pueblo. Con propina, en español o inglés.",
   "book_alt": "Marlon tomándose una selfie con un grupo grande en el patio del Avila Adobe", "book_cap": "Camina el centro histórico de LA",
   "stops": [("pin", "<b>Punto de encuentro:</b> <span>Walt Disney Concert Hall, 600&nbsp;W&nbsp;1st&nbsp;St</span>"), ("clock", "<b>2,5 horas</b> <span>a pie, paso tranquilo</span>"),
@@ -180,11 +181,12 @@ T = {
   "g_body": "Consejos prácticos sobre transporte, barrios y lugares para comer antes de tu viaje.",
   "g_btn": "Explorar todas las guías", "g_href": "/guias", "g_ern_label": "Ernesto con su mochila. Tócalo para un consejo local.", "g_cue": "Leer guía",
   "gcards": [
-    ("Empieza aquí", "#DDF0F9", "#2A6C8A", "Tu primera vez en LA (12 lugares para ver)", "Cómo moverte sin auto, qué evitar y cómo organizar tus primeros días.", "/guias/turista-en-la", "tourist", "Marlon con los brazos abiertos bajo el letrero de Hollywood"),
+    ("Empieza aquí", "#DDF0F9", "#2A6C8A", "Tu primera vez en LA (12 lugares para ver)", "Cómo moverte sin auto, qué evitar y cómo organizar tus primeros días.", "/guias/turista-en-la", "tourist", "Marlon sonriendo en el muelle de Santa Mónica"),
     ("Comida", "#FCEADE", "#9E442C", "Los 100 mejores restaurantes de LA de Alex Canter (en inglés)", "Clásicos locales, tacos de barrio y favoritos en todo Los Ángeles.", "/guides/alex-canters-top-100-la-restaurants", "food", "Marlon e invitados con platos de tacos"),
   ],
   "m_h2": "Conoce a tu guía local", "m_hand": "Hola, soy Marlon",
-  "m_body": "Nací a pocos minutos de donde empieza mi free tour y crecí hablando español en casa. Hoy guío a viajeros solos, familias y grupos de agencias de Latinoamérica y de todo el mundo, en español y en inglés, con mi compañero Ernesto.",
+  "m_body": ["Nací a 5 minutos del centro de LA y crecí hablando español en casa. En la universidad estudié un año en China (<span lang=\"zh\">大家好，我叫马龙！</span> D\u00e0ji\u0101 h\u01ceo, w\u01d2 ji\u00e0o M\u01ce L\u00f3ng!) y, como tú, me encanta viajar, conocer lugares nuevos y explorar el mundo.",
+             "¡Bienvenidos a mi ciudad! ¡Bienvenidos a LA! Quiero que tú y tu grupo vean lo mejor que LA tiene para ofrecer. Hoy guío a viajeros solos, familias y grupos de agencias de Latinoamérica, Estados Unidos, Canadá y Europa, en español y en inglés, con mi mascota Ernesto al frente."],
   "m_link": "Conoce mi historia", "m_alt": "Marlon sonriendo en el muelle de Santa Mónica con su cámara", "m_cap": "Muelle de Santa Mónica",
   "ig_h2": "Capturando momentos en LA", "ig_intro": "Fotos de nuestros tours y de mis aventuras por la ciudad.", "ig_btn": "Seguir en Instagram",
   "f_h2": "Bueno saberlo", "f_intro": "Respuestas rápidas antes de reservar. ¿Aún decides qué plan va mejor con tu viaje?",
@@ -219,8 +221,9 @@ def e(s):
     return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
 
 
-def frame(src, alt, cap, cls, rot, extra="", eager=False):
+def frame(src, alt, cap, cls, rot, extra="", eager=False, pos=None):
     load = 'loading="eager" fetchpriority="high"' if eager else 'loading="lazy"'
+    rot = rot + (";--pos:%s" % pos if pos else "")
     return ('<figure class="hm-frame %s%s" style="--rot:%s"><img src="%s" alt="%s" %s decoding="async">'
             '<figcaption>%s</figcaption></figure>' % (cls, extra, rot, src, e(alt), load, e(cap)))
 
@@ -254,7 +257,7 @@ def hub(t, lang):
         pills = "".join("<li>%s</li>" % e(p) for p in d["pills"])
         checks = "".join("<li>%s</li>" % e(c) for c in d["checks"])
         cards.append(f'''  <article class="hm-door {d["cls"]}">
-   {frame(P[d["img"]], d["alt"], d["cap"], d["frame"], d["rot"])}
+   {frame(P[d["img"]], d["alt"], d["cap"], d["frame"], d["rot"], pos=d.get("pos"))}
    <h3 class="hm-h3">{e(d["title"])}</h3>
    <ul class="hm-pills" aria-label="{'Para' if lang == 'es' else 'For'}">{pills}</ul>
    <p class="hm-body">{e(d["body"])}</p>
@@ -346,7 +349,7 @@ def book(t, lang):
 def guides(t, lang):
     cards = []
     for tag, tb, tc, title, teaser, href, img, alt in t["gcards"]:
-        pos = {"food": ' style="object-position:50% 20%"', "tourist": ' style="object-position:50% 18%"'}.get(img, "")
+        pos = {"food": ' style="object-position:50% 20%"', "tourist": ' style="object-position:45% 78%"'}.get(img, "")
         cards.append(f'''   <a class="hm-gcard" href="{href}"><img src="{P[img]}" alt="{e(alt)}" width="112" height="112"{pos} loading="lazy" decoding="async"><span><span class="hm-h3" style="display:block">{e(title)}</span><p>{e(teaser)}</p><span class="hm-gcue">{e(t["g_cue"])} &rarr;</span></span></a>''')
     return f'''<section class="hm hm-guides-sec" lang="{lang}" aria-labelledby="hm-g-h">
  <div class="hm-surf hm-pc is-palm">
@@ -376,7 +379,7 @@ def meet(t, lang):
    <div class="hm-meet-r">
     <h2 class="hm-h2" id="hm-m-h">{e(t["m_h2"])}</h2>
     <p class="hm-hand">{e(t["m_hand"])}</p>
-    <p class="hm-body">{e(t["m_body"])}</p>
+    {"".join('<p class="hm-body">%s</p>' % x for x in t["m_body"])}
     <a class="hm-link" href="/about">{e(t["m_link"])} &rarr;</a>
    </div>
   </div>
