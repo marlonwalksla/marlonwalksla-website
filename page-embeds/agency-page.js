@@ -1,7 +1,7 @@
 /* Agency group tours page (Dec 10, 2026). Pinned via tools/agency-assets-sha.txt.
    1) Header button says "Ask for a quote" on this page only and jumps to the quote form.
    2) Quote form (5 steps; Dec 10 v15: group size first, then dates; email required, WhatsApp optional), one question at a time with a 5-dot tracker (Ernesto hops above the active dot). Choice buttons write into hidden Webflow form
-      fields; the last step hands the answers to the hidden native Webflow form (#agency-native-form) and shows the thank-you here. */
+      fields; the last step hands the answers to the hidden native Webflow form ("Agency Quote EN" / "Agency Quote ES") and shows the thank-you here. */
 (function () {
   var es = (document.documentElement.lang || '').indexOf('es') === 0;
   var L = es ? { long: 'Pide una cotización', short: 'Cotizar', of: 'de', need: 'Elige una opción para seguir.', contact: 'Déjame tu correo para mandarte la cotización.' }
@@ -80,7 +80,7 @@
     // The last step sends. This form is custom (it lives in an embed), so Webflow does not handle it:
     // we copy the answers into a hidden native Webflow form ("Agency Quote EN" / "Agency Quote ES",
     // #agency-native-form on the page), let Webflow submit that one, then show Ernesto's thank-you here.
-    var wrap = form.closest('.w-form'), doneBox = wrap && wrap.querySelector('.w-form-done'), failBox = wrap && wrap.querySelector('.w-form-fail');
+    var wrap = form.closest('.ag-formbox'), doneBox = wrap && wrap.querySelector('.ag-done'), failBox = wrap && wrap.querySelector('.ag-fail');
     var sending = false;
     function finish(okSend) {
       sending = false; send.disabled = false;
@@ -93,7 +93,7 @@
     form.addEventListener('submit', function (e) {
       e.preventDefault(); e.stopImmediatePropagation();
       if (cur < steps.length - 1 || !ok() || sending) return;
-      var nf = document.getElementById('agency-native-form');
+      var nf = document.querySelector('form[data-name="Agency Quote EN"], form[data-name="Agency Quote ES"]');
       if (!nf) { finish(false); return; }
       sending = true; send.disabled = true;
       send.setAttribute('data-label', send.value); if (send.getAttribute('data-wait')) send.value = send.getAttribute('data-wait');

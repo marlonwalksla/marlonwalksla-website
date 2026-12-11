@@ -160,9 +160,9 @@ body:has(#agency) { background: #F6EFE4; }
 .ag-step legend:focus { outline: none; }
 .ag-fields label small { font-weight: 400; color: #5A625F; }
 .ag-err { color: #9E1F17; font-family: "Fredoka", sans-serif; font-weight: 500; margin: 10px 0 0 !important; min-height: 1.2em; }
-.ag .w-form-done, .ag .w-form-fail { display: none; margin-top: 14px; padding: 18px 16px; border-radius: 12px; border: 2px solid var(--ink); text-align: center; font-family: "Fredoka", sans-serif; font-weight: 500; font-size: 1.1rem; }
-.ag .w-form-done { background: #E8F6DF; } .ag .w-form-fail { background: #FFF1EE; }
-.ag .w-form-done img { display: block; width: 110px; height: auto; margin: 0 auto 8px; }
+.ag .ag-done, .ag .ag-fail { display: none; margin-top: 14px; padding: 18px 16px; border-radius: 12px; border: 2px solid var(--ink); text-align: center; font-family: "Fredoka", sans-serif; font-weight: 500; font-size: 1.1rem; }
+.ag .ag-done { background: #E8F6DF; } .ag .ag-fail { background: #FFF1EE; }
+.ag .ag-done img { display: block; width: 110px; height: auto; margin: 0 auto 8px; }
 
 /* v12: soften the form (no ink outlines or offset shadows) */
 .ag-form-card { background: #fff; border-radius: 16px; border: 1px solid var(--line); box-shadow: var(--soft); max-width: 640px; margin: 0 auto; padding: 26px 26px 22px; scroll-margin-top: 90px; }
@@ -173,7 +173,7 @@ body:has(#agency) { background: #F6EFE4; }
 .ag-choice .ck { border: 1.5px solid rgba(29,36,43,.35); }
 .ag-choice[aria-pressed="true"] .ck { background: var(--sun); border-color: var(--sun); }
 .ag input:not([type=submit]):not([type=checkbox]), .ag textarea { border: 1.5px solid rgba(29,36,43,.2) !important; }
-.ag .w-form-done, .ag .w-form-fail { border: 0; }
+.ag .ag-done, .ag .ag-fail { border: 0; }
 .ag-alt { text-align: center; margin: 26px auto 0; }
 .ag-alt p { font-family: "Fredoka", sans-serif; font-weight: 500; margin: 0 0 12px !important; color: var(--text); }
 .ag-alt .ag-btns { justify-content: center; }
@@ -275,13 +275,15 @@ body:has(#agency) { background: #F6EFE4; }
 /* v23: Good to know left column is heading, intro, WhatsApp button; stacked on mobile it stays top-aligned */
 @media (max-width: 860px) { .ag-pc-l { display: block; } }
 /* v24: thank-you state is driven by the script (class on .w-form), not by Webflow's handler */
-.ag .w-form.is-done .ag-form, .ag .w-form.is-done .ag-err { display: none; }
-.ag .w-form.is-done .w-form-done, .ag .w-form.is-fail .w-form-fail { display: block; }
-.ag .w-form-done { margin-top: 0; padding: 22px 16px 24px; font-size: 1.25rem; line-height: 1.35; }
-.ag .w-form-done img { width: 130px; }
+.ag .ag-formbox.is-done .ag-form, .ag .ag-formbox.is-done .ag-err { display: none; }
+.ag .ag-formbox.is-done .ag-done, .ag .ag-formbox.is-fail .ag-fail { display: block; }
+.ag .ag-done { margin-top: 0; padding: 22px 16px 24px; font-size: 1.25rem; line-height: 1.35; }
+.ag .ag-done img { width: 130px; }
 @media (prefers-reduced-motion: no-preference) {
-  .ag .w-form.is-done .w-form-done img { animation: agpop .7s cubic-bezier(.2, 1.4, .4, 1) both; }
-  .ag .w-form.is-done .w-form-done div { animation: agfade .5s .25s ease-out both; }
+  .ag .ag-formbox.is-done .ag-done img { animation: agpop .7s cubic-bezier(.2, 1.4, .4, 1) both; }
+  .ag .ag-formbox.is-done .ag-done div { animation: agfade .5s .25s ease-out both; }
 }
 @keyframes agpop { 0% { transform: translateY(40px) scale(.4); opacity: 0; } 100% { transform: none; opacity: 1; } }
 @keyframes agfade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+/* v25: the hidden native Webflow form (#agency page, class ag-native) stays rendered but out of sight so its bot check can run */
+.ag-native { display: block !important; position: absolute !important; left: -9999px !important; top: 0 !important; width: 1px !important; height: 1px !important; overflow: hidden !important; }
