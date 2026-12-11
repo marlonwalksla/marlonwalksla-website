@@ -89,12 +89,13 @@ body:has(.hm-hero) #team-split, body:has(.hm-hero) #private-split { display: non
 .hm-frame img { display: block; width: 100%; height: auto; aspect-ratio: var(--ar, 4 / 3); object-fit: cover; object-position: var(--pos, 50% 50%); border-radius: 2px; }
 .hm-frame figcaption { font-family: "Caveat", "Segoe Script", cursive; font-weight: 700; font-size: clamp(1.25rem, 2.3vw, 1.6rem); overflow-wrap: anywhere; line-height: 1.1; text-align: center; color: var(--cap, #1D242B); margin: 8px 4px 2px; }
 .hm-frame.is-sun { --fr: #FDB515; --cap: #1D242B; --tape: rgba(255,253,248,.8); } /* California Gold: not used on Home now (gold = buttons) */
-.hm-frame.is-pink { --fr: #8E4157; --cap: #FFFDF8; --tape: rgba(248,206,154,.9); } /* Marlon and Ernesto: frames that are not a tour card */
+.hm-frame.is-pink { --fr: #F0B6C6; --cap: #1D242B; --tape: rgba(244,196,48,.75); } /* soft bougainvillea */ /* Marlon and Ernesto: frames that are not a tour card */
 .hm-frame.is-pine { --fr: #2F5241; --cap: #FFFDF8; --tape: rgba(244,196,48,.8); }
 .hm-frame.is-twilight { --fr: #2E5372; --cap: #FFFDF8; --tape: rgba(248,206,154,.85); }
-.hm-frame.is-orange { --fr: #B85A3E; --cap: #FFFDF8; --tape: rgba(248,206,154,.9); } /* deep terracotta, white caption (Marlon, Dec 11) */
-.hm-frame.is-green { --fr: #2F5241; --cap: #FFFDF8; --tape: rgba(244,196,48,.8); } /* deep pine */
-.hm-frame.is-blue { --fr: #2E5372; --cap: #FFFDF8; --tape: rgba(248,206,154,.9); } /* twilight blue */
+.hm-frame.is-orange { --fr: #F8CE9A; --cap: #1D242B; --tape: rgba(224,122,95,.7); } /* warm golden apricot */
+.hm-frame.is-green { --fr: #B7DEC2; --cap: #1D242B; --tape: rgba(248,206,154,.95); } /* soft palm leaf */
+.hm-frame.is-blue { --fr: #9ECDE6; --cap: #1D242B; --tape: rgba(248,206,154,.95); } /* soft poolside sky */
+.hm-book .hm-frame.is-blue { box-shadow: 0 1px 2px rgba(38,29,18,.2), 0 12px 26px rgba(42,108,138,.22); } /* lift off the sky card */
 .hm-frame.is-sage { --fr: #5A9367; --cap: #FFFDF8; --tape: rgba(244,196,48,.8); }
 .hm-frame.is-pacific { --fr: #3A86A8; --cap: #FFFDF8; --tape: rgba(248,206,154,.85); }
 /* zoomed crop: the photo is scaled inside a clipped box (no new image file needed) */
