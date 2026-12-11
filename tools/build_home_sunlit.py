@@ -77,7 +77,7 @@ T = {
   "hero_b1": "Explore tours", "hero_b2": "Book free tour",
   "hero_alt": "Free tour guests together in the Avila Adobe garden on Olvera Street", "hero_cap": "Welcome to my city",
   "cam_label": "Ernesto with his camera. Tap for a photo flash.",
-  "hub_h2": "Join me in exploring LA", "hub_hand": "Let's plan a fun day", "hub_intro": "LA is huge. With a good plan, you see what you came for and don't miss out.",
+  "hub_h2": "Visiting LA made easy", "hub_hand": "Skip the traffic stress and guesswork", "hub_intro": "LA is huge. With a good plan, you see what you came for and don't miss out.",
   "doors": [
     {"cls": "", "title": "Travel Agency Partner", "pills": ["Travel Agencies", "Tour Operators"],
      "body": "I consult with your agency, build a realistic LA itinerary together, and deliver a smooth day on the ground for your guests.",
@@ -125,7 +125,7 @@ T = {
   "ig_h2": "Capturing moments in LA", "ig_intro": "Photos from our tours and from my own adventures around the city.", "ig_btn": "Follow on Instagram",
   "f_h2": "Good to know", "f_intro": "Quick answers before you book. Still deciding what fits your trip?",
   "f_b1": ("Explore my tours", "/los-angeles-tours"), "f_b2": ("Explore Ernesto's guides", "/guides"),
-  "f_link": ("Travel agency? Visit our partner page", "/travel-agency-group-tours"),
+  "f_link": ("For travel agencies", "/travel-agency-group-tours"),
   "faq": [
     ("What is the best walking tour of Los Angeles for first-time visitors?", "Start with the free walking tour of Historic Downtown LA. In about 2.5 hours you see where the city began and how it grew, with a local guide who was born a few minutes away. Guests rate it 4.9 stars across 525+ reviews."),
     ("How does a tip-based free walking tour work? How much should I tip?", "Booking is free. At the end you tip what the tour was worth to you, in cash or by card, Venmo, PayPal or Revolut. There is no minimum: pay what you feel."),
@@ -140,7 +140,7 @@ T = {
   "hero_b1": "Explorar tours", "hero_b2": "Reservar Free Tour",
   "hero_alt": "Invitados del free tour juntos en el jardín del Avila Adobe en la Placita Olvera", "hero_cap": "Bienvenidos a mi ciudad",
   "cam_label": "Ernesto con su cámara. Tócalo para un flash.",
-  "hub_h2": "Acompáñame a explorar LA", "hub_hand": "Planeemos un día divertido", "hub_intro": "LA es enorme. Con un buen plan, ves lo que viniste a ver y no te pierdes nada.",
+  "hub_h2": "Visitar LA sin complicaciones", "hub_hand": "Sin estrés ni vueltas de más", "hub_intro": "LA es enorme. Con un buen plan, ves lo que viniste a ver y no te pierdes nada.",
   "doors": [
     {"cls": "", "title": "Socio para Agencias de Viaje", "pills": ["Agencias de Viaje", "Operadores Turísticos"],
      "body": "Te asesoro antes del viaje, armamos juntos un itinerario real para LA y cuido cada detalle en persona con tus viajeros.",
@@ -188,7 +188,7 @@ T = {
   "ig_h2": "Capturando momentos en LA", "ig_intro": "Fotos de nuestros tours y de mis aventuras por la ciudad.", "ig_btn": "Seguir en Instagram",
   "f_h2": "Bueno saberlo", "f_intro": "Respuestas rápidas antes de reservar. ¿Aún decides qué plan va mejor con tu viaje?",
   "f_b1": ("Explorar mis tours", "/excursiones-los-angeles"), "f_b2": ("Explorar las guías de Ernesto", "/guias"),
-  "f_link": ("¿Agencia de viaje? Ver página para agencias", "/tours-para-agencias-de-viaje"),
+  "f_link": ("Para agencias de viaje", "/tours-para-agencias-de-viaje"),
   "faq": [
     ("¿Cuál es el mejor tour a pie por Los Ángeles para quien viene por primera vez?", "Empieza con el free tour a pie por el centro histórico de LA. En unas 2,5 horas ves dónde nació la ciudad y cómo creció, con un guía local que nació a pocos minutos de ahí. Los invitados le dan 4,9 estrellas en 525+ reseñas."),
     ("¿Cómo funciona un free tour con propina? ¿Cuánto debo dejar?", "Reservar es gratis. Al final dejas la propina que el tour valió para ti, en efectivo o con tarjeta, Venmo, PayPal o Revolut. No hay mínimo: paga lo que sientas."),
@@ -379,7 +379,7 @@ def meet(t, lang):
     <h2 class="hm-h2" id="hm-m-h">{e(t["m_h2"])}</h2>
     <p class="hm-hand">{e(t["m_hand"])}</p>
     {"".join('<p class="hm-body">%s</p>' % x for x in t["m_body"])}
-    <a class="hm-link" href="/about">{e(t["m_link"])} &rarr;</a>
+    <a class="hm-btn" href="/about">{e(t["m_link"])}</a>
    </div>
   </div>
  </div>
@@ -393,7 +393,7 @@ def ig(t, lang):
     return f'''<section class="hm hm-ig" lang="{lang}" aria-labelledby="hm-ig-h">
  <div class="hm-open">
   <h2 class="hm-h2" id="hm-ig-h">{e(t["ig_h2"])}</h2>
-  <a class="hm-ig-handle" href="{IGURL}" target="_blank" rel="noopener">@marlonwalksla</a>
+  <a class="hm-ig-handle" href="{IGURL}" target="_blank" rel="noopener">@MarlonWalksLA</a>
   <p class="hm-intro">{e(t["ig_intro"])}</p>
   <div class="hm-ig-grid">{ph}</div>
   <p class="hm-center"><a class="hm-btn" href="{IGURL}" target="_blank" rel="noopener">{e(t["ig_btn"])}</a></p>
@@ -418,7 +418,7 @@ def igfaq(t, lang):
     <div class="hm-faq-ctas">
      <a class="hm-btn" href="{t["f_b1"][1]}">{e(t["f_b1"][0])}</a>
      <a class="hm-btn is-soft" href="{t["f_b2"][1]}">{e(t["f_b2"][0])}</a>
-     <a class="hm-link" href="{t["f_link"][1]}">{e(t["f_link"][0])}</a>
+     <a class="hm-btn is-peach" href="{t["f_link"][1]}">{e(t["f_link"][0])}</a>
     </div>
    </div>
    <div class="hm-faq-list">
