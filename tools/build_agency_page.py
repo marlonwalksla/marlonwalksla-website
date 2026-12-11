@@ -126,7 +126,7 @@ T = {
        ("How far ahead should we book?", "Two to four weeks is ideal, especially for multi-day groups or peak seasons. For last-minute dates, you can always message me on WhatsApp."),
        ("How do payment and expenses work?", "A deposit holds your dates, and the balance is invoiced cleanly. Third-party costs like tickets or transit can be paid directly by your agency or reimbursed at cost with receipts."),
        ("What if a flight is late or plans change?", "Travel happens. I adjust pickup times, route order, or indoor stops on the fly via WhatsApp so your group never feels rushed."),
-       ("Do you guide outside LA?", "My focus is greater Los Angeles: DTLA, Hollywood, Griffith, Santa Monica, Venice, and Beverly Hills. Nearby Southern California day trips are available on request.")],
+       ("Do you guide outside LA?", "Yes, but it needs to be arranged well in advance. My home base is greater Los Angeles: DTLA, Hollywood, Griffith, Santa Monica, Venice, and Beverly Hills. Tell me early where you want to go and I will plan it properly.")],
   groups_sub="Agency groups I've guided across Los Angeles, from Hollywood to Santa Monica.",
   plan="Plan this trip",
   perks=[("camera", "Photo spots"), ("food", "Local food"), ("route", "Getting around")],
@@ -151,7 +151,7 @@ T = {
   trust=[("Desde 2023", "guiando en LA"), ("7,000+", "turistas guiados"), ("4.9&#9733;", "en 525+ reseñas"), ("Español + inglés", "tours completos en cualquiera de los dos")],
   how_h="Cómo trabajamos juntos",
   steps=[("Antes del viaje", [("map", "Revisión del itinerario", "Reviso tu plan con tiempos reales de traslado en LA."),
-                              ("card", "Anticipo", "Aparta tus fechas."),
+                              ("card", "Depósito", "Aparta tus fechas."),
                               ("doc", "Itinerario final", "Cada día, por escrito.")]),
          ("Durante el viaje", [("chat", "Grupo de WhatsApp", "Te envío el plan la noche anterior, avisos todo el día."),
                                ("users", "Conteo", "Antes de cada van, Uber o tren."),
@@ -197,9 +197,9 @@ T = {
   faq_wa="Escríbeme por WhatsApp",
   faq=[("¿Trabajas bajo el nombre de nuestra agencia?", "Sí. De la recogida a la entrega en el hotel, represento a tu agencia sin costuras para que tus viajeros se sientan cuidados por el equipo con el que reservaron."),
        ("¿Con cuánto tiempo hay que reservar?", "Lo ideal es de dos a cuatro semanas antes, sobre todo para grupos de varios días o temporada alta. Para fechas de último minuto, escríbeme por WhatsApp."),
-       ("¿Cómo funcionan el pago y los gastos?", "Un anticipo aparta tus fechas y el saldo se factura de forma clara. Los costos de terceros, como entradas o transporte, los puede pagar directamente tu agencia o se reembolsan al costo con recibos."),
+       ("¿Cómo funcionan el pago y los gastos?", "Un depósito aparta tus fechas y el saldo se factura de forma clara. Los costos adicionales, como entradas o transporte, se reembolsan al costo con recibos."),
        ("¿Qué pasa si el vuelo se retrasa o cambia el plan?", "Los viajes son así. Ajusto horarios de recogida, el orden de la ruta o las paradas bajo techo sobre la marcha por WhatsApp, para que tu grupo nunca sienta prisa."),
-       ("¿Guías fuera de LA?", "Me enfoco en el área de Los Ángeles: el centro, Hollywood, Griffith, Santa Mónica, Venice y Beverly Hills. Hay paseos de un día por el sur de California si los pides.")],
+       ("¿Guías fuera de LA?", "Sí, pero hay que organizarlo con mucha anticipación. Mi base es el área de Los Ángeles: el centro, Hollywood, Griffith, Santa Mónica, Venice y Beverly Hills. Avísame con tiempo adónde quieres ir y lo planeo bien.")],
   groups_sub="Grupos de agencias que he guiado por Los Ángeles, de Hollywood a Santa Mónica.",
   plan="Planea este viaje",
   perks=[("camera", "Lugares para fotos"), ("food", "Comida local"), ("route", "Cómo moverse")],
@@ -296,7 +296,7 @@ def build(lang):
     faq = "".join(f'<details{" open" if k == 0 else ""}><summary>{q}</summary><p>{todo(a)}</p></details>' for k, (q, a) in enumerate(t["faq"]))
     perks = "".join(f"<li>{icon(i)}{x}</li>" for i, x in t["perks"])
     cov = "".join(f"<li>{c}</li>" + ('<li class="ag-br" role="presentation" aria-hidden="true"></li>' if i == 3 else "") for i, c in enumerate(t["cov"]))
-    return f"""<!-- Agency group tours page v27 ({lang}). Words live here; look + script: page-embeds/agency-page.css/.js @ {SHA[:7]}. Built by tools/build_agency_page.py (Dec 10, 2026). -->
+    return f"""<!-- Agency group tours page v28 ({lang}). Words live here; look + script: page-embeds/agency-page.css/.js @ {SHA[:7]}. Built by tools/build_agency_page.py (Dec 10, 2026). -->
 <link rel="stylesheet" href="{GH}agency-page.css">
 <section class="ag" id="agency" data-en="{EN}" data-es="{ES}" lang="{lang}">
  <div class="ag-card bookend">
