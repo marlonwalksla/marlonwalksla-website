@@ -119,15 +119,13 @@ T = {
           ("He was engaging, friendly, and perfectly paced the tour, making sure everyone felt included and comfortable.", "Nikos, GuruWalk", "")],
   partners_b="Agencies I've worked with:", partners="Family Tour (Guatemala) &middot; Ale x el Mundo Viajes (Puebla, Mexico)",
   faq_h="Good to know", stars_aria="5 out of 5 stars",
-  faq_p="Everything you need to feel confident handing your travelers over in Los Angeles.",
-  checks=["Seamless guiding under your agency's name", "Real-time WhatsApp updates and end-of-day photo recaps", "Headcounts at every stop and smooth LA traffic pacing", "Clear itemized receipts and straightforward agency invoicing"],
+  faq_p="Quick answers to the logistics agencies ask most. Have a specific question about your itinerary? Reach out directly.",
   faq_wa="Message on WhatsApp",
-  faq=[("Do you work under our agency's name?", "Yes. From pickup to drop-off I work as part of your team and represent your agency, so your guests feel cared for by the company they booked with."),
-       ("How do you keep our team updated while the group is out?", "We share a WhatsApp group. I send the next day's plan the night before, check in at key stops, count heads before every departure, and send an evening recap with group photos."),
-       ("How far ahead should we book?", "Two to four weeks ahead is ideal, especially for multi-day groups and busy seasons. Short notice works too: the Guatemala group found me the morning they landed."),
-       ("How do payment and expenses work?", "A deposit holds your dates, and the balance is invoiced before or at the end of the tour. Transit fares, parking and tickets are billed at cost, with a photo of every receipt."),
-       ("What if a flight is late or plans change?", "Plans change. If a flight is late or the hotel changes, I redo the route and tell you and the group on WhatsApp. When the Guatemala group's hotel changed the afternoon they landed, I sent a new route before they arrived."),
-       ("Do you guide outside LA?", "My focus is greater Los Angeles: Downtown, Hollywood, Santa Monica, Venice and Beverly Hills. I can also help with nearby Southern California day trips on request.")],
+  faq=[("Do you work under our agency's name?", "Yes. From pickup to drop-off, I represent your agency seamlessly so your guests feel cared for by the team they booked with."),
+       ("How far ahead should we book?", "Two to four weeks is ideal, especially for multi-day groups or peak seasons. For last-minute dates, you can always message me on WhatsApp."),
+       ("How do payment and expenses work?", "A deposit holds your dates, and the balance is invoiced cleanly. Third-party costs like tickets or transit can be paid directly by your agency or reimbursed at cost with receipts."),
+       ("What if a flight is late or plans change?", "Travel happens. I adjust pickup times, route order, or indoor stops on the fly via WhatsApp so your group never feels rushed."),
+       ("Do you guide outside LA?", "My focus is greater Los Angeles: DTLA, Hollywood, Griffith, Santa Monica, Venice, and Beverly Hills. Nearby Southern California day trips are available on request.")],
   groups_sub="Agency groups I've guided across Los Angeles, from Hollywood to Santa Monica.",
   plan="Plan this trip",
   perks=[("camera", "Photo spots"), ("food", "Local food"), ("route", "Getting around")],
@@ -194,15 +192,13 @@ T = {
           ("Fue ameno, amable y llevó el tour a buen ritmo, asegurándose de que todos se sintieran incluidos y cómodos.", "Nikos, GuruWalk", "traducido del inglés")],
   partners_b="Agencias con las que he trabajado:", partners="Family Tour (Guatemala) &middot; Ale x el Mundo Viajes (Puebla, México)",
   faq_h="Bueno saber", stars_aria="5 de 5 estrellas",
-  faq_p="Todo lo que necesitas para dejar a tus viajeros en buenas manos en Los Ángeles.",
-  checks=["Guía bajo el nombre de tu agencia, sin costuras", "Avisos por WhatsApp en tiempo real y fotos al final del día", "Conteo en cada parada y un ritmo que respeta el tráfico de LA", "Recibos claros y detallados, y facturación sencilla para agencias"],
+  faq_p="Respuestas rápidas a la logística que más preguntan las agencias. ¿Tienes una pregunta sobre tu itinerario? Escríbeme directo.",
   faq_wa="Escríbeme por WhatsApp",
-  faq=[("¿Trabajas bajo el nombre de nuestra agencia?", "Sí. De la recogida a la última parada trabajo como parte de tu equipo y represento a tu agencia, para que tus viajeros se sientan cuidados por la empresa con la que reservaron."),
-       ("¿Cómo mantienes informado a nuestro equipo mientras el grupo está fuera?", "Compartimos un grupo de WhatsApp. Mando el plan del día siguiente la noche anterior, aviso en las paradas clave, cuento al grupo antes de cada salida y mando un resumen por la noche con fotos del grupo."),
-       ("¿Con cuánto tiempo hay que reservar?", "Lo ideal es de dos a cuatro semanas antes, sobre todo para grupos de varios días y temporadas altas. También funciona con poco aviso: el grupo de Guatemala me encontró la mañana en que llegó."),
-       ("¿Cómo funcionan el pago y los gastos?", "Un anticipo aparta tus fechas, y el resto se factura antes o al final del tour. Pasajes, estacionamiento y entradas se cobran al costo, con foto de cada recibo."),
-       ("¿Qué pasa si el vuelo se retrasa o cambia el plan?", "Los planes cambian. Si el vuelo se retrasa o cambia el hotel, rehago la ruta y les aviso a ti y al grupo por WhatsApp. Cuando el hotel del grupo de Guatemala cambió la tarde en que llegaron, mandé la nueva ruta antes de que llegaran."),
-       ("¿Guías fuera de LA?", "Me enfoco en el área de Los Ángeles: el centro, Hollywood, Santa Mónica, Venice y Beverly Hills. También puedo ayudarte con paseos de un día por el sur de California si lo pides.")],
+  faq=[("¿Trabajas bajo el nombre de nuestra agencia?", "Sí. De la recogida a la entrega en el hotel, represento a tu agencia sin costuras para que tus viajeros se sientan cuidados por el equipo con el que reservaron."),
+       ("¿Con cuánto tiempo hay que reservar?", "Lo ideal es de dos a cuatro semanas antes, sobre todo para grupos de varios días o temporada alta. Para fechas de último minuto, escríbeme por WhatsApp."),
+       ("¿Cómo funcionan el pago y los gastos?", "Un anticipo aparta tus fechas y el saldo se factura de forma clara. Los costos de terceros, como entradas o transporte, los puede pagar directamente tu agencia o se reembolsan al costo con recibos."),
+       ("¿Qué pasa si el vuelo se retrasa o cambia el plan?", "Los viajes son así. Ajusto horarios de recogida, el orden de la ruta o las paradas bajo techo sobre la marcha por WhatsApp, para que tu grupo nunca sienta prisa."),
+       ("¿Guías fuera de LA?", "Me enfoco en el área de Los Ángeles: el centro, Hollywood, Griffith, Santa Mónica, Venice y Beverly Hills. Hay paseos de un día por el sur de California si los pides.")],
   groups_sub="Grupos de agencias que he guiado por Los Ángeles, de Hollywood a Santa Mónica.",
   plan="Planea este viaje",
   perks=[("camera", "Lugares para fotos"), ("food", "Comida local"), ("route", "Cómo moverse")],
@@ -297,10 +293,9 @@ def build(lang):
     guests = "".join(f'<figure class="ag-gq"><p class="ag-stars" role="img" aria-label="{t["stars_aria"]}">&#9733;&#9733;&#9733;&#9733;&#9733;</p><blockquote>&ldquo;{q}&rdquo;</blockquote><figcaption>{w}' + (f' <small>({n})</small>' if n else "") + "</figcaption></figure>" for q, w, n in t["guests"])
     # Round 11: agency name first and open; no backup-guide question.
     faq = "".join(f'<details{" open" if k == 0 else ""}><summary>{q}</summary><p>{todo(a)}</p></details>' for k, (q, a) in enumerate(t["faq"]))
-    checks = "".join(f"<li>{c}</li>" for c in t["checks"])
     perks = "".join(f"<li>{icon(i)}{x}</li>" for i, x in t["perks"])
     cov = "".join(f"<li>{c}</li>" + ('<li class="ag-br" role="presentation" aria-hidden="true"></li>' if i == 3 else "") for i, c in enumerate(t["cov"]))
-    return f"""<!-- Agency group tours page v22 ({lang}). Words live here; look + script: page-embeds/agency-page.css/.js @ {SHA[:7]}. Built by tools/build_agency_page.py (Dec 10, 2026). -->
+    return f"""<!-- Agency group tours page v23 ({lang}). Words live here; look + script: page-embeds/agency-page.css/.js @ {SHA[:7]}. Built by tools/build_agency_page.py (Dec 10, 2026). -->
 <link rel="stylesheet" href="{GH}agency-page.css">
 <section class="ag" id="agency" data-en="{EN}" data-es="{ES}" lang="{lang}">
  <div class="ag-card bookend">
@@ -347,7 +342,6 @@ def build(lang):
    <div class="ag-pc-l">
     <h2 class="ag-h2">{t['faq_h']}</h2>
     <p class="ag-intro">{t['faq_p']}</p>
-    <ul class="ag-checks">{checks}</ul>
     <a class="ag-btn wa sm" href="{wa}" target="_blank" rel="noopener">{icon("wa")}{t['faq_wa']}</a>
    </div>
    <div class="ag-faq">{faq}</div>
