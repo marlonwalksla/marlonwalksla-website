@@ -73,6 +73,8 @@ body:has(.hm-hero) #team-split, body:has(.hm-hero) #private-split { display: non
 .hm-btn.is-outline:hover { background: #FFF8E6; }
 .hm-btn.is-soft { background: var(--blush); color: var(--ink); border: 1px solid rgba(29,36,43,.10); box-shadow: none; }
 .hm-btn.is-soft:hover { background: #F7DCE3; }
+.hm-btn.is-peach { background: #FCEADE; color: #9E442C !important; border: 1px solid rgba(158,68,44,.16); box-shadow: none; }
+.hm-btn.is-peach:hover { background: #F8DCCB; }
 .hm-btn.is-sky { background: var(--sky); color: var(--ink); border: 1px solid rgba(42,108,138,.22); box-shadow: 0 4px 12px rgba(58,134,168,.14); }
 .hm-btn.is-sky:hover { background: #CDE7F4; }
 .hm-btn.is-wa { background: var(--wa); color: #fff !important; box-shadow: 0 4px 12px rgba(28,155,75,.25); }
@@ -138,7 +140,10 @@ body:has(.hm-hero) #team-split, body:has(.hm-hero) #private-split { display: non
 .hm-checks { list-style: none; margin: 0 0 20px; padding: 0; display: grid; gap: 8px; }
 .hm-checks li { position: relative; padding-left: 28px; font-size: .98rem; line-height: 1.45; color: var(--ink); }
 .hm-checks li::before { content: ""; position: absolute; left: 0; top: 2px; width: 19px; height: 19px; border-radius: 50%; background: var(--ac); opacity: .16; }
-.hm-checks li::after { content: ""; position: absolute; left: 6px; top: 6px; width: 7px; height: 4px; border-left: 2.2px solid var(--ck); border-bottom: 2.2px solid var(--ck); transform: rotate(-45deg); }
+/* check icon: an SVG mask centered in the 19px circle (circle center 9.5/11.5px), no text baseline involved (Dec 11) */
+.hm-checks li::after { content: ""; position: absolute; left: 3.5px; top: 5.5px; width: 12px; height: 12px; background: var(--ck);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.4 6.3l2.4 2.4 4.8-5' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 12px 12px no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.4 6.3l2.4 2.4 4.8-5' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 12px 12px no-repeat; }
 .hm-door .hm-btn { margin-top: auto; }
 
 /* ---------- 3. reviews (open on linen) ---------- */
@@ -217,6 +222,7 @@ body:has(.hm-hero) #team-split, body:has(.hm-hero) #private-split { display: non
 .hm-tip-bubble.is-open { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
 .hm-gcards { display: grid; gap: 16px; }
 .hm-guides-more { text-align: center; margin: 22px 0 0 !important; }
+.hm-meet-r .hm-btn { margin-top: 8px; }
 .hm-gcard { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 16px; align-items: center; padding: 14px; background: #fff; border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--soft);
   text-decoration: none !important; color: var(--ink) !important; transition: transform .18s ease-out; }
 .hm-gcard:hover { transform: translateY(-2px); }
