@@ -119,13 +119,10 @@ body:has(#agency) { background: #F6EFE4; }
 .ag-rates-note { text-align: center; margin: 26px 0 0 !important; padding-top: 18px; border-top: 1.5px dashed rgba(29,36,43,.18); font-size: 1rem; color: var(--text); }
 
 /* good to know: back of a postcard, two columns */
-.ag-pc { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: 40px; align-items: start; }
-.ag-pc-l { padding-right: 36px; border-right: 1.5px solid rgba(154,110,86,.28); }
+.ag-pc { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: 40px; align-items: stretch; }
+.ag-pc-l { padding-right: 36px; border-right: 1.5px solid rgba(154,110,86,.28); display: flex; flex-direction: column; justify-content: center; }
 .ag-pc-l .ag-micro, .ag-pc-l .ag-h2, .ag-pc-l .ag-intro { text-align: left; margin-left: 0 !important; }
-.ag-pc-l .ag-intro { margin-bottom: 18px !important; }
-.ag-checks { margin: 0 0 22px; padding: 0; }
-.ag-checks li { list-style: none; position: relative; padding-left: 32px; margin: 0 0 12px; line-height: 1.5; }
-.ag-checks li::before { content: "\2713"; position: absolute; left: 0; top: 1px; width: 22px; height: 22px; border-radius: 50%; background: var(--sagec); color: #fff; display: grid; place-items: center; font-size: .78rem; font-weight: 800; }
+.ag-pc-l .ag-intro { margin-bottom: 22px !important; }
 .ag-faq { padding-top: 0; }
 .ag-faq details { background: #fff; border-radius: 12px; border: 1px solid rgba(29,36,43,.06); box-shadow: 0 2px 8px rgba(29,36,43,.04); margin: 0 0 12px; }
 .ag-faq summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 52px; padding: 14px 18px; font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 1.08rem; line-height: 1.3; }
@@ -275,3 +272,5 @@ body:has(#agency) { background: #F6EFE4; }
 .ag-perks { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 28px; margin: 22px 0 0; padding: 0; list-style: none; }
 .ag-perks li { display: inline-flex; align-items: center; gap: 8px; font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 1.02rem; color: var(--ink); margin: 0; }
 .ag-perks svg { width: 22px; height: 22px; fill: none; stroke: #C9822B; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+/* v23: Good to know left column is heading, intro, WhatsApp button; stacked on mobile it stays top-aligned */
+@media (max-width: 860px) { .ag-pc-l { display: block; } }
