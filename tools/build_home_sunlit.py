@@ -78,7 +78,7 @@ T = {
   "hero_b1": "Explore tours", "hero_b2": "Book free tour",
   "hero_alt": "Free tour guests together in the Avila Adobe garden on Olvera Street", "hero_cap": "Welcome to my city",
   "cam_label": "Ernesto with his camera. Tap for a photo flash.",
-  "hub_h2": "Visiting LA made easy", "hub_hand": "Skip the traffic stress and guesswork", "hub_intro": "LA is huge. With a good plan, you see what you came for and don't miss out.",
+  "hub_h2": "Visiting LA made easy", "hub_hand": "Skip the traffic, stress, and guesswork", "hub_intro": "LA is huge. With a good plan, you see what you came for and don't miss out.",
   "doors": [
     {"cls": "", "title": "Travel Agency Partner", "pills": ["Travel Agencies", "Tour Operators"],
      "body": "I consult with your agency, build a realistic LA itinerary together, and deliver a smooth day on the ground for your guests.",
@@ -356,7 +356,7 @@ def guides(t, lang):
     <p class="hm-hand">{e(t["g_hand"])}</p>
     <p class="hm-body">{e(t["g_body"])}</p>
     <div class="hm-guide-act">
-     <span class="hm-ernesto-guide-wrap"><span class="hm-tip-bubble" role="status" aria-live="polite"></span><button type="button" class="hm-ernesto-guide-btn" aria-label="{e(t["g_ern_label"])}" aria-expanded="false"><img src="{P["hike"]}" alt="" width="92" loading="lazy" decoding="async"></button></span>
+     <span class="hm-ernesto-guide-wrap"><span class="hm-tip-bubble"></span><button type="button" class="hm-ernesto-guide-btn" aria-label="{e(t["g_ern_label"])}" aria-expanded="false"><img src="{P["hike"]}" alt="" width="92" loading="lazy" decoding="async"></button></span>
      <span class="hm-tapcue" aria-hidden="true">{e(t["g_tap"])}</span>
     </div>
    </div>
@@ -416,7 +416,10 @@ def igfaq(t, lang):
    <div class="hm-faq-l">
     <h2 class="hm-h2" id="hm-f-h">{e(t["f_h2"])}</h2>
     <p class="hm-body">{e(t["f_intro"])}</p>
-    <img class="hm-faq-ern" src="{P["faqern"]}" alt="" width="84" loading="lazy" decoding="async">
+    <div class="hm-guide-act hm-faq-act">
+     <span class="hm-ernesto-guide-wrap"><span class="hm-tip-bubble"></span><button type="button" class="hm-ernesto-guide-btn" aria-label="{e(t["g_ern_label"])}" aria-expanded="false"><img class="hm-faq-ern" src="{P["faqern"]}" alt="" width="84" loading="lazy" decoding="async"></button></span>
+     <span class="hm-tapcue" aria-hidden="true">{e(t["g_tap"])}</span>
+    </div>
     <div class="hm-faq-ctas">
      <a class="hm-btn" href="{t["f_b1"][1]}">{e(t["f_b1"][0])}</a>
      <a class="hm-btn is-soft" href="{t["f_b2"][1]}">{e(t["f_b2"][0])}</a>
