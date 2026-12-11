@@ -1191,6 +1191,19 @@ body, .main-wrapper {
   color: #ffffff;
 }
 
+/* Dec 10, 2026: the Webflow .container is flex, which put the bottom bar beside the columns and wrapped "Connect"
+   to a second row. Block container + grid: 4 columns in one row from 1180px, brand on its own row from 769 to 1179px. */
+.custom-footer .container { display: block; }
+@media (min-width: 769px) {
+  .footer-top-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+  .footer-brand-col { grid-column: 1 / -1; margin-right: 0; padding-right: 0; }
+  .footer-links-col { min-width: 0; }
+}
+@media (min-width: 1180px) {
+  .footer-top-grid { grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr)); }
+  .footer-brand-col { grid-column: auto; }
+}
+
 /* --- Mobile Responsiveness --- */
 @media (max-width: 768px) {
   .footer-top-grid {
