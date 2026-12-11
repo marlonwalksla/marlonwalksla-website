@@ -67,6 +67,7 @@ IG = [  # (src, alt en, alt es, unused, rotation). Dec 11 round 3: Marlon's own 
     ("6ad92ca96dc4f19517f7edb2_guest-la-10.webp", "Instant photo of guests on a Downtown LA tour with an Ernesto sticker", "Foto instantánea de invitados en un tour por el centro de LA con un sticker de Ernesto", "", "1deg"),
 ]
 IGURL = "https://www.instagram.com/marlonwalksla/"
+GC = {"tourist": "--gc:#3A86A8;--gci:#2A6C8A", "food": "--gc:#E07A5F;--gci:#9E442C"}  # guide card accent bars (Dec 11)
 WA = "https://wa.me/12692670410"
 
 T = {
@@ -113,7 +114,7 @@ T = {
   "book_meet": "Book in 60 seconds. Free cancellation.",
   "g_h2": "Ernesto's Guides", "g_hand": "Explore with confidence",
   "g_body": "Practical LA tips on transit, neighborhoods, and where to eat before you land.",
-  "g_btn": "Explore all guides", "g_href": "/guides", "g_ern_label": "Ernesto with his backpack. Tap for a local LA tip.", "g_cue": "Read guide",
+  "g_btn": "Explore all guides", "g_href": "/guides", "g_ern_label": "Ernesto with his backpack. Tap for a local LA tip.", "g_cue": "Read guide", "g_tap": "Tap Ernesto for a local tip",
   "gcards": [
     ("Start Here", "#DDF0F9", "#2A6C8A", "First Time in LA (12 Places to See)", "Getting around without a car, what to skip, and how to plan your first days.", "/guides/la-tourist", "tourist", "Marlon smiling on the Santa Monica Pier"),
     ("Food", "#FCEADE", "#9E442C", "Alex Canter's Top 100 LA Restaurants", "Classic delis, neighborhood tacos, and local favorites across Los Angeles.", "/guides/alex-canters-top-100-la-restaurants", "food", "Marlon and guests with plates of tacos"),
@@ -176,7 +177,7 @@ T = {
   "book_meet": "Reserva en 60 segundos. Cancelación gratis.",
   "g_h2": "Las Guías de Ernesto", "g_hand": "Explora con confianza",
   "g_body": "Consejos prácticos sobre transporte, barrios y lugares para comer antes de tu viaje.",
-  "g_btn": "Explorar todas las guías", "g_href": "/guias", "g_ern_label": "Ernesto con su mochila. Tócalo para un consejo local.", "g_cue": "Leer guía",
+  "g_btn": "Explorar todas las guías", "g_href": "/guias", "g_ern_label": "Ernesto con su mochila. Tócalo para un consejo local.", "g_tap": "Toca a Ernesto para un consejo local", "g_cue": "Leer guía",
   "gcards": [
     ("Empieza aquí", "#DDF0F9", "#2A6C8A", "Tu primera vez en LA (12 lugares para ver)", "Cómo moverte sin auto, qué evitar y cómo organizar tus primeros días.", "/guias/turista-en-la", "tourist", "Marlon sonriendo en el muelle de Santa Mónica"),
     ("Comida", "#FCEADE", "#9E442C", "Los 100 mejores restaurantes de LA de Alex Canter (en inglés)", "Clásicos locales, tacos de barrio y favoritos en todo Los Ángeles.", "/guides/alex-canters-top-100-la-restaurants", "food", "Marlon e invitados con platos de tacos"),
@@ -318,7 +319,7 @@ def book(t, lang):
      <p class="mwla-book-tag">{e(t["book_tag"])}</p>
      <p class="pc-line">{e(t["book_line"])}</p>
      <div class="mwla-inc" id="mwla-inc">
-      <div class="mws" data-mws aria-label="{e(t["book_alt"])}"><div class="mws-stage"><div class="mws-slide">{frame(P["book"], t["book_alt"], t["book_cap"], "is-blue", "-1.2deg", " mwla-photo")}</div></div></div>
+      <div class="mws" data-mws aria-label="{e(t["book_alt"])}"><div class="mws-stage"><div class="mws-slide">{frame(P["book"], t["book_alt"], t["book_cap"], "is-cream", "-1.2deg", " mwla-photo")}</div></div></div>
      </div>
      <ul class="mwla-stops">{stops}</ul>
     </div>
@@ -346,7 +347,7 @@ def guides(t, lang):
     cards = []
     for tag, tb, tc, title, teaser, href, img, alt in t["gcards"]:
         pos = {"food": ' style="object-position:50% 20%"', "tourist": ' style="object-position:50% 30%"'}.get(img, "")
-        cards.append(f'''   <a class="hm-gcard" href="{href}"><img src="{P[img]}" alt="{e(alt)}" width="112" height="112"{pos} loading="lazy" decoding="async"><span><span class="hm-h3" style="display:block">{e(title)}</span><p>{e(teaser)}</p><span class="hm-gcue">{e(t["g_cue"])} &rarr;</span></span></a>''')
+        cards.append(f'''   <a class="hm-gcard" style="{GC[img]}" href="{href}"><img src="{P[img]}" alt="{e(alt)}" width="112" height="112"{pos} loading="lazy" decoding="async"><span><span class="hm-h3" style="display:block">{e(title)}</span><p>{e(teaser)}</p><span class="hm-gfoot"><span class="hm-gcue">{e(t["g_cue"])} &rarr;</span><span class="hm-gtag" style="background:{tb};color:{tc}">{e(tag)}</span></span></span></a>''')
     return f'''<section class="hm hm-guides-sec" lang="{lang}" aria-labelledby="hm-g-h">
  <div class="hm-surf hm-pc is-blush">
   <div class="hm-guides">
@@ -356,6 +357,7 @@ def guides(t, lang):
     <p class="hm-body">{e(t["g_body"])}</p>
     <div class="hm-guide-act">
      <span class="hm-ernesto-guide-wrap"><span class="hm-tip-bubble" role="status" aria-live="polite"></span><button type="button" class="hm-ernesto-guide-btn" aria-label="{e(t["g_ern_label"])}" aria-expanded="false"><img src="{P["hike"]}" alt="" width="92" loading="lazy" decoding="async"></button></span>
+     <span class="hm-tapcue" aria-hidden="true">{e(t["g_tap"])}</span>
     </div>
    </div>
    <div class="hm-guides-r">
@@ -374,7 +376,7 @@ def meet(t, lang):
     return ig(t, lang) + "\n" + f'''<section class="hm hm-meet-sec" lang="{lang}" aria-labelledby="hm-m-h">
  <div class="hm-surf hm-pc is-blush">
   <div class="hm-meet">
-   <figure class="hm-frame is-pink" style="--rot:1.5deg;--zoom:1.15;--origin:62% 80%;--pos:50% 85%"><span class="hm-crop"><img src="{P["meet"]}" alt="{e(t["m_alt"])}" loading="lazy" decoding="async"></span><figcaption>{e(t["m_cap"])}</figcaption></figure>
+   <figure class="hm-frame is-cream" style="--rot:1.5deg;--zoom:1.15;--origin:62% 80%;--pos:50% 85%"><span class="hm-crop"><img src="{P["meet"]}" alt="{e(t["m_alt"])}" loading="lazy" decoding="async"></span><figcaption>{e(t["m_cap"])}</figcaption></figure>
    <div class="hm-meet-r">
     <h2 class="hm-h2" id="hm-m-h">{e(t["m_h2"])}</h2>
     <p class="hm-hand">{e(t["m_hand"])}</p>
