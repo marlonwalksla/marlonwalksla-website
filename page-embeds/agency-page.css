@@ -162,7 +162,7 @@ body:has(#agency) { background: #F6EFE4; }
 .ag-err { color: #9E1F17; font-family: "Fredoka", sans-serif; font-weight: 500; margin: 10px 0 0 !important; min-height: 1.2em; }
 .ag .ag-done, .ag .ag-fail { display: none; margin-top: 14px; padding: 18px 16px; border-radius: 12px; border: 2px solid var(--ink); text-align: center; font-family: "Fredoka", sans-serif; font-weight: 500; font-size: 1.1rem; }
 .ag .ag-done { background: #E8F6DF; } .ag .ag-fail { background: #FFF1EE; }
-.ag .ag-done img { display: block; width: 110px; height: auto; margin: 0 auto 8px; }
+.ag .ag-done img { display: block; margin: 0 auto; }
 
 /* v12: soften the form (no ink outlines or offset shadows) */
 .ag-form-card { background: #fff; border-radius: 16px; border: 1px solid var(--line); box-shadow: var(--soft); max-width: 640px; margin: 0 auto; padding: 26px 26px 22px; scroll-margin-top: 90px; }
@@ -278,12 +278,129 @@ body:has(#agency) { background: #F6EFE4; }
 .ag .ag-formbox.is-done .ag-form, .ag .ag-formbox.is-done .ag-err { display: none; }
 .ag .ag-formbox.is-done .ag-done, .ag .ag-formbox.is-fail .ag-fail { display: block; }
 .ag .ag-done { margin-top: 0; padding: 22px 16px 24px; font-size: 1.25rem; line-height: 1.35; }
-.ag .ag-done img { width: 130px; }
 @media (prefers-reduced-motion: no-preference) {
-  .ag .ag-formbox.is-done .ag-done img { animation: agpop .7s cubic-bezier(.2, 1.4, .4, 1) both; }
-  .ag .ag-formbox.is-done .ag-done div { animation: agfade .5s .25s ease-out both; }
+  .ag .ag-formbox.is-done .ag-done .ag-msg { animation: agfade .5s .25s ease-out both; }
 }
 @keyframes agpop { 0% { transform: translateY(40px) scale(.4); opacity: 0; } 100% { transform: none; opacity: 1; } }
 @keyframes agfade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 /* v25: the hidden native Webflow form (#agency page, class ag-native) stays rendered but out of sight so its bot check can run */
 .ag-native { display:block !important; position:fixed !important; left:0 !important; top:0 !important; width:2px !important; height:2px !important; overflow:hidden !important; opacity:.01 !important; pointer-events:none !important; z-index:-1 !important; }
+
+/* v27: Ernesto celebration (confetti + candy) inside the thank-you box */
+/* Stage wrapper around Ernesto inside .ag-done */
+    .ernesto-celebrate-stage {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 360px;
+      height: 205px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+
+    /* Tightly bounded HiDPI confetti & piñata candy canvas */
+    .ernesto-fx-canvas {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 360px;
+      height: 240px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Interactive wrapper button around Ernesto's existing <img> */
+    .ernesto-tap-btn {
+      position: relative;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      outline: none;
+    }
+
+    .ernesto-tap-btn img,
+    .ernesto-tap-btn svg {
+      display: block;
+      height: 150px;
+      width: auto;
+      user-select: none;
+      -webkit-user-drag: none;
+      transition: transform 0.16s ease;
+      filter: drop-shadow(0 6px 12px rgba(29, 36, 43, 0.14));
+    }
+
+    .ernesto-tap-btn:hover img,
+    .ernesto-tap-btn:hover svg {
+      transform: scale(1.05);
+    }
+
+    .ernesto-tap-btn:active img,
+    .ernesto-tap-btn:active svg {
+      transform: scale(0.95);
+    }
+
+    /* Subtle tap hint underneath Ernesto */
+    .ernesto-tap-hint {
+      margin: 2px 0 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: rgba(29, 36, 43, 0.52);
+      text-align: center;
+      user-select: none;
+    }
+
+    /* One-time spring-pop entrance animation (removed via JS on animationend) */
+    @keyframes ernestoSpringPop {
+      0% {
+        opacity: 0;
+        transform: translateY(44px) scale(0.45) rotate(-10deg);
+      }
+      55% {
+        opacity: 1;
+        transform: translateY(-14px) scale(1.08) rotate(5deg);
+      }
+      76% {
+        transform: translateY(5px) scale(0.96) rotate(-3deg);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1) rotate(0deg);
+      }
+    }
+
+    /* Smooth repeat tap hop (no !important, no infinite looping) */
+    @keyframes ernestoExtraHop {
+      0%   { transform: translateY(0) scale(1) rotate(0deg); }
+      30%  { transform: translateY(-20px) scale(1.1) rotate(-6deg); }
+      60%  { transform: translateY(-4px) scale(0.96) rotate(5deg); }
+      100% { transform: translateY(0) scale(1) rotate(0deg); }
+    }
+
+    .ernesto-pop {
+      animation: ernestoSpringPop 0.68s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .ernesto-hop {
+      animation: ernestoExtraHop 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Respect reduced-motion accessibility setting */
+    @media (prefers-reduced-motion: reduce) {
+      .ernesto-pop,
+      .ernesto-hop {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+.ag .ag-done .ernesto-tap-btn img { height: 150px; width: auto; margin: 0; }
+.ag .ag-done .ernesto-tap-hint { font-family: "Nunito", sans-serif; }
