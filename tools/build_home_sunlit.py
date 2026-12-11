@@ -240,7 +240,7 @@ def hero(t, lang):
     <p class="hm-hand">{e(t["hero_hand"])}</p>
     <p class="hm-trust">{trust}</p>
     <p class="hm-lead">{e(t["hero_body"])}</p>
-    <div class="hm-btns"><a class="hm-btn" href="#packages">{e(t["hero_b1"])}</a><a class="hm-btn is-outline" href="#book">{e(t["hero_b2"])}</a></div>
+    <div class="hm-btns"><a class="hm-btn" href="#packages">{e(t["hero_b1"])}</a><a class="hm-btn is-sky" href="#book">{e(t["hero_b2"])}</a></div>
    </div>
    <div class="hm-hero-photo">
     {frame(P["hero"], t["hero_alt"], t["hero_cap"], "is-pink", "1.5deg", " hm-hero-frame", eager=True)}
@@ -361,12 +361,14 @@ def guides(t, lang):
     <p class="hm-hand">{e(t["g_hand"])}</p>
     <p class="hm-body">{e(t["g_body"])}</p>
     <div class="hm-guide-act">
-     <a class="hm-btn" href="{t["g_href"]}">{e(t["g_btn"])}</a>
      <span class="hm-ernesto-guide-wrap"><span class="hm-tip-bubble" role="status" aria-live="polite"></span><button type="button" class="hm-ernesto-guide-btn" aria-label="{e(t["g_ern_label"])}" aria-expanded="false"><img src="{P["hike"]}" alt="" width="92" loading="lazy" decoding="async"></button></span>
     </div>
    </div>
-   <div class="hm-gcards">
+   <div class="hm-guides-r">
+    <div class="hm-gcards">
 {chr(10).join(cards)}
+    </div>
+    <p class="hm-guides-more"><a class="hm-btn" href="{t["g_href"]}">{e(t["g_btn"])}</a></p>
    </div>
   </div>
  </div>
