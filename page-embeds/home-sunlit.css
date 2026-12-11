@@ -96,8 +96,8 @@ body:has(.hm-hero) #team-split, body:has(.hm-hero) #private-split { display: non
 .hm-frame.is-twilight { --fr: #2E5372; --cap: #FFFDF8; --tape: rgba(248,206,154,.85); }
 .hm-frame.is-orange { --fr: #F8CE9A; --cap: #1D242B; --tape: rgba(224,122,95,.7); } /* warm golden apricot */
 .hm-frame.is-green { --fr: #B7DEC2; --cap: #1D242B; --tape: rgba(248,206,154,.95); } /* soft palm leaf */
+.hm-frame.is-cream { --fr: #FFFDF8; --cap: #1D242B; --tape: rgba(224,122,95,.55); box-shadow: 0 1px 2px rgba(29,36,43,.10), 0 8px 22px rgba(29,36,43,.10); } /* warm cream: frames sitting on colored postcards (book, meet) */
 .hm-frame.is-blue { --fr: #9ECDE6; --cap: #1D242B; --tape: rgba(248,206,154,.95); } /* soft poolside sky */
-.hm-book .hm-frame.is-blue { box-shadow: 0 1px 2px rgba(38,29,18,.2), 0 12px 26px rgba(42,108,138,.22); } /* lift off the sky card */
 .hm-frame.is-sage { --fr: #5A9367; --cap: #FFFDF8; --tape: rgba(244,196,48,.8); }
 .hm-frame.is-pacific { --fr: #3A86A8; --cap: #FFFDF8; --tape: rgba(248,206,154,.85); }
 /* zoomed crop: the photo is scaled inside a clipped box (no new image file needed) */
@@ -125,7 +125,9 @@ body:has(.hm-hero) #team-split, body:has(.hm-hero) #private-split { display: non
 /* ---------- 2. three-door hub ---------- */
 .hm-doors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; align-items: stretch; }
 .hm-door { --ac: #E07A5F; --ck: #E07A5F; --pill: #FCEADE; --pill-ink: #9E442C; position: relative; display: flex; flex-direction: column; overflow: visible;
-  background: #fff; border: 2px solid var(--ac); border-radius: 20px; box-shadow: var(--soft); padding: 26px 22px 22px; } /* thin service-color outline all the way round (Dec 11) */
+  background: #fff; border: 2px solid var(--ac); border-radius: 20px; box-shadow: var(--soft); padding: 26px 22px 22px; overflow: hidden; } /* thin service-color outline all the way round (Dec 11) */
+.hm-door::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--ac); } /* 4px top accent bar, clipped by the card radius */
+.hm-door .hm-checks { border-top: 1px solid rgba(29,36,43,.08); padding-top: 14px; }
 .hm-door.is-gold { --ac: #5A9367; --ck: #5A9367; --pill: #DFF0E3; --pill-ink: #2E5C3A; }
 .hm-door.is-pacific { --ac: #3A86A8; --ck: #3A86A8; --pill: #DDF0F9; --pill-ink: #2A6C8A; }
 .hm-door .hm-frame { margin: 14px 6px 18px; --ar: 3 / 2; }
@@ -226,6 +228,11 @@ body:has(.hm-hero) #team-split, body:has(.hm-hero) #private-split { display: non
 .hm-gcard { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 16px; align-items: center; padding: 14px; background: #fff; border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--soft);
   text-decoration: none !important; color: var(--ink) !important; transition: transform .18s ease-out; }
 .hm-gcard:hover { transform: translateY(-2px); }
+.hm-gcard { border-left: 4px solid var(--gc, var(--deep)); }
+.hm-gfoot { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
+.hm-gfoot .hm-gcue { margin-top: 0; color: var(--gci, var(--deep)); }
+.hm-gtag { font-family: "Fredoka", sans-serif; font-weight: 500; font-size: .82rem; line-height: 1.2; padding: 4px 10px; border-radius: 999px; }
+.hm-tapcue { display: inline-block; margin-top: -4px; padding: 3px 10px; border-radius: 999px; background: #FFFDF8; border: 1px solid rgba(29,36,43,.10); font-family: "Fredoka", sans-serif; font-size: .8rem; color: #6C535A; }
 .hm-gcard img { display: block; width: 112px; height: 112px; object-fit: cover; border-radius: 14px; }
 .hm-tag { display: inline-block; font-family: "Fredoka", sans-serif; font-weight: 500; font-size: .85rem; line-height: 1.2; padding: 4px 10px; border-radius: 999px; background: var(--tb, #DDF0F9); color: var(--tc, #2A6C8A); margin-bottom: 6px; }
 .hm-gcard .hm-h3 { font-size: 1.2rem; margin: 0 0 4px; }
@@ -287,6 +294,7 @@ body:has(.hm-hero) footer.custom-footer { border-top: 0 !important; }
   .hm-doors { row-gap: 0; }
   .hm-door { display: grid; grid-row: span 6; grid-template-rows: subgrid; align-content: start; }
   .hm-door .hm-btn { margin-top: 0; align-self: end; }
+  .hm-door .hm-frame { margin-left: -6px; margin-right: -6px; } /* photos ~10% wider on desktop */
   .hm .mwla-fgrid { align-items: center; }
 }
 @media (max-width: 1024px) {
@@ -345,6 +353,7 @@ body:has(.hm-hero) footer.custom-footer { border-top: 0 !important; }
   .hm-door { padding: 24px 18px 18px; }
   .hm-gcard { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .hm-gcard img { width: 100%; height: 160px; }
+  .hm-gcard { border-left: 1px solid var(--line); border-top: 4px solid var(--gc, var(--deep)); }
   .hm-arrow { display: none; }
   .hm-ig-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; }
   .hm-ernesto-cam { width: 62px; right: -10px; bottom: -14px; }
