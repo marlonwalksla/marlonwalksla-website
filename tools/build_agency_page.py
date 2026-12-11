@@ -237,7 +237,7 @@ def form(t, lang):
     s3 = "".join(choice(x, x) for x in f["sizes"])
     s4 = "".join(choice(x, x, check=True) for x in f["places"])
     s5 = "".join(choice(lbl, v) for lbl, v in f["langs"])
-    return f"""<div class="w-form">
+    return f"""<div class="ag-formbox">
      <form id="agency-quote" name="agency-quote" data-name="Agency Quote" method="get" class="ag-form" aria-label="{f['aria']}" novalidate>
       <input type="hidden" name="Page" data-name="Page" value="{lang.upper()} agency page">
       <input type="hidden" name="Group size" data-name="Group size" value="">
@@ -264,8 +264,8 @@ def form(t, lang):
       <p class="ag-err" role="alert"></p>
       <div class="ag-nav"><button type="button" class="ag-arrow back" data-back aria-label="{f['back']}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><div class="ag-dots" aria-hidden="true"><div class="ag-dots-in"><img class="ag-rider" src="{CDN}6ae4300bde3b2276599704af_Celebrate.avif" alt="" width="266" height="400" loading="lazy"><span class="on"></span><span></span><span></span><span></span><span></span></div></div><button type="button" class="ag-arrow" data-next aria-label="{f['next']}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><input type="submit" class="ag-btn ag-send" data-send value="{f['send']}" data-wait="{f['wait']}" hidden></div>
      </form>
-     <div class="w-form-done" tabindex="-1" role="region" aria-label="{f['aria']}"><img src="{ERN_PARTY}" alt="" width="266" height="400" loading="lazy"><div>{f['done']}</div></div>
-     <div class="w-form-fail" tabindex="-1" role="region" aria-label="{f['aria']}"><div>{f['fail']}</div></div>
+     <div class="ag-done" tabindex="-1" role="region" aria-label="{f['aria']}"><img src="{ERN_PARTY}" alt="" width="266" height="400" loading="lazy"><div>{f['done']}</div></div>
+     <div class="ag-fail" tabindex="-1" role="region" aria-label="{f['aria']}"><div>{f['fail']}</div></div>
     </div>"""
 
 
@@ -295,7 +295,7 @@ def build(lang):
     faq = "".join(f'<details{" open" if k == 0 else ""}><summary>{q}</summary><p>{todo(a)}</p></details>' for k, (q, a) in enumerate(t["faq"]))
     perks = "".join(f"<li>{icon(i)}{x}</li>" for i, x in t["perks"])
     cov = "".join(f"<li>{c}</li>" + ('<li class="ag-br" role="presentation" aria-hidden="true"></li>' if i == 3 else "") for i, c in enumerate(t["cov"]))
-    return f"""<!-- Agency group tours page v24 ({lang}). Words live here; look + script: page-embeds/agency-page.css/.js @ {SHA[:7]}. Built by tools/build_agency_page.py (Dec 10, 2026). -->
+    return f"""<!-- Agency group tours page v25 ({lang}). Words live here; look + script: page-embeds/agency-page.css/.js @ {SHA[:7]}. Built by tools/build_agency_page.py (Dec 10, 2026). -->
 <link rel="stylesheet" href="{GH}agency-page.css">
 <section class="ag" id="agency" data-en="{EN}" data-es="{ES}" lang="{lang}">
  <div class="ag-card bookend">
