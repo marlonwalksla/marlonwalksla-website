@@ -47,23 +47,23 @@ EMBEDS = {
 P = {  # photos (all real, permission per CANON Dec 9)
     "hero": IMG + "6ae4d7ffa01ffea16b716426_6ad93001bc01c3dd86fb3bd8_guest-olvera-street-and-avila-adobe-22.avif",
     "agency": IMG + "6b19ff51458bdbc78f277e1c_agency-guatemala-group-ovation-hollywood.webp",
-    "venice": IMG + "6b19185d81f4fa6a55e01ee0_guest-santa-monica-venice-sunset-group.webp",
-    "private": IMG + "6adb03edb08e740b3dabf25f_e237189913d193cf4795440d85d3fc9a_hollywood-sign-11.webp",
+    "venice": IMG + "6b1c590cc023cd6b84d4b0c8_guest-venice-sunset-group-bright.webp",
+    "private": IMG + "6b1c5a862828968d1a266756_griffith-observatory-sunset-group-bright.webp",
     "faqern": IMG + "6ae436f5cb91c1dbb4ea1298_Tour%20Guide%20541%20x%20800.avif",
     "free": IMG + "6ae446ba02954dd0f02d26ec_team%20photo%20olvera%20street.avif",
     "book": IMG + "6ae44416b7a5edc5b105a689_Team%20800x600.avif",
-    "tourist": IMG + "6b19185d16040ae0b2c6471f_marlon-santa-monica-pier-camera.webp",
+    "tourist": IMG + "6b1c590c28308179791bc38f_marlon-santa-monica-pier-square.webp",
     "food": IMG + "6ae44416fcf6b9e32bb6aa97_tacos.avif",
-    "meet": IMG + "6b19185d16040ae0b2c6471f_marlon-santa-monica-pier-camera.webp",
+    "meet": IMG + "6ad92ff02cbe8250c0b64f0d_bts-hollywood-sign-02.avif",
     "cam": IMG + "6b1a5138b95e12f6bdb885f0_ernesto-photographer-cutout.webp",
     "hike": IMG + "6ae4300bb3475c17e0bb3730_Hiking.avif",
 }
 IG = [  # (src, alt en, alt es, unused, rotation). Dec 11 round 3: Marlon's own instant prints, shown as they are (no CSS frame, no tape).
     ("6ae444160f4f05b221979a15_walt%20disney%20polaroid.avif", "Instant photo of guests at Walt Disney Concert Hall", "Foto instantánea de invitados en el Walt Disney Concert Hall", "", "-1.5deg"),
-    ("6ad92cb3add8991e783fc5d8_guest-angels-flight-02.avif", "Instant photo of guests riding Angels Flight", "Foto instantánea de invitados en Angels Flight", "", "1.2deg"),
-    ("6ae45115ea1a111698dba65e_private%20urban%20lights.avif", "Instant photo of guests at Urban Light", "Foto instantánea de invitados en Urban Light", "", "-1deg"),
-    ("6ac74a88ff63a23a7673ee96_polaroid-griffith-sunset.webp", "Instant photo of a guest at sunset at Griffith", "Foto instantánea de una invitada al atardecer en Griffith", "", "1.5deg"),
-    ("6ac75117a6fa1b95aee600c4_polaroid-team-ernesto-la-placita.webp", "Instant photo of a group with Ernesto at La Placita", "Foto instantánea de un grupo con Ernesto en La Placita", "", "-1.2deg"),
+    ("6ac75117a6fa1b95aee600c4_polaroid-team-ernesto-la-placita.webp", "Instant photo of a group with Ernesto at La Placita", "Foto instantánea de un grupo con Ernesto en La Placita", "", "1.2deg"),
+    ("6ad92cb3add8991e783fc5d8_guest-angels-flight-02.avif", "Instant photo of guests riding Angels Flight", "Foto instantánea de invitados en Angels Flight", "", "-1deg"),
+    ("6b1c590c298ff21439f661f9_polaroid-griffith-sunset-bright.webp", "Instant photo of a guest at sunset at Griffith", "Foto instantánea de una invitada al atardecer en Griffith", "", "1.5deg"),
+    ("6ae45115ea1a111698dba65e_private%20urban%20lights.avif", "Instant photo of guests at Urban Light", "Foto instantánea de invitados en Urban Light", "", "-1.2deg"),
     ("6ad92ca96dc4f19517f7edb2_guest-la-10.webp", "Instant photo of guests on a Downtown LA tour with an Ernesto sticker", "Foto instantánea de invitados en un tour por el centro de LA con un sticker de Ernesto", "", "1deg"),
 ]
 IGURL = "https://www.instagram.com/marlonwalksla/"
@@ -83,12 +83,12 @@ T = {
      "body": "I consult with your agency, build a realistic LA itinerary together, and deliver a smooth day on the ground for your guests.",
      "checks": ["Itinerary planning together", "Bilingual guide, English and Spanish", "Live WhatsApp updates"],
      "btn": "Agency partner page", "href": "/travel-agency-group-tours",
-     "img": "venice", "frame": "is-orange", "rot": "-1.2deg", "alt": "Marlon and a group at sunset on Venice Beach", "cap": "Group sunset"},
+     "img": "venice", "frame": "is-orange", "rot": "-1.2deg", "alt": "Marlon and a group at sunset on Venice Beach", "cap": "Group sunset at Venice Beach"},
     {"cls": "is-gold", "title": "Private LA Tours", "pills": ["Couples", "Families", "Friends"],
      "body": "Custom routes paced around your group, or pick a favorite walk across the city.",
      "checks": ["Date Night in Beverly Hills", "Santa Monica and Venice Walk", "Hollywood Sign and Sunset Hike"],
      "btn": "Explore private tours", "href": "/los-angeles-tours",
-     "img": "private", "frame": "is-green", "rot": "1.2deg", "alt": "Marlon with open arms below the Hollywood Sign", "cap": "Photos at the Hollywood Sign", "pos": "50% 25%"},
+     "img": "private", "frame": "is-green", "rot": "1.2deg", "alt": "Marlon and two guests smiling at sunset below Griffith Observatory", "cap": "Sunset at Griffith Observatory", "pos": "50% 35%"},
     {"cls": "is-pacific", "title": "Free Tour Downtown LA", "pills": ["Solo", "Couples", "Families"],
      "body": "A lively 2.5-hour tip-based walk through Historic Downtown LA in English or Spanish. Pay what feels right at the end.",
      "checks": ["English and Spanish departures", "2.5 hours, easy walking pace", "Book in under a minute"],
@@ -121,7 +121,7 @@ T = {
   "m_h2": "Meet your local guide", "m_hand": "Hi, I'm Marlon",
   "m_body": ["I was born 5 minutes from Downtown LA, and I grew up speaking Spanish at home. In college I studied abroad in China for a year (<span lang=\"zh\">大家好，我叫马龙！</span> D\u00e0ji\u0101 h\u01ceo, w\u01d2 ji\u00e0o M\u01ce L\u00f3ng!), and just like you, I love to travel, get to know new places and explore the world.",
              "Welcome to my city! Welcome to LA! I want you and your group to see the best of what LA has to offer. Today I guide solo travelers, families and travel agency groups from Latin America, the US, Canada and Europe, in English and Spanish, with my mascot Ernesto leading the way."],
-  "m_link": "Read my story", "m_alt": "Marlon smiling on the Santa Monica Pier with his camera", "m_cap": "Santa Monica Pier",
+  "m_link": "Read my story", "m_alt": "Marlon with open arms above the Hollywood Sign, with Los Angeles spread out behind him", "m_cap": "Above the Hollywood Sign",
   "ig_h2": "Capturing moments in LA", "ig_intro": "Photos from our tours and from my own adventures around the city.", "ig_btn": "Follow on Instagram",
   "f_h2": "Good to know", "f_intro": "Quick answers before you book. Still deciding what fits your trip?",
   "f_b1": ("Explore my tours", "/los-angeles-tours"), "f_b2": ("Explore Ernesto's guides", "/guides"),
@@ -133,7 +133,7 @@ T = {
     ("Are the tours good for solo travelers, couples and families?", "Yes. Solo travelers meet people easily on the free tour, since we all walk together. Couples and families love the free walk too, and a private tour lets you go at your own pace."),
     ("Do you offer walking tours in Spanish?", "Yes. The free Downtown LA walking tour runs in Spanish at 9:30 AM and in English at 12:30 PM. Private tours are in either language."),
     ("How do private Los Angeles tours work, and do you offer hotel pickup?", "Private tours are for up to 4 guests. I pick you up at your hotel and drive. Choose the Sunset Hike (Hollywood Sign and Griffith Observatory) or Date Night in Beverly Hills, $189 for your group, or tell me where you want to go and I send you a price."),
-    ("Where do we meet, and what about parking or Metro?", "The free tour meets at Walt Disney Concert Hall, 600 W 1st\u00a0St. By Metro, take the A or E line to Grand Av Arts/Bunker Hill, a short walk away; driving, park once in a Downtown garage since we stay on foot. Wear comfortable shoes and bring water."),
+    ("Where do we meet, and what about parking or Metro?", "The free tour meets at Walt Disney Concert Hall, 600 W 1st St. By Metro, take the A or E line to Grand Av Arts/Bunker Hill, a short walk away; driving, park once in a Downtown garage since we stay on foot. Wear comfortable shoes and bring water."),
   ],
  },
  "es": {
@@ -149,12 +149,12 @@ T = {
      "body": "Te asesoro antes del viaje, armamos juntos un itinerario real para LA y cuido cada detalle en persona con tus viajeros.",
      "checks": ["Planeación de itinerario juntos", "Guía bilingüe, español e inglés", "Actualizaciones en vivo por WhatsApp"],
      "btn": "Ver página de agencias", "href": "/tours-para-agencias-de-viaje",
-     "img": "venice", "frame": "is-orange", "rot": "-1.2deg", "alt": "Marlon y un grupo al atardecer en Venice Beach", "cap": "Atardecer en grupo"},
+     "img": "venice", "frame": "is-orange", "rot": "-1.2deg", "alt": "Marlon y un grupo al atardecer en Venice Beach", "cap": "Atardecer en grupo en Venice"},
     {"cls": "is-gold", "title": "Tours Privados en LA", "pills": ["Parejas", "Familias", "Amigos"],
      "body": "Rutas a medida al ritmo de tu grupo, o elige uno de mis recorridos favoritos por la ciudad.",
      "checks": ["Noche en Beverly Hills", "Santa Mónica y Venice Beach", "Caminata al Letrero de Hollywood"],
      "btn": "Explorar tours privados", "href": "/excursiones-los-angeles",
-     "img": "private", "frame": "is-green", "rot": "1.2deg", "alt": "Marlon con los brazos abiertos bajo el letrero de Hollywood", "cap": "Fotos en el letrero de Hollywood", "pos": "50% 25%"},
+     "img": "private", "frame": "is-green", "rot": "1.2deg", "alt": "Marlon y dos invitados sonriendo al atardecer bajo el Observatorio Griffith", "cap": "Atardecer en Griffith", "pos": "50% 35%"},
     {"cls": "is-pacific", "title": "Free Tour Downtown LA", "pills": ["Viajeros solos", "Parejas", "Familias"],
      "body": "Un recorrido de 2,5 horas por el Centro Histórico de LA en español o inglés. Al final decides tu aporte.",
      "checks": ["Salidas en español e inglés", "2,5 horas, paso tranquilo", "Reservar toma menos de un minuto"],
@@ -187,7 +187,7 @@ T = {
   "m_h2": "Conoce a tu guía local", "m_hand": "Hola, soy Marlon",
   "m_body": ["Nací a 5 minutos del centro de LA y crecí hablando español en casa. En la universidad estudié un año en China (<span lang=\"zh\">大家好，我叫马龙！</span> D\u00e0ji\u0101 h\u01ceo, w\u01d2 ji\u00e0o M\u01ce L\u00f3ng!) y, como tú, me encanta viajar, conocer lugares nuevos y explorar el mundo.",
              "¡Bienvenidos a mi ciudad! ¡Bienvenidos a LA! Quiero que tú y tu grupo vean lo mejor que LA tiene para ofrecer. Hoy guío a viajeros solos, familias y grupos de agencias de Latinoamérica, Estados Unidos, Canadá y Europa, en español y en inglés, con mi mascota Ernesto al frente."],
-  "m_link": "Conoce mi historia", "m_alt": "Marlon sonriendo en el muelle de Santa Mónica con su cámara", "m_cap": "Muelle de Santa Mónica",
+  "m_link": "Conoce mi historia", "m_alt": "Marlon con los brazos abiertos sobre el letrero de Hollywood, con Los Ángeles detrás", "m_cap": "Sobre el letrero de Hollywood",
   "ig_h2": "Capturando momentos en LA", "ig_intro": "Fotos de nuestros tours y de mis aventuras por la ciudad.", "ig_btn": "Seguir en Instagram",
   "f_h2": "Bueno saberlo", "f_intro": "Respuestas rápidas antes de reservar. ¿Aún decides qué plan va mejor con tu viaje?",
   "f_b1": ("Explorar mis tours", "/excursiones-los-angeles"), "f_b2": ("Explorar las guías de Ernesto", "/guias"),
@@ -199,7 +199,7 @@ T = {
     ("¿Los tours son buenos para viajeros solos, parejas y familias?", "Sí. Quien viaja solo conoce gente fácilmente en el free tour, porque caminamos todos juntos. A las parejas y familias también les encanta, y un tour privado te deja ir a tu ritmo."),
     ("¿Tienen tours a pie en español?", "Sí. El free tour a pie por el centro de LA sale en español a las 9:30 AM y en inglés a las 12:30 PM. Los tours privados son en el idioma que prefieras."),
     ("¿Cómo funcionan los tours privados y las excursiones por Los Ángeles? ¿Me recogen en el hotel?", "Los tours privados son para hasta 4 personas. Te recojo en tu hotel y manejo yo. Elige la caminata al atardecer (letrero de Hollywood y Observatorio Griffith) o la Noche en Beverly Hills, $189 por grupo, o dime a dónde quieres ir y te mando un precio."),
-    ("¿Dónde nos vemos? ¿Y el estacionamiento o el Metro?", "El free tour sale del Walt Disney Concert Hall, 600 W 1st\u00a0St. En Metro, toma la línea A o E hasta Grand Av Arts/Bunker Hill, a pocos pasos; si vienes en auto, estaciona una vez en un garaje del centro porque vamos a pie. Usa zapatos cómodos y trae agua."),
+    ("¿Dónde nos vemos? ¿Y el estacionamiento o el Metro?", "El free tour sale del Walt Disney Concert Hall, 600 W 1st St. En Metro, toma la línea A o E hasta Grand Av Arts/Bunker Hill, a pocos pasos; si vienes en auto, estaciona una vez en un garaje del centro porque vamos a pie. Usa zapatos cómodos y trae agua."),
   ],
  },
 }
@@ -349,7 +349,7 @@ def book(t, lang):
 def guides(t, lang):
     cards = []
     for tag, tb, tc, title, teaser, href, img, alt in t["gcards"]:
-        pos = {"food": ' style="object-position:50% 20%"', "tourist": ' style="object-position:45% 78%"'}.get(img, "")
+        pos = {"food": ' style="object-position:50% 20%"'}.get(img, "")
         cards.append(f'''   <a class="hm-gcard" href="{href}"><img src="{P[img]}" alt="{e(alt)}" width="112" height="112"{pos} loading="lazy" decoding="async"><span><span class="hm-h3" style="display:block">{e(title)}</span><p>{e(teaser)}</p><span class="hm-gcue">{e(t["g_cue"])} &rarr;</span></span></a>''')
     return f'''<section class="hm hm-guides-sec" lang="{lang}" aria-labelledby="hm-g-h">
  <div class="hm-surf hm-pc is-palm">
@@ -375,7 +375,7 @@ def meet(t, lang):
     return f'''<section class="hm hm-meet-sec" lang="{lang}" aria-labelledby="hm-m-h">
  <div class="hm-surf hm-pc is-peach">
   <div class="hm-meet">
-   <figure class="hm-frame is-pacific" style="--rot:1.5deg"><span class="hm-crop"><img src="{P["meet"]}" alt="{e(t["m_alt"])}" loading="lazy" decoding="async"></span><figcaption>{e(t["m_cap"])}</figcaption></figure>
+   <figure class="hm-frame is-pacific" style="--rot:1.5deg;--zoom:1;--pos:50% 85%"><span class="hm-crop"><img src="{P["meet"]}" alt="{e(t["m_alt"])}" loading="lazy" decoding="async"></span><figcaption>{e(t["m_cap"])}</figcaption></figure>
    <div class="hm-meet-r">
     <h2 class="hm-h2" id="hm-m-h">{e(t["m_h2"])}</h2>
     <p class="hm-hand">{e(t["m_hand"])}</p>

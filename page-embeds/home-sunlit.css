@@ -121,7 +121,7 @@ body:has(.hm-hero) #team-split, body:has(.hm-hero) #private-split { display: non
 .hm-door .hm-frame figcaption { font-size: 1.28rem; }
 .hm-pills { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; padding: 0; list-style: none; }
 .hm-door .hm-h3 { text-align: center; }
-.hm-door .hm-pills { justify-content: center; }
+.hm-door .hm-pills { justify-content: center; align-content: start; align-items: start; }
 .hm-pills li { font-family: "Fredoka", sans-serif; font-weight: 500; font-size: .9rem; line-height: 1.2; padding: 5px 11px; border-radius: 999px; background: var(--pill); color: var(--pill-ink); }
 .hm-door .hm-body { font-size: 1rem; line-height: 1.55; margin: 0 0 14px !important; }
 .hm-checks { list-style: none; margin: 0 0 20px; padding: 0; display: grid; gap: 8px; }
