@@ -36,6 +36,7 @@ ERN_PHOTO = CDN + "6b1a5138b95e12f6bdb885f0_ernesto-photographer-cutout.webp"  #
 ERN_POINT = CDN + "6ae4300b53389bcda1926254_Pointing%20(Left).avif"
 BANNER = CDN + "6b1a72af965a0c17fceef94d_agency-papel-picado-ernesto.webp"  # Marlon's papel picado banner (images/agency/)
 ERN_PARTY = CDN + "6ae4300bde3b2276599704af_Celebrate.avif"
+ERN_GUIDE = CDN + "6ae436f5cb91c1dbb4ea1298_Tour%20Guide%20541%20x%20800.avif"
 WA_NUM = "12692670410"
 EMAIL = "marlonwalksla@gmail.com"
 
@@ -102,7 +103,7 @@ T = {
          s5="Which language?", s5h="I guide in both.", langs=[("Spanish", "Spanish"), ("English", "English"), ("Both", "Both")],
          s6="Your information", s6h="Last step.", name="Your name", agency="Agency name", email="Email", whatsapp="<span>WhatsApp <small>(optional)</small></span>", notes="Notes",
          ph_notes="Hotel area, must-sees, budget",
-         done="Thanks! I'll reach out within 24 hours.", fail="That didn't send. Please message me on WhatsApp instead.", aria="Quote request for travel agencies"),
+         done="Thanks! I'll reach out within 24 hours.", tap="Tap Ernesto for confetti and candy!", fail="That didn't send. Please message me on WhatsApp instead.", aria="Quote request for travel agencies"),
   alt_q="Contact me directly", alt_wa="WhatsApp Marlon",
   case_h="Agencies I've worked with",
   cases=[dict(h="Family Tour (Guatemala)", img="holly",
@@ -175,7 +176,7 @@ T = {
          s5="¿Qué idioma?", s5h="Guío en los dos.", langs=[("Español", "Spanish"), ("Inglés", "English"), ("Los dos", "Both")],
          s6="Tus datos", s6h="Último paso.", name="Tu nombre", agency="Nombre de la agencia", email="Correo", whatsapp="<span>WhatsApp <small>(opcional)</small></span>", notes="Notas",
          ph_notes="Zona del hotel, lugares clave, presupuesto",
-         done="¡Gracias! Te escribo en menos de 24 horas.", fail="No se envió. Escríbeme por WhatsApp, por favor.", aria="Solicitud de cotización para agencias"),
+         done="¡Gracias! Te escribo en menos de 24 horas.", tap="¡Toca a Ernesto para confeti y dulces!", fail="No se envió. Escríbeme por WhatsApp, por favor.", aria="Solicitud de cotización para agencias"),
   alt_q="Contáctame directamente", alt_wa="WhatsApp a Marlon",
   case_h="Agencias con las que he trabajado",
   cases=[dict(h="Family Tour (Guatemala)", img="holly",
@@ -262,9 +263,9 @@ def form(t, lang):
         <label class="full">{f['notes']}<textarea name="Notes" data-name="Notes" maxlength="2000" placeholder="{f['ph_notes']}"></textarea></label>
        </div></fieldset>
       <p class="ag-err" role="alert"></p>
-      <div class="ag-nav"><button type="button" class="ag-arrow back" data-back aria-label="{f['back']}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><div class="ag-dots" aria-hidden="true"><div class="ag-dots-in"><img class="ag-rider" src="{CDN}6ae4300bde3b2276599704af_Celebrate.avif" alt="" width="266" height="400" loading="lazy"><span class="on"></span><span></span><span></span><span></span><span></span></div></div><button type="button" class="ag-arrow" data-next aria-label="{f['next']}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><input type="submit" class="ag-btn ag-send" data-send value="{f['send']}" data-wait="{f['wait']}" hidden></div>
+      <div class="ag-nav"><button type="button" class="ag-arrow back" data-back aria-label="{f['back']}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><div class="ag-dots" aria-hidden="true"><div class="ag-dots-in"><img class="ag-rider" src="{ERN_GUIDE}" alt="" width="541" height="800" loading="lazy"><span class="on"></span><span></span><span></span><span></span><span></span></div></div><button type="button" class="ag-arrow" data-next aria-label="{f['next']}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><input type="submit" class="ag-btn ag-send" data-send value="{f['send']}" data-wait="{f['wait']}" hidden></div>
      </form>
-     <div class="ag-done" tabindex="-1" role="region" aria-label="{f['aria']}"><img src="{ERN_PARTY}" alt="" width="266" height="400" loading="lazy"><div>{f['done']}</div></div>
+     <div class="ag-done" tabindex="-1" role="region" aria-label="{f['aria']}"><div class="ernesto-celebrate-stage"><canvas class="ernesto-fx-canvas" width="360" height="240" aria-hidden="true"></canvas><button type="button" class="ernesto-tap-btn" aria-label="{f['tap']}"><img src="{ERN_PARTY}" alt="" width="266" height="400" loading="lazy"></button></div><p class="ernesto-tap-hint">{f['tap']}</p><div class="ag-msg">{f['done']}</div></div>
      <div class="ag-fail" tabindex="-1" role="region" aria-label="{f['aria']}"><div>{f['fail']}</div></div>
     </div>"""
 
@@ -295,7 +296,7 @@ def build(lang):
     faq = "".join(f'<details{" open" if k == 0 else ""}><summary>{q}</summary><p>{todo(a)}</p></details>' for k, (q, a) in enumerate(t["faq"]))
     perks = "".join(f"<li>{icon(i)}{x}</li>" for i, x in t["perks"])
     cov = "".join(f"<li>{c}</li>" + ('<li class="ag-br" role="presentation" aria-hidden="true"></li>' if i == 3 else "") for i, c in enumerate(t["cov"]))
-    return f"""<!-- Agency group tours page v25 ({lang}). Words live here; look + script: page-embeds/agency-page.css/.js @ {SHA[:7]}. Built by tools/build_agency_page.py (Dec 10, 2026). -->
+    return f"""<!-- Agency group tours page v27 ({lang}). Words live here; look + script: page-embeds/agency-page.css/.js @ {SHA[:7]}. Built by tools/build_agency_page.py (Dec 10, 2026). -->
 <link rel="stylesheet" href="{GH}agency-page.css">
 <section class="ag" id="agency" data-en="{EN}" data-es="{ES}" lang="{lang}">
  <div class="ag-card bookend">
