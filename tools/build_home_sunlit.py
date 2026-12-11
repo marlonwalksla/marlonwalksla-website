@@ -265,7 +265,7 @@ def hub(t, lang):
    <a class="hm-btn is-full" href="{d["href"]}">{e(d["btn"])}</a>
   </article>''')
     return f'''<section class="hm hm-hub" id="packages" lang="{lang}" aria-labelledby="hm-hub-h">
- <div class="hm-surf hm-pc is-sand">
+ <div class="hm-surf hm-pc is-sun">
   <h2 class="hm-h2" id="hm-hub-h">{e(t["hub_h2"])}</h2>
   <p class="hm-hand">{e(t["hub_hand"])}</p>
   <p class="hm-intro">{e(t["hub_intro"])}</p>
@@ -374,10 +374,11 @@ def guides(t, lang):
 
 
 def meet(t, lang):
-    return f'''<section class="hm hm-meet-sec" lang="{lang}" aria-labelledby="hm-m-h">
- <div class="hm-surf hm-pc is-peach">
+    # Embed slot "meet" holds Instagram + Meet (Dec 11: Instagram moved above Meet so the two pink cards never touch).
+    return ig(t, lang) + "\n" + f'''<section class="hm hm-meet-sec" lang="{lang}" aria-labelledby="hm-m-h">
+ <div class="hm-surf hm-pc is-blush">
   <div class="hm-meet">
-   <figure class="hm-frame is-pink" style="--rot:1.5deg;--zoom:1;--pos:50% 85%"><span class="hm-crop"><img src="{P["meet"]}" alt="{e(t["m_alt"])}" loading="lazy" decoding="async"></span><figcaption>{e(t["m_cap"])}</figcaption></figure>
+   <figure class="hm-frame is-pink" style="--rot:1.5deg;--zoom:1.15;--origin:62% 80%;--pos:50% 85%"><span class="hm-crop"><img src="{P["meet"]}" alt="{e(t["m_alt"])}" loading="lazy" decoding="async"></span><figcaption>{e(t["m_cap"])}</figcaption></figure>
    <div class="hm-meet-r">
     <h2 class="hm-h2" id="hm-m-h">{e(t["m_h2"])}</h2>
     <p class="hm-hand">{e(t["m_hand"])}</p>
@@ -389,13 +390,10 @@ def meet(t, lang):
 </section>'''
 
 
-def igfaq(t, lang):
+def ig(t, lang):
     i = 1 if lang == "en" else 2
     ph = "".join('<a class="hm-print" style="--rot:%s" href="%s" target="_blank" rel="noopener"><img src="%s" alt="%s" loading="lazy" decoding="async"></a>'
                  % (rot, IGURL, IMG + src, e(alts[i - 1])) for src, *alts, fr, rot in IG)
-    items = []
-    for k, (q, a) in enumerate(t["faq"]):
-        items.append(f'''    <div class="hm-faq-item"><h3><button type="button" class="hm-faq-trigger" id="hm-fq{k}" aria-controls="hm-fa{k}" aria-expanded="false"><span>{e(q)}</span><span class="hm-faq-ico" aria-hidden="true"></span></button></h3><div class="hm-faq-panel" id="hm-fa{k}" role="region" aria-labelledby="hm-fq{k}"><div class="hm-faq-panel-inner"><p>{e(a)}</p></div></div></div>''')
     return f'''<section class="hm hm-ig" lang="{lang}" aria-labelledby="hm-ig-h">
  <div class="hm-open">
   <h2 class="hm-h2" id="hm-ig-h">{e(t["ig_h2"])}</h2>
@@ -404,8 +402,17 @@ def igfaq(t, lang):
   <div class="hm-ig-grid">{ph}</div>
   <p class="hm-center"><a class="hm-btn" href="{IGURL}" target="_blank" rel="noopener">{e(t["ig_btn"])}</a></p>
  </div>
-</section>
-<section class="hm hm-faq-sec hm-last" id="faq" lang="{lang}" aria-labelledby="hm-f-h">
+</section>'''
+
+
+def igfaq(t, lang):
+    i = 1 if lang == "en" else 2
+    ph = "".join('<a class="hm-print" style="--rot:%s" href="%s" target="_blank" rel="noopener"><img src="%s" alt="%s" loading="lazy" decoding="async"></a>'
+                 % (rot, IGURL, IMG + src, e(alts[i - 1])) for src, *alts, fr, rot in IG)
+    items = []
+    for k, (q, a) in enumerate(t["faq"]):
+        items.append(f'''    <div class="hm-faq-item"><h3><button type="button" class="hm-faq-trigger" id="hm-fq{k}" aria-controls="hm-fa{k}" aria-expanded="false"><span>{e(q)}</span><span class="hm-faq-ico" aria-hidden="true"></span></button></h3><div class="hm-faq-panel" id="hm-fa{k}" role="region" aria-labelledby="hm-fq{k}"><div class="hm-faq-panel-inner"><p>{e(a)}</p></div></div></div>''')
+    return f'''<section class="hm hm-faq-sec hm-last" id="faq" lang="{lang}" aria-labelledby="hm-f-h">
  <div class="hm-surf hm-bookend"><span class="hm-banner" aria-hidden="true"></span>
   <div class="hm-faq">
    <div class="hm-faq-l">
@@ -414,7 +421,7 @@ def igfaq(t, lang):
     <img class="hm-faq-ern" src="{P["faqern"]}" alt="" width="84" loading="lazy" decoding="async">
     <div class="hm-faq-ctas">
      <a class="hm-btn" href="{t["f_b1"][1]}">{e(t["f_b1"][0])}</a>
-     <a class="hm-btn is-outline" href="{t["f_b2"][1]}">{e(t["f_b2"][0])}</a>
+     <a class="hm-btn is-soft" href="{t["f_b2"][1]}">{e(t["f_b2"][0])}</a>
      <a class="hm-link" href="{t["f_link"][1]}">{e(t["f_link"][0])}</a>
     </div>
    </div>
