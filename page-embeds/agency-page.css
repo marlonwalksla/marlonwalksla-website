@@ -269,3 +269,9 @@ body:has(#agency) { background: #F6EFE4; }
 /* v21: no helper lines under the questions; Good to know WhatsApp button centered in its column */
 .ag-step legend { margin-bottom: 16px; }
 .ag-pc-l > .ag-btn.wa { display: flex; width: fit-content; margin-left: auto; margin-right: auto; }
+
+/* v22: "Plan this trip" under each case card; three local-perk labels under the LA pills */
+.ag-plan { margin: auto 0 0; padding-top: 18px; text-align: center; }
+.ag-perks { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 28px; margin: 22px 0 0; padding: 0; list-style: none; }
+.ag-perks li { display: inline-flex; align-items: center; gap: 8px; font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 1.02rem; color: var(--ink); margin: 0; }
+.ag-perks svg { width: 22px; height: 22px; fill: none; stroke: #C9822B; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }

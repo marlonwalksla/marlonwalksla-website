@@ -89,7 +89,7 @@
 
     show(0, false);
 
-    // Tier links ("Quote a medium group") jump to the form, go back to step 1 and pre-select that size.
+    // Tier links ("Quote a medium group") and case buttons ("Plan this trip") jump to the form, go back to step 1 and pre-select the size (and places).
     document.addEventListener('click', function (e) {
       var a = e.target.closest('a[data-pick]');
       if (!a) return;
@@ -99,6 +99,12 @@
       show(0, false);
       grp.querySelectorAll('.ag-choice').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-v') === v ? 'true' : 'false'); });
       input.value = v;
+      var pl = a.getAttribute('data-places');
+      if (pl) {
+        var want = pl.split('|'), pg = form.querySelector('.ag-choices[data-field="Places"]');
+        pg.querySelectorAll('.ag-choice').forEach(function (b) { b.setAttribute('aria-pressed', want.indexOf(b.getAttribute('data-v')) > -1 ? 'true' : 'false'); });
+        form.querySelector('input[name="Places"]').value = want.join(', ');
+      }
       var q = document.getElementById('quote');
       if (q) q.scrollIntoView({ behavior: 'smooth', block: 'start' });
       var lg = steps[0].querySelector('legend'); if (lg) { lg.setAttribute('tabindex', '-1'); lg.focus({ preventScroll: true }); }
