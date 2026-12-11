@@ -274,3 +274,14 @@ body:has(#agency) { background: #F6EFE4; }
 .ag-perks svg { width: 22px; height: 22px; fill: none; stroke: #C9822B; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 /* v23: Good to know left column is heading, intro, WhatsApp button; stacked on mobile it stays top-aligned */
 @media (max-width: 860px) { .ag-pc-l { display: block; } }
+/* v24: thank-you state is driven by the script (class on .w-form), not by Webflow's handler */
+.ag .w-form.is-done .ag-form, .ag .w-form.is-done .ag-err { display: none; }
+.ag .w-form.is-done .w-form-done, .ag .w-form.is-fail .w-form-fail { display: block; }
+.ag .w-form-done { margin-top: 0; padding: 22px 16px 24px; font-size: 1.25rem; line-height: 1.35; }
+.ag .w-form-done img { width: 130px; }
+@media (prefers-reduced-motion: no-preference) {
+  .ag .w-form.is-done .w-form-done img { animation: agpop .7s cubic-bezier(.2, 1.4, .4, 1) both; }
+  .ag .w-form.is-done .w-form-done div { animation: agfade .5s .25s ease-out both; }
+}
+@keyframes agpop { 0% { transform: translateY(40px) scale(.4); opacity: 0; } 100% { transform: none; opacity: 1; } }
+@keyframes agfade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }

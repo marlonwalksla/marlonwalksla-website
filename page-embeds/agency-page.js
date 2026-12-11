@@ -1,7 +1,7 @@
 /* Agency group tours page (Dec 10, 2026). Pinned via tools/agency-assets-sha.txt.
    1) Header button says "Ask for a quote" on this page only and jumps to the quote form.
    2) Quote form (5 steps; Dec 10 v15: group size first, then dates; email required, WhatsApp optional), one question at a time with a 5-dot tracker (Ernesto hops above the active dot). Choice buttons write into hidden Webflow form
-      fields; the last step submits the native Webflow form "Agency Quote". */
+      fields; the last step hands the answers to the hidden native Webflow form (#agency-native-form) and shows the thank-you here. */
 (function () {
   var es = (document.documentElement.lang || '').indexOf('es') === 0;
   var L = es ? { long: 'Pide una cotización', short: 'Cotizar', of: 'de', need: 'Elige una opción para seguir.', contact: 'Déjame tu correo para mandarte la cotización.' }
@@ -77,9 +77,41 @@
     form.addEventListener('keydown', function (e) {
       if (e.key === 'Enter' && e.target.tagName === 'INPUT' && cur < steps.length - 1) { e.preventDefault(); if (ok()) show(cur + 1, true); }
     });
-    // Only the last step can send (runs before Webflow's own submit handler).
+    // The last step sends. This form is custom (it lives in an embed), so Webflow does not handle it:
+    // we copy the answers into a hidden native Webflow form ("Agency Quote EN" / "Agency Quote ES",
+    // #agency-native-form on the page), let Webflow submit that one, then show Ernesto's thank-you here.
+    var wrap = form.closest('.w-form'), doneBox = wrap && wrap.querySelector('.w-form-done'), failBox = wrap && wrap.querySelector('.w-form-fail');
+    var sending = false;
+    function finish(okSend) {
+      sending = false; send.disabled = false;
+      if (send.hasAttribute('data-label')) send.value = send.getAttribute('data-label');
+      if (!wrap) return;
+      wrap.classList.toggle('is-done', okSend); wrap.classList.toggle('is-fail', !okSend);
+      var box = okSend ? doneBox : failBox;
+      if (box) { box.setAttribute('tabindex', '-1'); box.focus({ preventScroll: true }); box.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+    }
     form.addEventListener('submit', function (e) {
-      if (cur < steps.length - 1 || !ok()) { e.preventDefault(); e.stopImmediatePropagation(); }
+      e.preventDefault(); e.stopImmediatePropagation();
+      if (cur < steps.length - 1 || !ok() || sending) return;
+      var nf = document.getElementById('agency-native-form');
+      if (!nf) { finish(false); return; }
+      sending = true; send.disabled = true;
+      send.setAttribute('data-label', send.value); if (send.getAttribute('data-wait')) send.value = send.getAttribute('data-wait');
+      [].slice.call(nf.elements).forEach(function (f) {
+        if (!f.name || f.type === 'submit') return;
+        var src = form.querySelector('[name="' + f.name + '"]');
+        if (!src) return;
+        f.value = src.type === 'checkbox' ? (src.checked ? 'Yes' : '') : src.value;
+      });
+      var nw = nf.closest('.w-form'), nd = nw && nw.querySelector('.w-form-done'), nfail = nw && nw.querySelector('.w-form-fail');
+      var settled = false, mo = null, timer = null;
+      function end(v) { if (settled) return; settled = true; if (mo) mo.disconnect(); clearTimeout(timer); finish(v); }
+      function shown(el) { return el && el.style.display && el.style.display !== 'none'; }
+      mo = new MutationObserver(function () { if (shown(nd)) end(true); else if (shown(nfail)) end(false); });
+      [nd, nfail].forEach(function (el) { if (el) mo.observe(el, { attributes: true, attributeFilter: ['style', 'class'] }); });
+      timer = setTimeout(function () { end(false); }, 15000);
+      var btn = nf.querySelector('input[type="submit"]');
+      if (btn) btn.click(); else if (nf.requestSubmit) nf.requestSubmit(); else end(false);
     }, true);
 
     var flex = form.querySelector('input[data-flex]');
