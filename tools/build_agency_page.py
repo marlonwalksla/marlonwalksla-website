@@ -102,7 +102,7 @@ T = {
          s5="Which language?", s5h="I guide in both.", langs=[("Spanish", "Spanish"), ("English", "English"), ("Both", "Both")],
          s6="Your information", s6h="Last step.", name="Your name", agency="Agency name", email="Email", whatsapp="<span>WhatsApp <small>(optional)</small></span>", notes="Notes",
          ph_notes="Hotel area, must-sees, budget",
-         done="Thanks! I'll reply within a day.", fail="That didn't send. Please message me on WhatsApp instead.", aria="Quote request for travel agencies"),
+         done="Thanks! I'll reach out within 24 hours.", fail="That didn't send. Please message me on WhatsApp instead.", aria="Quote request for travel agencies"),
   alt_q="Contact me directly", alt_wa="WhatsApp Marlon",
   case_h="Agencies I've worked with",
   cases=[dict(h="Family Tour (Guatemala)", img="holly",
@@ -175,7 +175,7 @@ T = {
          s5="¿Qué idioma?", s5h="Guío en los dos.", langs=[("Español", "Spanish"), ("Inglés", "English"), ("Los dos", "Both")],
          s6="Tus datos", s6h="Último paso.", name="Tu nombre", agency="Nombre de la agencia", email="Correo", whatsapp="<span>WhatsApp <small>(opcional)</small></span>", notes="Notas",
          ph_notes="Zona del hotel, lugares clave, presupuesto",
-         done="¡Gracias! Te respondo en un día.", fail="No se envió. Escríbeme por WhatsApp, por favor.", aria="Solicitud de cotización para agencias"),
+         done="¡Gracias! Te escribo en menos de 24 horas.", fail="No se envió. Escríbeme por WhatsApp, por favor.", aria="Solicitud de cotización para agencias"),
   alt_q="Contáctame directamente", alt_wa="WhatsApp a Marlon",
   case_h="Agencias con las que he trabajado",
   cases=[dict(h="Family Tour (Guatemala)", img="holly",
@@ -295,7 +295,7 @@ def build(lang):
     faq = "".join(f'<details{" open" if k == 0 else ""}><summary>{q}</summary><p>{todo(a)}</p></details>' for k, (q, a) in enumerate(t["faq"]))
     perks = "".join(f"<li>{icon(i)}{x}</li>" for i, x in t["perks"])
     cov = "".join(f"<li>{c}</li>" + ('<li class="ag-br" role="presentation" aria-hidden="true"></li>' if i == 3 else "") for i, c in enumerate(t["cov"]))
-    return f"""<!-- Agency group tours page v23 ({lang}). Words live here; look + script: page-embeds/agency-page.css/.js @ {SHA[:7]}. Built by tools/build_agency_page.py (Dec 10, 2026). -->
+    return f"""<!-- Agency group tours page v24 ({lang}). Words live here; look + script: page-embeds/agency-page.css/.js @ {SHA[:7]}. Built by tools/build_agency_page.py (Dec 10, 2026). -->
 <link rel="stylesheet" href="{GH}agency-page.css">
 <section class="ag" id="agency" data-en="{EN}" data-es="{ES}" lang="{lang}">
  <div class="ag-card bookend">
