@@ -98,7 +98,7 @@ T = {
          s4="Where to?", s4h="Tap all that apply.",
          places=["Hollywood Walk of Fame", "Hollywood Sign", "Griffith Observatory", "Beverly Hills and Rodeo Drive", "Santa Monica Pier", "Venice Beach", "Downtown LA", "Universal Studios", "Disneyland", "Local's choice (surprise us!)", "Other / custom stops", "Not sure yet"],
          s5="Which language?", s5h="I guide in both.", langs=[("Spanish", "Spanish"), ("English", "English"), ("Both", "Both")],
-         s6="Where do I send the quote?", s6h="Last step.", name="Your name", agency="Agency name", email="Email", whatsapp="<span>WhatsApp <small>(optional)</small></span>", notes="Notes or budget",
+         s6="Your information", s6h="Last step.", name="Your name", agency="Agency name", email="Email", whatsapp="<span>WhatsApp <small>(optional)</small></span>", notes="Notes",
          ph_notes="Hotel area, must-sees, budget",
          done="Thanks! I'll reply within a day.", fail="That didn't send. Please message me on WhatsApp instead.", aria="Quote request for travel agencies"),
   alt_q="Contact me directly", alt_wa="WhatsApp Marlon",
@@ -169,7 +169,7 @@ T = {
          s4="¿A dónde?", s4h="Toca todas las que apliquen.",
          places=["Paseo de la Fama", "Letrero de Hollywood", "Observatorio Griffith", "Beverly Hills y Rodeo Drive", "Muelle de Santa Mónica", "Venice Beach", "Centro de LA", "Universal Studios", "Disneyland", "Tú eliges (¡sorpréndenos!)", "Otras paradas", "Aún no sé"],
          s5="¿Qué idioma?", s5h="Guío en los dos.", langs=[("Español", "Spanish"), ("Inglés", "English"), ("Los dos", "Both")],
-         s6="¿Dónde te mando la cotización?", s6h="Último paso.", name="Tu nombre", agency="Nombre de la agencia", email="Correo", whatsapp="<span>WhatsApp <small>(opcional)</small></span>", notes="Notas o presupuesto",
+         s6="Tus datos", s6h="Último paso.", name="Tu nombre", agency="Nombre de la agencia", email="Correo", whatsapp="<span>WhatsApp <small>(opcional)</small></span>", notes="Notas",
          ph_notes="Zona del hotel, lugares clave, presupuesto",
          done="¡Gracias! Te respondo en un día.", fail="No se envió. Escríbeme por WhatsApp, por favor.", aria="Solicitud de cotización para agencias"),
   alt_q="Contáctame directamente", alt_wa="WhatsApp a Marlon",
@@ -238,16 +238,16 @@ def form(t, lang):
       <input type="hidden" name="Places" data-name="Places" value="">
       <input type="hidden" name="Language" data-name="Language" value="">
       <p class="ag-sr" aria-live="polite">{f['step']} <span class="ag-prog-n">1</span></p>
-      <fieldset class="ag-step" data-need="pick" data-field="Group size"><legend>{f['s3']}</legend><p class="ag-hint">{f['s3h']}</p>
+      <fieldset class="ag-step" data-need="pick" data-field="Group size"><legend>{f['s3']}</legend>
        <div class="ag-choices" data-field="Group size" data-auto>{s3}</div></fieldset>
-      <fieldset class="ag-step" hidden><legend>{f['s2']}</legend><p class="ag-hint">{f['s2h']}</p>
+      <fieldset class="ag-step" hidden><legend>{f['s2']}</legend>
        <div class="ag-fields"><label>{f['arr']}<input type="date" name="Arrival" data-name="Arrival"></label><label>{f['dep']}<input type="date" name="Departure" data-name="Departure"></label>
        <label class="full ag-check"><input type="checkbox" name="Dates not set" data-name="Dates not set" data-flex> {f['flex']}</label></div></fieldset>
-      <fieldset class="ag-step" hidden><legend>{f['s4']}</legend><p class="ag-hint">{f['s4h']}</p>
+      <fieldset class="ag-step" hidden><legend>{f['s4']}</legend>
        <div class="ag-choices" data-field="Places" data-multi>{s4}</div></fieldset>
-      <fieldset class="ag-step" hidden data-need="pick" data-field="Language"><legend>{f['s5']}</legend><p class="ag-hint">{f['s5h']}</p>
+      <fieldset class="ag-step" hidden data-need="pick" data-field="Language"><legend>{f['s5']}</legend>
        <div class="ag-choices" data-field="Language" data-auto>{s5}</div></fieldset>
-      <fieldset class="ag-step" hidden data-need="contact"><legend>{f['s6']}</legend><p class="ag-hint">{f['s6h']}</p>
+      <fieldset class="ag-step" hidden data-need="contact"><legend>{f['s6']}</legend>
        <div class="ag-fields">
         <label>{f['name']}<input type="text" name="Name" data-name="Name" maxlength="120" autocomplete="name"></label>
         <label>{f['agency']}<input type="text" name="Agency" data-name="Agency" maxlength="120" autocomplete="organization"></label>
@@ -275,7 +275,7 @@ def build(lang):
         f'<div class="ag-size {"sml"[k]}"><div class="ag-size-top"><h3>{h}</h3><span class="ag-count">{icon("users")}{p}</span></div><ul class="ag-modes">'
         + "".join(f'<li>{icon(m)}{t["modes"][m]}</li>' for m in ms) + f'</ul><p class="ag-price"><small>{note[0]}</small><span>{note[1]}</span><span>{note[2]}</span></p><p class="ag-go">{go}</p></div>'
         for k, (h, p, ms, note, go) in enumerate(t["sizes"]))
-    imgs = {"holly": (IMG_HOLLY, t["alt_holly"], t["holly_cap"], "-1.5deg;--frame:#2F5241;--cap:#FFFDF8;--tape:rgba(255,253,248,.4)"), "pier": (IMG_PIER, t["alt_pier"], t["pier_cap"], "1.2deg;--frame:#2E5372;--cap:#FFFDF8;--tape:rgba(255,253,248,.4)")}
+    imgs = {"holly": (IMG_HOLLY, t["alt_holly"], t["holly_cap"], "-1.5deg;--frame:#2F5241;--cap:#FFFDF8;--tape:rgba(240,192,64,.85)"), "pier": (IMG_PIER, t["alt_pier"], t["pier_cap"], "1.2deg;--frame:#2E5372;--cap:#FFFDF8;--tape:rgba(238,158,128,.88)")}
     cases = ""
     for k, c in enumerate(t["cases"]):
         src, alt, cap, rot = imgs[c["img"]]
@@ -288,7 +288,7 @@ def build(lang):
     faq = "".join(f'<details{" open" if k == 0 else ""}><summary>{q}</summary><p>{todo(a)}</p></details>' for k, (q, a) in enumerate(t["faq"]))
     checks = "".join(f"<li>{c}</li>" for c in t["checks"])
     cov = "".join(f"<li>{c}</li>" + ('<li class="ag-br" role="presentation" aria-hidden="true"></li>' if i == 3 else "") for i, c in enumerate(t["cov"]))
-    return f"""<!-- Agency group tours page v20 ({lang}). Words live here; look + script: page-embeds/agency-page.css/.js @ {SHA[:7]}. Built by tools/build_agency_page.py (Dec 10, 2026). -->
+    return f"""<!-- Agency group tours page v21 ({lang}). Words live here; look + script: page-embeds/agency-page.css/.js @ {SHA[:7]}. Built by tools/build_agency_page.py (Dec 10, 2026). -->
 <link rel="stylesheet" href="{GH}agency-page.css">
 <section class="ag" id="agency" data-en="{EN}" data-es="{ES}" lang="{lang}">
  <div class="ag-card bookend">
