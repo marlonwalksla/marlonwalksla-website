@@ -48,7 +48,7 @@ P = {  # photos (all real, permission per CANON Dec 9)
     "hero": IMG + "6ae4d7ffa01ffea16b716426_6ad93001bc01c3dd86fb3bd8_guest-olvera-street-and-avila-adobe-22.avif",
     "agency": IMG + "6b19ff51458bdbc78f277e1c_agency-guatemala-group-ovation-hollywood.webp",
     "venice": IMG + "6b1c590cc023cd6b84d4b0c8_guest-venice-sunset-group-bright.webp",
-    "private": IMG + "6b1c5a862828968d1a266756_griffith-observatory-sunset-group-bright.webp",
+    "private": IMG + "6b1c5fce4f8720652f3272a5_griffith-observatory-group-crop.webp",
     "faqern": IMG + "6ae436f5cb91c1dbb4ea1298_Tour%20Guide%20541%20x%20800.avif",
     "free": IMG + "6ae446ba02954dd0f02d26ec_team%20photo%20olvera%20street.avif",
     "book": IMG + "6ae44416b7a5edc5b105a689_Team%20800x600.avif",
@@ -77,18 +77,18 @@ T = {
   "hero_b1": "Explore tours", "hero_b2": "Book free tour",
   "hero_alt": "Free tour guests together in the Avila Adobe garden on Olvera Street", "hero_cap": "Welcome to my city",
   "cam_label": "Ernesto with his camera. Tap for a photo flash.",
-  "hub_h2": "Join me in exploring LA",
+  "hub_h2": "Join me in exploring LA", "hub_hand": "Let's plan a fun day", "hub_intro": "LA is huge. With a good plan, you see what you came for and don't miss out.",
   "doors": [
     {"cls": "", "title": "Travel Agency Partner", "pills": ["Travel Agencies", "Tour Operators"],
      "body": "I consult with your agency, build a realistic LA itinerary together, and deliver a smooth day on the ground for your guests.",
-     "checks": ["Itinerary planning together", "Bilingual guide, English and Spanish", "Live WhatsApp updates"],
+     "checks": ["Itinerary planning together", "English and Spanish Tours", "Live WhatsApp updates"],
      "btn": "Agency partner page", "href": "/travel-agency-group-tours",
      "img": "venice", "frame": "is-orange", "rot": "-1.2deg", "alt": "Marlon and a group at sunset on Venice Beach", "cap": "Group sunset at Venice Beach"},
     {"cls": "is-gold", "title": "Private LA Tours", "pills": ["Couples", "Families", "Friends"],
      "body": "Custom routes paced around your group, or pick a favorite walk across the city.",
      "checks": ["Date Night in Beverly Hills", "Santa Monica and Venice Walk", "Hollywood Sign and Sunset Hike"],
      "btn": "Explore private tours", "href": "/los-angeles-tours",
-     "img": "private", "frame": "is-green", "rot": "1.2deg", "alt": "Marlon and two guests smiling at sunset below Griffith Observatory", "cap": "Sunset at Griffith Observatory", "pos": "50% 35%"},
+     "img": "private", "frame": "is-green", "rot": "1.2deg", "alt": "Marlon and two guests smiling on the trail below Griffith Observatory", "cap": "Hike to Griffith Observatory"},
     {"cls": "is-pacific", "title": "Free Tour Downtown LA", "pills": ["Solo", "Couples", "Families"],
      "body": "A lively 2.5-hour tip-based walk through Historic Downtown LA in English or Spanish. Pay what feels right at the end.",
      "checks": ["English and Spanish departures", "2.5 hours, easy walking pace", "Book in under a minute"],
@@ -103,7 +103,7 @@ T = {
     ("Marlon offers the tour in English and Spanish which was key for my family as some of them aren't proficient in English.", "Francisco D.", "GuruWalk", ""),
   ],
   "stars_label": "5 out of 5 stars",
-  "book_h2": "Free Tour Downtown LA", "book_tag": "Historic Downtown LA",
+  "book_h2": "Free Tour Downtown LA", "book_tag": "Explore LA like a local",
   "book_line": "A free 2.5-hour walk through Downtown LA's history, to places guests say they'd never have found on their own. We go from Bunker Hill to Olvera Street, where the Spanish and Mexican pueblo began. Tip-based, in English or Spanish.",
   "book_alt": "Marlon taking a selfie with a large group in the Avila Adobe courtyard", "book_cap": "Walk Historic Downtown LA",
   "stops": [("pin", "<b>Meet:</b> <span>Walt Disney Concert Hall, 600&nbsp;W&nbsp;1st&nbsp;St</span>"), ("clock", "<b>2.5 hours</b> <span>on foot, easy pace</span>"),
@@ -143,21 +143,21 @@ T = {
   "hero_b1": "Explorar tours", "hero_b2": "Reservar Free Tour",
   "hero_alt": "Invitados del free tour juntos en el jardín del Avila Adobe en la Placita Olvera", "hero_cap": "Bienvenidos a mi ciudad",
   "cam_label": "Ernesto con su cámara. Tócalo para un flash.",
-  "hub_h2": "Acompáñame a explorar LA",
+  "hub_h2": "Acompáñame a explorar LA", "hub_hand": "Planeemos un día divertido", "hub_intro": "LA es enorme. Con un buen plan, ves lo que viniste a ver y no te pierdes nada.",
   "doors": [
     {"cls": "", "title": "Socio para Agencias de Viaje", "pills": ["Agencias de Viaje", "Operadores Turísticos"],
      "body": "Te asesoro antes del viaje, armamos juntos un itinerario real para LA y cuido cada detalle en persona con tus viajeros.",
-     "checks": ["Planeación de itinerario juntos", "Guía bilingüe, español e inglés", "Actualizaciones en vivo por WhatsApp"],
+     "checks": ["Planeación de itinerario juntos", "Tours en español e inglés", "Avisos en vivo por WhatsApp"],
      "btn": "Ver página de agencias", "href": "/tours-para-agencias-de-viaje",
      "img": "venice", "frame": "is-orange", "rot": "-1.2deg", "alt": "Marlon y un grupo al atardecer en Venice Beach", "cap": "Atardecer en grupo en Venice"},
     {"cls": "is-gold", "title": "Tours Privados en LA", "pills": ["Parejas", "Familias", "Amigos"],
      "body": "Rutas a medida al ritmo de tu grupo, o elige uno de mis recorridos favoritos por la ciudad.",
-     "checks": ["Noche en Beverly Hills", "Santa Mónica y Venice Beach", "Caminata al Letrero de Hollywood"],
+     "checks": ["Noche en Beverly Hills", "Santa Mónica y Venice Beach", "Caminata al Hollywood Sign"],
      "btn": "Explorar tours privados", "href": "/excursiones-los-angeles",
-     "img": "private", "frame": "is-green", "rot": "1.2deg", "alt": "Marlon y dos invitados sonriendo al atardecer bajo el Observatorio Griffith", "cap": "Atardecer en Griffith", "pos": "50% 35%"},
+     "img": "private", "frame": "is-green", "rot": "1.2deg", "alt": "Marlon y dos invitados sonriendo en el sendero bajo el Observatorio Griffith", "cap": "Caminata al Griffith"},
     {"cls": "is-pacific", "title": "Free Tour Downtown LA", "pills": ["Viajeros solos", "Parejas", "Familias"],
      "body": "Un recorrido de 2,5 horas por el Centro Histórico de LA en español o inglés. Al final decides tu aporte.",
-     "checks": ["Salidas en español e inglés", "2,5 horas, paso tranquilo", "Reservar toma menos de un minuto"],
+     "checks": ["Salidas en español e inglés", "2,5 horas, paso tranquilo", "Reserva en un minuto"],
      "btn": "Reservar lugar", "href": "#book",
      "img": "free", "frame": "is-blue", "rot": "-1deg", "alt": "Marlon tomándose una selfie con un grupo del free tour en la Placita Olvera", "cap": "Visita la Placita Olvera"},
   ],
@@ -169,7 +169,7 @@ T = {
     ("Marlon offers the tour in English and Spanish which was key for my family as some of them aren't proficient in English.", "Francisco D.", "GuruWalk", "en inglés"),
   ],
   "stars_label": "5 de 5 estrellas",
-  "book_h2": "Free Tour Downtown LA", "book_tag": "El Centro Histórico de LA",
+  "book_h2": "Free Tour Downtown LA", "book_tag": "Explora LA como un local",
   "book_line": "Una caminata gratis de 2,5 horas por la historia del centro de LA, a lugares que los invitados dicen que nunca habrían encontrado solos. Vamos de Bunker Hill a la Placita Olvera, donde nació el pueblo. Con propina, en español o inglés.",
   "book_alt": "Marlon tomándose una selfie con un grupo grande en el patio del Avila Adobe", "book_cap": "Camina el centro histórico de LA",
   "stops": [("pin", "<b>Punto de encuentro:</b> <span>Walt Disney Concert Hall, 600&nbsp;W&nbsp;1st&nbsp;St</span>"), ("clock", "<b>2,5 horas</b> <span>a pie, paso tranquilo</span>"),
@@ -267,6 +267,8 @@ def hub(t, lang):
     return f'''<section class="hm hm-hub" id="packages" lang="{lang}" aria-labelledby="hm-hub-h">
  <div class="hm-surf hm-pc is-sky">
   <h2 class="hm-h2" id="hm-hub-h">{e(t["hub_h2"])}</h2>
+  <p class="hm-hand">{e(t["hub_hand"])}</p>
+  <p class="hm-intro">{e(t["hub_intro"])}</p>
   <div class="hm-doors">
 {chr(10).join(cards)}
   </div>
@@ -375,7 +377,7 @@ def meet(t, lang):
     return f'''<section class="hm hm-meet-sec" lang="{lang}" aria-labelledby="hm-m-h">
  <div class="hm-surf hm-pc is-peach">
   <div class="hm-meet">
-   <figure class="hm-frame is-pacific" style="--rot:1.5deg;--zoom:1;--pos:50% 85%"><span class="hm-crop"><img src="{P["meet"]}" alt="{e(t["m_alt"])}" loading="lazy" decoding="async"></span><figcaption>{e(t["m_cap"])}</figcaption></figure>
+   <figure class="hm-frame is-sun" style="--rot:1.5deg;--zoom:1;--pos:50% 85%"><span class="hm-crop"><img src="{P["meet"]}" alt="{e(t["m_alt"])}" loading="lazy" decoding="async"></span><figcaption>{e(t["m_cap"])}</figcaption></figure>
    <div class="hm-meet-r">
     <h2 class="hm-h2" id="hm-m-h">{e(t["m_h2"])}</h2>
     <p class="hm-hand">{e(t["m_hand"])}</p>
