@@ -25,6 +25,9 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "tools" / "home-sunlit-embeds"
 SHA = (ROOT / "tools" / "home-sunlit-sha.txt").read_text().strip() if (ROOT / "tools" / "home-sunlit-sha.txt").exists() else "main"
 CDN = "https://cdn.jsdelivr.net/gh/marlonwalksla/marlonwalksla-website@%s/page-embeds/" % SHA
+# The script has its own pin (tools/home-sunlit-js-sha.txt) so a css-only change repastes only the hero embed.
+JSF = ROOT / "tools" / "home-sunlit-js-sha.txt"
+CDN_JS = "https://cdn.jsdelivr.net/gh/marlonwalksla/marlonwalksla-website@%s/page-embeds/" % (JSF.read_text().strip() if JSF.exists() else SHA)
 IMG = "https://cdn.prod.website-files.com/6a050f29c558b4d909196aad/"
 SLIDER_CSS = "https://cdn.jsdelivr.net/gh/marlonwalksla/marlonwalksla-website@main/mw-slider.css?v=2"
 SLIDER_JS = "https://cdn.jsdelivr.net/gh/marlonwalksla/marlonwalksla-website@f644401027d6f89309b640d73897c0f0244ef74f/mw-slider.js"
@@ -412,7 +415,7 @@ def igfaq(t, lang):
   </div>
  </div>
 </section>
-<script src="{CDN}home-sunlit.js" defer></script>'''
+<script src="{CDN_JS}home-sunlit.js" defer></script>'''
 
 
 BUILD = {"hero": hero, "hub": hub, "reviews": reviews, "book": book, "guides": guides, "meet": meet, "igfaq": igfaq}
