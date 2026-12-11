@@ -47,7 +47,9 @@ EMBEDS = {
 P = {  # photos (all real, permission per CANON Dec 9)
     "hero": IMG + "6ae4d7ffa01ffea16b716426_6ad93001bc01c3dd86fb3bd8_guest-olvera-street-and-avila-adobe-22.avif",
     "agency": IMG + "6b19ff51458bdbc78f277e1c_agency-guatemala-group-ovation-hollywood.webp",
-    "private": IMG + "6b19185d81f4fa6a55e01ee0_guest-santa-monica-venice-sunset-group.webp",
+    "venice": IMG + "6b19185d81f4fa6a55e01ee0_guest-santa-monica-venice-sunset-group.webp",
+    "private": IMG + "6ad92fef59b1d5ccebe9ec9a_guest-hollywood-sign-03.webp",
+    "faqern": IMG + "6ae436f5cb91c1dbb4ea1298_Tour%20Guide%20541%20x%20800.avif",
     "free": IMG + "6ae446ba02954dd0f02d26ec_team%20photo%20olvera%20street.avif",
     "book": IMG + "6ae44416b7a5edc5b105a689_Team%20800x600.avif",
     "tourist": IMG + "6adb03edb08e740b3dabf25f_e237189913d193cf4795440d85d3fc9a_hollywood-sign-11.webp",
@@ -62,7 +64,7 @@ IG = [  # (src, alt en, alt es, unused, rotation). Dec 11 round 3: Marlon's own 
     ("6ae45115ea1a111698dba65e_private%20urban%20lights.avif", "Instant photo of guests at Urban Light", "Foto instantánea de invitados en Urban Light", "", "-1deg"),
     ("6ac74a88ff63a23a7673ee96_polaroid-griffith-sunset.webp", "Instant photo of a guest at sunset at Griffith", "Foto instantánea de una invitada al atardecer en Griffith", "", "1.5deg"),
     ("6ac75117a6fa1b95aee600c4_polaroid-team-ernesto-la-placita.webp", "Instant photo of a group with Ernesto at La Placita", "Foto instantánea de un grupo con Ernesto en La Placita", "", "-1.2deg"),
-    ("6ae451a4a161d7286632251d_free%20group%20polaroid.avif", "Instant photo of a free tour group with Ernesto", "Foto instantánea de un grupo del free tour con Ernesto", "", "1deg"),
+    ("6ad92ca96dc4f19517f7edb2_guest-la-10.webp", "Instant photo of guests on a Downtown LA tour with an Ernesto sticker", "Foto instantánea de invitados en un tour por el centro de LA con un sticker de Ernesto", "", "1deg"),
 ]
 IGURL = "https://www.instagram.com/marlonwalksla/"
 WA = "https://wa.me/12692670410"
@@ -75,23 +77,23 @@ T = {
   "hero_b1": "Explore tours", "hero_b2": "Book free tour",
   "hero_alt": "Free tour guests together in the Avila Adobe garden on Olvera Street", "hero_cap": "Olvera Street, Downtown LA",
   "cam_label": "Ernesto with his camera. Tap for a photo flash.",
-  "hub_h2": "Explore LA your way",
+  "hub_h2": "Join me in exploring LA",
   "doors": [
     {"cls": "", "title": "Travel Agency Partner", "pills": ["Travel Agencies", "Tour Operators"],
      "body": "I consult with your agency, build a realistic LA itinerary together, and deliver a smooth day on the ground for your guests.",
      "checks": ["Itinerary planning together", "Bilingual guide, English and Spanish", "Live WhatsApp updates"],
      "btn": "Agency partner page", "href": "/travel-agency-group-tours",
-     "img": "agency", "frame": "is-pine", "rot": "-1.2deg", "alt": "A travel agency group from Guatemala with Marlon in Hollywood at night", "cap": "Agency group, Hollywood"},
+     "img": "venice", "frame": "is-orange", "rot": "-1.2deg", "alt": "Marlon and a group at sunset on Venice Beach", "cap": "See the sunset at Venice Beach"},
     {"cls": "is-gold", "title": "Private LA Tours", "pills": ["Couples", "Families", "Friends"],
      "body": "Custom routes paced around your group, or pick a favorite walk across the city.",
      "checks": ["Date Night in Beverly Hills", "Santa Monica and Venice Walk", "Hollywood Sign and Sunset Hike"],
      "btn": "Explore private tours", "href": "/los-angeles-tours",
-     "img": "private", "frame": "is-sun", "rot": "1.2deg", "alt": "Guests at sunset on the Santa Monica and Venice Beach walk", "cap": "Sunset in Venice"},
+     "img": "private", "frame": "is-green", "rot": "1.2deg", "alt": "Marlon and two guests with the Hollywood Sign behind them", "cap": "Hike to the Hollywood Sign"},
     {"cls": "is-pacific", "title": "Free Tour Downtown LA", "pills": ["Solo", "Couples", "Families"],
      "body": "A lively 2.5-hour tip-based walk through Historic Downtown LA in English or Spanish. Pay what feels right at the end.",
      "checks": ["English and Spanish departures", "2.5 hours, easy walking pace", "Book in under a minute"],
      "btn": "Reserve a spot", "href": "#book",
-     "img": "free", "frame": "is-twilight", "rot": "-1deg", "alt": "Marlon taking a selfie with a free tour group on Olvera Street", "cap": "Free tour, Olvera Street"},
+     "img": "free", "frame": "is-blue", "rot": "-1deg", "alt": "Marlon taking a selfie with a free tour group on Olvera Street", "cap": "Visit El Pueblo"},
   ],
   "rv_label": "Guest reviews", "rv_word": "reviews", "rv_avg": "4.9 average", "rv_five": "five-star reviews",
   "rv_sub": "525 reviews on 5 platforms · 295 in Spanish", "rv_g": "Google reviews", "rv_g2": "4.95 out of 5 · Read them",
@@ -103,18 +105,18 @@ T = {
   "stars_label": "5 out of 5 stars",
   "book_h2": "Free Tour Downtown LA", "book_tag": "Historic Downtown LA on foot",
   "book_line": "A free 2.5-hour walk through Downtown LA's history, to places guests say they'd never have found on their own. We go from Bunker Hill to Olvera Street, where the Spanish and Mexican pueblo began. Tip-based, in English or Spanish.",
-  "book_alt": "Marlon taking a selfie with a large group in the Avila Adobe courtyard", "book_cap": "Avila Adobe, LA's Oldest Home",
+  "book_alt": "Marlon taking a selfie with a large group in the Avila Adobe courtyard", "book_cap": "Walk Historic Downtown LA",
   "stops": [("pin", "<b>Meet:</b> <span>Walt Disney Concert Hall, 600&nbsp;W&nbsp;1st&nbsp;St</span>"), ("clock", "<b>2.5 hours</b> <span>on foot, easy pace</span>"),
             ("route", "<b>Stops:</b> <span>The Broad, Angels Flight, Grand Central Market, Bradbury Building, City Hall, Olvera Street</span>"),
             ("heart", "<b>Tip-based:</b> <span>pay what feels right at the end</span>")],
   "cardh": "Pick your date", "lang_label": "Tour language / Idioma del tour",
-  "book_meet": "Booking takes under a minute. Cancel by email if your plans change.",
+  "book_meet": "Book in 60 seconds. Free cancellation.",
   "g_h2": "Ernesto's Guides", "g_hand": "Explore with confidence",
   "g_body": "Practical LA tips on transit, neighborhoods, and where to eat before you land.",
   "g_btn": "Explore all guides", "g_href": "/guides", "g_ern_label": "Ernesto with his backpack. Tap for a local LA tip.", "g_cue": "Read guide",
   "gcards": [
-    ("Start Here", "#DDF0F9", "#2A6C8A", "First Time in LA Guide", "Getting around without a car, what to skip, and how to plan your first days.", "/guides/la-tourist", "tourist", "Marlon with open arms below the Hollywood Sign"),
-    ("Food", "#FCEADE", "#9E442C", "Alex Canter's Top 100 LA Restaurants Guide", "Classic delis, neighborhood tacos, and local favorites across Los Angeles.", "/guides/alex-canters-top-100-la-restaurants", "food", "Marlon and guests with plates of tacos"),
+    ("Start Here", "#DDF0F9", "#2A6C8A", "First Time in LA (12 Places to See)", "Getting around without a car, what to skip, and how to plan your first days.", "/guides/la-tourist", "tourist", "Marlon with open arms below the Hollywood Sign"),
+    ("Food", "#FCEADE", "#9E442C", "Alex Canter's Top 100 LA Restaurants", "Classic delis, neighborhood tacos, and local favorites across Los Angeles.", "/guides/alex-canters-top-100-la-restaurants", "food", "Marlon and guests with plates of tacos"),
   ],
   "m_h2": "Meet your local guide", "m_hand": "Hi, I'm Marlon",
   "m_body": "I was born a few minutes from where my free tour starts, and I grew up speaking Spanish at home. Today I guide solo travelers, families and travel agency groups from Latin America and around the world, in English and Spanish, with my sidekick Ernesto.",
@@ -140,23 +142,23 @@ T = {
   "hero_b1": "Explorar tours", "hero_b2": "Reservar Free Tour",
   "hero_alt": "Invitados del free tour juntos en el jardín del Avila Adobe en la Placita Olvera", "hero_cap": "Placita Olvera, Downtown LA",
   "cam_label": "Ernesto con su cámara. Tócalo para un flash.",
-  "hub_h2": "Explora LA a tu manera",
+  "hub_h2": "Acompáñame a explorar LA",
   "doors": [
     {"cls": "", "title": "Socio para Agencias de Viaje", "pills": ["Agencias de Viaje", "Operadores Turísticos"],
      "body": "Te asesoro antes del viaje, armamos juntos un itinerario real para LA y cuido cada detalle en persona con tus viajeros.",
      "checks": ["Planeación de itinerario juntos", "Guía bilingüe, español e inglés", "Actualizaciones en vivo por WhatsApp"],
      "btn": "Ver página de agencias", "href": "/tours-para-agencias-de-viaje",
-     "img": "agency", "frame": "is-pine", "rot": "-1.2deg", "alt": "Un grupo de agencia de Guatemala con Marlon en Hollywood de noche", "cap": "Grupo de agencia, Hollywood"},
+     "img": "venice", "frame": "is-orange", "rot": "-1.2deg", "alt": "Marlon y un grupo al atardecer en Venice Beach", "cap": "Mira el atardecer en Venice Beach"},
     {"cls": "is-gold", "title": "Tours Privados en LA", "pills": ["Parejas", "Familias", "Amigos"],
      "body": "Rutas a medida al ritmo de tu grupo, o elige uno de mis recorridos favoritos por la ciudad.",
      "checks": ["Noche en Beverly Hills", "Santa Mónica y Venice Beach", "Caminata al Letrero de Hollywood"],
      "btn": "Explorar tours privados", "href": "/excursiones-los-angeles",
-     "img": "private", "frame": "is-sun", "rot": "1.2deg", "alt": "Invitados al atardecer en el recorrido por Santa Mónica y Venice Beach", "cap": "Atardecer en Venice"},
+     "img": "private", "frame": "is-green", "rot": "1.2deg", "alt": "Marlon y dos invitadas con el letrero de Hollywood detrás", "cap": "Camina hasta el letrero de Hollywood"},
     {"cls": "is-pacific", "title": "Free Tour Downtown LA", "pills": ["Viajeros solos", "Parejas", "Familias"],
      "body": "Un recorrido de 2,5 horas por el Centro Histórico de LA en español o inglés. Al final decides tu aporte.",
      "checks": ["Salidas en español e inglés", "2,5 horas, paso tranquilo", "Reservar toma menos de un minuto"],
      "btn": "Reservar lugar", "href": "#book",
-     "img": "free", "frame": "is-twilight", "rot": "-1deg", "alt": "Marlon tomándose una selfie con un grupo del free tour en la Placita Olvera", "cap": "Free tour, Placita Olvera"},
+     "img": "free", "frame": "is-blue", "rot": "-1deg", "alt": "Marlon tomándose una selfie con un grupo del free tour en la Placita Olvera", "cap": "Visita El Pueblo"},
   ],
   "rv_label": "Reseñas de invitados", "rv_word": "reseñas", "rv_avg": "4,9 de promedio", "rv_five": "reseñas de cinco estrellas",
   "rv_sub": "525 reseñas en 5 plataformas · 295 en español", "rv_g": "reseñas en Google", "rv_g2": "4,95 de 5 · Léelas",
@@ -168,18 +170,18 @@ T = {
   "stars_label": "5 de 5 estrellas",
   "book_h2": "Free Tour Downtown LA", "book_tag": "El Centro Histórico de LA a pie",
   "book_line": "Una caminata gratis de 2,5 horas por la historia del centro de LA, a lugares que los invitados dicen que nunca habrían encontrado solos. Vamos de Bunker Hill a la Placita Olvera, donde nació el pueblo. Con propina, en español o inglés.",
-  "book_alt": "Marlon tomándose una selfie con un grupo grande en el patio del Avila Adobe", "book_cap": "Avila Adobe, la casa más antigua de LA",
+  "book_alt": "Marlon tomándose una selfie con un grupo grande en el patio del Avila Adobe", "book_cap": "Camina el centro histórico de LA",
   "stops": [("pin", "<b>Punto de encuentro:</b> <span>Walt Disney Concert Hall, 600&nbsp;W&nbsp;1st&nbsp;St</span>"), ("clock", "<b>2,5 horas</b> <span>a pie, paso tranquilo</span>"),
             ("route", "<b>Paradas:</b> <span>The Broad, Angels Flight, Grand Central Market, Bradbury Building, City Hall, Placita Olvera</span>"),
             ("heart", "<b>Con propina:</b> <span>al final decides tu aporte</span>")],
   "cardh": "Elige tu fecha", "lang_label": "Tour language / Idioma del tour",
-  "book_meet": "Reservar toma menos de un minuto. Si cambian tus planes, cancela por correo.",
+  "book_meet": "Reserva en 60 segundos. Cancelación gratis.",
   "g_h2": "Las Guías de Ernesto", "g_hand": "Explora con confianza",
   "g_body": "Consejos prácticos sobre transporte, barrios y lugares para comer antes de tu viaje.",
   "g_btn": "Explorar todas las guías", "g_href": "/guias", "g_ern_label": "Ernesto con su mochila. Tócalo para un consejo local.", "g_cue": "Leer guía",
   "gcards": [
-    ("Empieza aquí", "#DDF0F9", "#2A6C8A", "Guía para tu Primera Vez en LA", "Cómo moverte sin auto, qué evitar y cómo organizar tus primeros días.", "/guias/turista-en-la", "tourist", "Marlon con los brazos abiertos bajo el letrero de Hollywood"),
-    ("Comida", "#FCEADE", "#9E442C", "Guía de los 100 Mejores Restaurantes de LA (en inglés)", "Clásicos locales, tacos de barrio y favoritos en todo Los Ángeles.", "/guides/alex-canters-top-100-la-restaurants", "food", "Marlon e invitados con platos de tacos"),
+    ("Empieza aquí", "#DDF0F9", "#2A6C8A", "Tu primera vez en LA (12 lugares para ver)", "Cómo moverte sin auto, qué evitar y cómo organizar tus primeros días.", "/guias/turista-en-la", "tourist", "Marlon con los brazos abiertos bajo el letrero de Hollywood"),
+    ("Comida", "#FCEADE", "#9E442C", "Los 100 mejores restaurantes de LA de Alex Canter (en inglés)", "Clásicos locales, tacos de barrio y favoritos en todo Los Ángeles.", "/guides/alex-canters-top-100-la-restaurants", "food", "Marlon e invitados con platos de tacos"),
   ],
   "m_h2": "Conoce a tu guía local", "m_hand": "Hola, soy Marlon",
   "m_body": "Nací a pocos minutos de donde empieza mi free tour y crecí hablando español en casa. Hoy guío a viajeros solos, familias y grupos de agencias de Latinoamérica y de todo el mundo, en español y en inglés, con mi compañero Ernesto.",
@@ -317,7 +319,7 @@ def book(t, lang):
      <p class="mwla-book-tag">{e(t["book_tag"])}</p>
      <p class="pc-line">{e(t["book_line"])}</p>
      <div class="mwla-inc" id="mwla-inc">
-      <div class="mws" data-mws aria-label="{e(t["book_alt"])}"><div class="mws-stage"><div class="mws-slide">{frame(P["book"], t["book_alt"], t["book_cap"], "is-sage", "-1.2deg", " mwla-photo")}</div></div></div>
+      <div class="mws" data-mws aria-label="{e(t["book_alt"])}"><div class="mws-stage"><div class="mws-slide">{frame(P["book"], t["book_alt"], t["book_cap"], "is-blue", "-1.2deg", " mwla-photo")}</div></div></div>
      </div>
      <ul class="mwla-stops">{stops}</ul>
     </div>
@@ -404,6 +406,7 @@ def igfaq(t, lang):
    <div class="hm-faq-l">
     <h2 class="hm-h2" id="hm-f-h">{e(t["f_h2"])}</h2>
     <p class="hm-body">{e(t["f_intro"])}</p>
+    <img class="hm-faq-ern" src="{P["faqern"]}" alt="" width="84" loading="lazy" decoding="async">
     <div class="hm-faq-ctas">
      <a class="hm-btn" href="{t["f_b1"][1]}">{e(t["f_b1"][0])}</a>
      <a class="hm-btn is-sky" href="{t["f_b2"][1]}">{e(t["f_b2"][0])}</a>
