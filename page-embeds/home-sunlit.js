@@ -1,6 +1,6 @@
 /* Home and /es, sunlit redo (Dec 11, 2026): behaviour. Built by tools/build_home_sunlit.py; edit there or here, then repin.
    Kept from home-sections-en.js: free tour calendar (Cal.com, real live times), scroll guard, "Ver en espanol" bar, review count-up.
-   New: Camera Ernesto flash (hero), Explorer Ernesto tips (guides), strict single-open FAQ, guide click events. No loops, no idle timers. */
+   New: Camera Ernesto flash (hero), Explorer Ernesto tips (guides and Good to know), strict single-open FAQ, guide click events. No loops, no idle timers. */
 /* home-book-draft */
 try {
 (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
@@ -184,44 +184,77 @@ try {
     camBtn.addEventListener('mouseenter', triggerCamFlash);
   }
 
-  /* 2. Explorer Ernesto: one local LA tip per tap, cycling */
-  var guideBtn = document.querySelector('.hm-ernesto-guide-btn');
-  var tipBubble = document.querySelector('.hm-tip-bubble');
+  /* 2. Explorer Ernesto: local tips you can flip through. Tap Ernesto or use the arrows; tap outside or press Escape to close.
+        Used twice: next to the guides and in Good to know (the second starts on a different tip). */
   var tipsEn = [
-    'Take the Metro B Line to skip Hollywood parking.',
-    'Visit Griffith Observatory 45 minutes before sunset.',
-    'Grand Central Market is busiest right at noon. Go early.',
-    'Walk from Santa Monica Pier to Venice along the beach path.'
+    'Skip Griffith Observatory parking. The cheap DASH Observatory shuttle takes you to the top.',
+    'Santa Monica Pier to Venice Beach is about a 30 minute walk along the beach.',
+    'Parking at Ovation Hollywood is only $3 with validation.',
+    'Most museums are closed on Mondays. Check the hours before you go.',
+    'Try Villa\u2019s Tacos at Grand Central Market.'
   ];
   var tipsEs = [
-    'Toma la línea B del Metro y evita el estacionamiento en Hollywood.',
-    'Llega a Griffith Observatory 45 minutos antes del atardecer.',
-    'Grand Central Market se llena al mediodía. Mejor ir temprano.',
-    'Camina de Santa Monica Pier a Venice por el sendero junto al mar.'
+    'Evita estacionar en el Griffith Observatory. El shuttle barato DASH Observatory te lleva hasta arriba.',
+    'De Santa Monica Pier a Venice Beach son unos 30 minutos caminando por la playa.',
+    'El estacionamiento en Ovation Hollywood cuesta solo $3 con validaci\u00f3n.',
+    'La mayor\u00eda de los museos cierran los lunes. Revisa los horarios antes de ir.',
+    'Prueba Villa\u2019s Tacos en Grand Central Market.'
   ];
   var tipList = isEs ? tipsEs : tipsEn;
-  var tipIndex = 0, tipHideTimer = null, hopTimer = null;
-  function showNextTip() {
-    if (!guideBtn || !tipBubble) return;
-    if (tipHideTimer) clearTimeout(tipHideTimer);
-    if (hopTimer) clearTimeout(hopTimer);
-    tipBubble.textContent = tipList[tipIndex % tipList.length];
-    tipIndex += 1;
-    tipBubble.classList.add('is-open');
-    guideBtn.setAttribute('aria-expanded', 'true');
-    if (!reduce) {
-      guideBtn.classList.add('is-hop');
-      hopTimer = setTimeout(function () { guideBtn.classList.remove('is-hop'); }, 260);
+  var arrowL = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var arrowR = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var tipBoxes = [];
+  function closeAllTips(except) {
+    tipBoxes.forEach(function (b) { if (b !== except) b.close(); });
+  }
+  [].forEach.call(document.querySelectorAll('.hm-ernesto-guide-wrap'), function (wrap, n) {
+    var btn = wrap.querySelector('.hm-ernesto-guide-btn');
+    var bubble = wrap.querySelector('.hm-tip-bubble');
+    if (!btn || !bubble) return;
+    var idx = (n * 2) % tipList.length, hopTimer = null;
+    bubble.innerHTML = '<span class="hm-tip-text" role="status" aria-live="polite"></span>' +
+      '<span class="hm-tip-nav"><button type="button" class="hm-tip-btn hm-tip-prev" aria-label="' + (isEs ? 'Consejo anterior' : 'Previous tip') + '">' + arrowL + '</button>' +
+      '<span class="hm-tip-count" aria-hidden="true"></span>' +
+      '<button type="button" class="hm-tip-btn hm-tip-next" aria-label="' + (isEs ? 'Siguiente consejo' : 'Next tip') + '">' + arrowR + '</button></span>';
+    var textEl = bubble.querySelector('.hm-tip-text');
+    var countEl = bubble.querySelector('.hm-tip-count');
+    function render() {
+      textEl.textContent = tipList[idx];
+      countEl.textContent = (idx + 1) + ' / ' + tipList.length;
     }
-    tipHideTimer = setTimeout(function () {
-      tipBubble.classList.remove('is-open');
-      guideBtn.setAttribute('aria-expanded', 'false');
-    }, 4200);
-  }
-  if (guideBtn && tipBubble) {
-    guideBtn.addEventListener('click', showNextTip);
-    guideBtn.addEventListener('mouseenter', showNextTip);
-  }
+    function go(step) {
+      idx = (idx + step + tipList.length) % tipList.length;
+      render();
+    }
+    function open() {
+      render();
+      bubble.classList.add('is-open');
+      btn.setAttribute('aria-expanded', 'true');
+    }
+    function close() {
+      bubble.classList.remove('is-open');
+      btn.setAttribute('aria-expanded', 'false');
+    }
+    btn.addEventListener('click', function () {
+      closeAllTips(box);
+      if (bubble.classList.contains('is-open')) go(1); else open();
+      if (!reduce) {
+        if (hopTimer) clearTimeout(hopTimer);
+        btn.classList.add('is-hop');
+        hopTimer = setTimeout(function () { btn.classList.remove('is-hop'); }, 260);
+      }
+    });
+    bubble.querySelector('.hm-tip-prev').addEventListener('click', function () { go(-1); });
+    bubble.querySelector('.hm-tip-next').addEventListener('click', function () { go(1); });
+    var box = { wrap: wrap, close: close };
+    tipBoxes.push(box);
+  });
+  document.addEventListener('click', function (ev) {
+    tipBoxes.forEach(function (b) { if (!b.wrap.contains(ev.target)) b.close(); });
+  });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape') closeAllTips(null);
+  });
 
   /* 3. Strict single-open FAQ: question 1 open on load; opening one closes the others; tapping the open one closes it */
   var faqItems = document.querySelectorAll('.hm-faq-item');

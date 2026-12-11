@@ -125,8 +125,7 @@ body:has(.hm-hero) #team-split, body:has(.hm-hero) #private-split { display: non
 /* ---------- 2. three-door hub ---------- */
 .hm-doors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; align-items: stretch; }
 .hm-door { --ac: #E07A5F; --ck: #E07A5F; --pill: #FCEADE; --pill-ink: #9E442C; position: relative; display: flex; flex-direction: column; overflow: visible;
-  background: #fff; border: 2px solid var(--ac); border-radius: 20px; box-shadow: var(--soft); padding: 26px 22px 22px; overflow: hidden; } /* thin service-color outline all the way round (Dec 11) */
-.hm-door::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--ac); } /* 4px top accent bar, clipped by the card radius */
+  background: #fff; border: 2px solid var(--ac); border-radius: 20px; box-shadow: var(--soft); padding: 26px 22px 22px; } /* thin service-color outline all the way round (Dec 11) */
 .hm-door .hm-checks { border-top: 1px solid rgba(29,36,43,.08); padding-top: 14px; }
 .hm-door.is-gold { --ac: #5A9367; --ck: #5A9367; --pill: #DFF0E3; --pill-ink: #2E5C3A; }
 .hm-door.is-pacific { --ac: #3A86A8; --ck: #3A86A8; --pill: #DDF0F9; --pill-ink: #2A6C8A; }
@@ -218,17 +217,28 @@ body:has(.hm-hero) #team-split, body:has(.hm-hero) #private-split { display: non
 .hm-ernesto-guide-btn { display: block; width: 92px; padding: 0; margin: 0; background: transparent; border: 0; cursor: pointer; transition: transform .22s ease-out; -webkit-tap-highlight-color: transparent; }
 .hm-ernesto-guide-btn img { display: block; width: 100%; height: auto; filter: drop-shadow(0 4px 6px rgba(0,0,0,.18)); pointer-events: none; }
 .hm-ernesto-guide-btn:hover, .hm-ernesto-guide-btn.is-hop { transform: translateY(-4px) rotate(2deg); }
-.hm-tip-bubble { position: absolute; bottom: calc(100% + 10px); left: 50%; transform: translateX(-50%) translateY(6px); width: max-content; max-width: min(260px, calc(100vw - 48px));
-  background: #FFFDF8; color: #1D242B; border: 1px solid rgba(29,36,43,.14); border-radius: 14px; padding: 10px 14px; font-family: "Nunito", sans-serif; font-size: .875rem; line-height: 1.4;
-  box-shadow: 0 10px 24px rgba(84,62,40,.12); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .2s ease, transform .2s ease, visibility .2s ease; z-index: 10; }
-.hm-tip-bubble.is-open { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
+.hm-tip-bubble { position: absolute; bottom: calc(100% + 10px); left: 50%; transform: translateX(-50%) translateY(6px); width: 264px; max-width: calc(100vw - 48px);
+  background: #FFFDF8; color: #1D242B; border: 1px solid rgba(29,36,43,.14); border-radius: 16px; padding: 12px 12px 6px; font-family: "Nunito", sans-serif; text-align: center;
+  box-shadow: 0 10px 24px rgba(84,62,40,.14); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .2s ease, transform .2s ease, visibility .2s ease; z-index: 10; }
+.hm-tip-bubble.is-open { opacity: 1; visibility: visible; pointer-events: auto; transform: translateX(-50%) translateY(0); }
+.hm-tip-text { display: block; min-height: 2.8em; padding: 0 4px; font-size: .93rem; line-height: 1.4; }
+.hm-tip-nav { display: flex; align-items: center; justify-content: space-between; margin-top: 2px; }
+.hm-tip-count { font-family: "Fredoka", sans-serif; font-weight: 500; font-size: .85rem; color: #6C535A; }
+.hm-tip-btn { position: relative; width: 44px; height: 44px; padding: 0; margin: 0; display: inline-flex; align-items: center; justify-content: center; background: transparent; border: 0; border-radius: 50%; cursor: pointer; color: #1D242B; -webkit-tap-highlight-color: transparent; transition: background .15s ease; }
+.hm-tip-btn::before { content: ""; width: 32px; height: 32px; border-radius: 50%; background: #FDE9A8; position: absolute; transition: background .15s ease; }
+.hm-tip-btn svg { position: relative; width: 16px; height: 16px; }
+.hm-tip-btn:hover::before { background: #F4C430; }
+.hm-tip-btn:focus-visible { outline: 2px solid #1D242B; outline-offset: 0; }
+.hm-faq-act { margin: 4px 0 14px; }
+.hm-faq-act .hm-ernesto-guide-btn { width: 84px; }
+.hm-faq-act .hm-faq-ern { margin: 0; width: 100%; }
 .hm-gcards { display: grid; gap: 16px; }
 .hm-guides-more { text-align: center; margin: 22px 0 0 !important; }
 .hm-meet-r .hm-btn { margin-top: 8px; }
 .hm-gcard { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 16px; align-items: center; padding: 14px; background: #fff; border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--soft);
   text-decoration: none !important; color: var(--ink) !important; transition: transform .18s ease-out; }
 .hm-gcard:hover { transform: translateY(-2px); }
-.hm-gcard { border-left: 4px solid var(--gc, var(--deep)); }
+.hm-gcard { border: 2px solid var(--gc, var(--deep)); } /* same 2px service-color outline as the tour cards */
 .hm-gfoot { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
 .hm-gfoot .hm-gcue { margin-top: 0; color: var(--gci, var(--deep)); }
 .hm-gtag { font-family: "Fredoka", sans-serif; font-weight: 500; font-size: .82rem; line-height: 1.2; padding: 4px 10px; border-radius: 999px; }
@@ -353,7 +363,6 @@ body:has(.hm-hero) footer.custom-footer { border-top: 0 !important; }
   .hm-door { padding: 24px 18px 18px; }
   .hm-gcard { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .hm-gcard img { width: 100%; height: 160px; }
-  .hm-gcard { border-left: 1px solid var(--line); border-top: 4px solid var(--gc, var(--deep)); }
   .hm-arrow { display: none; }
   .hm-ig-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; }
   .hm-ernesto-cam { width: 62px; right: -10px; bottom: -14px; }
