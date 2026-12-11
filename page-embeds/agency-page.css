@@ -265,3 +265,7 @@ body:has(#agency) { background: #F6EFE4; }
   .ag-rider { left: calc(var(--i) * 24px + 5px); }
   .is-last .ag-nav > [data-send] { grid-column: 1 / -1; grid-row: 2; justify-self: stretch; width: 100%; }
 }
+
+/* v21: no helper lines under the questions; Good to know WhatsApp button centered in its column */
+.ag-step legend { margin-bottom: 16px; }
+.ag-pc-l > .ag-btn.wa { display: flex; width: fit-content; margin-left: auto; margin-right: auto; }
