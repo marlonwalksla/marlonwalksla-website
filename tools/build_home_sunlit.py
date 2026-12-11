@@ -1,0 +1,449 @@
+#!/usr/bin/env python3
+"""Home (/) and /es, "sunlit" redo (Dec 11, 2026). Design: Gemini; approved by Marlon. Developer: Claude.
+
+Words in Webflow, code in GitHub (same pattern as tools/build_agency_page.py):
+  - look:      page-embeds/home-sunlit.css   (one file, both languages, everything scoped under .hm)
+  - behaviour: page-embeds/home-sunlit.js    (calendar, scroll guard, "Ver en espanol" bar, count-up, Ernesto easter eggs, FAQ)
+  - words:     tools/home-sunlit-embeds/<lang>-<n>-<section>.html, one file per Webflow embed (ids below), pasted by API.
+The .css/.js load from jsDelivr pinned to the commit in tools/home-sunlit-sha.txt.
+
+Section order on the page (Dec 11): 1 hero, 2 three-door hub (#packages), 3 reviews, 4 free tour (#book), 5 Ernesto's guides,
+6 meet your local guide, 7 Instagram, 8 good to know (FAQ). In Webflow the packages and reviews sections are moved above
+the booking section, so each embed keeps holding the same section.
+
+Marlon's calls on Gemini's copy (Dec 11): free tour stays 2.5 hours; Cal.com's own form is restyled around, not rebuilt;
+review cards use true 5-star quotes from the sheet (Kara F., Maria L., Francisco D.); "Bilingual guiding under your name"
+becomes "Bilingual guide, English and Spanish" and "Reserve free in 30 seconds" becomes "Book in under a minute".
+
+Run from the repo root:  python3 tools/build_home_sunlit.py
+Then: commit the css/js, put the commit in tools/home-sunlit-sha.txt, run again, paste the embeds, publish the test site.
+"""
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "tools" / "home-sunlit-embeds"
+SHA = (ROOT / "tools" / "home-sunlit-sha.txt").read_text().strip() if (ROOT / "tools" / "home-sunlit-sha.txt").exists() else "main"
+CDN = "https://cdn.jsdelivr.net/gh/marlonwalksla/marlonwalksla-website@%s/page-embeds/" % SHA
+IMG = "https://cdn.prod.website-files.com/6a050f29c558b4d909196aad/"
+SLIDER_CSS = "https://cdn.jsdelivr.net/gh/marlonwalksla/marlonwalksla-website@main/mw-slider.css?v=2"
+SLIDER_JS = "https://cdn.jsdelivr.net/gh/marlonwalksla/marlonwalksla-website@f644401027d6f89309b640d73897c0f0244ef74f/mw-slider.js"
+
+# Webflow embed element ids (Home 6a050f2bc558b4d909196ace, /es 6ad1d1117c476de431f6a301)
+EMBEDS = {
+    "en": [("e2a6c92c-f998-5c7c-e007-3a5db12425a2", "hero"), ("58217d5a-ced5-fee1-734c-21530d5ff09e", "hub"),
+           ("4cfee3e5-143c-5185-3851-226ca405b253", "reviews"), ("6cd423ec-8fea-fac1-c803-c74e55d93d64", "book"),
+           ("48906d05-b82d-8615-1893-70ff9206bf30", "guides"), ("949fabfc-ee51-3076-1c49-ca4d16682326", "meet"),
+           ("754980d4-c34f-c5a0-ac89-1d8149e55fe5", "igfaq")],
+    "es": [("e2a6c92c-f998-5c7c-e007-3a5db12425a2", "hero"), ("3ec4414c-9f11-83b5-d9e2-c73899f9fbef", "hub"),
+           ("4cfee3e5-143c-5185-3851-226ca405b253", "reviews"), ("6cd423ec-8fea-fac1-c803-c74e55d93d64", "book"),
+           ("ba55dbdd-8d2f-f001-ac51-49b23d15e359", "guides"), ("dea24ab3-68f9-9433-33b3-0c5518d29e1a", "meet"),
+           ("fba131a9-a4df-7d6d-ac4d-0ecefdcdca09", "igfaq")],
+}
+
+P = {  # photos (all real, permission per CANON Dec 9)
+    "hero": IMG + "6ae4d7ffa01ffea16b716426_6ad93001bc01c3dd86fb3bd8_guest-olvera-street-and-avila-adobe-22.avif",
+    "agency": IMG + "6b19ff51458bdbc78f277e1c_agency-guatemala-group-ovation-hollywood.webp",
+    "private": IMG + "6b19185d81f4fa6a55e01ee0_guest-santa-monica-venice-sunset-group.webp",
+    "free": IMG + "6ae446ba02954dd0f02d26ec_team%20photo%20olvera%20street.avif",
+    "book": IMG + "6ae44416b7a5edc5b105a689_Team%20800x600.avif",
+    "tourist": IMG + "6ac74a88c663aaac1db05515_polaroid-angels-point-skyline.webp",
+    "food": IMG + "6ae44416fcf6b9e32bb6aa97_tacos.avif",
+    "meet": IMG + "6b19185d16040ae0b2c6471f_marlon-santa-monica-pier-camera.webp",
+    "cam": IMG + "6b1a5138b95e12f6bdb885f0_ernesto-photographer-cutout.webp",
+    "hike": IMG + "6ae4300bb3475c17e0bb3730_Hiking.avif",
+}
+IG = [  # (src, alt en, alt es, frame, rotation)
+    ("6ae444160f4f05b221979a15_walt%20disney%20polaroid.avif", "Guests with their instant photo at Walt Disney Concert Hall", "Invitados con su foto instantánea en el Walt Disney Concert Hall", "is-sun", "-1.5deg"),
+    ("6ad92cb3add8991e783fc5d8_guest-angels-flight-02.avif", "Guests riding Angels Flight", "Invitados en Angels Flight", "is-pine", "1.2deg"),
+    ("6ae45115ea1a111698dba65e_private%20urban%20lights.avif", "Guests at Urban Light with their instant photo", "Invitados en Urban Light con su foto instantánea", "is-twilight", "-1deg"),
+    ("6ac74a88ff63a23a7673ee96_polaroid-griffith-sunset.webp", "Instant photo of a guest at sunset at Griffith", "Foto instantánea de una invitada al atardecer en Griffith", "is-sun", "1.5deg"),
+    ("6ac75117a6fa1b95aee600c4_polaroid-team-ernesto-la-placita.webp", "Instant photo of a group with Ernesto at La Placita", "Foto instantánea de un grupo con Ernesto en La Placita", "is-pine", "-1.2deg"),
+    ("6ae451a4a161d7286632251d_free%20group%20polaroid.avif", "Instant photo of a free tour group with Ernesto", "Foto instantánea de un grupo del free tour con Ernesto", "is-twilight", "1deg"),
+]
+IGURL = "https://www.instagram.com/marlonwalksla/"
+WA = "https://wa.me/12692670410"
+
+T = {
+ "en": {
+  "hero_h1": "Explore Los Angeles", "hero_hand": "with Marlon and Ernesto",
+  "trust": ["4.9 stars", "525+ reviews", "7,000+ travelers"],
+  "hero_body": "Walk with a local guide in English or Spanish. Explore Downtown LA on foot, plan a private day across the city, or partner with me for your travel agency group.",
+  "hero_b1": "Explore tours", "hero_b2": "Book free tour",
+  "hero_alt": "Free tour guests together in the Avila Adobe garden on Olvera Street", "hero_cap": "Olvera Street, Downtown LA",
+  "cam_label": "Ernesto with his camera. Tap for a photo flash.",
+  "hub_h2": "How I guide in Los Angeles",
+  "doors": [
+    {"cls": "", "title": "Travel Agency Partner", "pills": ["Travel Agencies", "Tour Operators"],
+     "body": "I consult with your agency, build a realistic LA itinerary together, and deliver a smooth day on the ground for your guests.",
+     "checks": ["Itinerary planning together", "Bilingual guide, English and Spanish", "Live WhatsApp updates"],
+     "btn": "Agency partner page", "href": "/travel-agency-group-tours",
+     "img": "agency", "frame": "is-pine", "rot": "-1.2deg", "alt": "A travel agency group from Guatemala with Marlon in Hollywood at night", "cap": "Agency group, Hollywood"},
+    {"cls": "is-gold", "title": "Private LA Tours", "pills": ["Couples", "Families", "Friends"],
+     "body": "Custom routes paced around your group, or pick a favorite walk across the city.",
+     "checks": ["Date Night in Beverly Hills", "Santa Monica and Venice Walk", "Hollywood Sign and Sunset Hike"],
+     "btn": "Explore private tours", "href": "/los-angeles-tours",
+     "img": "private", "frame": "is-sun", "rot": "1.2deg", "alt": "Guests at sunset on the Santa Monica and Venice Beach walk", "cap": "Sunset in Venice"},
+    {"cls": "is-pacific", "title": "Free Tour Downtown LA", "pills": ["Solo", "Couples", "Families"],
+     "body": "A lively 2.5-hour tip-based walk through Historic Downtown LA in English or Spanish. Pay what feels right at the end.",
+     "checks": ["English and Spanish departures", "2.5 hours, easy walking pace", "Book in under a minute"],
+     "btn": "Reserve a spot", "href": "#book",
+     "img": "free", "frame": "is-sun", "rot": "-1deg", "alt": "Marlon taking a selfie with a free tour group on Olvera Street", "cap": "Free tour, Olvera Street"},
+  ],
+  "rv_label": "Guest reviews", "rv_word": "reviews", "rv_avg": "4.9 average", "rv_five": "five-star reviews",
+  "rv_sub": "525 reviews on 5 platforms · 295 in Spanish", "rv_g": "Google reviews", "rv_g2": "4.95 out of 5 · Read them",
+  "quotes": [
+    ("Marlon was so awesome! I booked him to lead a birthday tour for me and my friends and he went above and beyond.", "Kara F.", "Google", ""),
+    ("Marlon es un guía excepcional que te cuenta la historia de la ciudad con entusiasmo y cercanía. 100% recomendable!", "María L.", "Google", "in Spanish"),
+    ("Marlon offers the tour in English and Spanish which was key for my family as some of them aren't proficient in English.", "Francisco D.", "GuruWalk", ""),
+  ],
+  "stars_label": "5 out of 5 stars",
+  "book_h2": "Free Tour Downtown LA", "book_tag": "Historic Downtown LA on foot",
+  "book_line": "A free 2.5-hour walk through Downtown LA's history, to places guests say they'd never have found on their own. We go from Bunker Hill to Olvera Street, where the Spanish and Mexican pueblo began. Tip-based, in English or Spanish.",
+  "book_alt": "Marlon taking a selfie with a large group in the Avila Adobe courtyard", "book_cap": "The whole crew at Avila Adobe",
+  "stops": [("pin", "<b>Meet:</b> <span>Walt Disney Concert Hall, 600 W 1st St</span>"), ("clock", "<b>2.5 hours</b> <span>on foot, easy pace</span>"),
+            ("route", "<b>Stops:</b> <span>The Broad, Angels Flight, Grand Central Market, Bradbury Building, City Hall, Olvera Street</span>"),
+            ("heart", "<b>Tip-based:</b> <span>pay what feels right at the end</span>")],
+  "cardh": "Pick your date", "lang_label": "Tour language / Idioma del tour",
+  "book_meet": "Booking takes under a minute. Cancel by email if your plans change.",
+  "g_h2": "Ernesto's Guides", "g_hand": "Explore with confidence",
+  "g_body": "Practical LA tips on transit, neighborhoods, and where to eat before you land.",
+  "g_btn": "Explore all guides", "g_href": "/guides", "g_ern_label": "Ernesto with his backpack. Tap for a local LA tip.",
+  "gcards": [
+    ("Start Here", "#DDF0F9", "#2A6C8A", "First Time in LA Guide", "Getting around without a car, what to skip, and how to plan your first days.", "/guides/la-tourist", "tourist", "Los Angeles skyline from Angels Point"),
+    ("Food", "#FCEADE", "#9E442C", "Alex Canter's Top 100 LA Restaurants Guide", "Classic delis, neighborhood tacos, and local favorites across Los Angeles.", "/guides/alex-canters-top-100-la-restaurants", "food", "Marlon and guests with plates of tacos"),
+  ],
+  "m_h2": "Meet your local guide", "m_hand": "Hi, I'm Marlon",
+  "m_body": "I was born a few minutes from where my free tour starts, and I grew up speaking Spanish at home. Today I guide solo travelers, families and travel agency groups from Latin America and around the world, in English and Spanish, with my sidekick Ernesto.",
+  "m_link": "Read my story", "m_alt": "Marlon smiling on the Santa Monica Pier with his camera", "m_cap": "Santa Monica Pier",
+  "ig_h2": "Capturing moments in LA", "ig_intro": "Photos from our tours and from my own adventures around the city.", "ig_btn": "Follow on Instagram",
+  "f_h2": "Good to know", "f_intro": "Quick answers before you book. Still deciding what fits your trip?",
+  "f_b1": ("Explore my tours", "/los-angeles-tours"), "f_b2": ("Explore Ernesto's guides", "/guides"),
+  "f_link": ("Planning for a travel agency? Visit our partner page", "/travel-agency-group-tours"),
+  "faq": [
+    ("What is the best walking tour of Los Angeles for first-time visitors?", "Start with the free walking tour of Historic Downtown LA. In about 2.5 hours you see where the city began and how it grew, with a local guide who was born a few minutes away. Guests rate it 4.9 stars across 525 reviews."),
+    ("What landmarks do we see on the Historic Downtown LA walking tour?", "We start at Walt Disney Concert Hall, then walk past The Broad to Angels Flight and Grand Central Market. We step into the Bradbury Building, pass City Hall and finish at Olvera Street, where Los Angeles began."),
+    ("How does a tip-based free walking tour work? How much should I tip?", "Booking is free. At the end you tip what the tour was worth to you, in cash or by card, Venmo, PayPal or Revolut. There is no minimum: pay what you feel."),
+    ("Are the tours good for solo travelers, couples and families?", "Yes. Solo travelers meet people easily on the free tour, since we all walk together. Couples and families love the free walk too, and a private tour lets you go at your own pace."),
+    ("Do you offer walking tours in Spanish?", "Yes. The free Downtown LA walking tour runs in Spanish at 9:30 AM and in English at 12:30 PM. Private tours are in either language."),
+    ("How do private Los Angeles tours work, and do you offer hotel pickup?", "Private tours are for up to 4 guests. I pick you up at your hotel and drive. Choose the Sunset Hike (Hollywood Sign and Griffith Observatory) or Date Night in Beverly Hills, $189 for your group, or tell me where you want to go and I send you a price."),
+    ("Where do we meet, and what about parking or Metro?", "The free tour meets at Walt Disney Concert Hall, 600 W 1st St. By Metro, take the A or E line to Grand Av Arts/Bunker Hill, a short walk away; driving, park once in a Downtown garage since we stay on foot. Wear comfortable shoes and bring water."),
+  ],
+ },
+ "es": {
+  "hero_h1": "Explora Los Ángeles", "hero_hand": "con Marlon y Ernesto",
+  "trust": ["4.9 estrellas", "525+ reseñas", "7,000+ viajeros"],
+  "hero_body": "Recorre la ciudad con un guía local en español o inglés. Haz el Free Tour en Downtown LA, arma un día privado o trabaja conmigo para tu grupo de agencia.",
+  "hero_b1": "Explorar tours", "hero_b2": "Reservar Free Tour",
+  "hero_alt": "Invitados del free tour juntos en el jardín del Avila Adobe en la Placita Olvera", "hero_cap": "Placita Olvera, Downtown LA",
+  "cam_label": "Ernesto con su cámara. Tócalo para un flash.",
+  "hub_h2": "Cómo guío en Los Ángeles",
+  "doors": [
+    {"cls": "", "title": "Socio para Agencias de Viaje", "pills": ["Agencias de Viaje", "Operadores Turísticos"],
+     "body": "Te asesoro antes del viaje, armamos juntos un itinerario real para LA y cuido cada detalle en persona con tus viajeros.",
+     "checks": ["Planeación de itinerario juntos", "Guía bilingüe, español e inglés", "Actualizaciones en vivo por WhatsApp"],
+     "btn": "Ver página de agencias", "href": "/tours-para-agencias-de-viaje",
+     "img": "agency", "frame": "is-pine", "rot": "-1.2deg", "alt": "Un grupo de agencia de Guatemala con Marlon en Hollywood de noche", "cap": "Grupo de agencia, Hollywood"},
+    {"cls": "is-gold", "title": "Tours Privados en LA", "pills": ["Parejas", "Familias", "Amigos"],
+     "body": "Rutas a medida al ritmo de tu grupo, o elige uno de mis recorridos favoritos por la ciudad.",
+     "checks": ["Noche en Beverly Hills", "Santa Mónica y Venice Beach", "Caminata al Letrero de Hollywood"],
+     "btn": "Explorar tours privados", "href": "/excursiones-los-angeles",
+     "img": "private", "frame": "is-sun", "rot": "1.2deg", "alt": "Invitados al atardecer en el recorrido por Santa Mónica y Venice Beach", "cap": "Atardecer en Venice"},
+    {"cls": "is-pacific", "title": "Free Tour Downtown LA", "pills": ["Viajeros solos", "Parejas", "Familias"],
+     "body": "Un recorrido de 2,5 horas por el Centro Histórico de LA en español o inglés. Al final decides tu aporte.",
+     "checks": ["Salidas en español e inglés", "2,5 horas, paso tranquilo", "Reservar toma menos de un minuto"],
+     "btn": "Reservar lugar", "href": "#book",
+     "img": "free", "frame": "is-sun", "rot": "-1deg", "alt": "Marlon tomándose una selfie con un grupo del free tour en la Placita Olvera", "cap": "Free tour, Placita Olvera"},
+  ],
+  "rv_label": "Reseñas de invitados", "rv_word": "reseñas", "rv_avg": "4,9 de promedio", "rv_five": "reseñas de cinco estrellas",
+  "rv_sub": "525 reseñas en 5 plataformas · 295 en español", "rv_g": "reseñas en Google", "rv_g2": "4,95 de 5 · Léelas",
+  "quotes": [
+    ("Marlon es un guía excepcional que te cuenta la historia de la ciudad con entusiasmo y cercanía. 100% recomendable!", "María L.", "Google", ""),
+    ("Marlon was so awesome! I booked him to lead a birthday tour for me and my friends and he went above and beyond.", "Kara F.", "Google", "en inglés"),
+    ("Marlon offers the tour in English and Spanish which was key for my family as some of them aren't proficient in English.", "Francisco D.", "GuruWalk", "en inglés"),
+  ],
+  "stars_label": "5 de 5 estrellas",
+  "book_h2": "Free Tour Downtown LA", "book_tag": "El Centro Histórico de LA a pie",
+  "book_line": "Una caminata gratis de 2,5 horas por la historia del centro de LA, a lugares que los invitados dicen que nunca habrían encontrado solos. Vamos de Bunker Hill a la Placita Olvera, donde nació el pueblo. Con propina, en español o inglés.",
+  "book_alt": "Marlon tomándose una selfie con un grupo grande en el patio del Avila Adobe", "book_cap": "Todo el grupo en el Avila Adobe",
+  "stops": [("pin", "<b>Punto de encuentro:</b> <span>Walt Disney Concert Hall, 600 W 1st St</span>"), ("clock", "<b>2,5 horas</b> <span>a pie, paso tranquilo</span>"),
+            ("route", "<b>Paradas:</b> <span>The Broad, Angels Flight, Grand Central Market, Bradbury Building, City Hall, Placita Olvera</span>"),
+            ("heart", "<b>Con propina:</b> <span>al final decides tu aporte</span>")],
+  "cardh": "Elige tu fecha", "lang_label": "Tour language / Idioma del tour",
+  "book_meet": "Reservar toma menos de un minuto. Si cambian tus planes, cancela por correo.",
+  "g_h2": "Las Guías de Ernesto", "g_hand": "Explora con confianza",
+  "g_body": "Consejos prácticos sobre transporte, barrios y lugares para comer antes de tu viaje.",
+  "g_btn": "Explorar todas las guías", "g_href": "/guias", "g_ern_label": "Ernesto con su mochila. Tócalo para un consejo local.",
+  "gcards": [
+    ("Empieza aquí", "#DDF0F9", "#2A6C8A", "Guía para tu Primera Vez en LA", "Cómo moverte sin auto, qué evitar y cómo organizar tus primeros días.", "/guias/turista-en-la", "tourist", "El horizonte de Los Ángeles desde Angels Point"),
+    ("Comida", "#FCEADE", "#9E442C", "Guía de los 100 Mejores Restaurantes de LA (en inglés)", "Clásicos locales, tacos de barrio y favoritos en todo Los Ángeles.", "/guides/alex-canters-top-100-la-restaurants", "food", "Marlon e invitados con platos de tacos"),
+  ],
+  "m_h2": "Conoce a tu guía local", "m_hand": "Hola, soy Marlon",
+  "m_body": "Nací a pocos minutos de donde empieza mi free tour y crecí hablando español en casa. Hoy guío a viajeros solos, familias y grupos de agencias de Latinoamérica y de todo el mundo, en español y en inglés, con mi compañero Ernesto.",
+  "m_link": "Conoce mi historia", "m_alt": "Marlon sonriendo en el muelle de Santa Mónica con su cámara", "m_cap": "Muelle de Santa Mónica",
+  "ig_h2": "Capturando momentos en LA", "ig_intro": "Fotos de nuestros tours y de mis aventuras por la ciudad.", "ig_btn": "Seguir en Instagram",
+  "f_h2": "Bueno saberlo", "f_intro": "Respuestas rápidas antes de reservar. ¿Aún decides qué plan va mejor con tu viaje?",
+  "f_b1": ("Explorar mis tours", "/excursiones-los-angeles"), "f_b2": ("Explorar las guías de Ernesto", "/guias"),
+  "f_link": ("¿Organizas un grupo de agencia? Ver página para agencias", "/tours-para-agencias-de-viaje"),
+  "faq": [
+    ("¿Cuál es el mejor tour a pie por Los Ángeles para quien viene por primera vez?", "Empieza con el free tour a pie por el centro histórico de LA. En unas 2,5 horas ves dónde nació la ciudad y cómo creció, con un guía local que nació a pocos minutos de ahí. Los invitados le dan 4,9 estrellas en 525 reseñas."),
+    ("¿Qué lugares vemos en el tour a pie por el centro histórico de LA?", "Empezamos en el Walt Disney Concert Hall y caminamos por The Broad hasta Angels Flight y Grand Central Market. Entramos al Bradbury Building, pasamos por City Hall y terminamos en la Placita Olvera, donde nació Los Ángeles."),
+    ("¿Cómo funciona un free tour con propina? ¿Cuánto debo dejar?", "Reservar es gratis. Al final dejas la propina que el tour valió para ti, en efectivo o con tarjeta, Venmo, PayPal o Revolut. No hay mínimo: paga lo que sientas."),
+    ("¿Los tours son buenos para viajeros solos, parejas y familias?", "Sí. Quien viaja solo conoce gente fácilmente en el free tour, porque caminamos todos juntos. A las parejas y familias también les encanta, y un tour privado te deja ir a tu ritmo."),
+    ("¿Tienen tours a pie en español?", "Sí. El free tour a pie por el centro de LA sale en español a las 9:30 AM y en inglés a las 12:30 PM. Los tours privados son en el idioma que prefieras."),
+    ("¿Cómo funcionan los tours privados y las excursiones por Los Ángeles? ¿Me recogen en el hotel?", "Los tours privados son para hasta 4 personas. Te recojo en tu hotel y manejo yo. Elige la caminata al atardecer (letrero de Hollywood y Observatorio Griffith) o la Noche en Beverly Hills, $189 por grupo, o dime a dónde quieres ir y te mando un precio."),
+    ("¿Dónde nos vemos? ¿Y el estacionamiento o el Metro?", "El free tour sale del Walt Disney Concert Hall, 600 W 1st St. En Metro, toma la línea A o E hasta Grand Av Arts/Bunker Hill, a pocos pasos; si vienes en auto, estaciona una vez en un garaje del centro porque vamos a pie. Usa zapatos cómodos y trae agua."),
+  ],
+ },
+}
+
+ICONS = {
+    "pin": '<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+    "clock": '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+    "route": '<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"/>',
+    "heart": '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+}
+STARS = "&#9733;&#9733;&#9733;&#9733;&#9733;"
+GOOGLE_SVG = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>'
+              '<path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>'
+              '<path d="M5.84 14.1c-.22-.66-.35-1.36-.35-2.1s.13-1.44.35-2.1V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.62z" fill="#FBBC05"/>'
+              '<path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" fill="#EA4335"/></svg>')
+
+
+def e(s):
+    return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
+
+
+def frame(src, alt, cap, cls, rot, extra="", eager=False):
+    load = 'loading="eager" fetchpriority="high"' if eager else 'loading="lazy"'
+    return ('<figure class="hm-frame %s%s" style="--rot:%s"><img src="%s" alt="%s" %s decoding="async">'
+            '<figcaption>%s</figcaption></figure>' % (cls, extra, rot, src, e(alt), load, e(cap)))
+
+
+def hero(t, lang):
+    trust = '<span class="hm-sep" aria-hidden="true">|</span>'.join('<span>%s</span>' % x for x in t["trust"])
+    trust = trust.replace("<span>4.9", '<span><span class="hm-star" aria-hidden="true">&#9733;</span> 4.9', 1)
+    return f'''<link rel="stylesheet" href="{CDN}home-sunlit.css">
+<section class="hm hm-hero" lang="{lang}" aria-labelledby="hm-h1">
+ <div class="hm-surf hm-bookend"><span class="hm-banner" aria-hidden="true"></span>
+  <div class="hm-hero-grid">
+   <div class="hm-hero-text">
+    <h1 class="hm-h1" id="hm-h1">{e(t["hero_h1"])}</h1>
+    <p class="hm-hand">{e(t["hero_hand"])}</p>
+    <p class="hm-trust">{trust}</p>
+    <p class="hm-lead">{e(t["hero_body"])}</p>
+    <div class="hm-btns"><a class="hm-btn" href="#packages">{e(t["hero_b1"])}</a><a class="hm-btn is-outline" href="#book">{e(t["hero_b2"])}</a></div>
+   </div>
+   <div class="hm-hero-photo">
+    {frame(P["hero"], t["hero_alt"], t["hero_cap"], "is-sun", "1.5deg", " hm-hero-frame", eager=True)}
+    <button type="button" class="hm-ernesto-cam" aria-label="{e(t["cam_label"])}"><img src="{P["cam"]}" alt="" width="92" loading="lazy" decoding="async"><span class="hm-cam-flash" aria-hidden="true"></span></button>
+   </div>
+  </div>
+ </div>
+</section>'''
+
+
+def hub(t, lang):
+    cards = []
+    for d in t["doors"]:
+        pills = "".join("<li>%s</li>" % e(p) for p in d["pills"])
+        checks = "".join("<li>%s</li>" % e(c) for c in d["checks"])
+        cards.append(f'''  <article class="hm-door {d["cls"]}">
+   {frame(P[d["img"]], d["alt"], d["cap"], d["frame"], d["rot"])}
+   <h3 class="hm-h3">{e(d["title"])}</h3>
+   <ul class="hm-pills" aria-label="{'Para' if lang == 'es' else 'For'}">{pills}</ul>
+   <p class="hm-body">{e(d["body"])}</p>
+   <ul class="hm-checks">{checks}</ul>
+   <a class="hm-btn is-full" href="{d["href"]}">{e(d["btn"])}</a>
+  </article>''')
+    return f'''<section class="hm hm-hub" id="packages" lang="{lang}" aria-labelledby="hm-hub-h">
+ <div class="hm-surf hm-pc is-sky">
+  <h2 class="hm-h2" id="hm-hub-h">{e(t["hub_h2"])}</h2>
+  <div class="hm-doors">
+{chr(10).join(cards)}
+  </div>
+ </div>
+</section>'''
+
+
+def reviews(t, lang):
+    qs = []
+    for q, who, site, note in t["quotes"]:
+        n = ' <span>(%s)</span>' % e(note) if note else ""
+        qs.append(f'''  <figure class="hm-quote"><p class="hm-stars" role="img" aria-label="{e(t["stars_label"])}">{STARS}</p><blockquote>&ldquo;{e(q)}&rdquo;</blockquote><figcaption>{e(who)}, {e(site)}{n}</figcaption></figure>''')
+    star = '<span aria-hidden="true">&#9733;</span>'
+    return f'''<section class="hm hm-reviews rv-banner" lang="{lang}" aria-label="{e(t["rv_label"])}">
+ <div class="hm-open">
+  <div class="hm-rv-top">
+   <div>
+    <div class="hm-rv-big"><span class="rv-num" data-count="525">525</span><span class="hm-rv-word">{e(t["rv_word"])}</span></div>
+    <p class="hm-rv-line"><span class="hm-stars" aria-hidden="true">{STARS}</span><strong>{e(t["rv_avg"])}</strong> &middot; <span class="rv-num" data-count="487">487</span> {e(t["rv_five"])}</p>
+    <p class="hm-rv-sub">{e(t["rv_sub"])}</p>
+   </div>
+   <div class="hm-rv-side">
+    <a class="hm-rv-google" href="https://search.google.com/local/reviews?placeid=ChIJh5fQpBu_9qURkk_LmXUk7iI" target="_blank" rel="noopener noreferrer">{GOOGLE_SVG}<span><strong><span class="rv-num" data-count="329">329</span> {e(t["rv_g"])}</strong><em>{e(t["rv_g2"])}</em></span></a>
+    <ul class="hm-rv-tags">
+     <li><strong>4.7 {star}</strong> Civitatis &middot; 130</li>
+     <li><strong>4.9 {star}</strong> GuruWalk &middot; 37</li>
+     <li><strong>4.8 {star}</strong> FreeTour.com &middot; 28</li>
+     <li><strong>5.0 {star}</strong> Viator &middot; 1</li>
+    </ul>
+   </div>
+  </div>
+  <div class="hm-quotes">
+{chr(10).join(qs)}
+  </div>
+ </div>
+</section>'''
+
+
+def book(t, lang):
+    stops = "".join('<li><svg viewBox="0 0 24 24" aria-hidden="true">%s</svg><div>%s</div></li>' % (ICONS[i], h) for i, h in t["stops"])
+    es_on = lang == "es"
+    a = lambda on: (' is-active', 'true') if on else ('', 'false')
+    ae, aen = a(es_on), a(not es_on)
+    return f'''<link rel="stylesheet" href="{SLIDER_CSS}">
+<script src="{SLIDER_JS}" defer></script>
+<!-- Free tour booking: Cal.com inline calendars (EN cal.com/marlonwalksla/free-tour-dtla, ES .../free-tour-dtla-espanol). Live times and calendar logic unchanged; script in home-sunlit.js. -->
+<section class="hm hm-book" lang="{lang}" aria-labelledby="hm-book-h">
+ <div class="hm-surf hm-pc is-sun">
+  <div class="mwla-book" id="book">
+   <div class="mwla-fgrid">
+    <div class="mwla-fleft">
+     <h2 class="mwla-book-title" id="hm-book-h">{e(t["book_h2"])}</h2>
+     <p class="mwla-book-tag">{e(t["book_tag"])}</p>
+     <p class="pc-line">{e(t["book_line"])}</p>
+     <div class="mwla-inc" id="mwla-inc">
+      <div class="mws" data-mws aria-label="{e(t["book_alt"])}"><div class="mws-stage"><div class="mws-slide">{frame(P["book"], t["book_alt"], t["book_cap"], "is-sun", "-1.2deg", " mwla-photo")}</div></div></div>
+     </div>
+     <ul class="mwla-stops">{stops}</ul>
+    </div>
+    <div class="mwla-fcard">
+     <h3 class="mwla-card-h" data-i18n="cardh">{e(t["cardh"])}</h3>
+     <div class="mwla-lang-switch" role="group" aria-label="{e(t["lang_label"])}">
+      <div class="mwla-lang-pill">
+       <button type="button" class="mwla-lang-opt{ae[0]}" id="mwla-lang-es" onclick="mwlaBookSet('es')" aria-pressed="{ae[1]}"><span class="mwla-lang-name">Espa&ntilde;ol</span><span class="mwla-lang-time">9:30 AM</span></button>
+       <button type="button" class="mwla-lang-opt{aen[0]}" id="mwla-lang-en" onclick="mwlaBookSet('en')" aria-pressed="{aen[1]}"><span class="mwla-lang-name">English</span><span class="mwla-lang-time">12:30 PM</span></button>
+      </div>
+     </div>
+     <div class="mwla-book-cals">
+      <div class="mwla-book-cal" id="mwla-cal-en"{' style="display:none"' if es_on else ''}></div>
+      <div class="mwla-book-cal" id="mwla-cal-es"{'' if es_on else ' style="display:none"'}></div>
+     </div>
+     <p class="mwla-meet">{e(t["book_meet"])}</p>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>'''
+
+
+def guides(t, lang):
+    cards = []
+    for tag, tb, tc, title, teaser, href, img, alt in t["gcards"]:
+        cards.append(f'''   <a class="hm-gcard" href="{href}"><img src="{P[img]}" alt="{e(alt)}" width="112" height="112" loading="lazy" decoding="async"><span><span class="hm-tag" style="--tb:{tb};--tc:{tc}">{e(tag)}</span><span class="hm-h3" style="display:block">{e(title)}</span><p>{e(teaser)}</p></span><span class="hm-arrow" aria-hidden="true">&rsaquo;</span></a>''')
+    return f'''<section class="hm hm-guides-sec" lang="{lang}" aria-labelledby="hm-g-h">
+ <div class="hm-surf hm-pc is-palm">
+  <div class="hm-guides">
+   <div class="hm-guides-l">
+    <h2 class="hm-h2" id="hm-g-h">{e(t["g_h2"])}</h2>
+    <p class="hm-hand">{e(t["g_hand"])}</p>
+    <p class="hm-body">{e(t["g_body"])}</p>
+    <div class="hm-guide-act">
+     <a class="hm-btn" href="{t["g_href"]}">{e(t["g_btn"])}</a>
+     <span class="hm-ernesto-guide-wrap"><span class="hm-tip-bubble" role="status" aria-live="polite"></span><button type="button" class="hm-ernesto-guide-btn" aria-label="{e(t["g_ern_label"])}" aria-expanded="false"><img src="{P["hike"]}" alt="" width="92" loading="lazy" decoding="async"></button></span>
+    </div>
+   </div>
+   <div class="hm-gcards">
+{chr(10).join(cards)}
+   </div>
+  </div>
+ </div>
+</section>'''
+
+
+def meet(t, lang):
+    return f'''<section class="hm hm-meet-sec" lang="{lang}" aria-labelledby="hm-m-h">
+ <div class="hm-surf hm-pc is-peach">
+  <div class="hm-meet">
+   {frame(P["meet"], t["m_alt"], t["m_cap"], "is-sun", "1.5deg", "")}
+   <div class="hm-meet-r">
+    <h2 class="hm-h2" id="hm-m-h">{e(t["m_h2"])}</h2>
+    <p class="hm-hand">{e(t["m_hand"])}</p>
+    <p class="hm-body">{e(t["m_body"])}</p>
+    <a class="hm-link" href="/about">{e(t["m_link"])} &rarr;</a>
+   </div>
+  </div>
+ </div>
+</section>'''
+
+
+def igfaq(t, lang):
+    i = 1 if lang == "en" else 2
+    ph = "".join('<a class="hm-frame %s" style="--rot:%s" href="%s" target="_blank" rel="noopener"><img src="%s" alt="%s" loading="lazy" decoding="async"></a>'
+                 % (fr, rot, IGURL, IMG + src, e(alts[i - 1])) for src, *alts, fr, rot in IG)
+    items = []
+    for k, (q, a) in enumerate(t["faq"]):
+        items.append(f'''    <div class="hm-faq-item"><h3><button type="button" class="hm-faq-trigger" id="hm-fq{k}" aria-controls="hm-fa{k}" aria-expanded="false"><span>{e(q)}</span><span class="hm-faq-ico" aria-hidden="true"></span></button></h3><div class="hm-faq-panel" id="hm-fa{k}" role="region" aria-labelledby="hm-fq{k}"><div class="hm-faq-panel-inner"><p>{e(a)}</p></div></div></div>''')
+    return f'''<section class="hm hm-ig" lang="{lang}" aria-labelledby="hm-ig-h">
+ <div class="hm-open">
+  <h2 class="hm-h2" id="hm-ig-h">{e(t["ig_h2"])}</h2>
+  <a class="hm-ig-handle" href="{IGURL}" target="_blank" rel="noopener">@marlonwalksla</a>
+  <p class="hm-intro">{e(t["ig_intro"])}</p>
+  <div class="hm-ig-grid">{ph}</div>
+  <p class="hm-center"><a class="hm-btn" href="{IGURL}" target="_blank" rel="noopener">{e(t["ig_btn"])}</a></p>
+ </div>
+</section>
+<section class="hm hm-faq-sec hm-last" id="faq" lang="{lang}" aria-labelledby="hm-f-h">
+ <div class="hm-surf hm-bookend"><span class="hm-banner" aria-hidden="true"></span>
+  <div class="hm-faq">
+   <div class="hm-faq-l">
+    <h2 class="hm-h2" id="hm-f-h">{e(t["f_h2"])}</h2>
+    <p class="hm-body">{e(t["f_intro"])}</p>
+    <div class="hm-faq-ctas">
+     <a class="hm-btn" href="{t["f_b1"][1]}">{e(t["f_b1"][0])}</a>
+     <a class="hm-btn is-sky" href="{t["f_b2"][1]}">{e(t["f_b2"][0])}</a>
+     <a class="hm-link" href="{t["f_link"][1]}">{e(t["f_link"][0])}</a>
+    </div>
+   </div>
+   <div class="hm-faq-list">
+{chr(10).join(items)}
+   </div>
+  </div>
+ </div>
+</section>
+<script src="{CDN}home-sunlit.js" defer></script>'''
+
+
+BUILD = {"hero": hero, "hub": hub, "reviews": reviews, "book": book, "guides": guides, "meet": meet, "igfaq": igfaq}
+BANNED = [r"—", r"hidden history", r"polaroid", r"instax", r"stamp", r"passport", r"\bteam\b", r"tour gratis"]
+
+
+def visible_text(h):
+    h = re.sub(r"<(script|style)[\s\S]*?</\1>", " ", h)
+    alts = " ".join(re.findall(r'(?:alt|aria-label)="([^"]*)"', h))
+    return re.sub(r"<[^>]+>", " ", h) + " " + alts
+
+
+def main():
+    OUT.mkdir(exist_ok=True)
+    for lang, embeds in EMBEDS.items():
+        t = T[lang]
+        for n, (eid, name) in enumerate(embeds, 1):
+            h = BUILD[name](t, lang) + "\n"
+            txt = visible_text(h).lower()
+            for b in BANNED:
+                assert not re.search(b, txt), (lang, name, b)
+            assert "LA Latin" not in h
+            assert len(h) < 45000, (lang, name, len(h))
+            (OUT / ("%s-%d-%s.html" % (lang, n, name))).write_text(h)
+    js = (ROOT / "page-embeds" / "home-sunlit.js").read_text()
+    css = (ROOT / "page-embeds" / "home-sunlit.css").read_text()
+    assert css.count("{") == css.count("}"), "css braces"
+    for b in (r"—",):
+        assert not re.search(b, js + css)
+    print("wrote", len(list(OUT.glob("*.html"))), "embeds; assets pinned to", SHA)
+
+
+if __name__ == "__main__":
+    main()
