@@ -294,6 +294,8 @@ body:has(.hm-hero) footer.custom-footer { border-top: 0 !important; }
   .hm .mwla-inc { max-width: 440px; margin: 6px auto 22px; }
   .hm-rv-top { grid-template-columns: 1fr; }
   .hm-quotes { grid-template-columns: minmax(0, 1fr); max-width: 560px; margin: 0 auto; }
+}
+@media (max-width: 1024px) {
   .hm-ig-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 899px) {
