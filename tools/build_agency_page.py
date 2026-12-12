@@ -214,11 +214,6 @@ T = {
 }
 
 
-STAMPS = {
- "griffith": '<svg class="ag-stamp s-gold" viewBox="0 0 88 76" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="50" height="62" rx="2" stroke-width="3" stroke-dasharray="2 3.2"/><rect x="10" y="9" width="38" height="50" rx="1"/><path d="M17 42a12 12 0 0 1 24 0M14 42h30M29 30v-5M22 42v8M36 42v8M17 50h24"/><circle cx="15" cy="17" r="1.6"/><circle cx="43" cy="17" r="1.6"/></g><path d="M44 22c4-5 8 5 12 0s8 5 12 0 8 5 12 0M44 32c4-5 8 5 12 0s8 5 12 0 8 5 12 0M44 42c4-5 8 5 12 0s8 5 12 0 8 5 12 0" fill="none" stroke="#1D242B" stroke-width="2" stroke-linecap="round"/></svg>',
- "transit": '<svg class="ag-stamp s-blue" viewBox="0 0 88 76" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="50" height="62" rx="2" stroke-width="3" stroke-dasharray="2 3.2"/><rect x="10" y="9" width="38" height="50" rx="1"/><rect x="16" y="17" width="26" height="28" rx="5"/><path d="M16 29h26M22 13h14"/><circle cx="23" cy="38" r="1.8"/><circle cx="35" cy="38" r="1.8"/><path d="M20 45v5M38 45v5"/></g><path d="M44 22c4-5 8 5 12 0s8 5 12 0 8 5 12 0M44 32c4-5 8 5 12 0s8 5 12 0 8 5 12 0M44 42c4-5 8 5 12 0s8 5 12 0 8 5 12 0" fill="none" stroke="#1D242B" stroke-width="2" stroke-linecap="round"/></svg>',
- "postmark": '<svg class="ag-stamp s-pink" viewBox="0 0 88 76" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="36" r="27" stroke-width="3"/><circle cx="32" cy="36" r="20" stroke-dasharray="2 3.2"/><path d="M20 36h24M32 24v24M23 27l18 18M41 27L23 45"/><circle cx="32" cy="36" r="3.5"/></g><path d="M52 22c4-5 8 5 12 0s8 5 12 0M52 32c4-5 8 5 12 0s8 5 12 0M52 42c4-5 8 5 12 0s8 5 12 0" fill="none" stroke="#1D242B" stroke-width="2" stroke-linecap="round"/></svg>',
-}
 
 
 def todo(s):
@@ -336,20 +331,20 @@ def build(lang):
   <ul class="ag-pills">{cov}</ul>
   <ul class="ag-perks">{perks}</ul></div>
 
- <div class="ag-card postcard sage">{STAMPS["griffith"]}<div class="ag-in">
+ <div class="ag-card postcard sage"><div class="ag-in">
   <h2 class="ag-h2">{t['how_h']}</h2>
   <p class="ag-hand">{t['how_hand']}</p>
   <p class="ag-intro">{t['how_sub']}</p>
   <ol class="ag-steps">{steps}</ol></div></div>
 
- <div class="ag-card postcard palm">{STAMPS["transit"]}
+ <div class="ag-card postcard palm">
   <h2 class="ag-h2">{t['size_h']}</h2>
   <p class="ag-hand">{t['size_hand']}</p>
   <p class="ag-intro">{todo(t['size_intro'])}</p>
   <div class="ag-sizes">{sizes}</div>
   <p class="ag-rates-note">{t['rates']}</p></div>
 
- <div class="ag-card pcback" id="quote">{STAMPS["postmark"]}
+ <div class="ag-card pcback" id="quote">
   <h2 class="ag-h2">{t['q_h']}</h2>
   <p class="ag-hand">{t['q_hand']}</p>
   <p class="ag-intro">{t['q_intro']}</p>

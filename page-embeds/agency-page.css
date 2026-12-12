@@ -1,5 +1,5 @@
 /* Agency group tours page, v12 (round 11, Dec 10 2026): Gemini's softer "sunlit" layout with brand fonts.
-   Dec 10 later: stamps removed site-wide (stickers instead). Was v11 (round 10).
+   Dec 10 later: stamps removed site-wide (stickers instead).  Dec 12 round 5 added stamps, removed again the same day (no corner stamps). Was v11 (round 10).
    This file holds the look only. Loaded from jsDelivr pinned to a commit (tools/agency-assets-sha.txt).
    Fonts: Lilita One = headlines and buttons, Fredoka = short labels, Nunito = reading text, Caveat = photo captions.
    Kept: real photos, instant-photo Ernesto sticker, petite papel picado banner (hero + quote).
@@ -455,9 +455,6 @@ body:has(#agency) { background: #F6EFE4; }
 
 /* === Dec 12 round 5: postcard craft on the three middle sections === */
 .ag-hand { font-family: "Caveat", "Segoe Script", cursive; font-weight: 700; font-size: 1.7rem; line-height: 1.1; color: #9E3054; text-align: center; margin: 0 0 8px !important; }
-.ag-stamp { position: absolute; z-index: 0; top: 20px; right: 28px; width: 88px; height: auto; opacity: .4; pointer-events: none; }
-.ag-stamp.s-gold { color: #9E442C; } .ag-stamp.s-blue { color: #2A6C8A; } .ag-stamp.s-pink { color: #9E3054; }
-@media (max-width: 767px) { .ag-stamp { display: none; } }
 .ag-badge { position: absolute; z-index: 2; top: -14px; left: 50%; transform: translateX(-50%); white-space: nowrap; background: #F4C430; color: #1D242B; border-radius: 999px; padding: 4px 14px; font-family: "Fredoka", sans-serif; font-weight: 700; font-size: .84rem; line-height: 1.3; box-shadow: 0 3px 8px rgba(84,62,40,.2); }
 .ag-size .ag-modes svg { stroke: var(--ik); }
 .ag-go { margin: 14px 0 0 !important; min-height: 0; }
