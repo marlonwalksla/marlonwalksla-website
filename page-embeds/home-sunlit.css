@@ -397,3 +397,5 @@ body:has(.hm-hero) footer.custom-footer { border-top: 0 !important; }
 }
 
 @media (min-width: 960px) and (max-width: 1100px) { .hm-door .hm-pills li { font-size: .84rem; padding: 4px 8px; } .hm-door .hm-pills { gap: 5px; } }
+
+.hm-hero-frame img { filter: brightness(1.1) contrast(0.95); } /* round 18: lift faces under the trees without washing out the sky */
