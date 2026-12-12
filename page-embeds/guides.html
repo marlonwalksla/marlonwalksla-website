@@ -932,7 +932,25 @@
   }).catch(function (e) { console.error('[guides]', e); root.innerHTML = '<p class="mwg-load">' + esc(T.fail) + '</p>'; });
 
   /* ---------- hub ---------- */
+  /* Dec 12, 2026: the hub also reads the CMS. The hub page holds a hidden Collection List (Guides, or Guides (ES) on /guias) whose
+     .mwg-cg items carry each guide's fields as data-* attributes. A guide in the CMS gets a page link, its name, tagline and color from
+     there; a guide that only exists in guides.json (map-only guides) stays as it was. A new CMS guide with no guides.json entry is added. */
+  function cmsHub() {
+    var els = [].slice.call(document.querySelectorAll('.mwg-cg[data-gid]'));
+    els.sort(function (a, b) { return (+a.getAttribute('data-order') || 99) - (+b.getAttribute('data-order') || 99); });
+    els.forEach(function (el) {
+      var at = function (k) { return (el.getAttribute('data-' + k) || '').trim(); }, id = at('gid'), sl = at('slug'); if (!id || !sl) return;
+      var g = D.guides.filter(function (x) { return x.id === id; })[0];
+      if (!g) { g = { id: id, slug: {}, page: true, areas: [], stops: [] }; if (at('gtype') === 'List') g.mode = 'list'; D.guides.push(g); }
+      g.page = true; g.enOnly = false; g.slug = g.slug || {}; g.slug[ES ? 'es' : 'en'] = sl; if (!g.slug.en) g.slug.en = sl; if (!g.slug.es) g.slug.es = sl;
+      var nm = at('gname'), tg = at('tagline'), ink = at('ink');
+      g.name = g.name || {}; if (nm) g.name[ES ? 'es' : 'en'] = nm;
+      g.tagline = g.tagline || {}; if (tg) g.tagline[ES ? 'es' : 'en'] = tg;
+      if (/^#[0-9a-f]{3,8}$/i.test(ink)) g.ink = ink; else if (!g.ink) g.ink = '#1D6F8F';
+    });
+  }
   function renderHub() {
+    try { cmsHub(); } catch (e) { console.error('[guides] cms hub', e); }
     var gs = D.guides.filter(function (g) { return !(ES && g.enOnly); }), f = gs[0], rest = gs.slice(1), h = '<div class="mwg-wrap">';
     h += '<section class="mwg-pc" style="--pc:#FFFDF8"><div class="mwg-hubhead"><div><p class="mwg-kick">' + esc(T.kick) + '</p><h1>' + esc(T.h1) + '</h1><p class="mwg-sub">' + esc(T.sub) + '</p><p class="mwg-body">' + esc(T.note) + '</p></div>' +
       '<img class="mwg-ern" src="' + ERN + '" alt="' + (ES ? 'Ernesto, el burrito de piñata' : 'Ernesto the piñata donkey') + '" width="541" height="800" loading="lazy"></div></section>';
