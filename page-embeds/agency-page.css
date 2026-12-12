@@ -53,17 +53,30 @@ body:has(#agency) { background: #F6EFE4; }
 .ag-lead { font-size: 1.15rem; line-height: 1.65; color: var(--text); margin: 0 0 22px !important; }
 
 /* Instant photo with tape and a handwritten caption */
-.ag-pol { position: relative; margin: 0; background: var(--frame, #fff); padding: 12px 12px 10px; border-radius: 3px; box-shadow: 0 1px 2px rgba(38,29,18,.22), 0 8px 20px rgba(38,29,18,.14); transform: rotate(var(--rot, 1.5deg)); }
+.ag-pol { position: relative; margin: 0; background: var(--frame, #fff); padding: 12px 12px 10px; border-radius: 3px; box-shadow: 0 1px 2px rgba(38,29,18,.22), 0 8px 20px rgba(38,29,18,.14); transform: rotate(var(--rot, 1.5deg)); transition: transform .25s ease-out; }
 .ag-pol::before { content: ""; position: absolute; z-index: 1; top: -11px; left: 50%; width: 80px; height: 22px; transform: translateX(-50%) rotate(-3deg); background: var(--tape, rgba(244,206,100,.78)); }
 .ag-pol img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
-.ag-pol .ag-sticker-btn { position: absolute; z-index: 2; right: -20px; bottom: -30px; width: 62px; padding: 0; margin: 0; background: transparent; border: 0; cursor: pointer; transform: rotate(9deg); transition: transform .25s ease-out; -webkit-tap-highlight-color: transparent; }
-.ag-pol .ag-sticker-btn img.ag-sticker { display: block; width: 100%; height: auto; aspect-ratio: auto; object-fit: contain; filter: drop-shadow(0 3px 4px rgba(0,0,0,.22)); pointer-events: none; }
+/* Corner stickers (Dec 12 round 3): same size and corner as Camera Ernesto on the Home hero (68px, right -12, bottom -12; 62px at 480 and under, 56px at 380 and under). Camera = Hollywood photo, Explorer = Venice hero. */
+.ag-pol .ag-sticker-btn { position: absolute; z-index: 2; right: -12px; bottom: -12px; width: 68px; padding: 0; margin: 0; background: transparent; border: 0; cursor: pointer; transition: transform .25s ease-out; -webkit-tap-highlight-color: transparent; }
+.ag-pol .ag-sticker-btn img.ag-sticker { display: block; width: 100%; height: auto; aspect-ratio: auto; object-fit: contain; filter: drop-shadow(0 4px 6px rgba(0,0,0,.22)); pointer-events: none; }
 .ag-pol .ag-sticker-btn:focus-visible { outline: 2px solid #F4C430; outline-offset: 4px; border-radius: 10px; }
-.ag-pol .ag-sticker-btn.is-flashing { transform: rotate(1deg) scale(1.08); }
+.ag-pol .ag-sticker-btn.is-flashing { transform: rotate(-8deg) scale(1.08); }
+.ag-pol .ag-explorer:hover, .ag-pol .ag-explorer.is-hop { transform: translateY(-4px) rotate(2deg); } /* Explorer hop: same lift as the Home guide Ernesto */
 .ag-cam-flash { position: absolute; top: 22%; left: 18%; width: 34px; height: 34px; border-radius: 50%; opacity: 0; transform: scale(.2); pointer-events: none; background: radial-gradient(circle, #FFFFFF 0%, #FFF7CC 45%, rgba(255,255,255,0) 75%); }
 .ag-sticker-btn.is-flashing .ag-cam-flash { animation: agCamBurst .42s ease-out forwards; }
 @keyframes agCamBurst { 0% { opacity: 0; transform: scale(.2); } 30% { opacity: 1; transform: scale(1.35); } 100% { opacity: 0; transform: scale(1.85); } }
-@media (prefers-reduced-motion: reduce) { .ag-pol .ag-sticker-btn { transition: none; } .ag-sticker-btn.is-flashing .ag-cam-flash { animation: none; } }
+@media (max-width: 480px) { .ag-pol .ag-sticker-btn { width: 62px; right: -10px; bottom: -14px; } }
+@media (max-width: 380px) { .ag-pol .ag-sticker-btn { width: 56px; } }
+.ag-heropol > img { aspect-ratio: 5 / 3; } /* hero photo re-cropped to 5:3 (800x480), tighter on Marlon and the group */
+.ag-case .ag-pol > img { filter: var(--lift, brightness(1.1) contrast(.95)); } /* night photos lift; the Pier takes a bit more (--lift on its figure) */
+/* Good to know: pointing Ernesto above the WhatsApp button. Tap or hover = small wave. No idle motion. */
+.ag-ern-point { display: block; align-self: center; width: 118px; margin: 2px auto 18px; padding: 0; background: transparent; border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.ag-ern-point img { display: block; width: 100%; height: auto; transform-origin: bottom center; filter: drop-shadow(0 4px 6px rgba(0,0,0,.18)); transition: transform .28s cubic-bezier(.34,1.56,.64,1); pointer-events: none; }
+.ag-ern-point:hover img { transform: translateY(-3px) rotate(-2deg); }
+.ag-ern-point.is-pop img { animation: agPointWave .48s cubic-bezier(.34,1.56,.64,1); }
+.ag-ern-point:focus-visible { outline: 2px solid #F4C430; outline-offset: 4px; border-radius: 14px; }
+@keyframes agPointWave { 0% { transform: translateY(0) rotate(0); } 35% { transform: translateY(-8px) rotate(-5deg) scale(1.04); } 70% { transform: translateY(-1px) rotate(2deg); } 100% { transform: translateY(0) rotate(0); } }
+@media (prefers-reduced-motion: reduce) { .ag-pol .ag-sticker-btn, .ag-ern-point img { transition: none; } .ag-sticker-btn.is-flashing .ag-cam-flash, .ag-ern-point.is-pop img { animation: none; } .ag-pol .ag-explorer:hover, .ag-ern-point:hover img { transform: none; } }
 .ag-pol figcaption { font-family: "Caveat", "Segoe Script", cursive; font-weight: 700; font-size: 1.7rem; line-height: 1.1; text-align: center; color: var(--cap, var(--ink)); margin: 10px 4px 2px; }
 
 /* stat tiles: clean pastels */
@@ -78,7 +91,6 @@ body:has(#agency) { background: #F6EFE4; }
 .ag-cases { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; align-items: stretch; }
 .ag-case { display: flex; flex-direction: column; background: #fff; border-radius: 14px; box-shadow: var(--inner); padding: 22px 22px 18px; }
 .ag-case .ag-pol { margin: 8px 6px 22px; }
-.ag-case .ag-pol > img { filter: brightness(1.1) contrast(0.95); } /* Dec 12: same lift as the Home hero photo, night shots only */
 .ag-facts { margin: 4px 0 4px; display: grid; gap: 10px; }
 .ag-facts > div { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; align-items: baseline; }
 .ag-facts dt { font-family: "Fredoka", sans-serif; font-weight: 600; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: #2A6C8A; }

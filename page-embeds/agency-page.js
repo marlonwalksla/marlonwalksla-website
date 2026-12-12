@@ -512,22 +512,34 @@
       }
     })();
 
-/* Dec 12: Camera Ernesto flash (same idea as Home hero, no idle timers) and strict single-open Good to know. */
+/* Dec 12: Ernesto stickers (same idea as the Home hero, no idle timers or loops) and strict single-open Good to know.
+   Camera Ernesto: flash + tilt on tap or hover, the photo frame straightens for the moment (same as Home).
+   Explorer Ernesto (Venice hero): a small hop on tap (hover is pure CSS). Pointing Ernesto (Good to know): a small wave on tap. */
 try {
 (function () {
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function pulse(el, cls, ms, frame) {
+    if (reduce || !el) return;
+    if (el._t) clearTimeout(el._t);
+    el.classList.remove(cls);
+    void el.offsetWidth;
+    el.classList.add(cls);
+    if (frame) frame.style.transform = 'rotate(0deg)';
+    el._t = setTimeout(function () { el.classList.remove(cls); if (frame) frame.style.transform = ''; }, ms);
+  }
   function run() {
-    var cam = document.querySelector('.ag-sticker-btn'), timer = null;
-    if (cam) {
-      cam.addEventListener('click', function () {
-        if (reduce) return;
-        if (timer) clearTimeout(timer);
-        cam.classList.remove('is-flashing');
-        void cam.offsetWidth;
-        cam.classList.add('is-flashing');
-        timer = setTimeout(function () { cam.classList.remove('is-flashing'); }, 460);
-      });
-    }
+    [].forEach.call(document.querySelectorAll('.ag-sticker-btn:not(.ag-explorer)'), function (cam) {
+      var frame = cam.closest('.ag-pol');
+      function go() { pulse(cam, 'is-flashing', 460, frame); }
+      cam.addEventListener('click', go);
+      cam.addEventListener('mouseenter', go);
+    });
+    [].forEach.call(document.querySelectorAll('.ag-explorer'), function (ex) {
+      ex.addEventListener('click', function () { pulse(ex, 'is-hop', 320); });
+    });
+    [].forEach.call(document.querySelectorAll('.ag-ern-point'), function (pt) {
+      pt.addEventListener('click', function () { pulse(pt, 'is-pop', 520); });
+    });
     var items = document.querySelectorAll('.ag-faq details');
     [].forEach.call(items, function (d) {
       d.addEventListener('toggle', function () {
