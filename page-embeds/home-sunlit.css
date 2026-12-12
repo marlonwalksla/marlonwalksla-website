@@ -231,6 +231,13 @@ body:has(.hm-hero) #team-split, body:has(.hm-hero) #private-split { display: non
 .hm-tip-btn svg { position: relative; width: 16px; height: 16px; }
 .hm-tip-btn:hover::before { background: #F4C430; }
 .hm-tip-btn:focus-visible { outline: 2px solid #1D242B; outline-offset: 0; }
+.hm-faq-photo { display: flex; flex-direction: column; align-items: center; gap: 8px; margin: 4px auto 14px; text-decoration: none; color: inherit; width: fit-content; max-width: 100%; text-align: center; }
+.hm-faq-photo .hm-faq-ern { width: 104px; height: auto; margin: 0; transition: transform .2s ease-out; }
+.hm-faq-photo .hm-tapcue { margin: 0; background: #FDE9A8; border-color: transparent; color: #1D242B; font-weight: 500; }
+.hm-faq-photo:hover .hm-faq-ern, .hm-faq-photo:focus-visible .hm-faq-ern { transform: translateY(-3px) rotate(-2deg); }
+.hm-faq-photo:hover .hm-tapcue { background: #F4C430; }
+.hm-faq-photo:focus-visible { outline: 2px solid #1D242B; outline-offset: 4px; border-radius: 12px; }
+@media (prefers-reduced-motion: reduce) { .hm-faq-photo .hm-faq-ern { transition: none; } .hm-faq-photo:hover .hm-faq-ern { transform: none; } }
 .hm-faq-act { margin: 4px 0 14px; }
 .hm-faq-act .hm-ernesto-guide-btn { width: 84px; }
 .hm-faq-act .hm-faq-ern { margin: 0; width: 100%; }
