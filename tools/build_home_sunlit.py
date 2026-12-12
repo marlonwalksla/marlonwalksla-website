@@ -56,6 +56,7 @@ P = {  # photos (all real, permission per CANON Dec 9)
     "food": IMG + "6ae44416fcf6b9e32bb6aa97_tacos.avif",
     "meet": IMG + "6ad92ff02cbe8250c0b64f0d_bts-hollywood-sign-02.avif",
     "cam": IMG + "6b1a5138b95e12f6bdb885f0_ernesto-photographer-cutout.webp",
+    "frame": IMG + "6a87cea4bd9bcf36408b4eff_Polaroid%20Frame.avif",
     "hike": IMG + "6ae4300bb3475c17e0bb3730_Hiking.avif",
 }
 IG = [  # (src, alt en, alt es, unused, rotation). Dec 11 round 3: Marlon's own instant prints, shown as they are (no CSS frame, no tape).
@@ -74,7 +75,7 @@ T = {
  "en": {
   "hero_h1": "Explore Los Angeles", "hero_hand": "with Marlon and Ernesto",
   "trust": ["4.9 stars", "525+ reviews", "7,000+ travelers"],
-  "hero_body": "Walk with a local guide in English or Spanish. Partner with me for your [a|travel agency group], plan a [g|private day in LA], or explore Downtown LA on my [b|free walking tour].",
+  "hero_body": "Partner with me for your [a|travel agency group], plan a [g|private day in LA], or explore Downtown LA on my [b|free walking tour] in English or Spanish.",
   "hero_b1": "Explore tours", "hero_b2": "Book free tour",
   "hero_alt": "Free tour guests together in the Avila Adobe garden on Olvera Street", "hero_cap": "Welcome to my city!",
   "cam_label": "Ernesto with his camera. Tap for a photo flash.",
@@ -124,7 +125,7 @@ T = {
              "Welcome to my city! Welcome to LA! I want you and your group to see the best of what LA has to offer. Today I guide solo travelers, families and travel agency groups from Latin America, the US, Canada and Europe, in English and Spanish, with my mascot Ernesto leading the way."],
   "m_link": "Read my story", "m_alt": "Marlon with open arms above the Hollywood Sign, with Los Angeles spread out behind him", "m_cap": "Above the Hollywood Sign",
   "ig_h2": "Capturing moments in LA", "ig_intro": "Photos from our tours and from my own adventures around the city.", "ig_btn": "Follow on Instagram",
-  "f_h2": "Good to know", "f_intro": "Quick answers before you book.",
+  "f_photo": ("Explore top photo spots", "/maps?passport=photo-spots&from=guides", "Ernesto holding a photo frame. Explore the top photo spots guide."), "f_h2": "Good to know", "f_intro": "Quick answers before you book.",
   "f_b1": ("Explore my tours", "/los-angeles-tours"), "f_b2": ("Explore Ernesto's guides", "/guides"),
   "f_link": ("For travel agencies", "/travel-agency-group-tours"),
   "faq": [
@@ -137,7 +138,7 @@ T = {
  "es": {
   "hero_h1": "Explora Los Ángeles", "hero_hand": "con Marlon y Ernesto",
   "trust": ["4.9 estrellas", "525+ reseñas", "7,000+ viajeros"],
-  "hero_body": "Recorre la ciudad con un guía local en español o inglés. Trabaja conmigo para tu [a|grupo de agencia], arma un [g|día privado en LA] o descubre Downtown LA en mi [b|Free Tour].",
+  "hero_body": "Trabaja conmigo para tu [a|grupo de agencia], arma un [g|día privado en LA] o descubre Downtown LA en mi [b|Free Tour] en español o inglés.",
   "hero_b1": "Explorar tours", "hero_b2": "Reservar Free Tour",
   "hero_alt": "Invitados del free tour juntos en el jardín del Avila Adobe en la Placita Olvera", "hero_cap": "¡Bienvenidos a mi ciudad!",
   "cam_label": "Ernesto con su cámara. Tócalo para un flash.",
@@ -187,7 +188,7 @@ T = {
              "¡Bienvenidos a mi ciudad! ¡Bienvenidos a LA! Quiero que tú y tu grupo vean lo mejor que LA tiene para ofrecer. Hoy guío a viajeros solos, familias y grupos de agencias de Latinoamérica, Estados Unidos, Canadá y Europa, en español y en inglés, con mi mascota Ernesto al frente."],
   "m_link": "Conoce mi historia", "m_alt": "Marlon con los brazos abiertos sobre el letrero de Hollywood, con Los Ángeles detrás", "m_cap": "Sobre el letrero de Hollywood",
   "ig_h2": "Capturando momentos en LA", "ig_intro": "Fotos de nuestros tours y de mis aventuras por la ciudad.", "ig_btn": "Seguir en Instagram",
-  "f_h2": "Bueno saberlo", "f_intro": "Respuestas rápidas antes de reservar.",
+  "f_photo": ("Explora los mejores lugares para fotos", "/mapa-los-angeles?passport=photo-spots&from=guides", "Ernesto con un marco de foto. Explora la guía de lugares para fotos."), "f_h2": "Bueno saberlo", "f_intro": "Respuestas rápidas antes de reservar.",
   "f_b1": ("Explorar mis tours", "/excursiones-los-angeles"), "f_b2": ("Explorar las guías de Ernesto", "/guias"),
   "f_link": ("Para agencias de viaje", "/tours-para-agencias-de-viaje"),
   "faq": [
@@ -416,10 +417,10 @@ def igfaq(t, lang):
    <div class="hm-faq-l">
     <h2 class="hm-h2" id="hm-f-h">{e(t["f_h2"])}</h2>
     <p class="hm-body">{e(t["f_intro"])}</p>
-    <div class="hm-guide-act hm-faq-act">
-     <span class="hm-ernesto-guide-wrap"><span class="hm-tip-bubble"></span><button type="button" class="hm-ernesto-guide-btn" aria-label="{e(t["g_ern_label"])}" aria-expanded="false"><img class="hm-faq-ern" src="{P["faqern"]}" alt="" width="84" loading="lazy" decoding="async"></button></span>
-     <span class="hm-tapcue" aria-hidden="true">{e(t["g_tap"])}</span>
-    </div>
+    <a class="hm-faq-photo" href="{t["f_photo"][1]}" aria-label="{e(t["f_photo"][2])}">
+     <img class="hm-faq-ern" src="{P["frame"]}" alt="" width="104" loading="lazy" decoding="async">
+     <span class="hm-tapcue">{e(t["f_photo"][0])}</span>
+    </a>
     <div class="hm-faq-ctas">
      <a class="hm-btn" href="{t["f_b1"][1]}">{e(t["f_b1"][0])}</a>
      <a class="hm-btn is-agency" href="{t["f_link"][1]}">{e(t["f_link"][0])}</a>
