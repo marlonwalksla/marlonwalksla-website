@@ -74,7 +74,7 @@ T = {
  "en": {
   "hero_h1": "Explore Los Angeles", "hero_hand": "with Marlon and Ernesto",
   "trust": ["4.9 stars", "525+ reviews", "7,000+ travelers"],
-  "hero_body": "Walk with a local guide in English or Spanish. Explore Downtown LA on foot, plan a private day across the city, or partner with me for your travel agency group.",
+  "hero_body": "Walk with a local guide in English or Spanish. Partner with me for your [a|travel agency group], plan a [g|private day across the city], or explore Downtown LA on foot on my [b|free walking tour].",
   "hero_b1": "Explore tours", "hero_b2": "Book free tour",
   "hero_alt": "Free tour guests together in the Avila Adobe garden on Olvera Street", "hero_cap": "Welcome to my city",
   "cam_label": "Ernesto with his camera. Tap for a photo flash.",
@@ -116,7 +116,7 @@ T = {
   "g_body": "Practical LA tips on transit, neighborhoods, and where to eat before you land.",
   "g_btn": "Explore all guides", "g_href": "/guides", "g_ern_label": "Ernesto with his backpack. Tap for a local LA tip.", "g_cue": "Read guide", "g_tap": "Tap Ernesto for a local tip",
   "gcards": [
-    ("Start Here", "#DDF0F9", "#2A6C8A", "First Time in LA (12 Places to See)", "Getting around without a car, what to skip, and how to plan your first days.", "/guides/la-tourist", "tourist", "Marlon smiling on the Santa Monica Pier"),
+    ("Start Here", "#DDF0F9", "#2A6C8A", "First Time in LA (12 Places to See)", "The iconic LA landmarks and must-see attractions worth visiting on your first trip.", "/guides/la-tourist", "tourist", "Marlon smiling on the Santa Monica Pier"),
     ("Food", "#FCEADE", "#9E442C", "Alex Canter's Top 100 LA Restaurants", "Classic delis, neighborhood tacos, and local favorites across Los Angeles.", "/guides/alex-canters-top-100-la-restaurants", "food", "Marlon and guests with plates of tacos"),
   ],
   "m_h2": "Meet your local guide", "m_hand": "Hi, I'm Marlon",
@@ -124,7 +124,7 @@ T = {
              "Welcome to my city! Welcome to LA! I want you and your group to see the best of what LA has to offer. Today I guide solo travelers, families and travel agency groups from Latin America, the US, Canada and Europe, in English and Spanish, with my mascot Ernesto leading the way."],
   "m_link": "Read my story", "m_alt": "Marlon with open arms above the Hollywood Sign, with Los Angeles spread out behind him", "m_cap": "Above the Hollywood Sign",
   "ig_h2": "Capturing moments in LA", "ig_intro": "Photos from our tours and from my own adventures around the city.", "ig_btn": "Follow on Instagram",
-  "f_h2": "Good to know", "f_intro": "Quick answers before you book. Still deciding what fits your trip?",
+  "f_h2": "Good to know", "f_intro": "Quick answers before you book.",
   "f_b1": ("Explore my tours", "/los-angeles-tours"), "f_b2": ("Explore Ernesto's guides", "/guides"),
   "f_link": ("For travel agencies", "/travel-agency-group-tours"),
   "faq": [
@@ -137,13 +137,13 @@ T = {
  "es": {
   "hero_h1": "Explora Los Ángeles", "hero_hand": "con Marlon y Ernesto",
   "trust": ["4.9 estrellas", "525+ reseñas", "7,000+ viajeros"],
-  "hero_body": "Recorre la ciudad con un guía local en español o inglés. Haz el Free Tour en Downtown LA, arma un día privado o trabaja conmigo para tu grupo de agencia.",
+  "hero_body": "Recorre la ciudad con un guía local en español o inglés. Trabaja conmigo para tu [a|grupo de agencia], arma un [g|tour privado por la ciudad] o descubre Downtown LA a pie en mi [b|Free Tour].",
   "hero_b1": "Explorar tours", "hero_b2": "Reservar Free Tour",
   "hero_alt": "Invitados del free tour juntos en el jardín del Avila Adobe en la Placita Olvera", "hero_cap": "Bienvenidos a mi ciudad",
   "cam_label": "Ernesto con su cámara. Tócalo para un flash.",
   "hub_h2": "Visitar LA sin complicaciones", "hub_hand": "Sin estrés ni vueltas de más", "hub_intro": "LA es enorme. Con un buen plan, ves lo que viniste a ver y no te pierdes nada.",
   "doors": [
-    {"cls": "", "title": "Socio para Agencias de Viaje", "pills": ["Agencias de Viaje", "Operadores Turísticos"],
+    {"cls": "", "title": "Socio para Agencias de Viaje", "pills": ["Agencias", "Operadores"],
      "body": "Te asesoro antes del viaje, armamos juntos un itinerario real para LA y cuido cada detalle en persona con tus viajeros.",
      "checks": ["Planeación de itinerario juntos", "Tours en español e inglés", "Avisos en vivo por WhatsApp"],
      "btn": "Ver página de agencias", "href": "/tours-para-agencias-de-viaje",
@@ -153,7 +153,7 @@ T = {
      "checks": ["Noche en Beverly Hills", "Santa Mónica y Venice Beach", "Caminata al Hollywood Sign"],
      "btn": "Explorar tours privados", "href": "/excursiones-los-angeles",
      "img": "private", "frame": "is-green", "rot": "1.2deg", "alt": "Marlon y dos invitados sonriendo en el sendero bajo el Observatorio Griffith", "cap": "Caminata al Griffith"},
-    {"cls": "is-pacific", "title": "Free Tour Downtown LA", "pills": ["Viajeros solos", "Parejas", "Familias"],
+    {"cls": "is-pacific", "title": "Free Tour Downtown LA", "pills": ["Solos", "Parejas", "Familias"],
      "body": "Un recorrido de 2,5 horas por el Centro Histórico de LA en español o inglés. Al final decides tu aporte.",
      "checks": ["Salidas en español e inglés", "2,5 horas, paso tranquilo", "Reserva en un minuto"],
      "btn": "Reservar lugar", "href": "#book",
@@ -179,7 +179,7 @@ T = {
   "g_body": "Consejos prácticos sobre transporte, barrios y lugares para comer antes de tu viaje.",
   "g_btn": "Explorar todas las guías", "g_href": "/guias", "g_ern_label": "Ernesto con su mochila. Tócalo para un consejo local.", "g_tap": "Toca a Ernesto para un consejo local", "g_cue": "Leer guía",
   "gcards": [
-    ("Empieza aquí", "#DDF0F9", "#2A6C8A", "Tu primera vez en LA (12 lugares para ver)", "Cómo moverte sin auto, qué evitar y cómo organizar tus primeros días.", "/guias/turista-en-la", "tourist", "Marlon sonriendo en el muelle de Santa Mónica"),
+    ("Empieza aquí", "#DDF0F9", "#2A6C8A", "Tu primera vez en LA (12 lugares para ver)", "Los lugares icónicos y atracciones imperdibles de LA que vale la pena visitar en tu primer viaje.", "/guias/turista-en-la", "tourist", "Marlon sonriendo en el muelle de Santa Mónica"),
     ("Comida", "#FCEADE", "#9E442C", "Los 100 mejores restaurantes de LA de Alex Canter (en inglés)", "Clásicos locales, tacos de barrio y favoritos en todo Los Ángeles.", "/guides/alex-canters-top-100-la-restaurants", "food", "Marlon e invitados con platos de tacos"),
   ],
   "m_h2": "Conoce a tu guía local", "m_hand": "Hola, soy Marlon",
@@ -187,7 +187,7 @@ T = {
              "¡Bienvenidos a mi ciudad! ¡Bienvenidos a LA! Quiero que tú y tu grupo vean lo mejor que LA tiene para ofrecer. Hoy guío a viajeros solos, familias y grupos de agencias de Latinoamérica, Estados Unidos, Canadá y Europa, en español y en inglés, con mi mascota Ernesto al frente."],
   "m_link": "Conoce mi historia", "m_alt": "Marlon con los brazos abiertos sobre el letrero de Hollywood, con Los Ángeles detrás", "m_cap": "Sobre el letrero de Hollywood",
   "ig_h2": "Capturando momentos en LA", "ig_intro": "Fotos de nuestros tours y de mis aventuras por la ciudad.", "ig_btn": "Seguir en Instagram",
-  "f_h2": "Bueno saberlo", "f_intro": "Respuestas rápidas antes de reservar. ¿Aún decides qué plan va mejor con tu viaje?",
+  "f_h2": "Bueno saberlo", "f_intro": "Respuestas rápidas antes de reservar.",
   "f_b1": ("Explorar mis tours", "/excursiones-los-angeles"), "f_b2": ("Explorar las guías de Ernesto", "/guias"),
   "f_link": ("Para agencias de viaje", "/tours-para-agencias-de-viaje"),
   "faq": [
@@ -234,7 +234,7 @@ def hero(t, lang):
     <h1 class="hm-h1" id="hm-h1">{e(t["hero_h1"])}</h1>
     <p class="hm-hand">{e(t["hero_hand"])}</p>
     <p class="hm-trust">{trust}</p>
-    <p class="hm-lead">{e(t["hero_body"])}</p>
+    <p class="hm-lead">{re.sub(r"\[([agb])\|(.*?)\]", r'<span class="hm-hl is-\1">\2</span>', e(t["hero_body"]))}</p>
     <div class="hm-btns"><a class="hm-btn" href="#packages">{e(t["hero_b1"])}</a><a class="hm-btn is-sky" href="#book">{e(t["hero_b2"])}</a></div>
    </div>
    <div class="hm-hero-photo">
@@ -422,8 +422,7 @@ def igfaq(t, lang):
     </div>
     <div class="hm-faq-ctas">
      <a class="hm-btn" href="{t["f_b1"][1]}">{e(t["f_b1"][0])}</a>
-     <a class="hm-btn is-soft" href="{t["f_b2"][1]}">{e(t["f_b2"][0])}</a>
-     <a class="hm-btn is-peach" href="{t["f_link"][1]}">{e(t["f_link"][0])}</a>
+     <a class="hm-btn is-agency" href="{t["f_link"][1]}">{e(t["f_link"][0])}</a>
     </div>
    </div>
    <div class="hm-faq-list">
