@@ -959,9 +959,66 @@
      ‹ › on the card step through the stops. Part 2 (intro, symbols, getting around, postcard, sign-off) follows. */
   var G = null, selectedStopId = null, histPushed = false, expanded = false, listFilter = 'all', cardTab = 'links', moreTips = false, justOn = 0;
   var mbMap = null, mbMarkers = [], mbReady = false;
+  /* Dec 12, 2026: guide data from the Webflow CMS. The guide page template binds each Guide Place's fields to data-* attributes
+     on a hidden .mwp-pl item (and the guide's own fields on .mwg-src). When they are there, they win over guides.json, so a new
+     guide is CMS data entry. guides.json stays as the fallback (photos, icons, stamp art, legacy keys, Top 100 data). */
+  function cmsRows(t) { return (t || '').split('\n').map(function (r) { return r.trim(); }).filter(Boolean); }
+  function cmsParts(r) { var a = r.split(' | ').map(function (x) { return x.trim(); }); while (a.length < 4) a.push(''); return a; }
+  function cmsDual(v) { return { en: v, es: v }; }
+  function cmsGuide(old, gid) {
+    var gidA = src && src.getAttribute('data-gid');
+    if (!gidA) return null;
+    var items = [].slice.call(document.querySelectorAll('.mwp-pl[data-order]'));
+    var g = old || { id: gidA, slug: { en: slug, es: slug }, page: true, areas: [], stops: [] };
+    var nm = src.getAttribute('data-gname'), ink = (src.getAttribute('data-ink') || '').trim(), tg = src.getAttribute('data-tagline'), ty = src.getAttribute('data-gtype');
+    if (nm) g.name = cmsDual(nm);
+    if (/^#[0-9a-f]{3,8}$/i.test(ink)) g.ink = ink; else if (!g.ink) g.ink = '#1D6F8F';
+    if (tg) g.tagline = cmsDual(tg);
+    if (ty === 'List' && !old) g.mode = 'list';
+    var cr = src.getAttribute('data-credit'), cu = src.getAttribute('data-credit-url');
+    if (cr && !g.credit) g.credit = { name: cr.replace(/^List by /i, ''), url: cu || '' };
+    if (g.mode === 'list' || !items.length) return g;
+    var old2 = {}; (g.stops || []).forEach(function (x) { old2[x.id] = x; });
+    var stops = items.sort(function (a, b) { return +a.getAttribute('data-order') - +b.getAttribute('data-order'); }).map(function (el, i) {
+      var id = el.id, at = function (k) { return (el.getAttribute('data-' + k) || '').trim(); }, o = old2[id] || {};
+      var st = Object.assign({ id: id, mapId: null, legacyKey: null, icon: 'pin', year: '', ink: g.ink, rot: -6, seed: (i * 7 + 3) % 11, draft: false, free: false, history: null, tours: [] }, o);
+      st.n = i + 1; st.ink = o.ink || g.ink;
+      var name = at('name'); if (name) { st.name = cmsDual(name); if (!o.top) { st.top = name; st.bottom = ''; } }
+      var pos = at('pos').split(',').map(function (x) { return parseFloat(x); });
+      if (pos.length === 2 && isFinite(pos[0]) && isFinite(pos[1])) st.coords = [pos[1], pos[0]];
+      ['line', 'hood', 'time', 'cat', 'cost', 'best', 'hours', 'know', 'pitch', 'dirnote'].forEach(function (k) { var v = at(k); if (v) st[k] = cmsDual(v); });
+      var ad = at('addr'); if (ad) st.addr = ad;
+      var rs = at('res'); if (rs) st.res = rs;
+      var bk = at('booking'); if (bk) st.book = bk;
+      var tr = at('tour'); if (tr && !(o.tours && o.tours.length)) st.tours = [tr];
+      var tp = cmsRows(at('tips')); if (tp.length) st.tips = cmsDual(tp);
+      var hi = cmsRows(at('hist')); if (hi.length) st.hist = cmsDual(hi);
+      if (!(o.todo)) { var td = cmsRows(at('todo')).map(function (r) { return cmsParts(r)[0]; }); if (td.length) st.todo = cmsDual(td); }
+      var gt = cmsRows(at('get')).map(function (r) { var a = cmsParts(r); return { t: a[0], u: /^http/.test(a[1]) ? a[1] : '' }; });
+      if (gt.length) st.get2 = cmsDual(gt);
+      var area = L(st.hood) || 'Los Angeles';
+      var nr = cmsRows(at('near')).map(function (r) {
+        var a = cmsParts(r); if (/^http/.test(a[1])) a = [a[0], '', a[1], a[2]];
+        var q = (a[0] + ', ' + area).replace(/ /g, '+').replace(/&/g, '%26');
+        var x = { n: a[0], d: a[1], m: 'https://www.google.com/maps/search/?api=1&query=' + q };
+        if (a[2] && a[3]) { x.u = a[2]; x.ul = a[3]; } else if (a[2]) x.m = a[2];
+        return x;
+      });
+      if (nr.length) st.near2 = cmsDual(nr);
+      return st;
+    });
+    if (stops.length) g.stops = stops;
+    return g;
+  }
+  function cmsOverlay(G0, gid) {
+    var g = cmsGuide(G0, gid);
+    if (g && !G0) D.guides.push(g);
+    return g;
+  }
   function renderGuide() {
     var gid = src && src.getAttribute('data-guide');
     G = D.guides.filter(function (g) { return (g.id === gid || L(g.slug) === slug) && !(ES && g.enOnly); })[0];
+    try { G = cmsOverlay(G, gid) || G; } catch (e) { console.error('[guides] cms overlay', e); }
     if (!G) { root.innerHTML = '<div class="mwg-wrap"><p class="mwg-load">' + esc(T.nf) + ' <a href="' + HUB + '">' + esc(T.back) + '</a></p></div>'; return; }
     root.style.setProperty('--ink', G.ink);
     if (G.mode === 'list') return renderList();
