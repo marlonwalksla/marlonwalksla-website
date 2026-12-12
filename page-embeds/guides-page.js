@@ -231,22 +231,6 @@
       g.name = g.name || {}; if (nm) g.name[ES ? 'es' : 'en'] = nm;
       g.tagline = g.tagline || {}; if (tg) g.tagline[ES ? 'es' : 'en'] = tg;
       if (/^#[0-9a-f]{3,8}$/i.test(ink)) g.ink = ink; else if (!g.ink) g.ink = '#1D6F8F';
-      /* Dec 12, 2026: stops come from the nested Guide Places list (.mwg-hp): count, progress ids, icon and map pins */
-      var hp = [].slice.call(el.querySelectorAll('.mwg-hp[data-sid]'));
-      if (hp.length) {
-        hp.sort(function (a, b) { return +a.getAttribute('data-order') - +b.getAttribute('data-order'); });
-        var oldS = {}; (g.stops || []).forEach(function (x) { oldS[x.id] = x; });
-        g.stops = hp.map(function (h, i) {
-          var a = function (k) { return (h.getAttribute('data-' + k) || '').trim(); }, o = oldS[a('sid')] || {};
-          var st = Object.assign({}, o, { id: a('sid'), n: i + 1, ink: g.ink, icon: a('icon') || o.icon || 'pin', year: a('year') || o.year || '' });
-          if (a('mapid')) st.mapId = a('mapid'); else if (!o.mapId) st.mapId = null;
-          if (a('legacy')) st.legacyKey = a('legacy'); else if (!o.legacyKey) st.legacyKey = null;
-          st.name = st.name || { en: a('name'), es: a('name') }; if (a('name')) st.name = { en: a('name'), es: a('name') };
-          var ps = a('pos').split(',').map(function (x) { return parseFloat(x); });
-          if (ps.length === 2 && isFinite(ps[0]) && isFinite(ps[1])) st.coords = [ps[1], ps[0]];
-          return st;
-        });
-      }
     });
   }
   function renderHub() {
