@@ -5,7 +5,7 @@
    Kept: real photos, Polaroid Ernesto sticker, petite papel picado banner (hero + quote).
    Soft cards: no black outlines or offset shadows. .ag-todo = red placeholder for facts Marlon still has to fill in. */
 body:has(#agency) { background: #F6EFE4; }
-.ag { --ink: #1D242B; --text: #3A4148; --linen: #F6EFE4; --sun: #F4C430; --sun-h: #E5B420; --wa: #1C9B4B; --wa-h: #16823E;
+.ag { --ink: #1D242B; --text: #3A4148; --linen: #F6EFE4; --sun: #F4C430; --sun-h: #E5B420; --wa: #157A3B; --wa-h: #116530;
   --pacific: #3A86A8; --deep: #2A6C8A; --coral: #E07A5F; --sagec: #5A9367; --line: rgba(29,36,43,.08);
   --soft: 0 10px 28px rgba(84,62,40,.08); --inner: 0 4px 14px rgba(29,36,43,.06);
   background: var(--linen); padding: 30px 16px 10px; font-family: "Nunito", system-ui, sans-serif; color: var(--ink); font-size: 1.05rem; line-height: 1.6; }
@@ -29,14 +29,14 @@ body:has(#agency) { background: #F6EFE4; }
 /* papel picado banner (hero + quote) */
 .ag-card.bookend { background: #FFFDF8; padding-top: 86px; }
 .ag-banner { position: absolute; top: -9px; left: 10px; right: 10px; height: 64px; pointer-events: none; user-select: none; -webkit-user-select: none; z-index: 1;
-  background: url("https://cdn.prod.website-files.com/6a050f29c558b4d909196aad/6b1a72af965a0c17fceef94d_agency-papel-picado-ernesto.webp") repeat-x center top / auto 60px; filter: drop-shadow(0 3px 2px rgba(39,48,46,.12)); }
+  background: url("https://cdn.prod.website-files.com/6a050f29c558b4d909196aad/6b1ca03bfaaf7380cc267c43_papel-picado-110.webp") repeat-x center top / auto 60px; filter: drop-shadow(0 3px 2px rgba(39,48,46,.12)); }
 
 /* buttons: clean pills with a small hover lift */
 .ag-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-family: "Lilita One", sans-serif; font-weight: 400; font-size: 1.15rem; line-height: 1.15; text-align: center;
   color: var(--ink) !important; text-decoration: none !important; background: var(--sun); border: 0; border-radius: 999px; padding: 13px 26px; min-height: 48px;
   box-shadow: 0 4px 12px rgba(244,196,48,.28); cursor: pointer; transition: transform .18s ease-out, background-color .18s ease-out, box-shadow .18s ease-out; -webkit-appearance: none; appearance: none; }
 .ag-btn:hover { background: var(--sun-h); transform: translateY(-1px); }
-.ag-btn.wa { background: var(--wa); color: #fff !important; box-shadow: 0 4px 12px rgba(28,155,75,.25); }
+.ag-btn.wa { background: var(--wa); color: #fff !important; box-shadow: 0 4px 12px rgba(21,122,59,.25); }
 .ag-btn.wa:hover { background: var(--wa-h); }
 .ag-btn.ghost { background: #fff; box-shadow: none; border: 1.5px solid rgba(29,36,43,.18); font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 1.02rem; }
 .ag-btn.ghost:hover { background: #FFF8E6; }
@@ -54,9 +54,16 @@ body:has(#agency) { background: #F6EFE4; }
 
 /* Polaroid with tape and a handwritten caption */
 .ag-pol { position: relative; margin: 0; background: var(--frame, #fff); padding: 12px 12px 10px; border-radius: 3px; box-shadow: 0 1px 2px rgba(38,29,18,.22), 0 8px 20px rgba(38,29,18,.14); transform: rotate(var(--rot, 1.5deg)); }
-.ag-pol::before { content: ""; position: absolute; z-index: 1; top: -11px; left: 50%; width: 80px; height: 22px; transform: translateX(-50%) rotate(-3deg); background: var(--tape, rgba(244,196,48,.75)); }
+.ag-pol::before { content: ""; position: absolute; z-index: 1; top: -11px; left: 50%; width: 80px; height: 22px; transform: translateX(-50%) rotate(-3deg); background: var(--tape, rgba(244,206,100,.78)); }
 .ag-pol img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
-.ag-pol img.ag-sticker { position: absolute; z-index: 2; right: -20px; bottom: -30px; width: 62px; aspect-ratio: auto; object-fit: contain; transform: rotate(9deg); filter: drop-shadow(0 3px 4px rgba(0,0,0,.22)); pointer-events: none; }
+.ag-pol .ag-sticker-btn { position: absolute; z-index: 2; right: -20px; bottom: -30px; width: 62px; padding: 0; margin: 0; background: transparent; border: 0; cursor: pointer; transform: rotate(9deg); transition: transform .25s ease-out; -webkit-tap-highlight-color: transparent; }
+.ag-pol .ag-sticker-btn img.ag-sticker { display: block; width: 100%; height: auto; aspect-ratio: auto; object-fit: contain; filter: drop-shadow(0 3px 4px rgba(0,0,0,.22)); pointer-events: none; }
+.ag-pol .ag-sticker-btn:focus-visible { outline: 2px solid #F4C430; outline-offset: 4px; border-radius: 10px; }
+.ag-pol .ag-sticker-btn.is-flashing { transform: rotate(1deg) scale(1.08); }
+.ag-cam-flash { position: absolute; top: 22%; left: 18%; width: 34px; height: 34px; border-radius: 50%; opacity: 0; transform: scale(.2); pointer-events: none; background: radial-gradient(circle, #FFFFFF 0%, #FFF7CC 45%, rgba(255,255,255,0) 75%); }
+.ag-sticker-btn.is-flashing .ag-cam-flash { animation: agCamBurst .42s ease-out forwards; }
+@keyframes agCamBurst { 0% { opacity: 0; transform: scale(.2); } 30% { opacity: 1; transform: scale(1.35); } 100% { opacity: 0; transform: scale(1.85); } }
+@media (prefers-reduced-motion: reduce) { .ag-pol .ag-sticker-btn { transition: none; } .ag-sticker-btn.is-flashing .ag-cam-flash { animation: none; } }
 .ag-pol figcaption { font-family: "Caveat", "Segoe Script", cursive; font-weight: 700; font-size: 1.7rem; line-height: 1.1; text-align: center; color: var(--cap, var(--ink)); margin: 10px 4px 2px; }
 
 /* stat tiles: clean pastels */
@@ -73,7 +80,7 @@ body:has(#agency) { background: #F6EFE4; }
 .ag-case .ag-pol { margin: 8px 6px 22px; }
 .ag-facts { margin: 4px 0 4px; display: grid; gap: 10px; }
 .ag-facts > div { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; align-items: baseline; }
-.ag-facts dt { font-family: "Fredoka", sans-serif; font-weight: 600; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--pacific); }
+.ag-facts dt { font-family: "Fredoka", sans-serif; font-weight: 600; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: #2A6C8A; }
 .ag-facts dd { margin: 0; font-size: 1.03rem; line-height: 1.45; }
 .ag-h3c { text-align: center; font-size: 1.45rem !important; margin: 38px 0 20px !important; }
 .ag-guests { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: stretch; }

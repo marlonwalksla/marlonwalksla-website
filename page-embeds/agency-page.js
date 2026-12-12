@@ -511,3 +511,31 @@
         boot();
       }
     })();
+
+/* Dec 12: Camera Ernesto flash (same idea as Home hero, no idle timers) and strict single-open Good to know. */
+try {
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function run() {
+    var cam = document.querySelector('.ag-sticker-btn'), timer = null;
+    if (cam) {
+      cam.addEventListener('click', function () {
+        if (reduce) return;
+        if (timer) clearTimeout(timer);
+        cam.classList.remove('is-flashing');
+        void cam.offsetWidth;
+        cam.classList.add('is-flashing');
+        timer = setTimeout(function () { cam.classList.remove('is-flashing'); }, 460);
+      });
+    }
+    var items = document.querySelectorAll('.ag-faq details');
+    [].forEach.call(items, function (d) {
+      d.addEventListener('toggle', function () {
+        if (!d.open) return;
+        [].forEach.call(items, function (o) { if (o !== d && o.open) o.open = false; });
+      });
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+})();
+} catch (e) { console.error('[agency-page] camera/faq', e); }

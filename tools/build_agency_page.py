@@ -28,13 +28,13 @@ GH = f"https://cdn.jsdelivr.net/gh/marlonwalksla/marlonwalksla-website@{SHA}/pag
 CDN = "https://cdn.prod.website-files.com/6a050f29c558b4d909196aad/"
 SITE = "https://www.marlonwalksla.com"
 EN, ES = "/travel-agency-group-tours", "/tours-para-agencias-de-viaje"
-IMG_SUNSET = CDN + "6b1a5990dc7f815d257d950c_agency-venice-sunset-group-bright.webp"  # brightened Dec 10 (images/agency/)
-IMG_HOLLY = CDN + "6b19ff51458bdbc78f277e1c_agency-guatemala-group-ovation-hollywood.webp"
-IMG_PIER = CDN + "6b1a47ce4416b968c7099cfd_agency-puebla-group-santa-monica-pier.webp"
+IMG_SUNSET = CDN + "6b1cacd5794c114e1ac8f447_agency-venice-sunset-800.webp"  # Dec 12: 800x600, 44.8 KB (images/agency/)
+IMG_HOLLY = CDN + "6b1cacd6839fbf4bb4b647e8_agency-guatemala-hollywood-640.webp"  # Dec 12: 640x480
+IMG_PIER = CDN + "6b1cacd65d7c865cae325304_agency-puebla-pier-640.webp"  # Dec 12: 640x480
 ERN_GUIDE = CDN + "6ae436f5cb91c1dbb4ea1298_Tour%20Guide%20541%20x%20800.avif"
-ERN_PHOTO = CDN + "6b1a5138b95e12f6bdb885f0_ernesto-photographer-cutout.webp"  # white box removed (images/ernesto/)
+ERN_PHOTO = CDN + "6b1ca03c87c2404e1b9a2f15_ernesto-camera-184.webp"  # Dec 12: same file as Home Camera Ernesto, 184x394
 ERN_POINT = CDN + "6ae4300b53389bcda1926254_Pointing%20(Left).avif"
-BANNER = CDN + "6b1a72af965a0c17fceef94d_agency-papel-picado-ernesto.webp"  # Marlon's papel picado banner (images/agency/)
+BANNER = CDN + "6b1ca03bfaaf7380cc267c43_papel-picado-110.webp"  # Dec 12: same file as Home banner, 498x110
 ERN_PARTY = CDN + "6ae4300bde3b2276599704af_Celebrate.avif"
 ERN_GUIDE = CDN + "6ae436f5cb91c1dbb4ea1298_Tour%20Guide%20541%20x%20800.avif"
 WA_NUM = "12692670410"
@@ -74,7 +74,7 @@ T = {
   alt_holly="Marlon taking a selfie with the group from Guatemala by the Christmas tree at Ovation Hollywood",
   alt_pier="The group from Puebla on the Santa Monica Pier at night, with the Ferris wheel lit up behind them",
   holly_cap="Hollywood, CA", pier_cap="Santa Monica Pier",
-  alt_ern_guide="Ernesto the piñata donkey dressed as a tour guide", alt_ern_photo="Ernesto the piñata donkey with an instant camera",
+  alt_ern_guide="Ernesto the piñata donkey dressed as a tour guide", cam_label="Ernesto the piñata donkey with a camera. Tap for a flash.", alt_ern_photo="Ernesto the piñata donkey with an instant camera",
   trust=[("Since 2023", "guiding in LA"), ("7,000+", "tourists guided"), ("4.9&#9733;", "from 525+ reviews"), ("English + Spanish", "full tours in either language")],
   how_h="How we work together",
   steps=[("Before the trip", [("map", "Itinerary review", "I check your plan against real LA travel times."),
@@ -147,7 +147,7 @@ T = {
   alt_holly="Marlon tomándose una selfie con el grupo de Guatemala junto al árbol de Navidad en Ovation Hollywood",
   alt_pier="El grupo de Puebla en el muelle de Santa Mónica de noche, con la rueda de la fortuna iluminada detrás",
   holly_cap="Hollywood, CA", pier_cap="Muelle de Santa Mónica",
-  alt_ern_guide="Ernesto, el burrito de piñata, vestido de guía de turistas", alt_ern_photo="Ernesto, el burrito de piñata, con una cámara instantánea",
+  alt_ern_guide="Ernesto, el burrito de piñata, vestido de guía de turistas", cam_label="Ernesto, el burrito de piñata, con una cámara. Toca para un flash.", alt_ern_photo="Ernesto, el burrito de piñata, con una cámara instantánea",
   trust=[("Desde 2023", "guiando en LA"), ("7,000+", "turistas guiados"), ("4.9&#9733;", "en 525+ reseñas"), ("Español + inglés", "tours completos en cualquiera de los dos")],
   how_h="Cómo trabajamos juntos",
   steps=[("Antes del viaje", [("map", "Revisión del itinerario", "Reviso tu plan con tiempos reales de traslado en LA."),
@@ -192,7 +192,7 @@ T = {
           ("Fuimos con nuestros hijos de 8 y 10 años y fue muy divertido.", "Valeria B., Google", ""),
           ("Fue ameno, amable y llevó el tour a buen ritmo, asegurándose de que todos se sintieran incluidos y cómodos.", "Nikos, GuruWalk", "traducido del inglés")],
   partners_b="Agencias con las que he trabajado:", partners="Family Tour (Guatemala) &middot; Ale x el Mundo Viajes (Puebla, México)",
-  faq_h="Bueno saber", stars_aria="5 de 5 estrellas",
+  faq_h="Bueno saberlo", stars_aria="5 de 5 estrellas",
   faq_p="Respuestas rápidas a la logística que más preguntan las agencias. ¿Tienes una pregunta sobre tu itinerario? Escríbeme directo.",
   faq_wa="Escríbeme por WhatsApp",
   faq=[("¿Trabajas bajo el nombre de nuestra agencia?", "Sí. De la recogida a la entrega en el hotel, represento a tu agencia sin costuras para que tus viajeros se sientan cuidados por el equipo con el que reservaron."),
@@ -282,12 +282,12 @@ def build(lang):
         f'<div class="ag-size {"sml"[k]}"><div class="ag-size-top"><h3>{h}</h3><span class="ag-count">{icon("users")}{p}</span></div><ul class="ag-modes">'
         + "".join(f'<li>{icon(m)}{t["modes"][m]}</li>' for m in ms) + f'</ul><p class="ag-price"><small>{note[0]}</small><span>{note[1]}</span><span>{note[2]}</span></p><p class="ag-go">{go}</p></div>'
         for k, (h, p, ms, note, go) in enumerate(t["sizes"]))
-    imgs = {"holly": (IMG_HOLLY, t["alt_holly"], t["holly_cap"], "-1.5deg;--frame:#2F5241;--cap:#FFFDF8;--tape:rgba(240,192,64,.85)"), "pier": (IMG_PIER, t["alt_pier"], t["pier_cap"], "1.2deg;--frame:#2E5372;--cap:#FFFDF8;--tape:rgba(238,158,128,.88)")}
+    imgs = {"holly": (IMG_HOLLY, t["alt_holly"], t["holly_cap"], "-1.5deg;--frame:#2F5241;--cap:#FFFDF8;--tape:rgba(244,206,100,.78)"), "pier": (IMG_PIER, t["alt_pier"], t["pier_cap"], "1.2deg;--frame:#2E5372;--cap:#FFFDF8;--tape:rgba(244,206,100,.78)")}
     cases = ""
     for k, c in enumerate(t["cases"]):
         src, alt, cap, rot = imgs[c["img"]]
-        stick = f'<img class="ag-sticker" src="{ERN_PHOTO}" alt="{t["alt_ern_photo"]}" width="374" height="800" loading="lazy">' if k == 0 else ""
-        cases += (f'<article class="ag-case"><figure class="ag-pol" style="--rot:{rot}"><img src="{src}" alt="{alt}" loading="lazy" decoding="async"><figcaption>{cap}</figcaption>{stick}</figure>'
+        stick = f'<button type="button" class="ag-sticker-btn" aria-label="{t["cam_label"]}"><img class="ag-sticker" src="{ERN_PHOTO}" alt="" width="184" height="394" loading="lazy" decoding="async"><span class="ag-cam-flash" aria-hidden="true"></span></button>' if k == 0 else ""
+        cases += (f'<article class="ag-case"><figure class="ag-pol" style="--rot:{rot}"><img src="{src}" alt="{alt}" width="640" height="480" loading="lazy" decoding="async"><figcaption>{cap}</figcaption>{stick}</figure>'
                   f'<h3>{c["h"]}</h3><dl class="ag-facts">' + "".join(f"<div><dt>{k}</dt><dd>{tx(v)}</dd></div>" for k, v in c["rows"]) + "</dl>"
                   f'<p class="ag-plan"><a class="ag-btn sm" href="#quote" data-pick="13+" data-places="{c["places"]}">{t["plan"]} &rarr;</a></p>'
                   '</article>')
@@ -308,7 +308,7 @@ def build(lang):
     <p class="ag-lead">{t['lead']}</p>
     <div class="ag-btns"><a class="ag-btn" href="#quote">{t['cta']}</a><a class="ag-btn wa" href="{wa}" target="_blank" rel="noopener">{icon("wa")}{t['wa_link']}</a></div>
    </div>
-   <figure class="ag-pol" style="--rot:1.5deg;--frame:#F8CE9A"><img src="{IMG_SUNSET}" alt="{t['alt_sunset']}" decoding="async" fetchpriority="high"><figcaption>{t['hero_cap']}</figcaption></figure>
+   <figure class="ag-pol" style="--rot:1.5deg;--frame:#F8CE9A;--tape:rgba(244,206,100,.78)"><img src="{IMG_SUNSET}" alt="{t['alt_sunset']}" width="800" height="600" loading="eager" decoding="async" fetchpriority="high"><figcaption>{t['hero_cap']}</figcaption></figure>
   </div>
   <ul class="ag-trust">{trust}</ul>
  </div>
