@@ -3084,80 +3084,8 @@
      "slug": "mariachi-plaza"
     },
     {
-     "id": "pan-dulce-challenge",
-     "order": 5,
-     "name": {
-      "en": "Pan dulce",
-      "es": "Pan dulce"
-     },
-     "top": {
-      "en": "PAN DULCE",
-      "es": "PAN DULCE"
-     },
-     "bottom": {
-      "en": "LOS ANGELES",
-      "es": "LOS ÁNGELES"
-     },
-     "icon": "cake",
-     "year": "",
-     "ink": "#D1495B",
-     "rot": -8,
-     "seed": 11,
-     "mapId": null,
-     "legacyKey": null,
-     "draft": false,
-     "area": "Eastside",
-     "cost": "$",
-     "tip": {
-      "en": "A challenge, not a place. Any panadería counts.",
-      "es": "Un reto, no un lugar. Cualquier panadería cuenta."
-     },
-     "challenge": {
-      "en": "Take a tray and tongs, and pick three pan dulce.",
-      "es": "Toma una charola y unas pinzas, y escoge tres panes dulces."
-     },
-     "mapLink": null,
-     "slug": "pan-dulce"
-    },
-    {
-     "id": "birria-challenge",
-     "order": 6,
-     "name": {
-      "en": "Birria",
-      "es": "Birria"
-     },
-     "top": {
-      "en": "BIRRIA",
-      "es": "BIRRIA"
-     },
-     "bottom": {
-      "en": "LOS ANGELES",
-      "es": "LOS ÁNGELES"
-     },
-     "icon": "taco",
-     "year": "",
-     "ink": "#D1495B",
-     "rot": 4,
-     "seed": 13,
-     "mapId": null,
-     "legacyKey": null,
-     "draft": false,
-     "area": "Eastside",
-     "cost": "$",
-     "tip": {
-      "en": "A challenge, not a place. Any birria spot counts.",
-      "es": "Un reto, no un lugar. Cualquier lugar de birria cuenta."
-     },
-     "challenge": {
-      "en": "Dip your taco in the consomé.",
-      "es": "Moja tu taco en el consomé."
-     },
-     "mapLink": null,
-     "slug": "birria"
-    },
-    {
      "id": "highland-park-york-and-figueroa",
-     "order": 7,
+     "order": 5,
      "name": {
       "en": "Highland Park",
       "es": "Highland Park"
@@ -3173,8 +3101,8 @@
      "icon": "pin",
      "year": "",
      "ink": "#D1495B",
-     "rot": -3,
-     "seed": 15,
+     "rot": -8,
+     "seed": 11,
      "mapId": "highland-park-york-and-figueroa-de510",
      "legacyKey": "highland-park-york-and-figueroa",
      "draft": true,
@@ -3193,7 +3121,7 @@
     },
     {
      "id": "guelaguetza",
-     "order": 8,
+     "order": 6,
      "name": {
       "en": "Guelaguetza",
       "es": "Guelaguetza"
@@ -3209,8 +3137,8 @@
      "icon": "stall",
      "year": "",
      "ink": "#D1495B",
-     "rot": 6,
-     "seed": 17,
+     "rot": 4,
+     "seed": 13,
      "mapId": "guelaguetza-ddc5c",
      "legacyKey": "guelaguetza",
      "draft": true,
@@ -3229,7 +3157,7 @@
     },
     {
      "id": "mission-san-gabriel-arc-ngel",
-     "order": 9,
+     "order": 7,
      "name": {
       "en": "Mission San Gabriel",
       "es": "Misión San Gabriel Arcángel"
@@ -3245,8 +3173,8 @@
      "icon": "mission",
      "year": "1771",
      "ink": "#D1495B",
-     "rot": -5,
-     "seed": 19,
+     "rot": -3,
+     "seed": 15,
      "mapId": "mission-san-gabriel-arc-ngel-7af32",
      "legacyKey": "mission-san-gabriel-arc-ngel",
      "draft": false,
