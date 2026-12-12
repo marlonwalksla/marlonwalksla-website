@@ -927,9 +927,11 @@
       var sc = document.createElement('script'); sc.src = MAIN + 'stamp-lib.js'; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc);
     }).then(function () { return MWStamp.load(MAIN); });
   }
+  /* Dec 12, 2026: the tours list lives here so the page no longer needs guides.json (it is only the fallback for map-only data now) */
+  var TOURS_DATA = {"free":{"en":"Free Downtown Walking Tour","es":"Free tour a pie por el centro","price":{"en":"Tip-based","es":"A propinas"},"len":{"en":"2.5 hrs","es":"2.5 h"},"note":{"en":"Learn LA's history","es":"Aprende la historia de LA"},"free":true,"u":{"en":"/free-walking-tour-los-angeles","es":"/free-tour-los-angeles-espanol"},"book":true},"foodwalk":{"en":"Downtown Food Walk","es":"Ruta de comida en el centro","len":{"en":"5 hrs","es":"5 h"},"note":{"en":"Groups up to 35","es":"Grupos de hasta 35"},"u":{"en":"/los-angeles-tours?tour=foodwalk#book-group","es":"/excursiones-los-angeles#group-tour"},"book":true},"sunset":{"en":"Hollywood Sign and Sunset Hike","es":"Letrero de Hollywood y atardecer","note":{"en":"Private, hotel pickup","es":"Privado, te recojo en tu hotel"},"u":{"en":"/los-angeles-tours?tour=sunset#book-private","es":"/excursiones-los-angeles#private-inquiry"}},"beach":{"en":"Beach Day","es":"Día de playa","note":{"en":"Private, hotel pickup","es":"Privado, te recojo en tu hotel"},"u":{"en":"/los-angeles-tours?tour=beach#book-private","es":"/excursiones-los-angeles#private-inquiry"}},"getty":{"en":"Family Outing at the Getty","es":"Salida en familia al Getty","note":{"en":"Private, hotel pickup","es":"Privado, te recojo en tu hotel"},"u":{"en":"/los-angeles-tours?tour=getty#book-private","es":"/excursiones-los-angeles#private-inquiry"}},"date":{"en":"Date Night","es":"Noche de cita","note":{"en":"Private, for two","es":"Privado, para dos"},"u":{"en":"/los-angeles-tours?tour=date#book-private","es":"/excursiones-los-angeles#private-inquiry"}},"build":{"en":"Build your own day","es":"Arma tu propio día","note":{"en":"Private, you pick the places","es":"Privado, tú eliges los lugares"},"u":{"en":"/los-angeles-tours?tour=build#book-private","es":"/excursiones-los-angeles#private-inquiry"}}};
   var D = null;
-  Promise.all([getJSON(DATA), loadLib()]).then(function (r) {
-    D = r[0];
+  Promise.all([getJSON(DATA).catch(function (e) { console.warn('[guides] guides.json not available, using the CMS only', e); return { version: 1, guides: [] }; }), loadLib()]).then(function (r) {
+    D = r[0]; if (!D.tours) D.tours = TOURS_DATA; if (!D.guides) D.guides = [];
     if (view === 'hub') renderHub(); else renderGuide();
   }).catch(function (e) { console.error('[guides]', e); root.innerHTML = '<p class="mwg-load">' + esc(T.fail) + '</p>'; });
 
@@ -1032,6 +1034,11 @@
       var rs = at('res'); if (rs) st.res = rs;
       var bk = at('booking'); if (bk) st.book = bk;
       var tr = at('tour'); if (tr && !(o.tours && o.tours.length)) st.tours = [tr];
+      var mi = at('mapid'); if (mi) st.mapId = mi;
+      var lk2 = at('legacy'); if (lk2) st.legacyKey = lk2;
+      var ic = at('icon'); if (ic) st.icon = ic;
+      var yr = at('year'); if (yr) st.year = yr;
+      var tk = at('tkeys').split(',').map(function (x) { return x.trim(); }).filter(function (k) { return TOURS[k]; }); if (tk.length) st.tours = tk;
       var tp = cmsRows(at('tips')); if (tp.length) st.tips = cmsDual(tp);
       var hi = cmsRows(at('hist')); if (hi.length) st.hist = cmsDual(hi);
       if (!(o.todo)) { var td = cmsRows(at('todo')).map(function (r) { return cmsParts(r)[0]; }); if (td.length) st.todo = cmsDual(td); }
