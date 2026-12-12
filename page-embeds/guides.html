@@ -951,6 +951,19 @@
       g.name = g.name || {}; if (nm) g.name[ES ? 'es' : 'en'] = nm;
       g.tagline = g.tagline || {}; if (tg) g.tagline[ES ? 'es' : 'en'] = tg;
       if (/^#[0-9a-f]{3,8}$/i.test(ink)) g.ink = ink; else if (!g.ink) g.ink = '#1D6F8F';
+      /* Dec 12, 2026: the guide's "Location summary" field, one line per location: slug|mapId|lat,lng|icon. */
+      var locs = cmsRows(at('locs'));
+      if (locs.length) {
+        var old = {}; (g.stops || []).forEach(function (o) { old[o.id] = o; });
+        g.stops = locs.map(function (r) {
+          var p = r.split('|'), o = old[p[0]] || {}, st = { id: p[0], icon: p[3] || o.icon || 'pin' };
+          if (p[1]) st.mapId = p[1]; else if (o.mapId) st.mapId = o.mapId;
+          if (o.legacyKey) st.legacyKey = o.legacyKey;
+          var c = (p[2] || '').split(',').map(parseFloat);
+          if (c.length === 2 && isFinite(c[0]) && isFinite(c[1])) st.coords = [c[1], c[0]]; else if (o.coords) st.coords = o.coords;
+          return st;
+        });
+      }
     });
   }
   function renderHub() {
