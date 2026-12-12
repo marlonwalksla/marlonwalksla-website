@@ -988,6 +988,9 @@
       if (pos.length === 2 && isFinite(pos[0]) && isFinite(pos[1])) st.coords = [pos[1], pos[0]];
       ['line', 'hood', 'time', 'cat', 'cost', 'best', 'hours', 'know', 'pitch', 'dirnote'].forEach(function (k) { var v = at(k); if (v) st[k] = cmsDual(v); });
       var ad = at('addr'); if (ad) st.addr = ad;
+      var im = function (k) { var i = el.querySelector('img[data-k="' + k + '"]'), u = i && (i.getAttribute('src') || '').trim(); return u && /^https?:/.test(u) ? u : ''; };
+      var ph = im('photo'); if (ph) st.photo = ph;
+      var ar = im('art'); if (ar) st.art = ar;
       var rs = at('res'); if (rs) st.res = rs;
       var bk = at('booking'); if (bk) st.book = bk;
       var tr = at('tour'); if (tr && !(o.tours && o.tours.length)) st.tours = [tr];
