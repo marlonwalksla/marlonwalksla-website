@@ -427,7 +427,7 @@
       var ln = [['ig', 'Instagram', 'https://www.instagram.com/'], ['tt', 'TikTok', 'https://www.tiktok.com/@'], ['yt', 'YouTube', 'https://www.youtube.com/@'], ['li', 'LinkedIn', 'https://www.linkedin.com/in/'], ['web', ES ? 'Sitio web' : 'Website', '']].map(function (x) {
         var v = a(x[0]); return v ? '<a href="' + esc(x[2] ? at(v, x[2]) : (/^https?:/i.test(v) ? v : 'https://' + v)) + '" target="_blank" rel="noopener" data-au="' + x[0] + '">' + esc(x[1]) + '</a>' : '';
       }).filter(Boolean).join(' · ');
-      return '<p class="mwl-by mwl-au"><b>' + esc(nm) + '</b>' + (a('bio') ? ' ' + esc(a('bio')) : '') + (ln ? ' ' + ln : '') + '</p>';
+      return '<p class="mwl-by mwl-au"><b>' + (ES ? 'Por ' : 'By ') + esc(nm) + '</b>' + (a('bio') ? ' ' + esc(a('bio')) : '') + (ln ? ' ' + ln : '') + '</p>';
     }
     var BMK = 'marlon_guide_bookmarks', cred = G.credit || {}, mp = null, mpMk = [], picked = null, vw = 'map', stay = {};
     var F = { q: '', area: '', cuisine: '', price: '', metro: '', st: 'all' }, ME = null, WALK = 0.5, LNS = G.lines || {}, LNK = Object.keys(LNS).sort();
@@ -480,7 +480,7 @@
     function opt(list, all, val) { return '<option value="">' + esc(all) + '</option>' + list.map(function (x) { return '<option value="' + esc(x) + '"' + (x === val ? ' selected' : '') + '>' + esc(GL[x] || x) + '</option>'; }).join(''); }
     var h = '<div class="mwl"><section class="mwl-env" id="mwl-env">' +
       '<div class="mwg-band mwl-band"><div class="mwg-band-h" id="mwg-h"></div>' +
-      '<p class="mwl-by">' + esc(LT.byL) + ' <a href="' + esc(cred.url) + '" target="_blank" rel="noopener" data-cr="article">' + esc(cred.name || '') + '</a>. ' + esc(LT.byP) + ' <a href="' + esc(cred.url) + '" target="_blank" rel="noopener" data-cr="article2">' + esc(LT.article) + ' →</a></p>' + authorHtml() + '</div>' +
+      authorHtml() + '<p class="mwl-by">' + esc(LT.byP) + ' <a href="' + esc(cred.url) + '" target="_blank" rel="noopener" data-cr="article2">' + esc(LT.article) + ' →</a></p></div>' +
       '<div class="mwl-main v-map" id="mwl-main"><div class="mwl-tabrow"><div class="mwl-tabs" role="group" aria-label="View">' + [['list', LT.vList], ['map', LT.vMap]].map(function (x) { return '<button type="button" data-v="' + x[0] + '" aria-pressed="' + (x[0] === 'map') + '">' + esc(x[1]) + '</button>'; }).join('') + '</div>' +
       '<div class="mwl-tabs mwl-tabs2" role="group" aria-label="Show">' + [['all', LT.all], ['mine', LT.mine]].map(function (x) { return '<button type="button" data-st="' + x[0] + '" aria-pressed="' + (x[0] === 'all') + '">' + esc(x[1]) + ' <b></b></button>'; }).join('') + '</div></div>' +
       '<div class="mwl-f mwl-fbox"><input class="wide" type="search" id="mwl-q" placeholder="' + esc(LT.search) + '" aria-label="' + esc(LT.search) + '" autocomplete="off">' +
