@@ -87,19 +87,19 @@ body:has(.hm-hero) #team-split, body:has(.hm-hero) #private-split { display: non
 /* ---------- photo frames (frame color matches the photo) ---------- */
 .hm-frame { position: relative; margin: 0; padding: 12px 12px 8px; border-radius: 4px; background: var(--fr, #F8CE9A); transform: rotate(var(--rot, 1.2deg));
   box-shadow: 0 1px 2px rgba(38,29,18,.2), 0 10px 22px rgba(38,29,18,.13); transition: transform .25s ease-out; }
-.hm-frame::before { content: ""; position: absolute; z-index: 2; top: -11px; left: 50%; width: 78px; height: 22px; transform: translateX(-50%) rotate(-3deg); background: var(--tape, rgba(244,196,48,.78)); }
+.hm-frame::before { content: ""; position: absolute; z-index: 2; top: -11px; left: 50%; width: 78px; height: 22px; transform: translateX(-50%) rotate(-3deg); background: var(--tape, rgba(244, 206, 100, 0.78)); }
 .hm-frame img { display: block; width: 100%; height: auto; aspect-ratio: var(--ar, 4 / 3); object-fit: cover; object-position: var(--pos, 50% 50%); border-radius: 2px; }
 .hm-frame figcaption { font-family: "Caveat", "Segoe Script", cursive; font-weight: 700; font-size: clamp(1.25rem, 2.3vw, 1.6rem); overflow-wrap: anywhere; line-height: 1.1; text-align: center; color: var(--cap, #1D242B); margin: 8px 4px 2px; }
-.hm-frame.is-sun { --fr: #FDB515; --cap: #1D242B; --tape: rgba(255,253,248,.8); } /* California Gold: not used on Home now (gold = buttons) */
-.hm-frame.is-pink { --fr: #F0B6C6; --cap: #1D242B; --tape: rgba(244,196,48,.75); } /* soft bougainvillea */ /* Marlon and Ernesto: frames that are not a tour card */
-.hm-frame.is-pine { --fr: #2F5241; --cap: #FFFDF8; --tape: rgba(244,196,48,.8); }
-.hm-frame.is-twilight { --fr: #2E5372; --cap: #FFFDF8; --tape: rgba(248,206,154,.85); }
-.hm-frame.is-orange { --fr: #F8CE9A; --cap: #1D242B; --tape: rgba(224,122,95,.7); } /* warm golden apricot */
-.hm-frame.is-green { --fr: #B7DEC2; --cap: #1D242B; --tape: rgba(248,206,154,.95); } /* soft palm leaf */
-.hm-frame.is-cream { --fr: #FFFDF8; --cap: #1D242B; --tape: rgba(224,122,95,.55); box-shadow: 0 1px 2px rgba(29,36,43,.10), 0 8px 22px rgba(29,36,43,.10); } /* warm cream: frames sitting on colored postcards (book, meet) */
-.hm-frame.is-blue { --fr: #9ECDE6; --cap: #1D242B; --tape: rgba(248,206,154,.95); } /* soft poolside sky */
-.hm-frame.is-sage { --fr: #5A9367; --cap: #FFFDF8; --tape: rgba(244,196,48,.8); }
-.hm-frame.is-pacific { --fr: #3A86A8; --cap: #FFFDF8; --tape: rgba(248,206,154,.85); }
+.hm-frame.is-sun { --fr: #FDB515; --cap: #1D242B; --tape: rgba(244, 206, 100, 0.78); } /* California Gold: not used on Home now (gold = buttons) */
+.hm-frame.is-pink { --fr: #F0B6C6; --cap: #1D242B; --tape: rgba(244, 206, 100, 0.78); } /* soft bougainvillea */ /* Marlon and Ernesto: frames that are not a tour card */
+.hm-frame.is-pine { --fr: #2F5241; --cap: #FFFDF8; --tape: rgba(244, 206, 100, 0.78); }
+.hm-frame.is-twilight { --fr: #2E5372; --cap: #FFFDF8; --tape: rgba(244, 206, 100, 0.78); }
+.hm-frame.is-orange { --fr: #F8CE9A; --cap: #1D242B; --tape: rgba(244, 206, 100, 0.78); } /* warm golden apricot */
+.hm-frame.is-green { --fr: #B7DEC2; --cap: #1D242B; --tape: rgba(244, 206, 100, 0.78); } /* soft palm leaf */
+.hm-frame.is-cream { --fr: #FFFDF8; --cap: #1D242B; --tape: rgba(244, 206, 100, 0.78); box-shadow: 0 1px 2px rgba(29,36,43,.10), 0 8px 22px rgba(29,36,43,.10); } /* warm cream: frames sitting on colored postcards (book, meet) */
+.hm-frame.is-blue { --fr: #9ECDE6; --cap: #1D242B; --tape: rgba(244, 206, 100, 0.78); } /* soft poolside sky */
+.hm-frame.is-sage { --fr: #5A9367; --cap: #FFFDF8; --tape: rgba(244, 206, 100, 0.78); }
+.hm-frame.is-pacific { --fr: #3A86A8; --cap: #FFFDF8; --tape: rgba(244, 206, 100, 0.78); }
 /* zoomed crop: the photo is scaled inside a clipped box (no new image file needed) */
 .hm-crop { display: block; overflow: hidden; border-radius: 2px; aspect-ratio: var(--ar, 4 / 3); }
 .hm-crop img { width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; object-position: var(--pos, 50% 50%); transform: scale(var(--zoom, 1)); transform-origin: var(--origin, 50% 50%); }
@@ -109,6 +109,8 @@ body:has(.hm-hero) #team-split, body:has(.hm-hero) #private-split { display: non
 .hm-trust { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 2px 0 14px !important; font-family: "Fredoka", sans-serif; font-weight: 500; font-size: 1rem; color: var(--ink); }
 .hm-trust .hm-star { color: var(--sun); }
 .hm-trust .hm-sep { color: rgba(29,36,43,.3); }
+.hm-hl { border-radius: 6px; padding: 1px 6px; font-weight: 700; color: #1D242B; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.hm-hl.is-a { background: #FCEADE; } .hm-hl.is-g { background: #DFF0E3; } .hm-hl.is-b { background: #DDF0F9; }
 .hm-lead { font-size: 1.12rem; line-height: 1.65; color: var(--text); margin: 0 0 22px !important; max-width: 520px; text-wrap: balance; }
 .hm-hero-photo { position: relative; max-width: 440px; justify-self: center; width: 100%; }
 .hm-hero-photo .mws, .hm-hero-photo .hm-frame { width: 100%; }
@@ -136,7 +138,7 @@ body:has(.hm-hero) #team-split, body:has(.hm-hero) #private-split { display: non
 .hm-pills { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; padding: 0; list-style: none; }
 .hm-door .hm-h3 { text-align: center; }
 .hm-door .hm-pills { justify-content: center; align-content: start; align-items: start; }
-.hm-pills li { font-family: "Fredoka", sans-serif; font-weight: 500; font-size: .9rem; line-height: 1.2; padding: 5px 11px; border-radius: 999px; background: var(--pill); color: var(--pill-ink); }
+.hm-pills li { font-family: "Fredoka", sans-serif; font-weight: 500; font-size: .9rem; line-height: 1.2; white-space: nowrap; padding: 4px 10px; border-radius: 999px; background: var(--pill); color: var(--pill-ink); }
 .hm-door .hm-body { font-size: 1rem; line-height: 1.55; margin: 0 0 14px !important; }
 .hm-checks { list-style: none; margin: 0 0 20px; padding: 0; display: grid; gap: 8px; }
 .hm-checks li { position: relative; padding-left: 28px; font-size: .98rem; line-height: 1.45; color: var(--ink); }
@@ -271,7 +273,9 @@ body:has(.hm-hero) #team-split, body:has(.hm-hero) #private-split { display: non
 .hm-faq-l .hm-body { margin-bottom: 22px !important; }
 .hm-faq-ern { display: block; width: 84px; height: auto; margin: 0 auto 12px; filter: drop-shadow(0 4px 6px rgba(0,0,0,.16)); }
 .hm-faq-ctas { display: flex; flex-direction: column; align-items: center; gap: 12px; }
-.hm-faq-ctas .hm-btn { width: 100%; max-width: 320px; }
+.hm-faq-ctas .hm-btn { width: 100%; max-width: 320px; color: #1D242B !important; border: 1.5px solid transparent; }
+.hm-faq-ctas .hm-btn.is-agency { background: #FFFFFF; border-color: #E07A5F; box-shadow: none; }
+.hm-faq-ctas .hm-btn.is-agency:hover { background: #FCEADE; }
 .hm-faq-ctas .hm-link { font-size: .98rem; text-align: center; justify-content: center; text-wrap: balance; }
 .hm-faq-list { display: grid; gap: 12px; margin: 0; }
 .hm-faq-item { background: #FFFFFF; border: 1px solid rgba(29,36,43,.08); border-radius: 16px; box-shadow: 0 6px 18px rgba(84,62,40,.06); overflow: hidden; }
@@ -391,3 +395,5 @@ body:has(.hm-hero) footer.custom-footer { border-top: 0 !important; }
   .hm-btn, .hm-frame, .hm-gcard, .hm-rv-google, .hm .mwla-lang-opt { transition: none !important; animation: none !important; }
   .hm-btn:hover, .hm-gcard:hover, .hm-rv-google:hover { transform: none; }
 }
+
+@media (min-width: 960px) and (max-width: 1100px) { .hm-door .hm-pills li { font-size: .84rem; padding: 4px 8px; } .hm-door .hm-pills { gap: 5px; } }
