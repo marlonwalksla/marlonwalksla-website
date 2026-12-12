@@ -152,7 +152,7 @@ T = {
      "btn": "Ver página de agencias", "href": "/tours-para-agencias-de-viaje",
      "img": "venice", "frame": "is-orange", "rot": "-1.2deg", "alt": "Marlon y un grupo al atardecer en Venice Beach", "cap": "Atardecer en grupo en Venice"},
     {"cls": "is-gold", "title": "Tours Privados en LA", "pills": ["Parejas", "Familias", "Amigos"],
-     "body": "Citas en pareja, salidas en familia o celebraciones especiales. Dime qué quieres conocer y yo me encargo del resto.",
+     "body": "Excursiones privadas para citas en pareja, salidas en familia o celebraciones especiales. Dime qué quieres conocer y yo me encargo del resto.",
      "checks": ["Noche en Beverly Hills", "Santa Mónica y Venice Beach", "Caminata al Hollywood Sign"],
      "btn": "Explorar tours privados", "href": "/excursiones-los-angeles",
      "img": "private", "frame": "is-green", "rot": "1.2deg", "alt": "Marlon y dos invitados sonriendo en el sendero bajo el Observatorio Griffith", "cap": "Caminata al Griffith"},
