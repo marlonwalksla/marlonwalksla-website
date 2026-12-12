@@ -29,7 +29,7 @@ CDN = "https://cdn.prod.website-files.com/6a050f29c558b4d909196aad/"
 SITE = "https://www.marlonwalksla.com"
 EN, ES = "/travel-agency-group-tours", "/tours-para-agencias-de-viaje"
 IMG_SUNSET = CDN + "6b1cb6c7b21f54c89ce11f35_agency-venice-sunset-800x480.webp"  # Dec 12 round 3: tighter crop, 800x480 (5:3), 36 KB (images/agency/)
-ERN_EXPLORER = CDN + "6ae4300bb3475c17e0bb3730_Hiking.avif"  # Explorer Ernesto (same file as the Home guides), 208x400
+ERN_EXPLORER = CDN + "6b1cbb3302632ba37dcc29b2_ernesto-santa-monica-204.avif"  # Santa Monica Ernesto, resized from the Library asset 6ae4300b9212a0209aa9528b (319x400) to 204x256
 ERN_POINT_R = CDN + "6ae4300b0f4f05b22191d294_Pointing%20(Right).avif"  # Pointing (Right), 283x400, for Good to know
 IMG_HOLLY = CDN + "6b1cacd6839fbf4bb4b647e8_agency-guatemala-hollywood-640.webp"  # Dec 12: 640x480
 IMG_PIER = CDN + "6b1cacd65d7c865cae325304_agency-puebla-pier-640.webp"  # Dec 12: 640x480
@@ -76,7 +76,7 @@ T = {
   alt_holly="Marlon taking a selfie with the group from Guatemala by the Christmas tree at Ovation Hollywood",
   alt_pier="The group from Puebla on the Santa Monica Pier at night, with the Ferris wheel lit up behind them",
   holly_cap="Hollywood, CA", pier_cap="Santa Monica Pier",
-  alt_ern_guide="Ernesto the piñata donkey dressed as a tour guide", cam_label="Ernesto the piñata donkey with a camera. Tap for a flash.", exp_label="Explorer Ernesto the piñata donkey with a backpack. Tap for a hop.", pt_label="Ernesto the piñata donkey pointing to the answers. Tap for a wave.", alt_ern_photo="Ernesto the piñata donkey with an instant camera",
+  alt_ern_guide="Ernesto the piñata donkey dressed as a tour guide", cam_label="Ernesto the piñata donkey with a camera. Tap for a flash.", exp_label="Ernesto the piñata donkey, dressed for Santa Monica. Tap for a hop.", pt_label="Ernesto the piñata donkey pointing to the answers. Tap for a wave.", alt_ern_photo="Ernesto the piñata donkey with an instant camera",
   trust=[("Since 2023", "guiding in LA"), ("7,000+", "tourists guided"), ("4.9&#9733;", "from 525+ reviews"), ("English + Spanish", "full tours in either language")],
   how_h="How we work together",
   steps=[("Before the trip", [("map", "Itinerary review", "I check your plan against real LA travel times."),
@@ -149,7 +149,7 @@ T = {
   alt_holly="Marlon tomándose una selfie con el grupo de Guatemala junto al árbol de Navidad en Ovation Hollywood",
   alt_pier="El grupo de Puebla en el muelle de Santa Mónica de noche, con la rueda de la fortuna iluminada detrás",
   holly_cap="Hollywood, CA", pier_cap="Muelle de Santa Mónica",
-  alt_ern_guide="Ernesto, el burrito de piñata, vestido de guía de turistas", cam_label="Ernesto, el burrito de piñata, con una cámara. Toca para un flash.", exp_label="Ernesto explorador, el burrito de piñata, con mochila. Toca para un saltito.", pt_label="Ernesto, el burrito de piñata, señalando las respuestas. Toca para un saludo.", alt_ern_photo="Ernesto, el burrito de piñata, con una cámara instantánea",
+  alt_ern_guide="Ernesto, el burrito de piñata, vestido de guía de turistas", cam_label="Ernesto, el burrito de piñata, con una cámara. Toca para un flash.", exp_label="Ernesto, el burrito de piñata, listo para Santa Mónica. Toca para un saltito.", pt_label="Ernesto, el burrito de piñata, señalando las respuestas. Toca para un saludo.", alt_ern_photo="Ernesto, el burrito de piñata, con una cámara instantánea",
   trust=[("Desde 2023", "guiando en LA"), ("7,000+", "turistas guiados"), ("4.9&#9733;", "en 525+ reseñas"), ("Español + inglés", "tours completos en cualquiera de los dos")],
   how_h="Cómo trabajamos juntos",
   steps=[("Antes del viaje", [("map", "Revisión del itinerario", "Reviso tu plan con tiempos reales de traslado en LA."),
@@ -310,7 +310,7 @@ def build(lang):
     <p class="ag-lead">{t['lead']}</p>
     <div class="ag-btns"><a class="ag-btn" href="#quote">{t['cta']}</a><a class="ag-btn wa" href="{wa}" target="_blank" rel="noopener">{icon("wa")}{t['wa_link']}</a></div>
    </div>
-   <figure class="ag-pol ag-heropol" style="--rot:1.5deg;--frame:#F8CE9A;--tape:rgba(244,206,100,.78)"><img src="{IMG_SUNSET}" alt="{t['alt_sunset']}" width="800" height="480" loading="eager" decoding="async" fetchpriority="high"><figcaption>{t['hero_cap']}</figcaption><button type="button" class="ag-sticker-btn ag-explorer" aria-label="{t['exp_label']}"><img class="ag-sticker" src="{ERN_EXPLORER}" alt="" width="208" height="400" loading="eager" decoding="async"></button></figure>
+   <figure class="ag-pol ag-heropol" style="--rot:1.5deg;--frame:#F8CE9A;--tape:rgba(244,206,100,.78)"><img src="{IMG_SUNSET}" alt="{t['alt_sunset']}" width="800" height="480" loading="eager" decoding="async" fetchpriority="high"><figcaption>{t['hero_cap']}</figcaption><button type="button" class="ag-sticker-btn ag-explorer" aria-label="{t['exp_label']}"><img class="ag-sticker" src="{ERN_EXPLORER}" alt="" width="204" height="256" loading="eager" decoding="async"></button></figure>
   </div>
   <ul class="ag-trust">{trust}</ul>
  </div>

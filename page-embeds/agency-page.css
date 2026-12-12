@@ -112,7 +112,7 @@ body:has(#agency) { background: #F6EFE4; }
 
 /* how we work */
 .ag-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; counter-reset: st; margin: 0; padding: 0; }
-.ag-steps > li { list-style: none; counter-increment: st; background: #fff; border-radius: 14px; box-shadow: var(--inner); padding: 24px 20px 14px; }
+.ag-steps > li { list-style: none; counter-increment: st; background: #fff; border: 2px solid var(--c, var(--coral)); border-radius: 20px; box-shadow: var(--soft); padding: 24px 20px 14px; } /* outline = number circle color, same weight/radius/shadow as Home .hm-door (Dec 12) */
 .ag-steps > li h3 { display: flex; align-items: center; gap: 10px; }
 .ag-steps > li h3::before { content: counter(st); flex: none; display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--c, var(--coral)); color: #fff; font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 1.05rem; }
 .ag-steps > li:nth-child(2) { --c: var(--pacific); } .ag-steps > li:nth-child(3) { --c: var(--sagec); }
@@ -125,8 +125,8 @@ body:has(#agency) { background: #F6EFE4; }
 /* group sizes: palm-green postcard, white tier cards with colored top bars */
 .ag-card.postcard.palm { --fill: #DFF0E3; }
 .ag-sizes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-.ag-size { --acc: #E07A5F; --tint: #FCE3DA; display: flex; flex-direction: column; background: #fff; border-radius: 14px; border: 1px solid rgba(29,36,43,.06); border-top: 4px solid var(--acc); box-shadow: var(--inner); padding: 20px 20px 18px; }
-.ag-size.m { --acc: #3A86A8; --tint: #DDEFF7; } .ag-size.l { --acc: #E5B420; --tint: #FCEFC6; }
+.ag-size { --acc: #E07A5F; --tint: #FCE3DA; display: flex; flex-direction: column; background: #fff; border-radius: 20px; border: 2px solid var(--acc); box-shadow: var(--soft); padding: 22px 20px 18px; } /* outline = tier pill color, same as Home .hm-door (Dec 12) */
+.ag-size.m { --acc: #3A86A8; --tint: #DDEFF7; } .ag-size.l { --acc: #D4A017; --tint: #FCEFC6; }
 .ag-size-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: 0 0 14px; }
 .ag-size-top h3 { margin: 0; }
 .ag-count { display: inline-flex; align-items: center; gap: 6px; background: var(--tint); border-radius: 999px; padding: 4px 12px 4px 10px; font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 1.05rem; white-space: nowrap; }
