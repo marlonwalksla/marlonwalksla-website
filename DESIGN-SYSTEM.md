@@ -64,6 +64,12 @@ Every page follows the same 3 layers. Layer 1 never changes. Layer 2 gives each 
 12. **Gold outline contrast.** `#D4A017` on white is about 2.4:1. It is a decorative card outline (all text inside is `#1D242B`), so it does not fail text contrast, but it is lighter than the coral and blue outlines. Do not use it for essential controls.
 13. **Other card rows still on the old look.** The agency case-study cards (2-up) and guest quote cards (3-up) have no colored outline yet. The guest quotes are the only other 3-up row on the agency pages; decide whether they should follow the rule or stay quiet reviews.
 14. **Explorer sticker swap.** The agency hero used Hiking Ernesto (`6ae4300bb3475c17e0bb3730_Hiking.avif`, 208x400, shared with the Home guides) until Dec 12. It is now Santa Monica Ernesto, resized from the Library file `6ae4300b9212a0209aa9528b_Santa Monica.avif` (319x400, 18 KB) to `6b1cbb3302632ba37dcc29b2_ernesto-santa-monica-204.avif` (204x256, 9 KB). The class name `.ag-explorer` is kept for the hop behavior.
+15. **Round 5 wording clash.** The spec asked for a "Most popular for agencies" badge. That is an unverified claim, so the Large tier shows "Best for agency groups" / "Ideal para grupos de agencia". Swap only if it is true.
+16. **Two card styles in one section family.** "How we work" cards use a 4px top bar plus a soft tinted border; the tier cards use the 2px outline plus a tinted header band. Both follow the card's accent color. Layer 3 still describes the 2px outline as the default.
+17. **Spec titles kept short.** The round 5 spec's ES titles differed from the live ones, so the existing ES titles stay and only the Caveat subheads are new.
+18. **Caveat ink.** The round 5 subheads use `#9E3054` (7:1 on white, 5.9:1 or better on the pastel cards), not `--pen #B84E68` or `#8E4157`.
+19. **Arrows dropped from tier pills.** All three jump pills (Small, Medium, Large) have no arrow now, not just the gold one.
+20. **Overflow clip.** `.ag { overflow-x: clip; }` was added because the sunburst layer pushed the page 1 to 3px wide on phones.
 
 ## Postcard craft (agency pages, Dec 12 round 5)
 - **Hand subheads:** a Caveat line in `#9E3054` under the Lilita title of each middle section (How we work, Group sizes, Tell me about your group). Gray intros stay to one short line so they do not collide. Older pen colors `#B84E68` and `#8E4157` stay on other pages.
@@ -73,9 +79,3 @@ Every page follows the same 3 layers. Layer 1 never changes. Layer 2 gives each 
 - **Quote form card:** white, 4px `#E07A5F` top bar, richer paper shadow, Tour Guide Ernesto 54px riding a faint dashed trail behind the five progress dots.
 - **Height-sized hero sticker:** Santa Monica Ernesto is sized by height (116px desktop, 86px at 640px and below), tucked bottom-right of the hero frame. Hover tilts, click or tap runs ocean sway, sunburst glow and four sparkles, and the Venice photo warms for about 1 second. No idle animation. The spec CSS is scoped as `.ag-pol .ag-sunset-img` to beat `.ag-pol img`.
 - **Overflow:** `.ag { overflow-x: clip; }` keeps the burst layer from adding sideways scroll on phones.
-15. **Round 5 wording clash.** The spec asked for a "Most popular for agencies" badge. That is an unverified claim, so the Large tier shows "Best for agency groups" / "Ideal para grupos de agencia". Swap only if it is true.
-16. **Two card styles in one section family.** "How we work" cards use a 4px top bar plus a soft tinted border; the tier cards use the 2px outline plus a tinted header band. Both follow the card's accent color. Layer 3 still describes the 2px outline as the default.
-17. **Spec titles kept short.** The round 5 spec's ES titles differed from the live ones, so the existing ES titles stay and only the Caveat subheads are new.
-18. **Caveat ink.** The round 5 subheads use `#9E3054` (about 7:1 on white and on the pastel cards), not `--pen #B84E68` or `#8E4157`.
-19. **Arrows dropped from tier pills.** All three jump pills (Small, Medium, Large) have no arrow now, not just the gold one.
-20. **Overflow clip.** `.ag { overflow-x: clip; }` was added because the sunburst layer pushed the page 1 to 3px wide on phones.
