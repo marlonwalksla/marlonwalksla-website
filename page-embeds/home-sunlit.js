@@ -201,6 +201,47 @@ try {
     'Prueba Villa\u2019s Tacos en Grand Central Market.'
   ];
   var tipList = isEs ? tipsEs : tipsEn;
+  var factsEn = [
+    'Angels Flight opened in 1901. It is known as the world\u2019s shortest railway.',
+    'Grand Central Market opened in 1917. Today it has more than 30 restaurants.',
+    'LA City Hall opened in 1928. It was the tallest building in the city for more than 30 years.',
+    'The Hollywood Sign first said \u201cHollywoodland\u201d in 1923. The \u201cland\u201d was dropped in 1949.',
+    'Urban Light at LACMA is made of 202 vintage street lamps.',
+    'Los Angeles was founded in 1781 by 44 settlers.'
+  ];
+  var factsEs = [
+    'Angels Flight abri\u00f3 en 1901. Se le conoce como el ferrocarril m\u00e1s corto del mundo.',
+    'Grand Central Market abri\u00f3 en 1917. Hoy tiene m\u00e1s de 30 restaurantes.',
+    'El City Hall de LA abri\u00f3 en 1928. Fue el edificio m\u00e1s alto de la ciudad por m\u00e1s de 30 a\u00f1os.',
+    'El letrero de Hollywood dec\u00eda \u201cHollywoodland\u201d en 1923. Le quitaron \u201cland\u201d en 1949.',
+    'Urban Light, en el LACMA, est\u00e1 hecho de 202 faroles antiguos.',
+    'Los \u00c1ngeles se fund\u00f3 en 1781 con 44 colonos.'
+  ];
+  var factList = isEs ? factsEs : factsEn;
+  [].forEach.call(document.querySelectorAll('.hm-ernesto-fact-wrap'), function (wrap) {
+    var fbtn = wrap.querySelector('.hm-ernesto-fact-btn');
+    var fb = wrap.querySelector('.hm-fact-bubble');
+    if (!fbtn || !fb) return;
+    var fi = 0, shown = false, hideT = null, popT = null;
+    fbtn.addEventListener('click', function () {
+      fb.textContent = factList[fi];
+      fi = (fi + 1) % factList.length;
+      fb.classList.add('is-open');
+      fbtn.setAttribute('aria-expanded', 'true');
+      fbtn.classList.remove('is-pop');
+      void fbtn.offsetWidth;
+      fbtn.classList.add('is-pop');
+      clearTimeout(popT); popT = setTimeout(function () { fbtn.classList.remove('is-pop'); }, 520);
+      clearTimeout(hideT);
+      hideT = setTimeout(function () { fb.classList.remove('is-open'); fbtn.setAttribute('aria-expanded', 'false'); }, 5500);
+    });
+    document.addEventListener('click', function (e) {
+      if (!wrap.contains(e.target)) { fb.classList.remove('is-open'); fbtn.setAttribute('aria-expanded', 'false'); clearTimeout(hideT); }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { fb.classList.remove('is-open'); fbtn.setAttribute('aria-expanded', 'false'); clearTimeout(hideT); }
+    });
+  });
   var arrowL = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var arrowR = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var tipBoxes = [];
