@@ -125,7 +125,7 @@ T = {
              "Welcome to my city! Welcome to LA! I want you and your group to see the best of what LA has to offer. Today I guide solo travelers, families and travel agency groups from Latin America, the US, Canada and Europe, in English and Spanish, with my mascot Ernesto leading the way."],
   "m_link": "Read my story", "m_alt": "Marlon with open arms above the Hollywood Sign, with Los Angeles spread out behind him", "m_cap": "Above the Hollywood Sign",
   "ig_h2": "Capturing moments in LA", "ig_intro": "Photos from our tours and from my own adventures around the city.", "ig_btn": "Follow on Instagram",
-  "f_photo": ("Explore top photo spots", "/maps?passport=photo-spots&from=guides", "Ernesto holding a photo frame. Explore the top photo spots guide."), "f_h2": "Good to know", "f_intro": "Quick answers before you book.",
+  "f_fact": ("Tap for an LA fun fact", "Ernesto with a photo frame. Tap for an LA fun fact."), "f_h2": "Good to know", "f_intro": "Quick answers before you book.",
   "f_b1": ("Explore my tours", "/los-angeles-tours"), "f_b2": ("Explore Ernesto's guides", "/guides"),
   "f_link": ("For travel agencies", "/travel-agency-group-tours"),
   "faq": [
@@ -188,7 +188,7 @@ T = {
              "¡Bienvenidos a mi ciudad! ¡Bienvenidos a LA! Quiero que tú y tu grupo vean lo mejor que LA tiene para ofrecer. Hoy guío a viajeros solos, familias y grupos de agencias de Latinoamérica, Estados Unidos, Canadá y Europa, en español y en inglés, con mi mascota Ernesto al frente."],
   "m_link": "Conoce mi historia", "m_alt": "Marlon con los brazos abiertos sobre el letrero de Hollywood, con Los Ángeles detrás", "m_cap": "Sobre el letrero de Hollywood",
   "ig_h2": "Capturando momentos en LA", "ig_intro": "Fotos de nuestros tours y de mis aventuras por la ciudad.", "ig_btn": "Seguir en Instagram",
-  "f_photo": ("Explora los mejores lugares para fotos", "/mapa-los-angeles?passport=photo-spots&from=guides", "Ernesto con un marco de foto. Explora la guía de lugares para fotos."), "f_h2": "Bueno saberlo", "f_intro": "Respuestas rápidas antes de reservar.",
+  "f_fact": ("Toca para un dato de LA", "Ernesto con un marco de foto. Toca para un dato de LA."), "f_h2": "Bueno saberlo", "f_intro": "Respuestas rápidas antes de reservar.",
   "f_b1": ("Explorar mis tours", "/excursiones-los-angeles"), "f_b2": ("Explorar las guías de Ernesto", "/guias"),
   "f_link": ("Para agencias de viaje", "/tours-para-agencias-de-viaje"),
   "faq": [
@@ -417,10 +417,10 @@ def igfaq(t, lang):
    <div class="hm-faq-l">
     <h2 class="hm-h2" id="hm-f-h">{e(t["f_h2"])}</h2>
     <p class="hm-body">{e(t["f_intro"])}</p>
-    <a class="hm-faq-photo" href="{t["f_photo"][1]}" aria-label="{e(t["f_photo"][2])}">
-     <img class="hm-faq-ern" src="{P["frame"]}" alt="" width="104" loading="lazy" decoding="async">
-     <span class="hm-tapcue">{e(t["f_photo"][0])}</span>
-    </a>
+    <span class="hm-ernesto-fact-wrap">
+     <span class="hm-fact-bubble" role="status" aria-live="polite"></span>
+     <button type="button" class="hm-ernesto-fact-btn" aria-label="{e(t["f_fact"][1])}" aria-expanded="false"><img class="hm-ernesto-fact-img" src="{P["frame"]}" alt="" width="104" loading="lazy" decoding="async"><span class="hm-ernesto-fact-pill">{e(t["f_fact"][0])}</span></button>
+    </span>
     <div class="hm-faq-ctas">
      <a class="hm-btn" href="{t["f_b1"][1]}">{e(t["f_b1"][0])}</a>
      <a class="hm-btn is-agency" href="{t["f_link"][1]}">{e(t["f_link"][0])}</a>
