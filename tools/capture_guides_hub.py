@@ -5,6 +5,7 @@ Writes tools/guides-hub-static.json for tools/build_guides_hub.py. Needs Playwri
 """
 import asyncio
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -21,6 +22,9 @@ async def main():
         for lang, url in (("en", "https://marlonwalksla.webflow.io/guides"), ("es", "https://marlonwalksla.webflow.io/guias")):
             ctx = await b.new_context(viewport={"width": 1280, "height": 900})
             pg = await ctx.new_page()
+            if os.environ.get('LOCAL_SCRIPT'):  # use the local script instead of the pinned one (before the embeds point at the new commit)
+                js = (Path(__file__).resolve().parent.parent / 'page-embeds' / 'guides-page.js').read_text()
+                await pg.route('**/page-embeds/guides-page.js*', lambda r: r.fulfill(body=js, content_type='application/javascript'))
             await pg.goto(url + "?capture=1", wait_until="networkidle")
             await pg.wait_for_function("document.querySelector('#mwg .mwg-wrap') !== null", timeout=20000)
             out[lang] = await pg.evaluate("document.getElementById('mwg').innerHTML")
