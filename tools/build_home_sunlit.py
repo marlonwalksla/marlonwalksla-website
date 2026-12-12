@@ -18,7 +18,7 @@ becomes "Bilingual guide, English and Spanish" and "Reserve free in 30 seconds" 
 Run from the repo root:  python3 tools/build_home_sunlit.py
 Then: commit the css/js, put the commit in tools/home-sunlit-sha.txt, run again, paste the embeds, publish the test site.
 """
-import re
+import json, re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -47,15 +47,15 @@ EMBEDS = {
 P = {  # photos (all real, permission per CANON Dec 9)
     "hero": IMG + "6ae4d7ffa01ffea16b716426_6ad93001bc01c3dd86fb3bd8_guest-olvera-street-and-avila-adobe-22.avif",
     "agency": IMG + "6b19ff51458bdbc78f277e1c_agency-guatemala-group-ovation-hollywood.webp",
-    "venice": IMG + "6b1c590cc023cd6b84d4b0c8_guest-venice-sunset-group-bright.webp",
-    "private": IMG + "6b1c5fce4f8720652f3272a5_griffith-observatory-group-crop.webp",
+    "venice": IMG + "6b1ca03b5627b92dc742b201_hub-venice-700.webp",
+    "private": IMG + "6b1ca03cfaaf7380cc267c74_hub-griffith-700.webp",
     "faqern": IMG + "6ae436f5cb91c1dbb4ea1298_Tour%20Guide%20541%20x%20800.avif",
-    "free": IMG + "6ae446ba02954dd0f02d26ec_team%20photo%20olvera%20street.avif",
+    "free": IMG + "6b1ca03c03175ff0e374bd80_hub-olvera-700.avif",
     "book": IMG + "6ae44416b7a5edc5b105a689_Team%20800x600.avif",
     "tourist": IMG + "6b1c590c28308179791bc38f_marlon-santa-monica-pier-square.webp",
     "food": IMG + "6ae44416fcf6b9e32bb6aa97_tacos.avif",
     "meet": IMG + "6ad92ff02cbe8250c0b64f0d_bts-hollywood-sign-02.avif",
-    "cam": IMG + "6b1a5138b95e12f6bdb885f0_ernesto-photographer-cutout.webp",
+    "cam": IMG + "6b1ca03c87c2404e1b9a2f15_ernesto-camera-184.webp",
     "frame": IMG + "6a87cea4bd9bcf36408b4eff_Polaroid%20Frame.avif",
     "hike": IMG + "6ae4300bb3475c17e0bb3730_Hiking.avif",
 }
@@ -445,6 +445,24 @@ def visible_text(h):
     return re.sub(r"<[^>]+>", " ", h) + " " + alts
 
 
+DIMS = json.load(open(Path(__file__).with_name("home-sunlit-img-dims.json")))
+
+def add_dims(h):
+    """Give every <img> explicit width and height (from the image's real size) so the page does not jump while loading."""
+    def fix(m):
+        t = m.group(0)
+        src = re.search(r'src="([^"]*)"', t)
+        if not src or " height=" in t:
+            return t
+        d = DIMS.get(src.group(1).split("/")[-1])
+        if not d:
+            print("NO DIMS", src.group(1)); return t
+        w = re.search(r' width="(\d+)"', t)
+        if w:
+            return t.replace(w.group(0), ' width="%s" height="%d"' % (w.group(1), round(int(w.group(1)) * d[1] / d[0])), 1)
+        return t.replace("<img ", '<img width="%d" height="%d" ' % (d[0], d[1]), 1)
+    return re.sub(r"<img [^>]*>", fix, h)
+
 def main():
     OUT.mkdir(exist_ok=True)
     for lang, embeds in EMBEDS.items():
@@ -456,7 +474,7 @@ def main():
                 assert not re.search(b, txt), (lang, name, b)
             assert "LA Latin" not in h
             assert len(h) < 45000, (lang, name, len(h))
-            (OUT / ("%s-%d-%s.html" % (lang, n, name))).write_text(h)
+            (OUT / ("%s-%d-%s.html" % (lang, n, name))).write_text(add_dims(h))
     js = (ROOT / "page-embeds" / "home-sunlit.js").read_text()
     css = (ROOT / "page-embeds" / "home-sunlit.css").read_text()
     assert css.count("{") == css.count("}"), "css braces"
