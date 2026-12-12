@@ -1,12 +1,12 @@
 /* Agency group tours page, v12 (round 11, Dec 10 2026): Gemini's softer "sunlit" layout with brand fonts.
    Dec 10 later: stamps removed site-wide (stickers instead). Was v11 (round 10).
    This file holds the look only. Loaded from jsDelivr pinned to a commit (tools/agency-assets-sha.txt).
-   Fonts: Lilita One = headlines and buttons, Fredoka = short labels, Nunito = reading text, Caveat = Polaroid captions.
-   Kept: real photos, Polaroid Ernesto sticker, petite papel picado banner (hero + quote).
+   Fonts: Lilita One = headlines and buttons, Fredoka = short labels, Nunito = reading text, Caveat = photo captions.
+   Kept: real photos, instant-photo Ernesto sticker, petite papel picado banner (hero + quote).
    Soft cards: no black outlines or offset shadows. .ag-todo = red placeholder for facts Marlon still has to fill in. */
 body:has(#agency) { background: #F6EFE4; }
 .ag { --ink: #1D242B; --text: #3A4148; --linen: #F6EFE4; --sun: #F4C430; --sun-h: #E5B420; --wa: #157A3B; --wa-h: #116530;
-  --pacific: #3A86A8; --deep: #2A6C8A; --coral: #E07A5F; --sagec: #5A9367; --line: rgba(29,36,43,.08);
+  --pacific: #3A86A8; --deep: #2A6C8A; --coral: #E07A5F; --pen: #B84E68; --sagec: #5A9367; --line: rgba(29,36,43,.08);
   --soft: 0 10px 28px rgba(84,62,40,.08); --inner: 0 4px 14px rgba(29,36,43,.06);
   background: var(--linen); padding: 30px 16px 10px; font-family: "Nunito", system-ui, sans-serif; color: var(--ink); font-size: 1.05rem; line-height: 1.6; }
 .ag * { box-sizing: border-box; }
@@ -49,7 +49,7 @@ body:has(#agency) { background: #F6EFE4; }
 /* hero */
 .ag-hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 44px; align-items: center; padding: 6px 0 36px; }
 .ag-h1 { font-family: "Lilita One", sans-serif; font-weight: 400; font-size: clamp(2rem, 4.6vw, 3.1rem); line-height: 1.05; margin: 0 0 8px; }
-.ag-byline { font-family: "Caveat", "Segoe Script", cursive; font-weight: 700; font-size: 1.85rem; line-height: 1.1; color: var(--deep); margin: 0 0 14px !important; }
+.ag-byline { font-family: "Caveat", "Segoe Script", cursive; font-weight: 700; font-size: 1.85rem; line-height: 1.1; color: var(--pen); margin: 0 0 14px !important; }
 .ag-lead { font-size: 1.15rem; line-height: 1.65; color: var(--text); margin: 0 0 22px !important; }
 
 /* Polaroid with tape and a handwritten caption */
@@ -78,6 +78,7 @@ body:has(#agency) { background: #F6EFE4; }
 .ag-cases { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; align-items: stretch; }
 .ag-case { display: flex; flex-direction: column; background: #fff; border-radius: 14px; box-shadow: var(--inner); padding: 22px 22px 18px; }
 .ag-case .ag-pol { margin: 8px 6px 22px; }
+.ag-case .ag-pol > img { filter: brightness(1.1) contrast(0.95); } /* Dec 12: same lift as the Home hero photo, night shots only */
 .ag-facts { margin: 4px 0 4px; display: grid; gap: 10px; }
 .ag-facts > div { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; align-items: baseline; }
 .ag-facts dt { font-family: "Fredoka", sans-serif; font-weight: 600; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: #2A6C8A; }
