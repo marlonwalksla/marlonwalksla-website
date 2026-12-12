@@ -16,6 +16,9 @@ MarlonWalksLA is Marlon Gonzalez's walking-tour business in Los Angeles: free to
 
 - **Shared photo slider:** `mw-slider.css` and `mw-slider.js` (on `main`) run every image slider (Team, Free tour, Private). Slide kinds: `.mws-print` (CSS Polaroid, optional custom `--frame`), `.mws-raw` (already framed), `.mws-photo`, `.mws-card`. Details in the CSS header. Each embed loads the two files itself.
 
+## Design system
+- **Read `DESIGN-SYSTEM.md` before any page work.** It is the locked 3-layer "Sunlit colors of Ernesto" standard (fixed shell, page signature color, where the other colors go) plus site-wide editorial, accessibility and speed rules. Its "Known deviations" list says where old code still disagrees (for example WhatsApp `#1C9B4B` in `home-sunlit.css`; the standard is `#157A3B`).
+
 ## Consistency rule
 - **Home has three parallel sections: Team, Private and Free tour (plus /es).** When Marlon asks for a change to one of them (pills, sliders, quotes, mobile order, captions, spacing, copy style), check the other two and apply the same change, or tell him why it does not apply. Check phone widths too (a few, for example 360, 390 and 430px, plus a tablet), not one fixed number. Say in the reply which sections changed.
 

@@ -52,7 +52,7 @@ body:has(#agency) { background: #F6EFE4; }
 .ag-byline { font-family: "Caveat", "Segoe Script", cursive; font-weight: 700; font-size: 1.85rem; line-height: 1.1; color: var(--pen); margin: 0 0 14px !important; }
 .ag-lead { font-size: 1.15rem; line-height: 1.65; color: var(--text); margin: 0 0 22px !important; }
 
-/* Polaroid with tape and a handwritten caption */
+/* Instant photo with tape and a handwritten caption */
 .ag-pol { position: relative; margin: 0; background: var(--frame, #fff); padding: 12px 12px 10px; border-radius: 3px; box-shadow: 0 1px 2px rgba(38,29,18,.22), 0 8px 20px rgba(38,29,18,.14); transform: rotate(var(--rot, 1.5deg)); }
 .ag-pol::before { content: ""; position: absolute; z-index: 1; top: -11px; left: 50%; width: 80px; height: 22px; transform: translateX(-50%) rotate(-3deg); background: var(--tape, rgba(244,206,100,.78)); }
 .ag-pol img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
