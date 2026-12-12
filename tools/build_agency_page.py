@@ -76,7 +76,7 @@ T = {
   alt_holly="Marlon taking a selfie with the group from Guatemala by the Christmas tree at Ovation Hollywood",
   alt_pier="The group from Puebla on the Santa Monica Pier at night, with the Ferris wheel lit up behind them",
   holly_cap="Hollywood, CA", pier_cap="Santa Monica Pier",
-  alt_ern_guide="Ernesto the piñata donkey dressed as a tour guide", cam_label="Ernesto the piñata donkey with a camera. Tap for a flash.", exp_label="Ernesto the piñata donkey, dressed for Santa Monica. Tap for a hop.", pt_label="Ernesto the piñata donkey pointing to the answers. Tap for a wave.", alt_ern_photo="Ernesto the piñata donkey with an instant camera",
+  alt_ern_guide="Ernesto the piñata donkey dressed as a tour guide", cam_label="Ernesto the piñata donkey with a camera. Tap for a flash.", exp_label="Ernesto the piñata donkey, dressed for Santa Monica. Tap for a hop.", sun_label="Trigger golden hour sunset animation", pop_label="Best for agency groups", how_hand="Clear communication, start to finish", size_hand="Every group moves at its own pace", q_hand="Takes 60 seconds", pt_label="Ernesto the piñata donkey pointing to the answers. Tap for a wave.", alt_ern_photo="Ernesto the piñata donkey with an instant camera",
   trust=[("Since 2023", "guiding in LA"), ("7,000+", "tourists guided"), ("4.9&#9733;", "from 525+ reviews"), ("English + Spanish", "full tours in either language")],
   how_h="How we work together",
   steps=[("Before the trip", [("map", "Itinerary review", "I check your plan against real LA travel times."),
@@ -89,13 +89,13 @@ T = {
                              ("camera", "Photos and videos", "Ready for your social media."),
                              ("receipt", "Expenses settled", "Paid before the group leaves LA.")])],
   size_h="Group sizes and transport",
-  size_intro="Every group moves differently. Walking, Metro, rideshare, a private van or a charter bus: I plan the transport around your itinerary and pace.",
+  size_intro="Walking, Metro, rideshare, a private van or a charter bus: I plan the transport around your itinerary.",
   modes=dict(car="Car or van", pin="Hotel pickup and drop-off", couple="Couples", family="Families", ride="Rideshare", metro="Metro", bus="Bus or vans"),
-  sizes=[("Small", "1 to 6", ["car", "pin"], ("Private tour rate", "<b>$89</b> per person", ""), '<a href="/los-angeles-tours">See private tours &rarr;</a>'),
-         ("Medium", "7 to 12", ["ride", "metro"], ("From", "<b>$299</b> half day", "<b>$499</b> full day"), '<a href="#quote" data-pick="7 to 12">Quote a medium group &rarr;</a>'),
-         ("Large", "13+", ["ride", "metro", "bus"], ("From", "<b>$399</b> half day", "<b>$699</b> full day"), '<a href="#quote" data-pick="13+">Quote a large group &rarr;</a>')],
+  sizes=[("Small", "1 to 6", ["car", "pin"], ("Private tour rate", "<b>$89</b> per person", ""), '<a href="/los-angeles-tours">See private tours</a>'),
+         ("Medium", "7 to 12", ["ride", "metro"], ("From", "<b>$299</b> half day", "<b>$499</b> full day"), '<a href="#quote" data-pick="7 to 12">Quote a medium group</a>'),
+         ("Large", "13+", ["ride", "metro", "bus"], ("From", "<b>$399</b> half day", "<b>$699</b> full day"), '<a href="#quote" data-pick="13+">Quote a large group</a>')],
   rates="Transport, parking and tickets are billed at cost. Ask for agency rates on multi-day trips.",
-  q_h="Tell me about your group", q_intro="Takes 60 seconds. I'll confirm the details within 24 hours and send a proposal and itinerary your guests will love.",
+  q_h="Tell me about your group", q_intro="I'll confirm the details within 24 hours and send a proposal and itinerary your guests will love.",
   f=dict(step="Step", back="Back", next="Next", send="Send request", wait="Sending...",
          s1="Who's asking?", s1h="Pick one.", who=[("Travel agency", "Travel agency", ""), ("Tour operator", "Tour operator", "traveling with the group"), ("Other", "Other", "")],
          s2="Which dates?", s2h="Rough dates are fine.", arr="Arrival", dep="Departure", flex="Dates aren't set yet",
@@ -132,7 +132,7 @@ T = {
   groups_sub="Agency groups I've guided across Los Angeles, from Hollywood to Santa Monica.",
   plan="Plan this trip",
   perks=[("camera", "Photo spots"), ("food", "Local food"), ("route", "Getting around")],
-  how_sub="Consistent communication from your first message to the final drop-off.",
+  how_sub="From your first message to the final drop-off.",
   pass_meta="Los Angeles transit and guide pass",
   cov_h="Explore LA like a local",
   cov_p="Pick the places, and I'll add the local know-how: the best photo spots, good food nearby, and the easiest way to get between neighborhoods.",
@@ -149,7 +149,7 @@ T = {
   alt_holly="Marlon tomándose una selfie con el grupo de Guatemala junto al árbol de Navidad en Ovation Hollywood",
   alt_pier="El grupo de Puebla en el muelle de Santa Mónica de noche, con la rueda de la fortuna iluminada detrás",
   holly_cap="Hollywood, CA", pier_cap="Muelle de Santa Mónica",
-  alt_ern_guide="Ernesto, el burrito de piñata, vestido de guía de turistas", cam_label="Ernesto, el burrito de piñata, con una cámara. Toca para un flash.", exp_label="Ernesto, el burrito de piñata, listo para Santa Mónica. Toca para un saltito.", pt_label="Ernesto, el burrito de piñata, señalando las respuestas. Toca para un saludo.", alt_ern_photo="Ernesto, el burrito de piñata, con una cámara instantánea",
+  alt_ern_guide="Ernesto, el burrito de piñata, vestido de guía de turistas", cam_label="Ernesto, el burrito de piñata, con una cámara. Toca para un flash.", exp_label="Ernesto, el burrito de piñata, listo para Santa Mónica. Toca para un saltito.", sun_label="Activa la animación de la hora dorada", pop_label="Ideal para grupos de agencia", how_hand="Comunicación clara de principio a fin", size_hand="Cada grupo se mueve a su propio ritmo", q_hand="Toma solo 60 segundos", pt_label="Ernesto, el burrito de piñata, señalando las respuestas. Toca para un saludo.", alt_ern_photo="Ernesto, el burrito de piñata, con una cámara instantánea",
   trust=[("Desde 2023", "guiando en LA"), ("7,000+", "turistas guiados"), ("4.9&#9733;", "en 525+ reseñas"), ("Español + inglés", "tours completos en cualquiera de los dos")],
   how_h="Cómo trabajamos juntos",
   steps=[("Antes del viaje", [("map", "Revisión del itinerario", "Reviso tu plan con tiempos reales de traslado en LA."),
@@ -162,13 +162,13 @@ T = {
                                   ("camera", "Fotos y videos", "Listos para tus redes."),
                                   ("receipt", "Gastos cerrados", "Pagados antes de que el grupo salga de LA.")])],
   size_h="Tamaño del grupo y transporte",
-  size_intro="Cada grupo se mueve distinto. A pie, en Metro, en Uber, en van privada o en autobús chárter: planeo el transporte según tu itinerario y tu ritmo.",
+  size_intro="A pie, en Metro, en Uber, en van privada o en autobús chárter: planeo el transporte según tu itinerario.",
   modes=dict(car="Carro o van", pin="Recogida y regreso al hotel", couple="Parejas", family="Familias", ride="Uber", metro="Metro", bus="Autobús o vans"),
-  sizes=[("Pequeño", "1 a 6", ["car", "pin"], ("Tarifa de tour privado", "<b>$89</b> por persona", ""), '<a href="/excursiones-los-angeles">Ver tours privados &rarr;</a>'),
-         ("Mediano", "7 a 12", ["ride", "metro"], ("Desde", "<b>$299</b> medio día", "<b>$499</b> día completo"), '<a href="#quote" data-pick="7 a 12">Cotiza un grupo mediano &rarr;</a>'),
-         ("Grande", "13+", ["ride", "metro", "bus"], ("Desde", "<b>$399</b> medio día", "<b>$699</b> día completo"), '<a href="#quote" data-pick="13+">Cotiza un grupo grande &rarr;</a>')],
+  sizes=[("Pequeño", "1 a 6", ["car", "pin"], ("Tarifa de tour privado", "<b>$89</b> por persona", ""), '<a href="/excursiones-los-angeles">Ver tours privados</a>'),
+         ("Mediano", "7 a 12", ["ride", "metro"], ("Desde", "<b>$299</b> medio día", "<b>$499</b> día completo"), '<a href="#quote" data-pick="7 a 12">Cotiza un grupo mediano</a>'),
+         ("Grande", "13+", ["ride", "metro", "bus"], ("Desde", "<b>$399</b> medio día", "<b>$699</b> día completo"), '<a href="#quote" data-pick="13+">Cotiza un grupo grande</a>')],
   rates="Transporte, estacionamiento y entradas se cobran al costo. Pide tarifas de agencia para viajes de varios días.",
-  q_h="Cuéntame de tu grupo", q_intro="Toma 60 segundos. Confirmo los detalles en 24 horas y te mando una propuesta y un itinerario que a tus viajeros les van a encantar.",
+  q_h="Cuéntame de tu grupo", q_intro="Confirmo los detalles en 24 horas y te mando una propuesta y un itinerario que a tus viajeros les van a encantar.",
   f=dict(step="Paso", back="Atrás", next="Siguiente", send="Enviar", wait="Enviando...",
          s1="¿Quién pregunta?", s1h="Elige una.", who=[("Agencia de viajes", "Travel agency", ""), ("Operador turístico", "Tour operator", "viaja con el grupo"), ("Otro", "Other", "")],
          s2="¿Qué fechas?", s2h="Fechas aproximadas están bien.", arr="Llegada", dep="Salida", flex="Aún no hay fechas",
@@ -205,12 +205,19 @@ T = {
   groups_sub="Grupos de agencias que he guiado por Los Ángeles, de Hollywood a Santa Mónica.",
   plan="Planea este viaje",
   perks=[("camera", "Lugares para fotos"), ("food", "Comida local"), ("route", "Cómo moverse")],
-  how_sub="Comunicación constante desde tu primer mensaje hasta la última parada.",
+  how_sub="Desde tu primer mensaje hasta la última parada.",
   pass_meta="Pase de transporte y guía de Los Ángeles",
   cov_h="Explora LA como local",
   cov_p="Elige los lugares y yo pongo lo que sabe un local: los mejores lugares para fotos, buena comida cerca y la forma más fácil de moverse entre barrios.",
   cov=["Centro histórico", "Hollywood", "Santa Mónica", "Observatorio Griffith", "Venice Beach", "Beverly Hills", "Arts District y Little Tokyo", "Rutas a la medida de varios días"],
   ask="¿Tienes otra pregunta? <a href=\"{wa}\" target=\"_blank\" rel=\"noopener\">Escríbele a Marlon</a>"),
+}
+
+
+STAMPS = {
+ "griffith": '<svg class="ag-stamp s-gold" viewBox="0 0 88 76" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="50" height="62" rx="2" stroke-width="3" stroke-dasharray="2 3.2"/><rect x="10" y="9" width="38" height="50" rx="1"/><path d="M17 42a12 12 0 0 1 24 0M14 42h30M29 30v-5M22 42v8M36 42v8M17 50h24"/><circle cx="15" cy="17" r="1.6"/><circle cx="43" cy="17" r="1.6"/></g><path d="M44 22c4-5 8 5 12 0s8 5 12 0 8 5 12 0M44 32c4-5 8 5 12 0s8 5 12 0 8 5 12 0M44 42c4-5 8 5 12 0s8 5 12 0 8 5 12 0" fill="none" stroke="#1D242B" stroke-width="2" stroke-linecap="round"/></svg>',
+ "transit": '<svg class="ag-stamp s-blue" viewBox="0 0 88 76" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="50" height="62" rx="2" stroke-width="3" stroke-dasharray="2 3.2"/><rect x="10" y="9" width="38" height="50" rx="1"/><rect x="16" y="17" width="26" height="28" rx="5"/><path d="M16 29h26M22 13h14"/><circle cx="23" cy="38" r="1.8"/><circle cx="35" cy="38" r="1.8"/><path d="M20 45v5M38 45v5"/></g><path d="M44 22c4-5 8 5 12 0s8 5 12 0 8 5 12 0M44 32c4-5 8 5 12 0s8 5 12 0 8 5 12 0M44 42c4-5 8 5 12 0s8 5 12 0 8 5 12 0" fill="none" stroke="#1D242B" stroke-width="2" stroke-linecap="round"/></svg>',
+ "postmark": '<svg class="ag-stamp s-pink" viewBox="0 0 88 76" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="36" r="27" stroke-width="3"/><circle cx="32" cy="36" r="20" stroke-dasharray="2 3.2"/><path d="M20 36h24M32 24v24M23 27l18 18M41 27L23 45"/><circle cx="32" cy="36" r="3.5"/></g><path d="M52 22c4-5 8 5 12 0s8 5 12 0M52 32c4-5 8 5 12 0s8 5 12 0M52 42c4-5 8 5 12 0s8 5 12 0" fill="none" stroke="#1D242B" stroke-width="2" stroke-linecap="round"/></svg>',
 }
 
 
@@ -281,7 +288,7 @@ def build(lang):
         + "".join(f"<li>{icon(i)}<span><b>{b}</b>{x}</span></li>" for i, b, x in items) + "</ul></li>"
         for k, (h, items) in enumerate(t["steps"]))
     sizes = "".join(
-        f'<div class="ag-size {"sml"[k]}"><div class="ag-size-top"><h3>{h}</h3><span class="ag-count">{icon("users")}{p}</span></div><ul class="ag-modes">'
+        f'<div class="ag-size {"sml"[k]}">' + (f'<span class="ag-badge">{t["pop_label"]}</span>' if k == 2 else '') + f'<div class="ag-size-top"><h3>{h}</h3><span class="ag-count">{icon("users")}{p}</span></div><ul class="ag-modes">'
         + "".join(f'<li>{icon(m)}{t["modes"][m]}</li>' for m in ms) + f'</ul><p class="ag-price"><small>{note[0]}</small><span>{note[1]}</span><span>{note[2]}</span></p><p class="ag-go">{go}</p></div>'
         for k, (h, p, ms, note, go) in enumerate(t["sizes"]))
     imgs = {"holly": (IMG_HOLLY, t["alt_holly"], t["holly_cap"], "-1.5deg;--frame:#F8CE9A;--cap:#1D242B;--tape:rgba(244,206,100,.78)"), "pier": (IMG_PIER, t["alt_pier"], t["pier_cap"], "1.2deg;--frame:#F8CE9A;--cap:#1D242B;--tape:rgba(244,206,100,.78);--lift:brightness(1.22) contrast(.94)")}
@@ -310,7 +317,7 @@ def build(lang):
     <p class="ag-lead">{t['lead']}</p>
     <div class="ag-btns"><a class="ag-btn" href="#quote">{t['cta']}</a><a class="ag-btn wa" href="{wa}" target="_blank" rel="noopener">{icon("wa")}{t['wa_link']}</a></div>
    </div>
-   <figure class="ag-pol ag-heropol" style="--rot:1.5deg;--frame:#F8CE9A;--tape:rgba(244,206,100,.78)"><img src="{IMG_SUNSET}" alt="{t['alt_sunset']}" width="800" height="480" loading="eager" decoding="async" fetchpriority="high"><figcaption>{t['hero_cap']}</figcaption><button type="button" class="ag-sticker-btn ag-explorer" aria-label="{t['exp_label']}"><img class="ag-sticker" src="{ERN_EXPLORER}" alt="" width="204" height="256" loading="eager" decoding="async"></button></figure>
+   <figure class="ag-pol ag-heropol ag-hero-photo" style="--rot:1.5deg;--frame:#F8CE9A;--tape:rgba(244,206,100,.78)"><img class="ag-hero-photo-img" src="{IMG_SUNSET}" alt="{t['alt_sunset']}" width="800" height="480" loading="eager" decoding="async" fetchpriority="high"><figcaption>{t['hero_cap']}</figcaption><span class="ag-sunset-wrap"><button type="button" class="ag-sunset-btn" aria-label="{t['sun_label']}"><span class="ag-sunset-fx" aria-hidden="true"><span class="ag-sunset-spark s1"></span><span class="ag-sunset-spark s2"></span><span class="ag-sunset-spark s3"></span><span class="ag-sunset-spark s4"></span></span><img class="ag-sunset-img" src="{ERN_EXPLORER}" alt="" width="204" height="256" loading="eager" decoding="async"></button></span></figure>
   </div>
   <ul class="ag-trust">{trust}</ul>
  </div>
@@ -329,19 +336,22 @@ def build(lang):
   <ul class="ag-pills">{cov}</ul>
   <ul class="ag-perks">{perks}</ul></div>
 
- <div class="ag-card postcard sage"><div class="ag-in">
+ <div class="ag-card postcard sage">{STAMPS["griffith"]}<div class="ag-in">
   <h2 class="ag-h2">{t['how_h']}</h2>
+  <p class="ag-hand">{t['how_hand']}</p>
   <p class="ag-intro">{t['how_sub']}</p>
   <ol class="ag-steps">{steps}</ol></div></div>
 
- <div class="ag-card postcard palm">
+ <div class="ag-card postcard palm">{STAMPS["transit"]}
   <h2 class="ag-h2">{t['size_h']}</h2>
+  <p class="ag-hand">{t['size_hand']}</p>
   <p class="ag-intro">{todo(t['size_intro'])}</p>
   <div class="ag-sizes">{sizes}</div>
   <p class="ag-rates-note">{t['rates']}</p></div>
 
- <div class="ag-card pcback" id="quote">
+ <div class="ag-card pcback" id="quote">{STAMPS["postmark"]}
   <h2 class="ag-h2">{t['q_h']}</h2>
+  <p class="ag-hand">{t['q_hand']}</p>
   <p class="ag-intro">{t['q_intro']}</p>
   <div class="ag-qwrap"><div class="ag-form-card">
    {form(t, lang)}

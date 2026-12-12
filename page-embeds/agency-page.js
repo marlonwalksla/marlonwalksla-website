@@ -534,9 +534,24 @@ try {
       cam.addEventListener('click', go);
       cam.addEventListener('mouseenter', go);
     });
-    [].forEach.call(document.querySelectorAll('.ag-explorer'), function (ex) {
-      ex.addEventListener('click', function () { pulse(ex, 'is-hop', 320); });
-    });
+    (function () {
+      var btn = document.querySelector('.ag-sunset-btn');
+      if (!btn) return;
+      var photoFrame = btn.closest('.ag-hero-photo');
+      var timer = null;
+      btn.addEventListener('click', function () {
+        if (timer) clearTimeout(timer);
+        btn.classList.remove('is-sunset');
+        if (photoFrame) photoFrame.classList.remove('is-golden');
+        void btn.offsetWidth;
+        btn.classList.add('is-sunset');
+        if (photoFrame) photoFrame.classList.add('is-golden');
+        timer = setTimeout(function () {
+          btn.classList.remove('is-sunset');
+          if (photoFrame) photoFrame.classList.remove('is-golden');
+        }, 1100);
+      });
+    })();
     [].forEach.call(document.querySelectorAll('.ag-ern-point'), function (pt) {
       pt.addEventListener('click', function () { pulse(pt, 'is-pop', 520); });
     });
