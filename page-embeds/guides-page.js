@@ -336,6 +336,14 @@
     if (g && !G0) D.guides.push(g);
     return g;
   }
+  /* Dec 12, 2026: author links (Instagram, TikTok, YouTube, LinkedIn, website) from the guide's CMS author fields */
+  function authorLinks() {
+    var a = function (k) { return ((src && src.getAttribute('data-a-' + k)) || '').trim(); };
+    var at = function (v, pre) { return /^https?:/i.test(v) ? v : pre + v.replace(/^@/, ''); };
+    return [['ig', 'Instagram', 'https://www.instagram.com/'], ['tt', 'TikTok', 'https://www.tiktok.com/@'], ['yt', 'YouTube', 'https://www.youtube.com/@'], ['li', 'LinkedIn', 'https://www.linkedin.com/in/'], ['web', ES ? 'Sitio web' : 'Website', '']].map(function (x) {
+      var v = a(x[0]); return v ? '<a href="' + esc(x[2] ? at(v, x[2]) : (/^https?:/i.test(v) ? v : 'https://' + v)) + '" target="_blank" rel="noopener" data-au="' + x[0] + '">' + esc(x[1]) + '</a>' : '';
+    }).filter(Boolean).join(' · ');
+  }
   function renderGuide() {
     var gid = src && src.getAttribute('data-guide');
     G = D.guides.filter(function (g) { return (g.id === gid || L(g.slug) === slug) && !(ES && g.enOnly && !(src && src.getAttribute('data-gid'))); })[0];
@@ -376,7 +384,7 @@
     /* Part 2: the back of the guide */
     /* Nov 29, 2026 (Marlon): Part 2 merged into the sign-off: his intro sits inside it; no symbol key, no travel notes, no Plan your days */
     /* Nov 28, 2026 (Marlon): postcard removed from the guide page */
-    h += '<footer class="mwg-sign"><img src="' + LOGO + '" alt="MarlonWalksLA" width="56" height="56" loading="lazy"><p class="mwg-kick">' + esc(P2.signH) + '</p><p class="mwg-sign-t" id="mwg-sign-t"></p><div class="mwg-intro mwg-intro9" id="mwg-i"></div><p class="mwg-by">' + esc(T.by) + '</p><p class="mwg-body mwg-ask9">' + esc(P2.signP) + '</p>' +
+    h += '<footer class="mwg-sign"><img src="' + LOGO + '" alt="MarlonWalksLA" width="56" height="56" loading="lazy"><p class="mwg-kick">' + esc(P2.signH) + '</p><p class="mwg-sign-t" id="mwg-sign-t"></p><div class="mwg-intro mwg-intro9" id="mwg-i"></div><p class="mwg-by">' + esc(T.by) + '</p>' + (authorLinks() ? '<p class="mwg-au">' + authorLinks() + '</p>' : '') + '<p class="mwg-body mwg-ask9">' + esc(P2.signP) + '</p>' +
       '<div class="mwg-row" style="justify-content:center"><a class="mwg-btn" data-sign="tours" href="' + P2.tours + '">' + esc(P2.signB) + ' →</a><a class="mwg-btn alt" data-sign="guides" href="' + HUB + '">' + esc(T.seeG) + '</a></div>' +
       '<p class="mwg-sign-c"><a class="mwg-link" data-sign="whatsapp" href="https://wa.me/12692670410" target="_blank" rel="noopener">' + esc(P2.wa) + '</a><a class="mwg-link" data-sign="email" href="mailto:marlonwalksla@gmail.com">marlonwalksla@gmail.com</a></p></footer>';
     root.innerHTML = h + '</div>';
@@ -413,6 +421,10 @@
       all: 'Todos', bm: 'Guardar', bmOn: 'Guardado. Toca para quitar.', showing: function (n, t) { return 'Mostrando ' + n + ' de ' + t; }, clear: 'Quitar filtros', none: 'Ningún lugar coincide. Prueba quitar un filtro.',
       collect: 'Toca a Ernesto cuando llegues', collected: 'Coleccionado. Toca para deshacer.', dir: 'Cómo llegar', pop: 'Pop-up, sin dirección fija', nopin: 'Sin pin (pop-up)',
       mapHint: 'Toca un pin para ver detalles. Marcador = quiero ir, palomita = ya fui.', shares: 'Comparte edificio con' };
+    function authorHtml() {
+      var nm = ((src && src.getAttribute('data-a-name')) || '').trim(), bio = ((src && src.getAttribute('data-a-bio')) || '').trim(), ln = authorLinks(); if (!nm) return '';
+      return '<p class="mwl-by mwl-au"><b>' + (ES ? 'Por ' : 'By ') + esc(nm) + '</b>' + (bio ? ' ' + esc(bio) : '') + (ln ? ' ' + ln : '') + '</p>';
+    }
     var GL = ES ? { 'American & French': 'Estadounidense y francesa', 'BBQ & Burgers': 'Barbacoa y hamburguesas', 'Caribbean, Latin & more': 'Caribe, Latinoamérica y más', 'Chinese & Taiwanese': 'China y taiwanesa', 'Delis, Bakeries & Cafes': 'Delis, panaderías y cafés', 'Italian & Pizza': 'Italiana y pizza', 'Korean': 'Coreana', 'Middle Eastern & Mediterranean': 'Medio Oriente y Mediterráneo', 'Seafood': 'Mariscos', 'Sushi & Japanese': 'Sushi y japonesa', 'Tacos & Mexican': 'Tacos y mexicana', 'Thai & Southeast Asian': 'Tailandesa y del sudeste asiático' } : {};
     var base = 'https://www.marlonwalksla.com', pageU = base + (ES ? '/guias/' : '/guides/') + L(G.slug);
     [['en', '/guides/' + G.slug.en], ['es', '/guias/' + G.slug.es], ['x-default', '/guides/' + G.slug.en]].forEach(function (x) {
@@ -421,14 +433,6 @@
     });
     var hen0 = document.getElementById('mwhd-en'), hes0 = document.getElementById('mwhd-es');
     if (hen0 && hes0) { hen0.href = '/guides/' + G.slug.en; hes0.href = '/guias/' + G.slug.es; hen0.setAttribute('data-mw-pair', '1'); hes0.setAttribute('data-mw-pair', '1'); hen0.setAttribute('aria-current', ES ? 'false' : 'true'); hes0.setAttribute('aria-current', ES ? 'true' : 'false'); }
-    function authorHtml() {
-      var a = function (k) { return ((src && src.getAttribute('data-a-' + k)) || '').trim(); }, nm = a('name'); if (!nm) return '';
-      var at = function (v, pre) { return /^https?:/i.test(v) ? v : pre + v.replace(/^@/, ''); };
-      var ln = [['ig', 'Instagram', 'https://www.instagram.com/'], ['tt', 'TikTok', 'https://www.tiktok.com/@'], ['yt', 'YouTube', 'https://www.youtube.com/@'], ['li', 'LinkedIn', 'https://www.linkedin.com/in/'], ['web', ES ? 'Sitio web' : 'Website', '']].map(function (x) {
-        var v = a(x[0]); return v ? '<a href="' + esc(x[2] ? at(v, x[2]) : (/^https?:/i.test(v) ? v : 'https://' + v)) + '" target="_blank" rel="noopener" data-au="' + x[0] + '">' + esc(x[1]) + '</a>' : '';
-      }).filter(Boolean).join(' · ');
-      return '<p class="mwl-by mwl-au"><b>' + (ES ? 'Por ' : 'By ') + esc(nm) + '</b>' + (a('bio') ? ' ' + esc(a('bio')) : '') + (ln ? ' ' + ln : '') + '</p>';
-    }
     var BMK = 'marlon_guide_bookmarks', cred = G.credit || {}, mp = null, mpMk = [], picked = null, vw = 'map', stay = {};
     var F = { q: '', area: '', cuisine: '', price: '', metro: '', st: 'all' }, ME = null, WALK = 0.5, LNS = G.lines || {}, LNK = Object.keys(LNS).sort();
     var AREAS = [], CUIS = [];

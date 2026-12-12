@@ -623,6 +623,7 @@
 @media (min-width:900px){.mwl{max-width:1240px}.mwl-main{display:grid!important;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);column-gap:14px;align-items:start}.mwl-main>*{grid-column:1/-1}.mwl-main #mwl-mapcol{display:block!important;grid-column:1;order:5!important}.mwl-main #mwl-body{display:block!important;grid-column:2;order:5!important;height:min(70vh,680px)!important}.mwl-main .mwl-map{height:min(70vh,680px)}.mwl-main .mwl-f{order:1!important;margin-top:0}.mwl-main .mwl-res{order:2!important}.mwl-main .mwl-tour{order:3!important}.mwl-tabs[aria-label="View"]{display:none}.mwl-main #mwl-body .mwl-rows{grid-template-columns:1fr!important}.mwl-f{grid-template-columns:2fr 1fr 1fr 1fr auto!important}.mwl-f .wide{grid-column:auto!important}.mwl-near{padding:6px 16px}}
 .mwl-env{background:#FFFDF7;border:2.5px solid #27302E;border-radius:16px;padding:0 10px 12px;margin:4px 0 22px;overflow:hidden}
 .mwl-by{margin:6px 0 0;font:600 14px/1.35 "Nunito",sans-serif;color:#fff}
+.mwg-au{margin:6px 0 0;font:700 14px/1.4 "Nunito",sans-serif;text-align:center;color:#30312B}.mwg-au a{color:#30312B;text-decoration:underline;text-underline-offset:3px}
 .mwl-au{margin-top:4px}.mwl-au a{margin:0 2px}
 .mwl-by a{color:#fff!important;text-decoration:underline!important;text-underline-offset:3px;font-weight:800}
 .mwl-q2{margin-top:18px}
