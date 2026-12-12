@@ -76,7 +76,7 @@ T = {
   "trust": ["4.9 stars", "525+ reviews", "7,000+ travelers"],
   "hero_body": "Walk with a local guide in English or Spanish. Partner with me for your [a|travel agency group], plan a [g|private day across the city], or explore Downtown LA on foot on my [b|free walking tour].",
   "hero_b1": "Explore tours", "hero_b2": "Book free tour",
-  "hero_alt": "Free tour guests together in the Avila Adobe garden on Olvera Street", "hero_cap": "Welcome to my city",
+  "hero_alt": "Free tour guests together in the Avila Adobe garden on Olvera Street", "hero_cap": "Welcome to my city!",
   "cam_label": "Ernesto with his camera. Tap for a photo flash.",
   "hub_h2": "Visiting LA made easy", "hub_hand": "Skip the traffic, stress, and guesswork", "hub_intro": "LA is huge. With a good plan, you see what you came for and don't miss out.",
   "doors": [
@@ -137,9 +137,9 @@ T = {
  "es": {
   "hero_h1": "Explora Los Ángeles", "hero_hand": "con Marlon y Ernesto",
   "trust": ["4.9 estrellas", "525+ reseñas", "7,000+ viajeros"],
-  "hero_body": "Recorre la ciudad con un guía local en español o inglés. Trabaja conmigo para tu [a|grupo de agencia], arma un [g|tour privado por la ciudad] o descubre Downtown LA a pie en mi [b|Free Tour].",
+  "hero_body": "Recorre la ciudad con un guía local. Coordino con [a|grupos de agencia], armo [g|tours privados] o te invito a descubrir mi [b|free tour] de la historia de Downtown LA.",
   "hero_b1": "Explorar tours", "hero_b2": "Reservar Free Tour",
-  "hero_alt": "Invitados del free tour juntos en el jardín del Avila Adobe en la Placita Olvera", "hero_cap": "Bienvenidos a mi ciudad",
+  "hero_alt": "Invitados del free tour juntos en el jardín del Avila Adobe en la Placita Olvera", "hero_cap": "¡Bienvenidos a mi ciudad!",
   "cam_label": "Ernesto con su cámara. Tócalo para un flash.",
   "hub_h2": "Visitar LA sin complicaciones", "hub_hand": "Sin estrés ni vueltas de más", "hub_intro": "LA es enorme. Con un buen plan, ves lo que viniste a ver y no te pierdes nada.",
   "doors": [
