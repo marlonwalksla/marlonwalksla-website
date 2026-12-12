@@ -424,3 +424,4 @@ body:has(#agency) { background: #F6EFE4; }
     }
 .ag .ag-done .ernesto-tap-btn img { height: 150px; width: auto; margin: 0; }
 .ag .ag-done .ernesto-tap-hint { font-family: "Nunito", sans-serif; }
+@media (max-width: 767px) { .ag-heropol figcaption { padding-right: 30px; } } /* keeps the caption clear of Explorer Ernesto (Home does the same) */
