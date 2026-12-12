@@ -16,7 +16,7 @@
   var REPO = 'marlonwalksla/marlonwalksla-website';
   var MAIN = 'https://cdn.jsdelivr.net/gh/' + REPO + '@main/';
   /* guides.json is new: the test site reads it from branch test, marlonwalksla.com from branch live */
-  var DATA_V = '8dac75ce26';
+  var DATA_V = '666a7b4e7a';
   var DATA = prod ? 'https://cdn.jsdelivr.net/gh/' + REPO + '@live/guides.json?v=' + DATA_V : 'https://raw.githubusercontent.com/' + REPO + '/test/guides.json?v=' + Math.floor(Date.now() / 60000);
   var TOKEN = 'pk.eyJ1IjoibWFybG9ud2Fsa3NsYSIsImEiOiJjbXM5YWhuOGIwbGVjMzRwbTZ0b2I2emZlIn0.UgW7MpYibACH6Axk1WgoSA';
   var ERN = 'https://cdn.prod.website-files.com/6a050f29c558b4d909196aad/6ae4300b53389bcda1926254_Pointing%20(Left).avif';
@@ -277,7 +277,7 @@
     if (tg) g.tagline = cmsDual(tg);
     if (ty === 'List' && !old) g.mode = 'list';
     var cr = src.getAttribute('data-credit'), cu = src.getAttribute('data-credit-url');
-    if (cr && !g.credit) g.credit = { name: cr.replace(/^List by /i, ''), url: cu || '' };
+    if (cr && !g.credit) g.credit = { name: cr.replace(/^(List by|Lista de) /i, ''), url: cu || '' };
     if (!items.length) return g;
     if (g.mode === 'list') {
       /* Dec 12, 2026: list guides read their places from the CMS too (one Guide Places item per restaurant) */

@@ -266,10 +266,10 @@ for _s in _ax["stops"]:
         continue
     _b = min(_mt["stations"], key=lambda x: _mi(_s["coords"], [x["lon"], x["lat"]]))
     _s["metro"] = {"st": _b["name"], "ln": _b["lines"], "mi": round(_mi(_s["coords"], [_b["lon"], _b["lat"]]), 1)}
-out.append({"id": "alex-top-100", "name": {"en": "Alex Canter's Top 100"},
-            "tagline": {"en": "Explore 100 great LA restaurants picked by Alex Canter. Collect an Ernesto at each one."},
-            "ink": "#A3231A", "slug": {"en": "alex-canters-top-100-la-restaurants", "es": "alex-canters-top-100-la-restaurants"},
-            "page": True, "mode": "list", "enOnly": True, "credit": _ax["credit"], "lines": _mt["routes"], "areas": [], "stops": _ax["stops"]})
+out.append({"id": "alex-top-100", "name": {"en": "Alex Canter's Top 100", "es": "Los 100 de Alex Canter"},
+            "tagline": {"en": "Explore 100 great LA restaurants picked by Alex Canter. Collect an Ernesto at each one.", "es": "Explora 100 restaurantes de LA elegidos por Alex Canter. Colecciona un Ernesto en cada uno."},
+            "ink": "#A3231A", "slug": {"en": "alex-canters-top-100-la-restaurants", "es": "los-100-restaurantes-de-alex-canter"},
+            "page": True, "mode": "list", "enOnly": False, "credit": _ax["credit"], "lines": _mt["routes"], "areas": [], "stops": _ax["stops"]})
 
 missing = [(g["id"], s["id"]) for g in out for s in g["stops"] if not s["coords"]]
 data = {"version": 1, "built": "tools/build_guides_json.py", "guides": out, "tours": json.loads((ROOT / "tools" / "guide-places.json").read_text()).get("tours", {})}
