@@ -632,6 +632,7 @@
 @media (min-width:900px){.mwl{max-width:1240px}.mwl-main{display:grid!important;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);column-gap:14px;align-items:start}.mwl-main>*{grid-column:1/-1}.mwl-main #mwl-mapcol{display:block!important;grid-column:1;order:5!important}.mwl-main #mwl-body{display:block!important;grid-column:2;order:5!important;height:min(70vh,680px)!important}.mwl-main .mwl-map{height:min(70vh,680px)}.mwl-main .mwl-f{order:1!important;margin-top:0}.mwl-main .mwl-res{order:2!important}.mwl-main .mwl-tour{order:3!important}.mwl-tabs[aria-label="View"]{display:none}.mwl-main #mwl-body .mwl-rows{grid-template-columns:1fr!important}.mwl-f{grid-template-columns:2fr 1fr 1fr 1fr auto!important}.mwl-f .wide{grid-column:auto!important}.mwl-near{padding:6px 16px}}
 .mwl-env{background:#FFFDF7;border:2.5px solid #27302E;border-radius:16px;padding:0 10px 12px;margin:4px 0 22px;overflow:hidden}
 .mwl-by{margin:6px 0 0;font:600 14px/1.35 "Nunito",sans-serif;color:#fff}
+.mwl-au{margin-top:4px}.mwl-au a{margin:0 2px}
 .mwl-by a{color:#fff!important;text-decoration:underline!important;text-underline-offset:3px;font-weight:800}
 .mwl-q2{margin-top:18px}
 .mwl-kick{margin:0 0 4px;font-family:"Fredoka",sans-serif;font-weight:600;font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink)}
@@ -990,12 +991,30 @@
     var g = old || { id: gidA, slug: { en: slug, es: slug }, page: true, areas: [], stops: [] };
     var nm = src.getAttribute('data-gname'), ink = (src.getAttribute('data-ink') || '').trim(), tg = src.getAttribute('data-tagline'), ty = src.getAttribute('data-gtype');
     if (nm) g.name = cmsDual(nm);
+    if (slug) { g.slug = g.slug || {}; g.slug[ES ? 'es' : 'en'] = slug; if (!g.slug.en) g.slug.en = slug; if (!g.slug.es) g.slug.es = slug; }
     if (/^#[0-9a-f]{3,8}$/i.test(ink)) g.ink = ink; else if (!g.ink) g.ink = '#1D6F8F';
     if (tg) g.tagline = cmsDual(tg);
     if (ty === 'List' && !old) g.mode = 'list';
     var cr = src.getAttribute('data-credit'), cu = src.getAttribute('data-credit-url');
     if (cr && !g.credit) g.credit = { name: cr.replace(/^List by /i, ''), url: cu || '' };
-    if (g.mode === 'list' || !items.length) return g;
+    if (!items.length) return g;
+    if (g.mode === 'list') {
+      /* Dec 12, 2026: list guides read their places from the CMS too (one Guide Places item per restaurant) */
+      var seen = {}; (g.stops || []).forEach(function (x) { seen[x.id] = x; });
+      var ls = items.sort(function (a, b) { return +a.getAttribute('data-order') - +b.getAttribute('data-order'); }).map(function (el, i) {
+        var a = function (k) { return (el.getAttribute('data-' + k) || '').trim(); }, o = seen[el.id] || {}, nmx = a('name') || L(o.name);
+        var st = { id: el.id, n: +a('order') || i + 1, name: cmsDual(nmx), icon: o.icon || 'pin', addr: a('addr'), price: a('price'), grp: a('grp'), ig: a('ig'), down: a('down').toLowerCase() === 'yes', note: a('know'), coords: null, metro: null };
+        st.hood = cmsDual(a('hood')); st.cat = cmsDual(a('cat'));
+        var ps = a('pos').split(',').map(function (x) { return parseFloat(x); });
+        if (ps.length === 2 && isFinite(ps[0]) && isFinite(ps[1])) st.coords = [ps[1], ps[0]];
+        st.maps = a('maps') || ('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(nmx + ' ' + (st.addr || 'Los Angeles')));
+        var mt = a('metro').split('|').map(function (x) { return x.trim(); });
+        if (mt.length >= 3 && mt[0] && isFinite(parseFloat(mt[2]))) st.metro = { st: mt[0], ln: mt[1].split(',').map(function (x) { return x.trim(); }).filter(Boolean), mi: parseFloat(mt[2]) };
+        return st;
+      });
+      if (ls.length) g.stops = ls;
+      return g;
+    }
     var old2 = {}; (g.stops || []).forEach(function (x) { old2[x.id] = x; });
     var stops = items.sort(function (a, b) { return +a.getAttribute('data-order') - +b.getAttribute('data-order'); }).map(function (el, i) {
       var id = el.id, at = function (k) { return (el.getAttribute('data-' + k) || '').trim(); }, o = old2[id] || {};
@@ -1038,7 +1057,7 @@
   }
   function renderGuide() {
     var gid = src && src.getAttribute('data-guide');
-    G = D.guides.filter(function (g) { return (g.id === gid || L(g.slug) === slug) && !(ES && g.enOnly); })[0];
+    G = D.guides.filter(function (g) { return (g.id === gid || L(g.slug) === slug) && !(ES && g.enOnly && !(src && src.getAttribute('data-gid'))); })[0];
     try { G = cmsOverlay(G, gid) || G; } catch (e) { console.error('[guides] cms overlay', e); }
     if (!G) { root.innerHTML = '<div class="mwg-wrap"><p class="mwg-load">' + esc(T.nf) + ' <a href="' + HUB + '">' + esc(T.back) + '</a></p></div>'; return; }
     root.style.setProperty('--ink', G.ink);
@@ -1107,12 +1126,33 @@
       all: 'All', bm: 'Bookmark', bmOn: 'Bookmarked. Tap to remove.', showing: function (n, t) { return 'Showing ' + n + ' of ' + t; }, clear: 'Clear filters', none: 'No places match. Try clearing a filter.',
       collect: 'Tap Ernesto when you get there', collected: 'Collected. Tap to undo.', dir: 'Directions', pop: 'Pop-up, no fixed address', nopin: 'No pin (pop-up)',
       mapHint: 'Tap a pin for details. Bookmark = want to go, check = visited.', shares: 'Shares a building with' };
-    var base = 'https://www.marlonwalksla.com', pageU = base + '/guides/' + L(G.slug);
+    if (ES) LT = {
+      kick: 'Guía de LA', credit: 'Esta lista la armó', article: 'Lee su artículo', ern: 'visitado', of: function (d, t) { return d + ' de ' + t + ' visitados'; }, mine: 'Mi lista', want: 'Quiero ir', been: 'Ya fui', mineEmpty: 'Aún no hay nada aquí. Toca el marcador en los lugares que quieres probar y la palomita en los que ya visitaste.', vis: 'Marcar como visitado', visOn: 'Visitado. Toca para deshacer.',
+      places: 'lugares', byL: 'Lista de', byP: 'Los 100 están en orden alfabético, no es un ranking. Su plato favorito de cada lugar está en su artículo. ¿Crees que se le olvidó uno? Díselo en Instagram a @deliboyswag.', tourN: '¿Vas a explorar el Centro? Únete a mi tour a pie', vList: 'Lista', vMap: 'Mapa', vAddr: 'Direcciones', search: 'Buscar por nombre', area: 'Zona', cuisine: 'Comida', price: 'Precio', metro: 'Metro', metroAny: 'Cerca de cualquier Metro', metroLn: function (l) { return 'Cerca de la línea ' + l; }, metroNear: 'Metro más cercano', nearMe: 'Cerca de mí', nearOn: 'Cerca de mí', nearWait: 'Buscándote...', nearNo: 'No pudimos obtener tu ubicación. Revisa la configuración de ubicación.', fromYou: function (d) { return d + ' mi de ti'; }, signQ: '¿Quieres explorar más de LA?', signP: 'Lee mis otras guías de LA, o recorre Los Ángeles conmigo en un tour.', signG: 'Ver más guías de LA', signT: 'Ver tours en Los Ángeles',
+      all: 'Todos', bm: 'Guardar', bmOn: 'Guardado. Toca para quitar.', showing: function (n, t) { return 'Mostrando ' + n + ' de ' + t; }, clear: 'Quitar filtros', none: 'Ningún lugar coincide. Prueba quitar un filtro.',
+      collect: 'Toca a Ernesto cuando llegues', collected: 'Coleccionado. Toca para deshacer.', dir: 'Cómo llegar', pop: 'Pop-up, sin dirección fija', nopin: 'Sin pin (pop-up)',
+      mapHint: 'Toca un pin para ver detalles. Marcador = quiero ir, palomita = ya fui.', shares: 'Comparte edificio con' };
+    var GL = ES ? { 'American & French': 'Estadounidense y francesa', 'BBQ & Burgers': 'Barbacoa y hamburguesas', 'Caribbean, Latin & more': 'Caribe, Latinoamérica y más', 'Chinese & Taiwanese': 'China y taiwanesa', 'Delis, Bakeries & Cafes': 'Delis, panaderías y cafés', 'Italian & Pizza': 'Italiana y pizza', 'Korean': 'Coreana', 'Middle Eastern & Mediterranean': 'Medio Oriente y Mediterráneo', 'Seafood': 'Mariscos', 'Sushi & Japanese': 'Sushi y japonesa', 'Tacos & Mexican': 'Tacos y mexicana', 'Thai & Southeast Asian': 'Tailandesa y del sudeste asiático' } : {};
+    var base = 'https://www.marlonwalksla.com', pageU = base + (ES ? '/guias/' : '/guides/') + L(G.slug);
+    [['en', '/guides/' + G.slug.en], ['es', '/guias/' + G.slug.es], ['x-default', '/guides/' + G.slug.en]].forEach(function (x) {
+      if (document.querySelector('link[rel=alternate][hreflang="' + x[0] + '"]')) return;
+      var l = document.createElement('link'); l.rel = 'alternate'; l.hreflang = x[0]; l.href = base + x[1]; document.head.appendChild(l);
+    });
+    var hen0 = document.getElementById('mwhd-en'), hes0 = document.getElementById('mwhd-es');
+    if (hen0 && hes0) { hen0.href = '/guides/' + G.slug.en; hes0.href = '/guias/' + G.slug.es; hen0.setAttribute('data-mw-pair', '1'); hes0.setAttribute('data-mw-pair', '1'); hen0.setAttribute('aria-current', ES ? 'false' : 'true'); hes0.setAttribute('aria-current', ES ? 'true' : 'false'); }
+    function authorHtml() {
+      var a = function (k) { return ((src && src.getAttribute('data-a-' + k)) || '').trim(); }, nm = a('name'); if (!nm) return '';
+      var at = function (v, pre) { return /^https?:/i.test(v) ? v : pre + v.replace(/^@/, ''); };
+      var ln = [['ig', 'Instagram', 'https://www.instagram.com/'], ['tt', 'TikTok', 'https://www.tiktok.com/@'], ['yt', 'YouTube', 'https://www.youtube.com/@'], ['li', 'LinkedIn', 'https://www.linkedin.com/in/'], ['web', ES ? 'Sitio web' : 'Website', '']].map(function (x) {
+        var v = a(x[0]); return v ? '<a href="' + esc(x[2] ? at(v, x[2]) : (/^https?:/i.test(v) ? v : 'https://' + v)) + '" target="_blank" rel="noopener" data-au="' + x[0] + '">' + esc(x[1]) + '</a>' : '';
+      }).filter(Boolean).join(' · ');
+      return '<p class="mwl-by mwl-au"><b>' + esc(nm) + '</b>' + (a('bio') ? ' ' + esc(a('bio')) : '') + (ln ? ' ' + ln : '') + '</p>';
+    }
     var BMK = 'marlon_guide_bookmarks', cred = G.credit || {}, mp = null, mpMk = [], picked = null, vw = 'map', stay = {};
     var F = { q: '', area: '', cuisine: '', price: '', metro: '', st: 'all' }, ME = null, WALK = 0.5, LNS = G.lines || {}, LNK = Object.keys(LNS).sort();
     var AREAS = [], CUIS = [];
     G.stops.forEach(function (s) { var a = L(s.hood), c = s.grp; if (AREAS.indexOf(a) < 0) AREAS.push(a); if (c && CUIS.indexOf(c) < 0) CUIS.push(c); });
-    var DT = 'Downtown & Chinatown';
+    var DT = ES ? 'Centro y Chinatown' : 'Downtown & Chinatown';
     AREAS.sort(function (a, b) { return a === DT ? -1 : b === DT ? 1 : /^Pop-up/.test(a) ? 1 : /^Pop-up/.test(b) ? -1 : a.localeCompare(b); });
     CUIS.sort(function (a, b) { return /more$/.test(a) ? 1 : /more$/.test(b) ? -1 : a.localeCompare(b); });
     function bmList() { return rd(BMK); }
@@ -1140,7 +1180,7 @@
     function meta(s) { return [L(s.cat), s.price].filter(Boolean).join(' · '); }
 
     try {
-      var ld = [{ '@context': 'https://schema.org', '@type': 'ItemList', name: L(G.name) + ': Los Angeles restaurants', url: pageU, numberOfItems: G.stops.length,
+      var ld = [{ '@context': 'https://schema.org', '@type': 'ItemList', name: L(G.name) + (ES ? ': restaurantes de Los Ángeles' : ': Los Angeles restaurants'), url: pageU, numberOfItems: G.stops.length,
         itemListElement: G.stops.map(function (x) {
           var it = { '@type': 'Restaurant', name: L(x.name), servesCuisine: L(x.cat) };
           if (x.price) it.priceRange = x.price;
@@ -1150,16 +1190,16 @@
         }) },
         { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Home', item: base + '/' },
-          { '@type': 'ListItem', position: 2, name: 'LA Guides', item: base + '/guides' },
+          { '@type': 'ListItem', position: 2, name: ES ? 'Guías de LA' : 'LA Guides', item: base + (ES ? '/guias' : '/guides') },
           { '@type': 'ListItem', position: 3, name: L(G.name), item: pageU }] }];
       var sc = document.createElement('script'); sc.type = 'application/ld+json'; sc.id = 'mwg-ld'; sc.textContent = JSON.stringify(ld); document.head.appendChild(sc);
       var l = document.createElement('link'); l.rel = 'canonical'; l.href = pageU; if (!document.querySelector('link[rel=canonical]')) document.head.appendChild(l);
     } catch (e) {}
 
-    function opt(list, all, val) { return '<option value="">' + esc(all) + '</option>' + list.map(function (x) { return '<option value="' + esc(x) + '"' + (x === val ? ' selected' : '') + '>' + esc(x) + '</option>'; }).join(''); }
+    function opt(list, all, val) { return '<option value="">' + esc(all) + '</option>' + list.map(function (x) { return '<option value="' + esc(x) + '"' + (x === val ? ' selected' : '') + '>' + esc(GL[x] || x) + '</option>'; }).join(''); }
     var h = '<div class="mwl"><section class="mwl-env" id="mwl-env">' +
       '<div class="mwg-band mwl-band"><div class="mwg-band-h" id="mwg-h"></div>' +
-      '<p class="mwl-by">' + esc(LT.byL) + ' <a href="' + esc(cred.url) + '" target="_blank" rel="noopener" data-cr="article">' + esc(cred.name || '') + '</a>. ' + esc(LT.byP) + ' <a href="' + esc(cred.url) + '" target="_blank" rel="noopener" data-cr="article2">' + esc(LT.article) + ' →</a></p></div>' +
+      '<p class="mwl-by">' + esc(LT.byL) + ' <a href="' + esc(cred.url) + '" target="_blank" rel="noopener" data-cr="article">' + esc(cred.name || '') + '</a>. ' + esc(LT.byP) + ' <a href="' + esc(cred.url) + '" target="_blank" rel="noopener" data-cr="article2">' + esc(LT.article) + ' →</a></p>' + authorHtml() + '</div>' +
       '<div class="mwl-main v-map" id="mwl-main"><div class="mwl-tabrow"><div class="mwl-tabs" role="group" aria-label="View">' + [['list', LT.vList], ['map', LT.vMap]].map(function (x) { return '<button type="button" data-v="' + x[0] + '" aria-pressed="' + (x[0] === 'map') + '">' + esc(x[1]) + '</button>'; }).join('') + '</div>' +
       '<div class="mwl-tabs mwl-tabs2" role="group" aria-label="Show">' + [['all', LT.all], ['mine', LT.mine]].map(function (x) { return '<button type="button" data-st="' + x[0] + '" aria-pressed="' + (x[0] === 'all') + '">' + esc(x[1]) + ' <b></b></button>'; }).join('') + '</div></div>' +
       '<div class="mwl-f mwl-fbox"><input class="wide" type="search" id="mwl-q" placeholder="' + esc(LT.search) + '" aria-label="' + esc(LT.search) + '" autocomplete="off">' +
