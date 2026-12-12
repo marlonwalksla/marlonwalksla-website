@@ -82,7 +82,7 @@ T = {
   "hub_h2": "Visiting LA made easy", "hub_hand": "Skip the traffic, stress, and guesswork", "hub_intro": "LA is huge. With a good plan, you see what you came for and don't miss out.",
   "doors": [
     {"cls": "", "title": "Travel Agency Partner", "pills": ["Travel Agencies", "Tour Operators"],
-     "body": "I consult with your agency, build a realistic LA itinerary together, and deliver a smooth day on the ground for your guests.",
+     "body": "Your local ground partner in LA. We plan the itinerary together, then I guide your guests from airport pickup to hotel drop-off.",
      "checks": ["Itinerary planning together", "English and Spanish Tours", "Live WhatsApp updates"],
      "btn": "Agency partner page", "href": "/travel-agency-group-tours",
      "img": "venice", "frame": "is-orange", "rot": "-1.2deg", "alt": "Marlon and a group at sunset on Venice Beach", "cap": "Group sunset at Venice Beach"},
@@ -129,9 +129,11 @@ T = {
   "f_b1": ("Explore my tours", "/los-angeles-tours"), "f_b2": ("Explore Ernesto's guides", "/guides"),
   "f_link": ("For travel agencies", "/travel-agency-group-tours"),
   "faq": [
+    ("Which Los Angeles tour should I choose?", "Traveling solo or on a budget: the free walking tour of Historic Downtown LA, tip-based. Couples, families and friends who want hotel pickup and no driving: a private tour, $189 for your group of up to 4. Want a beach day: the Santa Monica and Venice Beach Walking Tour, $69 per person. Travel agencies and tour operators: see the agency page."),
     ("What is the best walking tour of Los Angeles for first-time visitors?", "Start with the free walking tour of Historic Downtown LA. In about 2.5 hours you see where the city began and how it grew, with a local guide who was born a few minutes away. Guests rate it 4.9 stars across 525+ reviews."),
     ("How does a tip-based free walking tour work? How much should I tip?", "Booking is free. At the end you tip what the tour was worth to you, in cash or by card, Venmo, PayPal or Revolut. There is no minimum: pay what you feel."),
     ("How do private Los Angeles tours work, and do you offer hotel pickup?", "Private tours are for up to 4 guests. I pick you up at your hotel and drive. Choose the Sunset Hike (Hollywood Sign and Griffith Observatory) or Date Night in Beverly Hills, $189 for your group, or tell me where you want to go and I send you a price."),
+    ("Do you work with travel agencies and tour operators?", "Yes. I am a local ground partner and guide for agencies and tour operators from Latin America, the US, Canada and Europe. We plan the itinerary together, then I guide your group in English or Spanish, from airport pickup to hotel drop-off. Send me your plan on the agency page and I reply with a quote."),
     ("Where do we meet, and what about parking or Metro?", "The free tour meets at Walt Disney Concert Hall, 600 W 1st St. By Metro, take the A or E line to Grand Av Arts/Bunker Hill, a short walk away; driving, park once in a Downtown garage since we stay on foot. Wear comfortable shoes and bring water."),
   ],
  },
@@ -145,7 +147,7 @@ T = {
   "hub_h2": "Visitar LA sin complicaciones", "hub_hand": "Sin estrés ni vueltas de más", "hub_intro": "LA es enorme. Con un buen plan, ves lo que viniste a ver y no te pierdes nada.",
   "doors": [
     {"cls": "", "title": "Socio para Agencias de Viaje", "pills": ["Agencias", "Operadores"],
-     "body": "Te asesoro antes del viaje, armamos juntos un itinerario real para LA y cuido cada detalle en persona con tus viajeros.",
+     "body": "Tu socio local en LA. Armamos el itinerario juntos y guío a tus viajeros desde la recogida en el aeropuerto hasta el hotel.",
      "checks": ["Planeación de itinerario juntos", "Tours en español e inglés", "Avisos en vivo por WhatsApp"],
      "btn": "Ver página de agencias", "href": "/tours-para-agencias-de-viaje",
      "img": "venice", "frame": "is-orange", "rot": "-1.2deg", "alt": "Marlon y un grupo al atardecer en Venice Beach", "cap": "Atardecer en grupo en Venice"},
@@ -192,9 +194,11 @@ T = {
   "f_b1": ("Explorar mis tours", "/excursiones-los-angeles"), "f_b2": ("Explorar las guías de Ernesto", "/guias"),
   "f_link": ("Para agencias de viaje", "/tours-para-agencias-de-viaje"),
   "faq": [
+    ("¿Qué tour por Los Ángeles me conviene?", "Si viajas solo o con presupuesto ajustado: el free tour a pie por el centro histórico de LA, con propina. Parejas, familias y amigos que quieren recogida en el hotel y cero manejo: un tour privado, $189 por grupo de hasta 4. Si quieres un día de playa: el tour a pie por Santa Mónica y Venice Beach, $69 por persona. Agencias de viaje y operadores: mira la página de agencias."),
     ("¿Cuál es el mejor tour a pie por Los Ángeles para quien viene por primera vez?", "Empieza con el free tour a pie por el centro histórico de LA. En unas 2,5 horas ves dónde nació la ciudad y cómo creció, con un guía local que nació a pocos minutos de ahí. Los invitados le dan 4,9 estrellas en 525+ reseñas."),
     ("¿Cómo funciona un free tour con propina? ¿Cuánto debo dejar?", "Reservar es gratis. Al final dejas la propina que el tour valió para ti, en efectivo o con tarjeta, Venmo, PayPal o Revolut. No hay mínimo: paga lo que sientas."),
     ("¿Cómo funcionan los tours privados y las excursiones por Los Ángeles? ¿Me recogen en el hotel?", "Los tours privados son para hasta 4 personas. Te recojo en tu hotel y manejo yo. Elige la caminata al atardecer (letrero de Hollywood y Observatorio Griffith) o la Noche en Beverly Hills, $189 por grupo, o dime a dónde quieres ir y te mando un precio."),
+    ("¿Trabajas con agencias de viaje y operadores turísticos?", "Sí. Soy socio local y guía para agencias y operadores de Latinoamérica, Estados Unidos, Canadá y Europa. Armamos el itinerario juntos y guío a tu grupo en español o inglés, desde la recogida en el aeropuerto hasta el hotel. Mándame tu plan en la página de agencias y te respondo con una cotización."),
     ("¿Dónde nos vemos? ¿Y el estacionamiento o el Metro?", "El free tour sale del Walt Disney Concert Hall, 600 W 1st St. En Metro, toma la línea A o E hasta Grand Av Arts/Bunker Hill, a pocos pasos; si vienes en auto, estaciona una vez en un garaje del centro porque vamos a pie. Usa zapatos cómodos y trae agua."),
   ],
  },
