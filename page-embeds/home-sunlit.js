@@ -233,7 +233,7 @@ try {
       fbtn.classList.add('is-pop');
       clearTimeout(popT); popT = setTimeout(function () { fbtn.classList.remove('is-pop'); }, 520);
       clearTimeout(hideT);
-      hideT = setTimeout(function () { fb.classList.remove('is-open'); fbtn.setAttribute('aria-expanded', 'false'); }, 5500);
+      hideT = setTimeout(function () { fb.classList.remove('is-open'); fbtn.setAttribute('aria-expanded', 'false'); }, 3500);
     });
     document.addEventListener('click', function (e) {
       if (!wrap.contains(e.target)) { fb.classList.remove('is-open'); fbtn.setAttribute('aria-expanded', 'false'); clearTimeout(hideT); }
@@ -252,7 +252,7 @@ try {
     var btn = wrap.querySelector('.hm-ernesto-guide-btn');
     var bubble = wrap.querySelector('.hm-tip-bubble');
     if (!btn || !bubble) return;
-    var idx = (n * 2) % tipList.length, hopTimer = null;
+    var idx = (n * 2) % tipList.length, hopTimer = null, hideTimer = null;
     bubble.innerHTML = '<span class="hm-tip-text" role="status" aria-live="polite"></span>' +
       '<span class="hm-tip-nav"><button type="button" class="hm-tip-btn hm-tip-prev" aria-label="' + (isEs ? 'Consejo anterior' : 'Previous tip') + '">' + arrowL + '</button>' +
       '<span class="hm-tip-count" aria-hidden="true"></span>' +
@@ -266,13 +266,20 @@ try {
     function go(step) {
       idx = (idx + step + tipList.length) % tipList.length;
       render();
+      armHide();
+    }
+    function armHide() {
+      clearTimeout(hideTimer);
+      hideTimer = setTimeout(close, 3500);
     }
     function open() {
       render();
+      armHide();
       bubble.classList.add('is-open');
       btn.setAttribute('aria-expanded', 'true');
     }
     function close() {
+      clearTimeout(hideTimer);
       bubble.classList.remove('is-open');
       btn.setAttribute('aria-expanded', 'false');
     }
