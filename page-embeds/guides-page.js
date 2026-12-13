@@ -130,8 +130,8 @@
   /* compact header: back link, category pill + place count, title (the CMS h1), subtitle, author row for guest authors */
   function sunHead(author) {
     var tg = G.tagline ? L(G.tagline) : '';
-    return '<header class="mws-head"><a class="mws-back" href="' + HUB + '">' + SVG_BACK + '<span>' + esc(SUN.back) + '</span></a>' +
-      '<div class="mws-pills"><span class="mws-pill is-cat">' + esc(SUN.cats[sunCat()]) + '</span><span class="mws-pill">' + esc(SUN.n(G.stops.length)) + '</span></div>' +
+    return '<header class="mws-head"><div class="mws-banner" aria-hidden="true"></div><div class="mws-util"><a class="mws-back" href="' + HUB + '">' + SVG_BACK + '<span>' + esc(SUN.back) + '</span></a>' +
+      '<div class="mws-pills"><span class="mws-pill is-cat">' + esc(SUN.cats[sunCat()]) + '</span><span class="mws-pill">' + esc(SUN.n(G.stops.length)) + '</span></div></div>' +
       '<div class="mws-title" id="mwg-h"></div>' + (tg ? '<p class="mws-sub">' + esc(tg) + '</p>' : '') + (author || '') +
       '<div class="mws-ern-slot" hidden></div></header>';
   }
@@ -162,6 +162,12 @@
     if (h) h.textContent = SUN.allH; if (sb) sb.textContent = SUN.allS;
     if (noteEl && sb) { var nc = document.createElement('aside'); nc.className = 'mws-mnote'; nc.innerHTML = '<p class="mws-mnote-h">' + esc(SUN.noteH) + '</p>'; nc.appendChild(noteEl); sb.parentNode.insertBefore(nc, sb.nextSibling); }
     var items = [].slice.call(all.querySelectorAll('.w-dyn-item'));
+    items.forEach(function (it) {
+      var tl = it.querySelector('.mwp-tl'); if (tl) tl.textContent = ES ? 'Tip de Ernesto' : "Ernesto's tip";
+      [].forEach.call(it.querySelectorAll('.mwp-know'), function (k) { if (/^(Shares a building|Comparte)/i.test(k.textContent.trim())) k.classList.add('mws-share'); });
+      var av = it.querySelector('.mwp-av'); if (av && !av.querySelector('a') && av.textContent.trim()) { var t = av.textContent.trim(); av.innerHTML = '<a href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(t) + '" target="_blank" rel="noopener">' + esc(t) + '</a>'; }
+      var hb = it.querySelector('.mwp-hl button'); if (hb && !hb.querySelector('svg')) hb.insertAdjacentHTML('beforeend', '<svg class="mws-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>');
+    });
     if (items.length > 20) {
       items.slice(20).forEach(function (it) { it.classList.add('mws-more-x'); });
       var wrap = document.createElement('div'); wrap.className = 'mws-morewrap';

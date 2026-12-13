@@ -902,3 +902,62 @@ html.mws-page .mws-places .mws-more-x{display:none}
   html.mws-page .mws-places .mwp-pl{padding:16px 14px 14px}
 }
 @media (prefers-reduced-motion:reduce){.mws-btn,.mws-btn:hover{transition:none;transform:none}}
+
+/* Dec 13 round 1b: spec gaps */
+#mwg.mws .mws-head{position:relative;max-width:none;margin:0 0 18px;padding:62px 24px 22px;background:#FFFDF8;border:1px solid rgba(29,36,43,.08);border-radius:22px;box-shadow:0 10px 28px rgba(84,62,40,.08)}
+.mws-head .mws-banner{height:50px}
+.mws-util{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;margin:0 0 6px}
+.mws-util .mws-pills{margin:0}
+#mwg.mws .mws-head .mws-title,#mwg.mws .mws-head .mws-sub,#mwg.mws .mws-head .mws-au,#mwg.mws .mws-head .mws-aunote{max-width:780px}
+#mwg.mws .mws-sub{font-family:"Nunito",sans-serif;color:#3A4148}
+#mwg.mws .mws-art{background:transparent;padding:0;color:var(--pt)!important;text-decoration:underline!important}
+#mwg.mws .mwg-showall{border:1px solid rgba(29,36,43,.14)!important;box-shadow:0 4px 12px rgba(84,62,40,.12)!important}
+#mwg.mws .mwg-c7top .mwg-c7h{font-family:"Lilita One",sans-serif!important;font-weight:400!important}
+#mwg.mws .mwg-tb9{min-height:48px;display:inline-flex;align-items:center}
+#mwg.mws .mwl-tabs{min-height:44px;border-radius:999px}
+#mwg.mws .mwl-tabs button{border-radius:999px}
+#mwg.mws .mwl-mk{background:#fff!important;color:var(--pt)!important;border:0!important;box-shadow:0 3px 10px rgba(29,36,43,.25)!important}
+#mwg.mws .mwl-mk.bm,#mwg.mws .mwl-mk.sel{background:var(--sun)!important;color:var(--ink2)!important}
+#mwg.mws .mwl-mk.on{background:#2E6B3E!important;color:#fff!important}
+#mwg.mws .mwl-fbox{border:1px solid rgba(29,36,43,.08)!important;border-radius:14px!important}
+#mwg.mws .mwl-f input[type=search],#mwg.mws .mwl-f select{border:1px solid rgba(29,36,43,.14)!important;border-radius:12px!important}
+#mwg.mws .mwl-near{min-height:48px}
+html.mws-page .mws-places .mwp-num{font:600 16px/1 "Fredoka",sans-serif}
+html.mws-page .mws-places .mwp-meta,html.mws-page .mws-places .mwp-meta *{font-family:"Nunito",sans-serif;color:#3A4148}
+html.mws-page .mws-places .mwp-f{border-radius:999px}
+html.mws-page .mws-places .mwp-tl{font:700 22px/1.1 "Caveat",cursive!important;color:#9E3054!important;margin:0 0 2px}
+html.mws-page .mws-places .mws-share{background:#FDEFC8;border-radius:10px;padding:8px 12px;font-weight:600}
+html.mws-page .mws-places .mwp-hl button{display:inline-flex;align-items:center;gap:6px;color:var(--pt)}
+html.mws-page .mws-places .mwp-hl button::before{display:none!important}
+html.mws-page .mws-places .mws-chev{transition:transform .2s ease-out}
+html.mws-page .mws-places .mwp-hl button[aria-expanded="true"] .mws-chev{transform:rotate(180deg)}
+html.mws-page .mws-places .mwp-av a{color:var(--pt)!important;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.mws-more{background:var(--pf);border:0}
+.mws-more:hover{background:#fff}
+.mws-mnote{border-radius:16px}
+.mws-contact .mws-wa{min-height:48px!important;padding:0 22px;border-radius:999px;background:#157A3B;color:#fff!important;text-decoration:none!important}
+.mws-contact .mws-wa:hover{background:#106530}
+@media (min-width:768px){html.mws-page .mws-places .w-dyn-items{grid-template-columns:1fr 1fr}}
+@media (max-width:959px) and (min-width:768px){#mwg.mws .mwg-mapwrap{height:420px!important}}
+@media (max-width:767px){
+  .mws-head .mws-banner{height:40px}
+  #mwg.mws .mws-head{padding:52px 16px 18px}
+  #mwg.mws .mwg-wrap.mwg-v5,#mwg.mws .mwl{padding:14px 16px 0}
+  html.mws-page .mws-places{padding:0 16px}
+  #mws-end{margin:8px 16px 36px}
+  .mws-contact .mws-wa{width:100%;justify-content:center}
+}
+@media (max-width:413px){
+  #mwg.mws .mwg-wrap.mwg-v5,#mwg.mws .mwl{padding:12px 14px 0}
+  html.mws-page .mws-places{padding:0 14px}
+  #mws-end{margin:8px 14px 32px}
+  #mwg.mws .mws-head{padding:50px 14px 16px}
+}
+@media (max-width:374px){
+  #mwg.mws .mwg-wrap.mwg-v5,#mwg.mws .mwl{padding:12px 12px 0}
+  html.mws-page .mws-places{padding:0 12px}
+  #mws-end{margin:8px 12px 32px}
+  #mwg.mws .mws-head{padding:50px 12px 16px}
+  #mwg.mws .mwg-mapwrap{height:320px!important}
+}
+@media (prefers-reduced-motion:reduce){html.mws-page .mws-places .mws-chev{transition:none}}
