@@ -214,7 +214,7 @@
   /* Dec 12, 2026: the tours list lives here so the page no longer needs guides.json (it is only the fallback for map-only data now) */
   var TOURS_DATA = {"free":{"en":"Free Downtown Walking Tour","es":"Free tour a pie por el centro","price":{"en":"Tip-based","es":"A propinas"},"len":{"en":"2.5 hrs","es":"2.5 h"},"note":{"en":"Learn LA's history","es":"Aprende la historia de LA"},"free":true,"u":{"en":"/free-walking-tour-los-angeles","es":"/free-tour-los-angeles-espanol"},"book":true},"foodwalk":{"en":"Downtown Food Walk","es":"Ruta de comida en el centro","len":{"en":"5 hrs","es":"5 h"},"note":{"en":"Groups up to 35","es":"Grupos de hasta 35"},"u":{"en":"/los-angeles-tours?tour=foodwalk#book-group","es":"/excursiones-los-angeles#group-tour"},"book":true},"sunset":{"en":"Hollywood Sign and Sunset Hike","es":"Letrero de Hollywood y atardecer","note":{"en":"Private, hotel pickup","es":"Privado, te recojo en tu hotel"},"u":{"en":"/los-angeles-tours?tour=sunset#book-private","es":"/excursiones-los-angeles#private-inquiry"}},"beach":{"en":"Beach Day","es":"Día de playa","note":{"en":"Private, hotel pickup","es":"Privado, te recojo en tu hotel"},"u":{"en":"/los-angeles-tours?tour=beach#book-private","es":"/excursiones-los-angeles#private-inquiry"}},"getty":{"en":"Family Outing at the Getty","es":"Salida en familia al Getty","note":{"en":"Private, hotel pickup","es":"Privado, te recojo en tu hotel"},"u":{"en":"/los-angeles-tours?tour=getty#book-private","es":"/excursiones-los-angeles#private-inquiry"}},"date":{"en":"Date Night","es":"Noche de cita","note":{"en":"Private, for two","es":"Privado, para dos"},"u":{"en":"/los-angeles-tours?tour=date#book-private","es":"/excursiones-los-angeles#private-inquiry"}},"build":{"en":"Build your own day","es":"Arma tu propio día","note":{"en":"Private, you pick the places","es":"Privado, tú eliges los lugares"},"u":{"en":"/los-angeles-tours?tour=build#book-private","es":"/excursiones-los-angeles#private-inquiry"}}};
   var D = null;
-  Promise.all([getJSON(DATA).catch(function (e) { console.warn('[guides] guides.json not available, using the CMS only', e); return { version: 1, guides: [] }; }), loadLib()]).then(function (r) {
+  Promise.all([Promise.resolve({ version: 1, guides: [] }), loadLib()]).then(function (r) {
     D = r[0]; if (!D.tours) D.tours = TOURS_DATA; if (!D.guides) D.guides = [];
     if (view === 'hub') renderHub(); else renderGuide();
   }).catch(function (e) { console.error('[guides]', e); root.innerHTML = '<p class="mwg-load">' + esc(T.fail) + '</p>'; });
@@ -837,7 +837,7 @@
     var lg = ES ? 'es' : 'en', todo = (s.todo && s.todo[lg]) || [], tips = (s.tips && s.tips[lg]) || (s.tip ? [L(s.tip)] : []), gets = (s.get2 && s.get2[lg]) || (s.get || []).map(function (g) { return { t: L(g), u: '' }; }),
       nears = (s.near2 && s.near2[lg]) || (s.near || []).map(function (x) { return { n: L(x), d: '', u: '' }; }), story = s.history && L(s.history);
     var TC = (D && D.tours) || {}, tl = (s.tours || []).filter(function (k) { return TC[k]; });
-    var og = ((D && D.guides) || []).filter(function (g) { return g.id !== G.id && (g.stops || []).some(function (x) { return x.id === s.id || (s.mapId && x.mapId === s.mapId); }); });
+    var og = [];
     var tabs = [['links', T.tabLinks, (s.hist && s.hist[lg] && s.hist[lg].length) ? 1 : 0], ['get', T.tabGet, 1], ['tours', T.tabTours, og.length + tl.length]].filter(function (t) { return t[2]; });
     if (cardTab === 'near') cardTab = 'get'; if (cardTab === 'tips') cardTab = 'tours';
     if (!tabs.some(function (t) { return t[0] === cardTab; })) cardTab = tabs.length ? tabs[0][0] : 'tips';
@@ -898,7 +898,6 @@
     box.querySelectorAll('[data-tour]').forEach(function (a) { a.addEventListener('click', function () { ga('guide_tour_cta_click', { guide: G.id, stop: s.id, tour: a.getAttribute('data-tour') }); }); });
   }
   function renderSheet() { if (selectedStopId !== null) renderCard(); }
-  function tally() { var seen = {}, n = 0; (D && D.guides || []).forEach(function (g) { (g.stops || []).forEach(function (x) { var k = x.mapId || x.id; if (!seen[k] && has(x)) { seen[k] = 1; n++; } }); }); return n; }
   function todoDone(id) { try { var o = JSON.parse(localStorage.getItem('mwg-todo') || '{}'); return Array.isArray(o[id]) ? o[id] : []; } catch (e) { return (window.__mwgTodo || {})[id] || []; } }
   function todoSave(id, d) { try { var o = JSON.parse(localStorage.getItem('mwg-todo') || '{}'); o[id] = d; localStorage.setItem('mwg-todo', JSON.stringify(o)); } catch (e) { (window.__mwgTodo = window.__mwgTodo || {})[id] = d; } }
   function toggle(n) {
