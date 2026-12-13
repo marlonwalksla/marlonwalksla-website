@@ -27,6 +27,7 @@ SHA = (ROOT / "tools" / "guides-hub-sha.txt")
 BASE = "https://marlonwalksla.webflow.io"
 CDN = "https://cdn.jsdelivr.net/gh/marlonwalksla/marlonwalksla-website@{sha}/page-embeds/"
 ERN = "https://cdn.prod.website-files.com/6a050f29c558b4d909196aad/6ae4300b53389bcda1926254_Pointing%20(Left).avif"
+ERN2 = "https://cdn.prod.website-files.com/6a050f29c558b4d909196aad/6ae4300bb3475c17e0bb3730_Hiking.avif"
 PHOTO = "https://cdn.prod.website-files.com/6a050f29c558b4d909196aad/6b1ca03c03175ff0e374bd80_hub-olvera-700.avif"
 FEATURED = "la-tourist"
 PAGE = 12
@@ -154,7 +155,7 @@ def page(lang, sha):
              f'<figure class="mwg-photo"><img src="{PHOTO}" alt="{e(t["photo_alt"])}" width="700" height="526" loading="lazy" decoding="async"><figcaption>{e(t["photo_cap"])}</figcaption></figure></div></section>')
     # 5 keep exploring
     h.append('<section class="mwg-surf mwg-bookend"><div class="mwg-banner" aria-hidden="true"></div><div class="mwg-end">'
-             f'<button type="button" class="mwg-ern" aria-label="{e(t["ern_btn"])}"><img src="{ERN}" alt="" width="541" height="800" loading="lazy"></button>'
+             f'<button type="button" class="mwg-ern" aria-label="{e(t["ern_btn"])}"><img src="{ERN2}" alt="" width="208" height="400" loading="lazy"></button>'
              f'<h2 class="mwg-h2">{e(t["h2e"])}</h2><p class="mwg-hand">{e(t["hande"])}</p><p class="mwg-body">{e(t["bodye"])}</p>'
              f'<div class="mwg-btns"><a class="mwg-exit is-palm" href="{t["ex1"][1]}">{e(t["ex1"][0])}</a><a class="mwg-exit is-apricot" href="{t["ex2"][1]}">{e(t["ex2"][0])}</a></div></div></section>')
     h.append('</div>')

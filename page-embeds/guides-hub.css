@@ -31,9 +31,9 @@ body:has(#mwg.mwg) { background: #F6EFE4; } /* Layer 1: linen canvas behind the 
 .mwg-open { padding: 8px 0 4px; }
 
 /* ---------- type ---------- */
-.mwg-h1 { font-family: "Lilita One", sans-serif; font-weight: 400; font-size: 46px; line-height: 1.05; margin: 0 0 6px; color: var(--ink); }
+.mwg-h1 { font-family: "Lilita One", sans-serif; font-weight: 400; font-size: 46px; line-height: 1.05; margin: 0 0 6px; color: var(--ink); text-wrap: balance; }
 .mwg-h2 { font-family: "Lilita One", sans-serif; font-weight: 400; font-size: 34px; line-height: 1.1; margin: 0 0 4px; color: var(--ink); }
-.mwg-h3 { font-family: "Lilita One", sans-serif; font-weight: 400; font-size: 26px; line-height: 1.15; margin: 4px 0 8px; color: var(--ink); }
+.mwg-h3 { font-family: "Lilita One", sans-serif; font-weight: 400; font-size: 30px; line-height: 1.15; margin: 10px 0 8px; color: var(--ink); text-wrap: balance; }
 .mwg-hand { font-family: "Caveat", "Segoe Script", cursive; font-weight: 700; font-size: 29px; line-height: 1.1; color: var(--pen); margin: 0 0 12px !important; }
 .mwg-body { color: var(--text); max-width: 34em; }
 .mwg-center { text-align: center; }
@@ -109,7 +109,7 @@ body:has(#mwg.mwg) { background: #F6EFE4; } /* Layer 1: linen canvas behind the 
 
 /* ---------- 4. free tour ---------- */
 .mwg-tour { display: grid; grid-template-columns: 56fr 44fr; gap: 40px; align-items: center; }
-.mwg-photo { position: relative; margin: 8px 6px; padding: 12px 12px 8px; border-radius: 4px; background: var(--cream); transform: rotate(-1.2deg);
+.mwg-photo { position: relative; margin: 8px 6px; padding: 12px 12px 8px; border-radius: 4px; background: var(--cream); transform: rotate(-1deg);
   box-shadow: 0 1px 2px rgba(29,36,43,.10), 0 8px 22px rgba(29,36,43,.10); }
 .mwg-photo::before { content: ""; position: absolute; z-index: 2; top: -11px; left: 50%; width: 78px; height: 22px; transform: translateX(-50%) rotate(-3deg); background: var(--tape); }
 .mwg-photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 2px; }
@@ -125,7 +125,7 @@ body:has(#mwg.mwg) { background: #F6EFE4; } /* Layer 1: linen canvas behind the 
   .mwg-surf { padding: 32px 28px; }
   .mwg-bookend { padding-top: 72px; }
   .mwg-banner { height: 46px; }
-  .mwg-h1 { font-size: 40px; } .mwg-h2 { font-size: 30px; } .mwg-h3 { font-size: 24px; }
+  .mwg-h1 { font-size: 40px; } .mwg-h2 { font-size: 30px; } .mwg-h3 { font-size: 28px; }
   .mwg-hero { grid-template-columns: 1fr 104px; }
   .mwg-ern { width: 104px; }
   .mwg-feat { grid-template-columns: 52fr 48fr; gap: 28px; }
@@ -141,7 +141,7 @@ body:has(#mwg.mwg) { background: #F6EFE4; } /* Layer 1: linen canvas behind the 
   .mwg-bookend { padding-top: 62px; }
   .mwg-banner { height: 42px; border-radius: 20px 20px 0 0; clip-path: inset(0 round 20px 20px 0 0); }
   .mwg-pc::after { inset: 6px; }
-  .mwg-h1 { font-size: 34px; } .mwg-h2 { font-size: 28px; } .mwg-h3 { font-size: 22px; }
+  .mwg-h1 { font-size: 34px; } .mwg-h2 { font-size: 28px; } .mwg-h3 { font-size: 26px; }
   .mwg-hand { font-size: 26px; }
   .mwg-hero, .mwg-feat, .mwg-tour { grid-template-columns: 1fr; gap: 18px; text-align: center; }
   .mwg-hero .mwg-body, .mwg-feat .mwg-body, .mwg-tour .mwg-body { margin-left: auto; margin-right: auto; }
@@ -149,8 +149,8 @@ body:has(#mwg.mwg) { background: #F6EFE4; } /* Layer 1: linen canvas behind the 
   .mwg-pills { justify-content: center; }
   .mwg-btns { flex-direction: column; align-items: stretch; }
   .mwg-btn { width: 100%; }
-  .mwg-frame, .mwg-photo { max-width: 340px; margin: 8px auto; transform: rotate(.6deg); }
-  .mwg-photo { transform: rotate(-.6deg); }
+  .mwg-frame, .mwg-photo { width: 90%; max-width: 340px; margin: 10px auto 8px; transform: rotate(1deg); }
+  .mwg-photo { transform: rotate(-1deg); }
   .mwg-grid { grid-template-columns: 1fr; gap: 16px; }
   .mwg-card { padding: 20px 16px 16px; text-align: left; }
   .mwg-card .mwg-pills { justify-content: space-between; }
@@ -162,7 +162,7 @@ body:has(#mwg.mwg) { background: #F6EFE4; } /* Layer 1: linen canvas behind the 
   .mwg { padding: 14px 14px 0; }
   .mwg-surf { padding: 22px 16px; }
   .mwg-bookend { padding-top: 60px; }
-  .mwg-h1 { font-size: 32px; } .mwg-h2 { font-size: 26px; }
+  .mwg-h1 { font-size: 31px; } .mwg-h2 { font-size: 26px; }
   .mwg-frame, .mwg-photo { max-width: 320px; }
 }
 @media (max-width: 370px) {
@@ -170,7 +170,7 @@ body:has(#mwg.mwg) { background: #F6EFE4; } /* Layer 1: linen canvas behind the 
   .mwg-surf { padding: 20px 14px; }
   .mwg-bookend { padding-top: 56px; }
   .mwg-banner { height: 38px; }
-  .mwg-h1 { font-size: 30px; }
+  .mwg-h1 { font-size: 29px; }
   .mwg-filter { padding: 0 13px; font-size: 14px; }
 }
 @media (prefers-reduced-motion: reduce) {
