@@ -24,8 +24,8 @@
   var FREE = ES ? '/free-tour-los-angeles-espanol' : '/free-walking-tour-los-angeles';
 
   var T = ES ? {
-    kick: 'Guías de LA', h1: 'Guías de LA gratis, por un local', sub: 'Elige una guía. Explora. Colecciona Ernestos.',
-    note: 'Hechas por Marlon y Ernesto. Tus Ernestos se guardan en este teléfono, sin cuenta.',
+    kick: 'Guías de LA', h1: 'Guías de LA gratis, por un local', sub: 'Elige una guía. Explora. Encuentra a Ernesto.',
+    note: 'Hechas por Marlon y Ernesto.',
     start: 'Empieza aquí', featT: '¿Primera vez en LA? 12 lugares imperdibles', open: 'Abrir la guía', onMap: 'Se abre en el Mapa de LA',
     more: 'Más guías',
     of: function (d, t) { return d + ' de ' + t + ' visitados'; }, stops: function (n) { return n + ' paradas'; },
@@ -46,8 +46,8 @@
     pcH2: 'Envía una postal desde LA', pcP2: 'Mándale una nota a MarlonWalksLA o guarda un recuerdo de tu viaje.',
     send2: 'Enviar postal', sending: 'Enviando...', sent: '¡Enviada! A Marlon y Ernesto les va a encantar.', share: 'Compártela con alguien', sendFail: 'No se envió. Intenta de nuevo.'
   } : {
-    kick: 'LA Guides', h1: 'Free LA Guides from a Local', sub: 'Pick a guide. Explore. Collect Ernestos.',
-    note: 'Made by Marlon and Ernesto. Your Ernestos save on this phone, no account needed.',
+    kick: 'LA Guides', h1: 'Free LA Guides from a Local', sub: 'Pick a guide. Explore. Find Ernesto.',
+    note: 'Made by Marlon and Ernesto.',
     start: 'Start here', featT: 'First time in LA? 12 must-see places', open: 'Open the guide', onMap: 'Opens on the LA Map',
     more: 'More guides',
     of: function (d, t) { return d + ' of ' + t + ' visited'; }, stops: function (n) { return n + ' stops'; },
