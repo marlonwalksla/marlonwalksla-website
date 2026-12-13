@@ -711,3 +711,5 @@
 
 /* Dec 13, 2026: Ernesto counts removed (progress bars, visited counts, goal box) */
 .mwg-prog,.mwg-gcount,#mwg-gc,#mwg-goal,.mwg-goal9{display:none!important}
+
+.mwg-seg{display:none!important}
