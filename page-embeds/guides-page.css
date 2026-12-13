@@ -708,3 +708,6 @@
 .mwl-main .mwl-row:last-child{margin-bottom:2px}
 .mwl-hint{margin:6px 2px 0;font-size:13.5px}
 @media (min-width:700px){.mwl-f{grid-template-columns:2fr 1fr 1fr 1fr}.mwl-f .wide{grid-column:auto}.mwl-f .s2{grid-column:span 3}.mwl-env{padding:20px 22px 24px}.mwl-rows{grid-template-columns:1fr 1fr}}
+
+/* Dec 13, 2026: Ernesto counts removed (progress bars, visited counts, goal box) */
+.mwg-prog,.mwg-gcount,#mwg-gc,#mwg-goal,.mwg-goal9{display:none!important}
