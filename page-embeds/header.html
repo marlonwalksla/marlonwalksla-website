@@ -16,6 +16,8 @@
      The Home calendar loads after the page, so /#book waits for it and then scrolls.
      Dec 3, 2026: brand sweep. Tours menu is Free tour (Home calendar) + Los Angeles Tours; the old Free, Group and Private
      pages are gone. Labels in sentence case.
+     Dec 13, 2026: LA Map removed. Tours dropdown is For agencies, Los Angeles Tours, Free tour (ES: Para agencias, Excursiones en LA,
+     Free tour). Guides is one plain link (ES Guías). History and About unchanged.
      ============================================================================== -->
 <header class="mwhd" role="banner">
   <div class="mwhd-wrap">
@@ -28,17 +30,12 @@
         <div class="mwhd-dd">
           <button type="button" class="mwhd-link mwhd-ddbtn" aria-expanded="false" aria-haspopup="true"><span data-t="tours">Tours</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
           <div class="mwhd-ddlist" role="group" aria-label="Tours">
-            <a href="/#book" class="mwhd-link" data-k="free">Free tour</a>
+            <a href="/travel-agency-group-tours" class="mwhd-link" data-k="agency">For agencies</a>
             <a href="/los-angeles-tours" class="mwhd-link" data-k="private">Los Angeles Tours</a>
+            <a href="/#book" class="mwhd-link" data-k="free">Free tour</a>
           </div>
         </div>
-        <div class="mwhd-dd">
-          <button type="button" class="mwhd-link mwhd-ddbtn" aria-expanded="false" aria-haspopup="true"><span data-t="guides">Guides</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-          <div class="mwhd-ddlist" role="group" aria-label="Guides">
-            <a href="/guides" class="mwhd-link" data-k="pp">LA Guides</a>
-            <a href="/maps" class="mwhd-link" data-k="lamap">LA Map</a>
-          </div>
-        </div>
+        <a href="/guides" class="mwhd-link" data-k="pp">Guides</a>
         <a href="/history" class="mwhd-link" data-k="history">History</a>
         <a href="/about" class="mwhd-link" data-k="about">About</a>
       </nav>
@@ -135,23 +132,23 @@
       ['/ernesto', '/ernesto-es'],
       ['/los-angeles-tours', '/excursiones-los-angeles'],
       ['/guides', '/guias'],
-      ['/maps', '/mapa-los-angeles'],
+      ['/travel-agency-group-tours', '/tours-para-agencias-de-viaje'],
       ['/history', '/historia-de-los-angeles']
     ];
-    var esPages = ['/es', '/ernesto-es', '/excursiones-los-angeles', '/mapa-los-angeles', '/historia-de-los-angeles', '/guias'];
+    var esPages = ['/es', '/ernesto-es', '/excursiones-los-angeles', '/tours-para-agencias-de-viaje', '/historia-de-los-angeles', '/guias'];
     // History stories: /history/<slug> (English, was /blog/<slug> until Dec 8, 2026) and /historias/<slug> (Spanish)
     var STORIES = { 'walt-disney-concert-hall': 'walt-disney-concert-hall', 'the-broad': 'the-broad', 'angels-flight': 'angels-flight', 'city-hall': 'city-hall', 'olvera-street': 'calle-olvera', 'transportation': 'transporte', 'water': 'agua' };
     var ES = {
       free: ['/es#book', 'Free tour'],
       'private': ['/excursiones-los-angeles', 'Excursiones en LA'],
-      lamap: ['/mapa-los-angeles', 'Mapa de LA'],
-      pp: ['/guias', 'Guías de LA'],
+      agency: ['/tours-para-agencias-de-viaje', 'Para agencias'],
+      pp: ['/guias', 'Guías'],
       history: ['/historia-de-los-angeles', 'Historia'],
       about: ['/about', 'Sobre mí']
     };
     var ES_T = { tours: 'Tours', guides: 'Guías' };
-    // Pages that count as "here" for a menu item (LA Guides covers the guides and stamps pages)
-    var ALSO = { pp: ['/guides', '/guias'], lamap: ['/maps', '/mapa-los-angeles'] };
+    // Pages that count as "here" for a menu item (Guides covers the guides pages)
+    var ALSO = { pp: ['/guides', '/guias'] };
 
     function isSpanish() {
       if (esPages.indexOf(path) > -1) return true;
@@ -184,8 +181,6 @@
       if (isEs) {
         var ts = document.querySelectorAll('.mwhd [data-t]');
         for (j = 0; j < ts.length; j++) { var t = ES_T[ts[j].getAttribute('data-t')]; if (t) ts[j].textContent = t; }
-        var gl = document.querySelectorAll('.mwhd-ddlist');
-        if (gl[1]) gl[1].setAttribute('aria-label', 'Guías');
         if (home) home.href = '/es';
         var b0 = document.getElementById('mwhd-burger'); if (b0) b0.setAttribute('aria-label', 'Menú');
       }

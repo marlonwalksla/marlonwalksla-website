@@ -741,14 +741,13 @@
   var TOKEN = 'pk.eyJ1IjoibWFybG9ud2Fsa3NsYSIsImEiOiJjbXM5YWhuOGIwbGVjMzRwbTZ0b2I2emZlIn0.UgW7MpYibACH6Axk1WgoSA';
   var ERN = 'https://cdn.prod.website-files.com/6a050f29c558b4d909196aad/6ae4300b53389bcda1926254_Pointing%20(Left).avif';
   var HUB = ES ? '/guias' : '/guides';
-  var MAP = ES ? '/mapa-los-angeles' : '/maps';
   var FREE = ES ? '/free-tour-los-angeles-espanol' : '/free-walking-tour-los-angeles';
 
   var T = ES ? {
     kick: 'Guías de LA', h1: 'Guías de LA gratis, por un local', sub: 'Elige una guía. Explora. Colecciona Ernestos.',
     note: 'Hechas por Marlon y Ernesto. Tus Ernestos se guardan en este teléfono, sin cuenta.',
     start: 'Empieza aquí', featT: '¿Primera vez en LA? 12 lugares imperdibles', open: 'Abrir la guía', onMap: 'Se abre en el Mapa de LA',
-    more: 'Más guías', allT: 'Todos los lugares en un mapa', allP: '232 recomendaciones de Marlon por toda la ciudad.', allB: 'Abrir el Mapa de LA',
+    more: 'Más guías',
     of: function (d, t) { return d + ' de ' + t + ' visitados'; }, stops: function (n) { return n + ' paradas'; },
     back: '← Todas las guías de LA', by: 'Por Marlon, guía local de LA · ★ 4,9 en 525+ reseñas · Actualizada en diciembre de 2026', guide: 'Guía de LA',
     mapH: 'El mapa de la guía', openMap: 'Abrir el mapa real', laMap: 'Verla en el Mapa de LA', hint: 'Toca un número para ir a esa parada.',
@@ -770,7 +769,7 @@
     kick: 'LA Guides', h1: 'Free LA Guides from a Local', sub: 'Pick a guide. Explore. Collect Ernestos.',
     note: 'Made by Marlon and Ernesto. Your Ernestos save on this phone, no account needed.',
     start: 'Start here', featT: 'First time in LA? 12 must-see places', open: 'Open the guide', onMap: 'Opens on the LA Map',
-    more: 'More guides', allT: 'Every place on one map', allP: "Marlon's 232 recommendations across the city.", allB: 'Open the LA Map',
+    more: 'More guides',
     of: function (d, t) { return d + ' of ' + t + ' visited'; }, stops: function (n) { return n + ' stops'; },
     back: '← All LA Guides', by: 'By Marlon, local LA guide · ★ 4.9 from 525+ reviews · Updated December 2026', guide: 'LA Guide',
     mapH: 'The guide map', openMap: 'Open the real map', laMap: 'See it on the LA Map', hint: 'Tap a number to jump to that stop.',
@@ -860,7 +859,7 @@
   function bar(p) { return '<div class="mwg-prog"><span class="mwg-bar"><i style="width:' + (p.t ? Math.round(100 * p.d / p.t) : 0) + '%"></i></span><span>' + esc(T.of(p.d, p.t)) + '</span></div>'; }
 
   function stampSvg(s, uid) { try { return MWStamp.svg({ uid: uid, top: L(s.top), bottom: L(s.bottom), icon: s.icon, year: s.year, ink: s.ink, rot: s.rot, seed: s.seed }); } catch (e) { return ''; } }
-  function pageUrl(g) { return g.page ? HUB + '/' + L(g.slug) : MAP + '?passport=' + encodeURIComponent(g.id) + '&from=guides'; }
+  function pageUrl(g) { return g.page ? HUB + '/' + L(g.slug) : HUB + '/' + L(g.slug); }
 
   /* ---------- illustrated map, drawn from the real coordinates ---------- */
   var COAST = [[-118.80, 34.03], [-118.68, 34.035], [-118.60, 34.04], [-118.54, 34.036], [-118.52, 34.03], [-118.498, 34.008], [-118.482, 33.99], [-118.47, 33.978], [-118.455, 33.965], [-118.445, 33.955], [-118.43, 33.92], [-118.41, 33.885], [-118.395, 33.84], [-118.40, 33.78]];
@@ -987,7 +986,6 @@
         '<span class="ft"><span>' + esc(T.of(p.d, p.t)) + '</span>' + (g.page ? '' : '<small>' + esc(T.onMap) + '</small>') + '</span></a>';
     });
     h += '</div></section>';
-    h += '<section class="mwg-pc mwg-foot" style="--pc:#FFF6D6"><h2 class="mwg-h2">' + esc(T.allT) + '</h2><p class="mwg-body">' + esc(T.allP) + '</p><div class="mwg-row" style="justify-content:center"><a class="mwg-btn alt" href="' + MAP + '?from=guides">' + esc(T.allB) + '</a></div></section>';
     root.innerHTML = h + '</div>';
     root.querySelectorAll('[data-g]').forEach(function (a) { a.addEventListener('click', function () { ga('guides_hub_click', { guide: a.getAttribute('data-g') }); }); });
   }
