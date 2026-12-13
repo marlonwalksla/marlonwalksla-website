@@ -136,7 +136,7 @@
     wr(k, a);
   }
   function prog(g) { var d = g.stops.filter(has).length; return { d: d, t: g.stops.length }; }
-  function bar(p) { return '<div class="mwg-prog"><span class="mwg-bar"><i style="width:' + (p.t ? Math.round(100 * p.d / p.t) : 0) + '%"></i></span><span>' + esc(T.of(p.d, p.t)) + '</span></div>'; }
+  function bar(p) { return ''; } /* Dec 13, 2026: Ernesto counts removed */ function barOld(p) { return '<div class="mwg-prog"><span class="mwg-bar"><i style="width:' + (p.t ? Math.round(100 * p.d / p.t) : 0) + '%"></i></span><span>' + esc(T.of(p.d, p.t)) + '</span></div>'; }
 
   function stampSvg(s, uid) { try { return MWStamp.svg({ uid: uid, top: L(s.top), bottom: L(s.bottom), icon: s.icon, year: s.year, ink: s.ink, rot: s.rot, seed: s.seed }); } catch (e) { return ''; } }
   function pageUrl(g) { return g.page ? HUB + '/' + L(g.slug) : HUB + '/' + L(g.slug); }
@@ -263,7 +263,7 @@
       var p = prog(g);
       h += '<a class="mwg-card" data-g="' + g.id + '" href="' + pageUrl(g) + '" style="--bg:' + BG[i % BG.length] + ';--ink:' + g.ink + '"><span class="art" aria-hidden="true">' + mapSvg(g, 300, 170, { uid: 'c' + i, static: 1, dots: 1, r: g.stops.length > 30 ? 3.5 : 6 }) + '</span>' +
         '<span class="nm">' + esc(L(g.name)) + '</span><span class="tg">' + esc(L(g.tagline)) + '</span>' +
-        '<span class="ft"><span>' + esc(T.of(p.d, p.t)) + '</span>' + (g.page ? '' : '<small>' + esc(T.onMap) + '</small>') + '</span></a>';
+        '<span class="ft">' + (g.page ? '' : '<small>' + esc(T.onMap) + '</small>') + '</span></a>';
     });
     h += '</div></section>';
     root.innerHTML = h + '</div>';
