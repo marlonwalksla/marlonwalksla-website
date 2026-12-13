@@ -749,8 +749,8 @@
   var FREE = ES ? '/free-tour-los-angeles-espanol' : '/free-walking-tour-los-angeles';
 
   var T = ES ? {
-    kick: 'Guías de LA', h1: 'Guías de LA gratis, por un local', sub: 'Elige una guía. Explora. Colecciona Ernestos.',
-    note: 'Hechas por Marlon y Ernesto. Tus Ernestos se guardan en este teléfono, sin cuenta.',
+    kick: 'Guías de LA', h1: 'Guías de LA gratis, por un local', sub: 'Elige una guía. Explora. Encuentra a Ernesto.',
+    note: 'Hechas por Marlon y Ernesto.',
     start: 'Empieza aquí', featT: '¿Primera vez en LA? 12 lugares imperdibles', open: 'Abrir la guía', onMap: 'Se abre en el Mapa de LA',
     more: 'Más guías',
     of: function (d, t) { return d + ' de ' + t + ' visitados'; }, stops: function (n) { return n + ' paradas'; },
@@ -771,8 +771,8 @@
     pcH2: 'Envía una postal desde LA', pcP2: 'Mándale una nota a MarlonWalksLA o guarda un recuerdo de tu viaje.',
     send2: 'Enviar postal', sending: 'Enviando...', sent: '¡Enviada! A Marlon y Ernesto les va a encantar.', share: 'Compártela con alguien', sendFail: 'No se envió. Intenta de nuevo.'
   } : {
-    kick: 'LA Guides', h1: 'Free LA Guides from a Local', sub: 'Pick a guide. Explore. Collect Ernestos.',
-    note: 'Made by Marlon and Ernesto. Your Ernestos save on this phone, no account needed.',
+    kick: 'LA Guides', h1: 'Free LA Guides from a Local', sub: 'Pick a guide. Explore. Find Ernesto.',
+    note: 'Made by Marlon and Ernesto.',
     start: 'Start here', featT: 'First time in LA? 12 must-see places', open: 'Open the guide', onMap: 'Opens on the LA Map',
     more: 'More guides',
     of: function (d, t) { return d + ' of ' + t + ' visited'; }, stops: function (n) { return n + ' stops'; },
@@ -861,7 +861,7 @@
     wr(k, a);
   }
   function prog(g) { var d = g.stops.filter(has).length; return { d: d, t: g.stops.length }; }
-  function bar(p) { return '<div class="mwg-prog"><span class="mwg-bar"><i style="width:' + (p.t ? Math.round(100 * p.d / p.t) : 0) + '%"></i></span><span>' + esc(T.of(p.d, p.t)) + '</span></div>'; }
+  function bar(p) { return ''; } /* Dec 13, 2026: Ernesto counts removed */ function barOld(p) { return '<div class="mwg-prog"><span class="mwg-bar"><i style="width:' + (p.t ? Math.round(100 * p.d / p.t) : 0) + '%"></i></span><span>' + esc(T.of(p.d, p.t)) + '</span></div>'; }
 
   function stampSvg(s, uid) { try { return MWStamp.svg({ uid: uid, top: L(s.top), bottom: L(s.bottom), icon: s.icon, year: s.year, ink: s.ink, rot: s.rot, seed: s.seed }); } catch (e) { return ''; } }
   function pageUrl(g) { return g.page ? HUB + '/' + L(g.slug) : HUB + '/' + L(g.slug); }
@@ -919,10 +919,10 @@
       if (nodes.some(function (n) { return Math.abs(n.x - p[0]) < hw + R && n.y > p[1] - 12 - R && n.y < p[1] + 4 + R; })) return;
       o += '<text x="' + p[0].toFixed(0) + '" y="' + p[1].toFixed(0) + '" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="600" font-size="' + (l[4] ? 13 : 14) + '" fill="' + (l[4] ? '#2C7FA3' : '#5B6663') + '" stroke="#FFFDF8" stroke-width="4" paint-order="stroke">' + esc(txt) + '</text>'; });
     nodes.forEach(function (n) { if (Math.abs(n.x - n.ox) + Math.abs(n.y - n.oy) > 4) o += '<line x1="' + n.ox.toFixed(1) + '" y1="' + n.oy.toFixed(1) + '" x2="' + n.x.toFixed(1) + '" y2="' + n.y.toFixed(1) + '" stroke="#27302E" stroke-width="1.5" opacity=".5"/><circle cx="' + n.ox.toFixed(1) + '" cy="' + n.oy.toFixed(1) + '" r="2.5" fill="#27302E"/>'; });
-    nodes.forEach(function (n) {
-      var on = has(n.s), ink = g.ink;
-      o += '<g class="mwg-pin" data-n="' + n.s.n + '" tabindex="' + (opt.static ? -1 : 0) + '" role="link" aria-label="' + esc(n.s.n + '. ' + L(n.s.name)) + '"><circle cx="' + n.x.toFixed(1) + '" cy="' + n.y.toFixed(1) + '" r="' + (R + 13) + '" fill="transparent"/><circle class="pc" cx="' + n.x.toFixed(1) + '" cy="' + n.y.toFixed(1) + '" r="' + R + '" fill="' + (on ? ink : '#fff') + '" stroke="' + ink + '" stroke-width="3"/>' +
-        '<text x="' + n.x.toFixed(1) + '" y="' + (n.y + R * 0.38).toFixed(1) + '" text-anchor="middle" font-family="Lilita One, sans-serif" font-size="' + Math.round(R * 1.05) + '" fill="' + (on ? '#fff' : ink) + '">' + (on ? '✓' : n.s.n) + '</text></g>';
+    nodes.forEach(function (n, ni) {
+      var on = has(n.s), ink = g.ink, nn = n.s.n || (ni + 1);
+      o += '<g class="mwg-pin" data-n="' + nn + '" tabindex="' + (opt.static ? -1 : 0) + '" role="link" aria-label="' + esc(nn + '. ' + L(n.s.name)) + '"><circle cx="' + n.x.toFixed(1) + '" cy="' + n.y.toFixed(1) + '" r="' + (R + 13) + '" fill="transparent"/><circle class="pc" cx="' + n.x.toFixed(1) + '" cy="' + n.y.toFixed(1) + '" r="' + R + '" fill="' + (on ? ink : '#fff') + '" stroke="' + ink + '" stroke-width="3"/>' +
+        '<text x="' + n.x.toFixed(1) + '" y="' + (n.y + R * 0.38).toFixed(1) + '" text-anchor="middle" font-family="Lilita One, sans-serif" font-size="' + Math.round(R * 1.05) + '" fill="' + (on ? '#fff' : ink) + '">' + (on ? '✓' : nn) + '</text></g>';
     });
     return o + '</svg>';
   }
@@ -988,7 +988,7 @@
       var p = prog(g);
       h += '<a class="mwg-card" data-g="' + g.id + '" href="' + pageUrl(g) + '" style="--bg:' + BG[i % BG.length] + ';--ink:' + g.ink + '"><span class="art" aria-hidden="true">' + mapSvg(g, 300, 170, { uid: 'c' + i, static: 1, dots: 1, r: g.stops.length > 30 ? 3.5 : 6 }) + '</span>' +
         '<span class="nm">' + esc(L(g.name)) + '</span><span class="tg">' + esc(L(g.tagline)) + '</span>' +
-        '<span class="ft"><span>' + esc(T.of(p.d, p.t)) + '</span>' + (g.page ? '' : '<small>' + esc(T.onMap) + '</small>') + '</span></a>';
+        '<span class="ft">' + (g.page ? '' : '<small>' + esc(T.onMap) + '</small>') + '</span></a>';
     });
     h += '</div></section>';
     root.innerHTML = h + '</div>';
