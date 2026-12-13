@@ -32,8 +32,8 @@
     return '<a class="mwg-card" data-cat="' + esc(g.cat) + '" data-g="' + esc(g.id) + '" href="' + HUB + esc(g.slug) + '">' +
       '<span class="mwg-pills"><span class="mwg-pill">' + esc(T.cats[g.cat] || T.cats['local-picks']) + '</span><span class="mwg-pill is-count">' + esc(T.places(g.locs.length)) + '</span></span>' +
       '<span class="mwg-card-nm">' + esc(g.name) + '</span><span class="mwg-card-tg">' + esc(g.tag) + '</span>' +
-      (g.by ? '<span class="mwg-card-by">' + esc(T.by + g.by) + '</span>' : '') +
-      '<span class="mwg-card-cue">' + esc(T.cue) + ' ' + CHEV + '</span></a>';
+      '<span class="mwg-card-foot' + (g.by ? ' has-by' : '') + '">' + (g.by ? '<span class="mwg-card-by">' + esc(T.by + g.by) + '</span>' : '') +
+      '<span class="mwg-card-cue">' + esc(T.cue) + ' ' + CHEV + '</span></span></a>';
   }
 
   var grid = root.querySelector('.mwg-grid'), moreWrap = root.querySelector('.mwg-more'), empty = root.querySelector('.mwg-empty');

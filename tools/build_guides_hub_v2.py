@@ -114,8 +114,9 @@ def card(t, g):
     return ('<a class="mwg-card" data-cat="%s" data-g="%s" href="%s%s">' % (e(g["cat"]), e(g["id"]), t["hub"], e(g["slug"])) +
             '<span class="mwg-pills"><span class="mwg-pill">%s</span><span class="mwg-pill is-count">%s</span></span>' % (e(t["cats"].get(g["cat"], t["cats"]["local-picks"])), e(t["places"](g["n"]))) +
             '<span class="mwg-card-nm">%s</span><span class="mwg-card-tg">%s</span>' % (e(g["name"]), e(g["tag"])) +
+            '<span class="mwg-card-foot%s">' % (" has-by" if g["by"] else "") +
             ('<span class="mwg-card-by">%s</span>' % e(t["by"] + g["by"]) if g["by"] else "") +
-            '<span class="mwg-card-cue">%s %s</span></a>' % (e(t["cue"]), CHEV))
+            '<span class="mwg-card-cue">%s %s</span></span></a>' % (e(t["cue"]), CHEV))
 
 
 def page(lang, sha):
