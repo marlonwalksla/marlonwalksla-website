@@ -111,12 +111,12 @@
     back: 'Todas las guías', n: function (k) { return k + ' lugares'; }, cats: { 'start-here': 'Empieza aquí', food: 'Comida', 'areas-coast': 'Barrios y costa', 'local-picks': 'Favoritos' },
     by: function (a) { return 'Por ' + a; }, article: 'Lee su artículo', noteH: 'Nota de Marlon', sig: 'Por Marlon, guía local en LA · 4,9 en más de 525 reseñas', upd: 'Actualizada en diciembre de 2026',
     q: '¿Quieres explorar LA con un local?', b1: 'Explorar tours en LA', u1: '/excursiones-los-angeles', b2: 'Ver más guías de LA', wa: 'WhatsApp a Marlon',
-    allH: 'Todos los lugares en esta guía', allS: 'Toca un lugar para verlo en el mapa', more: 'Ver más lugares', bookFree: 'Reservar el Free Tour', expPriv: 'Explorar tours privados', expTours: 'Explorar tours'
+    allH: 'Todos los lugares en esta guía', allS: 'Toca un lugar para verlo en el mapa', more: function (k) { return 'Ver los ' + k + ' lugares'; }, helper: 'Toca un pin en el mapa o abre un lugar abajo', onMap: 'Ver en el mapa', bookFree: 'Reservar el Free Tour', expPriv: 'Explorar tours privados', expTours: 'Explorar tours'
   } : {
     back: 'All LA guides', n: function (k) { return k + ' places'; }, cats: { 'start-here': 'Start here', food: 'Food', 'areas-coast': 'Areas and coast', 'local-picks': 'Local picks' },
     by: function (a) { return 'By ' + a; }, article: 'Read his article', noteH: 'Note from Marlon', sig: 'By Marlon, local LA guide · 4.9 from 525+ reviews', upd: 'Updated December 2026',
     q: 'Want to explore LA with a local?', b1: 'Explore Los Angeles tours', u1: '/los-angeles-tours', b2: 'See more LA guides', wa: 'WhatsApp Marlon',
-    allH: 'Every place in this guide', allS: 'Tap a place to open it on the map', more: 'Show more places', bookFree: 'Book the free tour', expPriv: 'Explore private tours', expTours: 'Explore tours'
+    allH: 'Every place in this guide', allS: 'Tap a place to open it on the map', more: function (k) { return 'Show all ' + k + ' places'; }, helper: 'Tap any pin on the map, or open a place below', onMap: 'Show on map', bookFree: 'Book the free tour', expPriv: 'Explore private tours', expTours: 'Explore tours'
   };
   var SVG_BACK = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
   var SVG_PIN = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
@@ -162,18 +162,41 @@
     if (h) h.textContent = SUN.allH; if (sb) sb.textContent = SUN.allS;
     if (noteEl && sb) { var nc = document.createElement('aside'); nc.className = 'mws-mnote'; nc.innerHTML = '<p class="mws-mnote-h">' + esc(SUN.noteH) + '</p>'; nc.appendChild(noteEl); sb.parentNode.insertBefore(nc, sb.nextSibling); }
     var items = [].slice.call(all.querySelectorAll('.w-dyn-item'));
-    items.forEach(function (it) {
+    var onMap = openN || function (n) { openStop(n, 'link'); };
+    items.forEach(function (it, ix) {
       var tl = it.querySelector('.mwp-tl'); if (tl) tl.textContent = ES ? 'Tip de Ernesto' : "Ernesto's tip";
       [].forEach.call(it.querySelectorAll('.mwp-know'), function (k) { if (/^(Shares a building|Comparte)/i.test(k.textContent.trim())) k.classList.add('mws-share'); });
       var av = it.querySelector('.mwp-av'); if (av && !av.querySelector('a') && av.textContent.trim()) { var t = av.textContent.trim(); av.innerHTML = '<a href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(t) + '" target="_blank" rel="noopener">' + esc(t) + '</a>'; }
       var hb = it.querySelector('.mwp-hl button'); if (hb && !hb.querySelector('svg')) hb.insertAdjacentHTML('beforeend', '<svg class="mws-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>');
+      /* Dec 13, 2026 accordion: the full copy stays in the page HTML; JS only folds it. Row = native button (number, title, neighborhood, chevron). */
+      var pl = it.querySelector('.mwp-pl'), top = it.querySelector('.mwp-top'), meta = it.querySelector('.mwp-meta'); if (!pl || !top) return;
+      var num = (top.querySelector('.mwp-num') || {}).textContent || String(ix + 1), nm = top.querySelector('.mwp-name'), nlink = nm && nm.querySelector('a');
+      var hood = (pl.getAttribute('data-hood') || '').trim() || ((meta && meta.querySelector('.mwp-hood')) || {}).textContent || ((meta && meta.querySelector('.mwp-cat')) || {}).textContent || '';
+      var pid = 'mws-acc-' + (ix + 1), body = document.createElement('div'); body.className = 'mws-acc-b'; body.id = pid + '-p'; body.setAttribute('role', 'region'); body.setAttribute('aria-labelledby', pid); body.hidden = true;
+      var keep = [].slice.call(pl.children).filter(function (c) { return c !== top && c !== meta && !c.classList.contains('mwp-imgsrc'); });
+      keep.forEach(function (c) { body.appendChild(c); });
+      var n = +(nlink && (nlink.getAttribute('href') || '').replace(/\D/g, '')) || (ix + 1);
+      var mp = document.createElement('div'); mp.className = 'mws-onmap'; mp.innerHTML = '<button type="button" class="mws-onmap-b">' + esc(SUN.onMap) + '</button>';
+      mp.firstChild.addEventListener('click', function () { onMap(n); ga('guide_place_on_map', { guide: G.id, n: n }); });
+      body.appendChild(mp);
+      var hd = document.createElement('h3'); hd.className = 'mws-acc-h';
+      hd.innerHTML = '<button type="button" class="mws-acc" id="' + pid + '" aria-expanded="false" aria-controls="' + pid + '-p"><span class="mws-acc-n" aria-hidden="true">' + esc(num) + '</span><span class="mws-acc-t"><span class="mws-acc-name">' + esc(nm ? nm.textContent.trim() : '') + '</span><span class="mws-acc-hood">' + esc(String(hood).trim()) + '</span></span>' + '<svg class="mws-acc-c" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>';
+      top.classList.add('mws-acc-orig'); if (meta) meta.classList.add('mws-acc-orig');
+      pl.insertBefore(hd, top); pl.appendChild(body); pl.classList.add('mws-acc-on');
+      hd.firstChild.addEventListener('click', function () {
+        var b = hd.firstChild, open = b.getAttribute('aria-expanded') !== 'true';
+        items.forEach(function (o) { var ob = o.querySelector('.mws-acc'); if (ob && ob !== b && ob.getAttribute('aria-expanded') === 'true') { ob.setAttribute('aria-expanded', 'false'); o.querySelector('.mws-acc-b').hidden = true; o.querySelector('.mwp-pl').classList.remove('is-open'); } });
+        b.setAttribute('aria-expanded', open ? 'true' : 'false'); body.hidden = !open; pl.classList.toggle('is-open', open);
+        if (open) ga('guide_place_open', { guide: G.id, n: n });
+      });
     });
-    if (items.length > 20) {
-      items.slice(20).forEach(function (it) { it.classList.add('mws-more-x'); });
+    /* long guides: first 10 rows, everything stays in the HTML */
+    if (items.length > 12) {
+      items.slice(10).forEach(function (it) { it.classList.add('mws-more-x'); });
       var wrap = document.createElement('div'); wrap.className = 'mws-morewrap';
-      wrap.innerHTML = '<button type="button" class="mws-more">' + esc(SUN.more) + '</button>';
+      wrap.innerHTML = '<button type="button" class="mws-more">' + esc(SUN.more(items.length)) + '</button>';
       (all.querySelector('.w-dyn-list') || all).appendChild(wrap);
-      wrap.firstChild.addEventListener('click', function () { items.forEach(function (it) { it.classList.remove('mws-more-x'); }); wrap.remove(); ga('guide_places_more', { guide: G.id }); var f = items[20] && items[20].querySelector('a'); if (f) f.focus(); });
+      wrap.firstChild.addEventListener('click', function () { items.forEach(function (it) { it.classList.remove('mws-more-x'); }); wrap.remove(); ga('guide_places_more', { guide: G.id }); var f = items[10] && items[10].querySelector('.mws-acc'); if (f) f.focus(); });
     }
     if (openN) all.addEventListener('click', function (e) {
       var a = e.target.closest && e.target.closest('.mwp-name a'); if (!a) return;
@@ -477,7 +500,7 @@
     var h = '<div class="mwg-wrap mwg-v5">' + sunHead('');
     h += '<section class="mwg-env mws-bench" id="mwg-env">' +
       '<div class="mwg-mapwrap" id="mwg-mapwrap"><div class="mwg-map5" id="mwg-map"></div><button type="button" class="mwg-showall" id="mwg-all">' + esc(T.showAll) + '</button></div>' +
-      '<div class="mwg-cardslot" id="mwg-card" hidden></div>' +
+      '<p class="mws-helper">' + esc(SUN.helper) + '</p><div class="mwg-cardslot" id="mwg-card" hidden></div>' +
       '<div class="mwg-list5" id="mwg-list"></div></section>';
     /* Part 2: the back of the guide */
     /* Nov 29, 2026 (Marlon): Part 2 merged into the sign-off: his intro sits inside it; no symbol key, no travel notes, no Plan your days */
