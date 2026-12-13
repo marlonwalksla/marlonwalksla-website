@@ -1149,6 +1149,9 @@ html.mws-page .mws-places .mws-more{background:var(--pf);color:var(--pt);border:
   /* page shell: linen canvas, category tokens; the places list and the bookend move under the workbench */
   function sunShell() {
     root.classList.add('mws'); root.setAttribute('data-cat', sunCat());
+    /* a11y: Mapbox's attribution "i" button ships with no name */
+    try { var fixA = function () { var ab = root.querySelector('.mapboxgl-ctrl-attrib-button'); if (ab) { if (!ab.getAttribute('aria-label')) ab.setAttribute('aria-label', ES ? 'Atribución del mapa' : 'Map data attribution'); return true; } return false; };
+      if (!fixA()) { var mo = new MutationObserver(function () { if (fixA()) mo.disconnect(); }); mo.observe(root, { childList: true, subtree: true }); setTimeout(function () { mo.disconnect(); }, 20000); } } catch (e) {}
     document.documentElement.classList.add('mws-page');
     var all = document.querySelector('.mwp-all'), end = document.getElementById('mws-end');
     if (all) { all.classList.add('mws-places'); all.setAttribute('data-cat', sunCat()); }
