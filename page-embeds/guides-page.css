@@ -713,3 +713,192 @@
 .mwg-prog,.mwg-gcount,#mwg-gc,#mwg-goal,.mwg-goal9{display:none!important}
 
 .mwg-seg{display:none!important}
+/* ===================== Dec 13, 2026: Sunlit guide template (Gemini spec "individual guide pages", round 1) =====================
+   Scope: #mwg.mws (guide pages only; the overview uses guides-hub.css). Linen canvas, cream bookend with papel picado, white workbench card.
+   Category tokens from the guide's Category field: --cb border/accent, --pf pastel fill, --pt AA text. Fonts: Lilita headings, Fredoka UI, Nunito reading, Caveat notes. */
+html.mws-page body{background:#F6EFE4!important}
+html.mws-page footer.custom-footer{border-top:0!important}
+#mwg.mws,.mws-places,#mws-end{--cb:#D46A8C;--pf:#FBE8EC;--pt:#B43E63;--ink2:#1D242B;--text:#3A4148;--linen:#F6EFE4;--cream:#FFFDF8;--sun:#F4C430;--sun-h:#E5B420;--pen:#9E3054;--soft:0 10px 28px rgba(84,62,40,.08);--line:rgba(29,36,43,.08)}
+#mwg.mws[data-cat="start-here"],.mws-places[data-cat="start-here"]{--cb:#3A86A8;--pf:#DDF0F9;--pt:#2A6C8A}
+#mwg.mws[data-cat="food"],.mws-places[data-cat="food"]{--cb:#E07A5F;--pf:#FCEADE;--pt:#9E442C}
+#mwg.mws[data-cat="areas-coast"],.mws-places[data-cat="areas-coast"]{--cb:#5A9367;--pf:#DFF0E3;--pt:#2E6B3E}
+#mwg.mws[data-cat="local-picks"],.mws-places[data-cat="local-picks"]{--cb:#D46A8C;--pf:#FBE8EC;--pt:#B43E63}
+#mwg.mws{background:transparent!important;color:var(--ink2);font-family:"Nunito",system-ui,sans-serif}
+#mwg.mws .mwg-wrap.mwg-v5,#mwg.mws .mwl{max-width:1120px;margin:0 auto;padding:22px 16px 0}
+#mwg.mws a:focus-visible,#mwg.mws button:focus-visible,#mws-end a:focus-visible,.mws-places a:focus-visible,.mws-places button:focus-visible{outline:3px solid var(--sun)!important;outline-offset:3px}
+/* Section 1: compact header */
+.mws-head{max-width:760px;margin:0 0 18px}
+.mws-back{display:inline-flex;align-items:center;gap:6px;min-height:44px;font:500 16px/1.2 "Fredoka",sans-serif;color:var(--pt)!important;text-decoration:none!important}
+.mws-back:hover span{text-decoration:underline;text-underline-offset:3px}
+.mws-pills{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}
+.mws-pill{display:inline-flex;align-items:center;min-height:28px;padding:3px 12px;border-radius:999px;font:500 15px/1.2 "Fredoka",sans-serif;background:#fff;color:var(--ink2);border:1px solid rgba(29,36,43,.12)}
+.mws-pill.is-cat{background:var(--pf);color:var(--pt);border-color:transparent}
+#mwg.mws .mws-title h1{margin:0;font-family:"Lilita One",sans-serif!important;font-weight:400!important;font-size:clamp(30px,5.4vw,46px)!important;line-height:1.06!important;color:var(--ink2)!important;text-wrap:balance;opacity:1!important;text-transform:none!important;letter-spacing:0!important}
+.mws-sub{margin:10px 0 0;font:400 18px/1.5 "Fredoka",sans-serif;color:var(--text)}
+.mws-au{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:14px 0 0;font:500 16px/1.4 "Fredoka",sans-serif}
+.mws-au b{font-weight:600}
+.mws-au-l a,.mws-art{color:var(--pt)!important;font-weight:600;text-decoration:underline!important;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center}
+.mws-au-l{display:inline-flex;flex-wrap:wrap;gap:0 4px}
+.mws-art{padding:0 14px;border-radius:999px;background:var(--pf);text-decoration:none!important}
+.mws-aunote{margin:6px 0 0;font-size:15px;line-height:1.5;color:var(--text);max-width:42em}
+/* Section 2: workbench card */
+#mwg.mws .mws-bench{background:#fff!important;border:2px solid var(--cb)!important;border-radius:20px!important;box-shadow:var(--soft)!important;padding:12px!important;margin:0 0 30px!important;overflow:hidden}
+#mwg.mws .mwg-mapwrap{border:0!important;border-radius:16px!important;background:var(--pf);height:clamp(320px,44vh,420px)!important;min-height:0!important}
+#mwg.mws .mwg-env.has-card .mwg-mapwrap{height:clamp(240px,34vh,340px)!important}
+#mwg.mws .mwg-showall{min-height:44px;padding:6px 16px;border:0!important;border-radius:999px;background:#fff!important;color:var(--ink2)!important;box-shadow:0 2px 8px rgba(29,36,43,.18)!important;font:500 15px "Fredoka",sans-serif}
+#mwg.mws .mwg-mk{width:34px;height:34px;border:2.5px solid #fff!important;background:var(--pt)!important;color:#fff!important;box-shadow:0 2px 6px rgba(29,36,43,.3)!important;font:17px/1 "Lilita One",sans-serif}
+#mwg.mws .mwg-mk.sel{width:42px;height:42px;background:var(--sun)!important;color:var(--ink2)!important;border-color:#fff!important;font-size:20px}
+#mwg.mws .mwg-pin circle{fill:var(--pt)!important;stroke:#fff!important}
+#mwg.mws .mwg-pin text{fill:#fff!important}
+#mwg.mws .mwg-pin.sel circle{fill:var(--sun)!important}
+#mwg.mws .mwg-pin.sel text{fill:var(--ink2)!important}
+#mwg.mws .mwg-list5{margin-top:12px}
+#mwg.mws .mwg-rows5{gap:8px}
+#mwg.mws .mwg-r5{min-height:52px;height:auto!important;padding:8px 12px;background:#fff;border:1.5px solid var(--line)!important;border-radius:14px;box-shadow:none}
+#mwg.mws .mwg-r5:hover{background:var(--pf);border-color:var(--cb)!important}
+#mwg.mws .mwg-r5 .n{width:32px;height:32px;border:0!important;border-radius:50%;background:var(--pf)!important;color:var(--pt)!important;font:16px/1 "Lilita One",sans-serif}
+#mwg.mws .mwg-r5 .tx b{font:600 16.5px/1.25 "Fredoka",sans-serif;color:var(--ink2)}
+#mwg.mws .mwg-r5 .tx small{font:500 13.5px "Nunito",sans-serif;color:#5B6663}
+/* stop drawer */
+#mwg.mws .mwg-cardslot{margin-top:12px}
+#mwg.mws .mwg-c7{border:1.5px solid var(--line)!important;border-radius:16px!important;box-shadow:none!important;background:#fff}
+#mwg.mws .mwg-c7top,#mwg.mws .mwg-top8{background:var(--pf)!important;color:var(--ink2)!important;padding:8px 4px 8px 16px!important;align-items:center!important}
+#mwg.mws .mwg-c7top .mwg-c7h{color:var(--ink2)!important;font-size:24px;margin:2px 0!important}
+#mwg.mws .mwg-x{width:44px;height:44px;display:grid;place-items:center;color:var(--ink2)!important;background:transparent;border-radius:50%}
+#mwg.mws .mwg-x:hover{background:rgba(255,255,255,.7)!important}
+#mwg.mws .mwg-nav8{background:#fff!important;color:var(--ink2)!important;padding:10px 12px!important;border-bottom:1px solid var(--line)!important;gap:16px;font:600 16px "Fredoka",sans-serif}
+#mwg.mws .mwg-nav8 .mwg-hn8{flex:0 0 44px!important;width:44px!important;height:44px!important;min-width:44px!important;padding:0!important;display:grid;place-items:center;border:0!important;border-radius:50%!important;background:#F6EFE4!important;color:var(--ink2)!important}
+#mwg.mws .mwg-nav8 .mwg-hn8:hover{background:#EFE4D2!important}
+#mwg.mws .mwg-c7in{padding:12px 16px 16px}
+#mwg.mws .mwg-line{font-size:16.5px;line-height:1.55;color:var(--text)}
+#mwg.mws .mwg-pill9{border:0!important;background:var(--pf)!important;color:var(--pt)!important;box-shadow:none!important}
+#mwg.mws .mwg-pill9.tk{background:#FDEFC8!important;color:#7A5A00!important}
+#mwg.mws .mwg-ph8 img{border-radius:12px}
+#mwg.mws .mwg-tabs8{gap:8px;justify-content:flex-start;flex-wrap:wrap!important}
+#mwg.mws .mwg-tab8{flex:0 1 auto!important;min-height:44px;padding:6px 16px!important;border:2px solid transparent!important;border-radius:999px!important;box-shadow:none!important;transform:none!important;font:500 16px "Fredoka",sans-serif!important;color:var(--ink2)!important}
+#mwg.mws .mwg-tab8[data-tab="links"]{background:#DDF0F9!important;--acc:#3A86A8}
+#mwg.mws .mwg-tab8[data-tab="get"]{background:#FCEADE!important;--acc:#E07A5F}
+#mwg.mws .mwg-tab8[data-tab="tours"]{background:#DFF0E3!important;--acc:#5A9367}
+#mwg.mws .mwg-tab8[aria-selected="true"]{border-color:var(--acc)!important}
+#mwg.mws .mwg-pan8{border:0!important;border-radius:14px!important;padding:14px 16px 10px!important}
+#mwg.mws .mwg-pan8[data-pan="links"]{background:#EEF7FC!important}
+#mwg.mws .mwg-pan8[data-pan="get"]{background:#FDF3EC!important}
+#mwg.mws .mwg-pan8[data-pan="tours"]{background:#EEF7F0!important}
+#mwg.mws .mwg-sh8{text-transform:none!important;letter-spacing:0!important;font:600 16px "Fredoka",sans-serif!important;color:var(--ink2)!important}
+#mwg.mws .mwg-yr8{font:700 24px/1.1 "Caveat",cursive;color:var(--pen)!important;margin:0 0 6px}
+#mwg.mws .mwg-pan8 a{color:var(--ink2)!important}
+#mwg.mws .mwg-tr9 li{border:0!important;border-radius:12px;background:#fff}
+#mwg.mws .mwg-tb9{min-height:44px;padding:6px 16px;border:0!important;border-radius:999px;background:var(--sun)!important;color:var(--ink2)!important;box-shadow:0 3px 10px rgba(212,160,23,.25);font:400 15px "Lilita One",sans-serif;text-decoration:none!important}
+#mwg.mws .mwg-tb9:hover{background:var(--sun-h)!important}
+#mwg.mws .mwg-c7bot,#mwg.mws .mwg-bot8{background:#fff!important;border-top:1px solid var(--line);padding:10px 12px 12px!important}
+#mwg.mws .mwg-c7 .mwg-dot{border:0!important;background:#F6EFE4!important;color:var(--ink2)!important;font:700 12px/1 "Nunito",sans-serif}
+#mwg.mws .mwg-c7 .mwg-dot.cur{background:var(--sun)!important;box-shadow:none!important}
+/* Directory mode (list guides) */
+#mwg.mws .mwl-env.mws-bench{padding:12px!important}
+#mwg.mws .mwl-tabs{background:var(--pf)!important;border:0!important;padding:4px;gap:4px}
+#mwg.mws .mwl-tabs button{min-height:40px;font:500 15px "Fredoka",sans-serif;color:var(--pt)}
+#mwg.mws .mwl-tabs button[aria-pressed="true"]{background:var(--pt)!important;color:#fff!important}
+#mwg.mws .mwl-tabs2 b{color:inherit!important;opacity:.85}
+#mwg.mws .mwl-fbox{background:#F6EFE4!important;border:0!important;border-radius:16px;padding:10px}
+#mwg.mws .mwl-f input[type=search],#mwg.mws .mwl-f select{min-height:44px;border:1.5px solid rgba(29,36,43,.16)!important;border-radius:12px;background:#fff;font:500 15.5px "Nunito",sans-serif}
+#mwg.mws .mwl-near{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border:0!important;border-radius:999px!important;background:var(--sun)!important;color:var(--ink2)!important;font:400 16px "Lilita One",sans-serif}
+#mwg.mws .mwl-near[aria-pressed="true"]{background:var(--pt)!important;color:#fff!important}
+#mwg.mws .mwl-map{border:0!important;border-radius:16px!important}
+#mwg.mws .mwl-mk{display:grid;place-items:center;background:var(--pt)!important;color:#fff;border:2.5px solid #fff!important;box-shadow:0 2px 6px rgba(29,36,43,.3)!important}
+#mwg.mws .mwl-mk.bm{background:var(--sun)!important;color:var(--ink2)}
+#mwg.mws .mwl-mk.on{background:#2E6B3E!important}
+#mwg.mws .mwl-mk.sel{background:var(--sun)!important;color:var(--ink2)}
+#mwg.mws .mwl-row{border:1.5px solid var(--line)!important;border-radius:14px;box-shadow:none!important}
+#mwg.mws .mwl-row.on{background:#EEF7F0;border-color:#5A9367!important}
+#mwg.mws .mwl-row .ic{display:inline-grid;vertical-align:-3px;margin-right:4px;color:var(--pt)}
+#mwg.mws .mwl-mti{display:inline-grid;vertical-align:-2px}
+#mwg.mws .mwl-ern{border:2px solid rgba(29,36,43,.2)!important}
+#mwg.mws .mwl-ern.on{background:#2E6B3E!important;border-color:#2E6B3E!important}
+#mwg.mws .mwl-tour a{border:0!important;border-radius:999px;background:var(--sun)!important;box-shadow:none!important}
+#mwg.mws .mwl-res button{color:var(--pt)}
+/* Section 3: every place */
+html.mws-page .mws-places{max-width:1120px;margin:0 auto 30px;padding:0 16px}
+html.mws-page .mws-places .mwp-box{background:transparent!important;padding:8px 0 0!important}
+html.mws-page .mws-places .mwp-box::after{display:none!important}
+html.mws-page .mws-places .mwp-h{font:400 clamp(28px,4.4vw,36px)/1.1 "Lilita One",sans-serif;color:var(--ink2);text-align:left;margin:0 0 2px}
+html.mws-page .mws-places .mwp-sub{font:700 24px/1.2 "Caveat",cursive;color:var(--pen);text-align:left;margin:0 0 18px}
+html.mws-page .mws-places .w-dyn-items{gap:16px}
+html.mws-page .mws-places .mwp-pl{background:#fff;border:2px solid var(--cb)!important;border-radius:20px!important;box-shadow:var(--soft)!important;padding:18px 18px 16px}
+html.mws-page .mws-places .mwp-top{gap:12px}
+html.mws-page .mws-places .mwp-num{width:32px;height:32px;border:0!important;border-radius:50%;background:var(--pf);color:var(--pt);font:16px/1 "Lilita One",sans-serif}
+html.mws-page .mws-places .mwp-name{font:400 21px/1.2 "Lilita One",sans-serif}
+html.mws-page .mws-places .mwp-name a{color:var(--ink2)!important}
+html.mws-page .mws-places .mwp-meta{margin-left:44px;font:500 14.5px "Fredoka",sans-serif}
+html.mws-page .mws-places .mwp-one{font-size:16.5px;line-height:1.55;color:var(--text)}
+html.mws-page .mws-places .mwp-f{background:var(--pf);color:var(--pt);font:500 14px/1.35 "Fredoka",sans-serif;padding:4px 11px}
+html.mws-page .mws-places .mwp-fl{font-weight:600}
+html.mws-page .mws-places .mwp-know{font-weight:700;font-size:15.5px}
+html.mws-page .mws-places .mwp-tipswrap{background:#FDEFC8;border-radius:14px;padding:10px 14px}
+html.mws-page .mws-places .mwp-tl{font:600 15.5px "Fredoka",sans-serif}
+html.mws-page .mws-places .mwp-tips,html.mws-page .mws-places .mwp-hist{font-size:15.5px}
+html.mws-page .mws-places .mwp-hl{color:var(--pt);font:600 15.5px/2 "Fredoka",sans-serif}
+html.mws-page .mws-places .mwp-hl button{min-height:44px}
+html.mws-page .mws-places .mwp-addr{font-size:14.5px}
+html.mws-page .mws-places .mwp-av a{color:var(--pt)!important}
+html.mws-page .mws-places [class*="mwp-share"],html.mws-page .mws-places .mwp-bld{background:#F6EFE4;border-radius:12px;padding:6px 10px}
+html.mws-page .mws-places .mws-more-x{display:none}
+.mws-morewrap{display:flex;justify-content:center;margin:20px 0 0}
+.mws-more{min-height:48px;padding:10px 26px;border:1.5px solid var(--cb);border-radius:999px;background:#fff;color:var(--ink2);font:500 17px "Fredoka",sans-serif;cursor:pointer}
+.mws-more:hover{background:var(--pf)}
+.mws-mnote{margin:0 0 20px;padding:16px 18px;border-radius:20px;background:#FCEADE;max-width:760px}
+.mws-mnote-h{margin:0 0 4px;font:700 24px/1.1 "Caveat",cursive;color:var(--pen)}
+.mws-mnote p{font-size:16px;line-height:1.6;margin:0 0 8px;color:var(--text)}
+.mws-au-l{gap:0 14px!important}
+.mws-mnote .mws-mnote-h{margin:0 0 4px;font:700 26px/1.1 "Caveat",cursive;color:var(--pen)}
+.mws-mnote a{color:var(--pt)!important;font-weight:700;text-decoration:underline!important}
+#mwg.mws #mwl-body{border:1.5px solid var(--line)!important;border-radius:16px!important;box-shadow:none!important;background:#fff}
+#mwg.mws .mwl-row b>span{color:var(--pt)!important}
+/* Section 4: cream bookend */
+#mws-end{position:relative;max-width:1088px;margin:10px auto 48px;padding:76px 32px 30px;background:var(--cream);border:1px solid var(--line);border-radius:22px;box-shadow:var(--soft);text-align:center;font-family:"Nunito",sans-serif;color:var(--ink2)}
+.mws-banner{position:absolute;top:0;left:0;right:0;height:50px;border-radius:22px 22px 0 0;overflow:hidden;background:url("https://cdn.prod.website-files.com/6a050f29c558b4d909196aad/6b1ca03bfaaf7380cc267c43_papel-picado-110.webp") left top/auto 100%;background-repeat:round no-repeat;filter:drop-shadow(0 3px 2px rgba(39,48,46,.12))}
+.mws-ern{display:block;width:auto;height:64px;margin:0 auto 10px}
+.mws-note{max-width:620px;margin:0 auto 14px;text-align:left}
+.mws-note p{margin:0 0 10px;font-size:17px;line-height:1.65;color:var(--text)}
+.mws-sig{margin:6px 0 0;font:700 23px/1.2 "Caveat",cursive;color:var(--pen)}
+.mws-upd{margin:2px 0 0;font:500 14px "Fredoka",sans-serif;color:#5B6663}
+.mws-q{margin:22px 0 0;font:400 clamp(26px,4vw,34px)/1.1 "Lilita One",sans-serif;color:var(--ink2);text-wrap:balance}
+.mws-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:16px 0 0}
+.mws-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 26px;border-radius:999px;background:var(--sun);color:var(--ink2)!important;text-decoration:none!important;font:400 18px/1.15 "Lilita One",sans-serif;box-shadow:0 4px 12px rgba(212,160,23,.28);transition:background .18s ease-out,transform .18s ease-out}
+.mws-btn:hover{background:var(--sun-h);transform:translateY(-1px)}
+.mws-btn.is-soft{background:#FBE8EC;border:1.5px solid #D46A8C;box-shadow:none}
+.mws-btn.is-soft:hover{background:#F7DCE3}
+.mws-contact{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;margin:16px 0 0}
+.mws-contact a{min-height:44px;display:inline-flex;align-items:center;font:500 16px "Fredoka",sans-serif;color:var(--ink2)!important;text-decoration:underline!important;text-underline-offset:3px}
+.mws-contact .mws-wa{color:#157A3B!important}
+@media (min-width:960px){
+  #mwg.mws .mwg-env.mws-bench{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0 14px;align-items:start}
+  #mwg.mws .mwg-env.mws-bench .mwg-mapwrap{grid-column:1;grid-row:1;position:sticky;top:84px;height:560px!important}
+  #mwg.mws .mwg-env.mws-bench .mwg-list5,#mwg.mws .mwg-env.mws-bench .mwg-cardslot{grid-column:2;grid-row:1;margin-top:0}
+  #mwg.mws .mwg-env.mws-bench .mwg-list5{max-height:560px;overflow-y:auto;padding-right:2px}
+  #mwg.mws .mwg-env.has-card .mwg-mapwrap{height:560px!important}
+  #mwg.mws .mwg-pan8{height:auto!important;max-height:300px}
+  html.mws-page .mws-places .w-dyn-items{grid-template-columns:1fr 1fr}
+}
+@media (max-width:767px){
+  #mwg.mws .mwg-wrap.mwg-v5,#mwg.mws .mwl{padding:16px 14px 0}
+  #mwg.mws .mwg-mapwrap{height:340px!important}
+  #mwg.mws .mwg-env.has-card .mwg-mapwrap{height:min(300px,36vh)!important}
+  html.mws-page .mws-places{padding:0 14px}
+  #mws-end{margin:8px 14px 36px;padding:66px 18px 24px}
+  .mws-banner{height:40px}
+  .mws-ern{height:56px}
+  .mws-btn{width:100%}
+  .mws-sub{font-size:17px}
+}
+@media (max-width:480px){
+  #mwg.mws .mwg-tr9 li{flex-direction:column;align-items:stretch;gap:8px}
+  #mwg.mws .mwg-tb9{justify-content:center}
+}
+@media (max-width:400px){
+  #mwg.mws .mwg-wrap.mwg-v5,#mwg.mws .mwl{padding:14px 12px 0}
+  #mwg.mws .mws-bench{padding:10px!important}
+  html.mws-page .mws-places{padding:0 12px}
+  #mws-end{margin:8px 12px 32px;padding:60px 16px 22px}
+  html.mws-page .mws-places .mwp-pl{padding:16px 14px 14px}
+}
+@media (prefers-reduced-motion:reduce){.mws-btn,.mws-btn:hover{transition:none;transform:none}}
