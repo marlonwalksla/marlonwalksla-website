@@ -1,12 +1,12 @@
 /* Agency group tours page, v12 (round 11, Dec 10 2026): Gemini's softer "sunlit" layout with brand fonts.
-   Dec 10 later: stamps removed site-wide (stickers instead). Was v11 (round 10).
+   Dec 10 later: stamps removed site-wide (stickers instead).  Dec 12 round 5 added stamps, removed again the same day (no corner stamps). Was v11 (round 10).
    This file holds the look only. Loaded from jsDelivr pinned to a commit (tools/agency-assets-sha.txt).
-   Fonts: Lilita One = headlines and buttons, Fredoka = short labels, Nunito = reading text, Caveat = Polaroid captions.
-   Kept: real photos, Polaroid Ernesto sticker, petite papel picado banner (hero + quote).
+   Fonts: Lilita One = headlines and buttons, Fredoka = short labels, Nunito = reading text, Caveat = photo captions.
+   Kept: real photos, instant-photo Ernesto sticker, petite papel picado banner (hero + quote).
    Soft cards: no black outlines or offset shadows. .ag-todo = red placeholder for facts Marlon still has to fill in. */
 body:has(#agency) { background: #F6EFE4; }
-.ag { --ink: #1D242B; --text: #3A4148; --linen: #F6EFE4; --sun: #F4C430; --sun-h: #E5B420; --wa: #1C9B4B; --wa-h: #16823E;
-  --pacific: #3A86A8; --deep: #2A6C8A; --coral: #E07A5F; --sagec: #5A9367; --line: rgba(29,36,43,.08);
+.ag { --ink: #1D242B; --text: #3A4148; --linen: #F6EFE4; --sun: #F4C430; --sun-h: #E5B420; --wa: #157A3B; --wa-h: #116530;
+  --pacific: #3A86A8; --deep: #2A6C8A; --coral: #E07A5F; --pen: #B84E68; --sagec: #5A9367; --line: rgba(29,36,43,.08);
   --soft: 0 10px 28px rgba(84,62,40,.08); --inner: 0 4px 14px rgba(29,36,43,.06);
   background: var(--linen); padding: 30px 16px 10px; font-family: "Nunito", system-ui, sans-serif; color: var(--ink); font-size: 1.05rem; line-height: 1.6; }
 .ag * { box-sizing: border-box; }
@@ -29,14 +29,14 @@ body:has(#agency) { background: #F6EFE4; }
 /* papel picado banner (hero + quote) */
 .ag-card.bookend { background: #FFFDF8; padding-top: 86px; }
 .ag-banner { position: absolute; top: -9px; left: 10px; right: 10px; height: 64px; pointer-events: none; user-select: none; -webkit-user-select: none; z-index: 1;
-  background: url("https://cdn.prod.website-files.com/6a050f29c558b4d909196aad/6b1a72af965a0c17fceef94d_agency-papel-picado-ernesto.webp") repeat-x center top / auto 60px; filter: drop-shadow(0 3px 2px rgba(39,48,46,.12)); }
+  background: url("https://cdn.prod.website-files.com/6a050f29c558b4d909196aad/6b1ca03bfaaf7380cc267c43_papel-picado-110.webp") repeat-x center top / auto 60px; filter: drop-shadow(0 3px 2px rgba(39,48,46,.12)); }
 
 /* buttons: clean pills with a small hover lift */
 .ag-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-family: "Lilita One", sans-serif; font-weight: 400; font-size: 1.15rem; line-height: 1.15; text-align: center;
   color: var(--ink) !important; text-decoration: none !important; background: var(--sun); border: 0; border-radius: 999px; padding: 13px 26px; min-height: 48px;
   box-shadow: 0 4px 12px rgba(244,196,48,.28); cursor: pointer; transition: transform .18s ease-out, background-color .18s ease-out, box-shadow .18s ease-out; -webkit-appearance: none; appearance: none; }
 .ag-btn:hover { background: var(--sun-h); transform: translateY(-1px); }
-.ag-btn.wa { background: var(--wa); color: #fff !important; box-shadow: 0 4px 12px rgba(28,155,75,.25); }
+.ag-btn.wa { background: var(--wa); color: #fff !important; box-shadow: 0 4px 12px rgba(21,122,59,.25); }
 .ag-btn.wa:hover { background: var(--wa-h); }
 .ag-btn.ghost { background: #fff; box-shadow: none; border: 1.5px solid rgba(29,36,43,.18); font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 1.02rem; }
 .ag-btn.ghost:hover { background: #FFF8E6; }
@@ -49,14 +49,33 @@ body:has(#agency) { background: #F6EFE4; }
 /* hero */
 .ag-hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 44px; align-items: center; padding: 6px 0 36px; }
 .ag-h1 { font-family: "Lilita One", sans-serif; font-weight: 400; font-size: clamp(2rem, 4.6vw, 3.1rem); line-height: 1.05; margin: 0 0 8px; }
-.ag-byline { font-family: "Caveat", "Segoe Script", cursive; font-weight: 700; font-size: 1.85rem; line-height: 1.1; color: var(--deep); margin: 0 0 14px !important; }
+.ag-byline { font-family: "Caveat", "Segoe Script", cursive; font-weight: 700; font-size: 1.85rem; line-height: 1.1; color: var(--pen); margin: 0 0 14px !important; }
 .ag-lead { font-size: 1.15rem; line-height: 1.65; color: var(--text); margin: 0 0 22px !important; }
 
-/* Polaroid with tape and a handwritten caption */
-.ag-pol { position: relative; margin: 0; background: var(--frame, #fff); padding: 12px 12px 10px; border-radius: 3px; box-shadow: 0 1px 2px rgba(38,29,18,.22), 0 8px 20px rgba(38,29,18,.14); transform: rotate(var(--rot, 1.5deg)); }
-.ag-pol::before { content: ""; position: absolute; z-index: 1; top: -11px; left: 50%; width: 80px; height: 22px; transform: translateX(-50%) rotate(-3deg); background: var(--tape, rgba(244,196,48,.75)); }
+/* Instant photo with tape and a handwritten caption */
+.ag-pol { position: relative; margin: 0; background: var(--frame, #fff); padding: 12px 12px 10px; border-radius: 3px; box-shadow: 0 1px 2px rgba(38,29,18,.22), 0 8px 20px rgba(38,29,18,.14); transform: rotate(var(--rot, 1.5deg)); transition: transform .25s ease-out; }
+.ag-pol::before { content: ""; position: absolute; z-index: 1; top: -11px; left: 50%; width: 80px; height: 22px; transform: translateX(-50%) rotate(-3deg); background: var(--tape, rgba(244,206,100,.78)); }
 .ag-pol img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
-.ag-pol img.ag-sticker { position: absolute; z-index: 2; right: -20px; bottom: -30px; width: 62px; aspect-ratio: auto; object-fit: contain; transform: rotate(9deg); filter: drop-shadow(0 3px 4px rgba(0,0,0,.22)); pointer-events: none; }
+/* Corner stickers (Dec 12 round 3): same size and corner as Camera Ernesto on the Home hero (68px, right -12, bottom -12; 62px at 480 and under, 56px at 380 and under). Camera = Hollywood photo, Explorer = Venice hero. */
+.ag-pol .ag-sticker-btn { position: absolute; z-index: 2; right: -12px; bottom: -12px; width: 68px; padding: 0; margin: 0; background: transparent; border: 0; cursor: pointer; transition: transform .25s ease-out; -webkit-tap-highlight-color: transparent; }
+.ag-pol .ag-sticker-btn img.ag-sticker { display: block; width: 100%; height: auto; aspect-ratio: auto; object-fit: contain; filter: drop-shadow(0 4px 6px rgba(0,0,0,.22)); pointer-events: none; }
+.ag-pol .ag-sticker-btn:focus-visible { outline: 2px solid #F4C430; outline-offset: 4px; border-radius: 10px; }
+.ag-pol .ag-sticker-btn.is-flashing { transform: rotate(-8deg) scale(1.08); }
+.ag-cam-flash { position: absolute; top: 22%; left: 18%; width: 34px; height: 34px; border-radius: 50%; opacity: 0; transform: scale(.2); pointer-events: none; background: radial-gradient(circle, #FFFFFF 0%, #FFF7CC 45%, rgba(255,255,255,0) 75%); }
+.ag-sticker-btn.is-flashing .ag-cam-flash { animation: agCamBurst .42s ease-out forwards; }
+@keyframes agCamBurst { 0% { opacity: 0; transform: scale(.2); } 30% { opacity: 1; transform: scale(1.35); } 100% { opacity: 0; transform: scale(1.85); } }
+@media (max-width: 480px) { .ag-pol .ag-sticker-btn { width: 62px; right: -10px; bottom: -14px; } }
+@media (max-width: 380px) { .ag-pol .ag-sticker-btn { width: 56px; } }
+.ag-heropol > img { aspect-ratio: 5 / 3; } /* hero photo re-cropped to 5:3 (800x480), tighter on Marlon and the group */
+.ag-case .ag-pol > img { filter: var(--lift, brightness(1.1) contrast(.95)); } /* night photos lift; the Pier takes a bit more (--lift on its figure) */
+/* Good to know: pointing Ernesto above the WhatsApp button. Tap or hover = small wave. No idle motion. */
+.ag-ern-point { display: block; align-self: center; width: 118px; margin: 2px auto 18px; padding: 0; background: transparent; border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.ag-ern-point img { display: block; width: 100%; height: auto; transform-origin: bottom center; filter: drop-shadow(0 4px 6px rgba(0,0,0,.18)); transition: transform .28s cubic-bezier(.34,1.56,.64,1); pointer-events: none; }
+.ag-ern-point:hover img { transform: translateY(-3px) rotate(-2deg); }
+.ag-ern-point.is-pop img { animation: agPointWave .48s cubic-bezier(.34,1.56,.64,1); }
+.ag-ern-point:focus-visible { outline: 2px solid #F4C430; outline-offset: 4px; border-radius: 14px; }
+@keyframes agPointWave { 0% { transform: translateY(0) rotate(0); } 35% { transform: translateY(-8px) rotate(-5deg) scale(1.04); } 70% { transform: translateY(-1px) rotate(2deg); } 100% { transform: translateY(0) rotate(0); } }
+@media (prefers-reduced-motion: reduce) { .ag-pol .ag-sticker-btn, .ag-ern-point img { transition: none; } .ag-sticker-btn.is-flashing .ag-cam-flash, .ag-ern-point.is-pop img { animation: none; } .ag-pol .ag-explorer:hover, .ag-ern-point:hover img { transform: none; } }
 .ag-pol figcaption { font-family: "Caveat", "Segoe Script", cursive; font-weight: 700; font-size: 1.7rem; line-height: 1.1; text-align: center; color: var(--cap, var(--ink)); margin: 10px 4px 2px; }
 
 /* stat tiles: clean pastels */
@@ -73,7 +92,7 @@ body:has(#agency) { background: #F6EFE4; }
 .ag-case .ag-pol { margin: 8px 6px 22px; }
 .ag-facts { margin: 4px 0 4px; display: grid; gap: 10px; }
 .ag-facts > div { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; align-items: baseline; }
-.ag-facts dt { font-family: "Fredoka", sans-serif; font-weight: 600; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--pacific); }
+.ag-facts dt { font-family: "Fredoka", sans-serif; font-weight: 600; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: #2A6C8A; }
 .ag-facts dd { margin: 0; font-size: 1.03rem; line-height: 1.45; }
 .ag-h3c { text-align: center; font-size: 1.45rem !important; margin: 38px 0 20px !important; }
 .ag-guests { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
@@ -92,12 +111,16 @@ body:has(#agency) { background: #F6EFE4; }
 
 /* how we work */
 .ag-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; counter-reset: st; margin: 0; padding: 0; }
-.ag-steps > li { list-style: none; counter-increment: st; background: #fff; border-radius: 14px; box-shadow: var(--inner); padding: 24px 20px 14px; }
+.ag-steps { position: relative; }
+.ag-steps > li { --cr: 224,122,95; --bd: #FCEADE; --ik: #9E442C; position: relative; z-index: 1; overflow: hidden; list-style: none; counter-increment: st; background: #fff; border: 2px solid rgba(var(--cr), .25); border-radius: 20px; box-shadow: var(--soft); padding: 28px 20px 14px; } /* Dec 12 round 5: 4px top bar in the card color + softer tinted border */
+.ag-steps > li::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--c, var(--coral)); }
 .ag-steps > li h3 { display: flex; align-items: center; gap: 10px; }
 .ag-steps > li h3::before { content: counter(st); flex: none; display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--c, var(--coral)); color: #fff; font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 1.05rem; }
-.ag-steps > li:nth-child(2) { --c: var(--pacific); } .ag-steps > li:nth-child(3) { --c: var(--sagec); }
+.ag-steps > li:nth-child(2) { --c: var(--pacific); --cr: 58,134,168; --bd: #DDF0F9; --ik: #2A6C8A; } .ag-steps > li:nth-child(3) { --c: var(--sagec); --cr: 90,147,103; --bd: #DFF0E3; --ik: #2E6B3E; }
+.ag-steps .ag-items svg { width: 28px; height: 28px; box-sizing: border-box; padding: 5px; margin-top: 0; border-radius: 50%; background: var(--bd); stroke: var(--ik); }
+@media (min-width: 861px) { .ag-steps::before { content: ""; position: absolute; z-index: 0; left: 16.66%; right: 16.66%; top: 45px; border-top: 2px dashed rgba(158,120,42,.35); pointer-events: none; } } /* Before -> During -> After route line, shows in the gaps between cards */
 .ag-items { margin: 14px 0 0; padding: 0; }
-.ag-items li { list-style: none; display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 10px; margin: 0 0 14px; line-height: 1.5; font-size: 1.03rem; color: var(--text); }
+.ag-items li { list-style: none; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; margin: 0 0 14px; line-height: 1.5; font-size: 1.03rem; color: var(--text); }
 .ag-items svg, .ag-modes svg, .ag-count svg { width: 22px; height: 22px; margin-top: 1px; stroke: var(--pacific); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .ag-items li > span { display: flex; flex-direction: column; }
 .ag-items b { font-weight: 800; color: var(--ink); }
@@ -105,11 +128,11 @@ body:has(#agency) { background: #F6EFE4; }
 /* group sizes: palm-green postcard, white tier cards with colored top bars */
 .ag-card.postcard.palm { --fill: #DFF0E3; }
 .ag-sizes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-.ag-size { --acc: #E07A5F; --tint: #FCE3DA; display: flex; flex-direction: column; background: #fff; border-radius: 14px; border: 1px solid rgba(29,36,43,.06); border-top: 4px solid var(--acc); box-shadow: var(--inner); padding: 20px 20px 18px; }
-.ag-size.m { --acc: #3A86A8; --tint: #DDEFF7; } .ag-size.l { --acc: #E5B420; --tint: #FCEFC6; }
-.ag-size-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: 0 0 14px; }
+.ag-size { --acc: #E07A5F; --tint: #FCE3DA; display: flex; flex-direction: column; background: #fff; border-radius: 20px; border: 2px solid var(--acc); box-shadow: var(--soft); padding: 22px 20px 18px; position: relative; --band: #FCEADE; --ik: #9E442C; } /* outline = tier pill color, same as Home .hm-door (Dec 12) */
+.ag-size.m { --acc: #3A86A8; --tint: #DDEFF7; --band: #DDF0F9; --ik: #2A6C8A; } .ag-size.l { --acc: #D4A017; --tint: #FCEFC6; --band: #FDEFC8; --ik: #7D5200; box-shadow: 0 16px 34px rgba(84,62,40,.18); }
+.ag-size-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: -22px -20px 16px; padding: 16px 20px; background: var(--band); border-radius: 18px 18px 0 0; } /* tinted header band */
 .ag-size-top h3 { margin: 0; }
-.ag-count { display: inline-flex; align-items: center; gap: 6px; background: var(--tint); border-radius: 999px; padding: 4px 12px 4px 10px; font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 1.05rem; white-space: nowrap; }
+.ag-count { display: inline-flex; align-items: center; gap: 6px; background: #fff; border-radius: 999px; padding: 4px 12px 4px 10px; font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 1.05rem; white-space: nowrap; }
 .ag-modes { display: flex; flex-direction: column; gap: 8px; margin: 0 0 14px; padding: 0; }
 .ag-modes li { list-style: none; display: flex; align-items: center; gap: 8px; font-family: "Fredoka", sans-serif; font-weight: 500; font-size: 1.02rem; }
 .ag-price { margin: auto 0 0 !important; padding-top: 12px; border-top: 1.5px dashed rgba(29,36,43,.18); display: grid; grid-template-rows: 22px 32px 30px; align-items: center; font-family: "Fredoka", sans-serif; font-weight: 500; font-size: 1rem; line-height: 1.2; }
@@ -404,3 +427,50 @@ body:has(#agency) { background: #F6EFE4; }
     }
 .ag .ag-done .ernesto-tap-btn img { height: 150px; width: auto; margin: 0; }
 .ag .ag-done .ernesto-tap-hint { font-family: "Nunito", sans-serif; }
+@media (max-width: 767px) { .ag-heropol figcaption { padding-right: 56px; font-size: 1.5rem; } } /* keeps the caption clear of Explorer Ernesto (Home does the same) */
+
+/* === Dec 12 round 5: hero Santa Monica Ernesto, sized by height, golden-hour sunburst + wave sway === */
+.ag-sunset-wrap { position: absolute; right: -12px; bottom: -14px; z-index: 4; display: inline-flex; align-items: flex-end; justify-content: center; }
+.ag-sunset-btn { position: relative; background: transparent; border: 0; padding: 0; margin: 0; cursor: pointer; display: block; -webkit-tap-highlight-color: transparent; }
+.ag-sunset-btn:focus-visible { outline: 2px solid #F4C430; outline-offset: 4px; border-radius: 12px; }
+.ag-pol .ag-sunset-img { position: relative; z-index: 2; display: block; height: 116px; width: auto; max-width: none; aspect-ratio: auto; object-fit: contain; transform-origin: bottom center; transition: transform .28s cubic-bezier(.34,1.56,.64,1); filter: drop-shadow(0 4px 10px rgba(29,36,43,.18)); pointer-events: none; }
+@media (max-width: 640px) { .ag-pol .ag-sunset-img { height: 86px; } }
+@media (max-width: 480px) { .ag-sunset-wrap { right: -10px; } .ag-sunset-fx { inset: -14px; } }
+.ag-sunset-btn:hover .ag-sunset-img { transform: translateY(-3px) rotate(-3deg); }
+.ag-sunset-btn.is-sunset .ag-sunset-img { animation: agOceanSway .95s cubic-bezier(.34,1.4,.64,1); }
+@keyframes agOceanSway { 0% { transform: translateY(0) rotate(0deg) scale(1); } 22% { transform: translateY(-7px) rotate(-7deg) scale(1.04); } 52% { transform: translateY(-4px) rotate(6deg) scale(1.03); } 78% { transform: translateY(-2px) rotate(-2deg) scale(1.01); } 100% { transform: translateY(0) rotate(0deg) scale(1); } }
+.ag-sunset-fx { position: absolute; inset: -26px; z-index: 1; pointer-events: none; opacity: 0; }
+.ag-sunset-fx::before { content: ""; position: absolute; inset: 8px; border-radius: 50%; background: radial-gradient(circle, rgba(244,196,48,.58) 0%, rgba(248,174,108,.34) 48%, rgba(248,174,108,0) 74%), repeating-conic-gradient(from 0deg, rgba(244,196,48,.28) 0deg 12deg, transparent 12deg 30deg); -webkit-mask-image: radial-gradient(circle, #000 32%, transparent 72%); mask-image: radial-gradient(circle, #000 32%, transparent 72%); transform: scale(.45) rotate(-18deg); }
+.ag-sunset-spark { position: absolute; width: 8px; height: 8px; border-radius: 50%; background: #F4C430; box-shadow: 0 0 8px rgba(244,196,48,.75); opacity: 0; }
+.ag-sunset-spark.s1 { left: 18%; top: 34%; } .ag-sunset-spark.s2 { right: 16%; top: 24%; background: #F8A96A; width: 7px; height: 7px; } .ag-sunset-spark.s3 { left: 46%; top: 10%; background: #FFF3B0; width: 6px; height: 6px; } .ag-sunset-spark.s4 { right: 26%; top: 52%; width: 6px; height: 6px; }
+.ag-sunset-btn.is-sunset .ag-sunset-fx { opacity: 1; }
+.ag-sunset-btn.is-sunset .ag-sunset-fx::before { animation: agSunburst 1.05s ease-out forwards; }
+.ag-sunset-btn.is-sunset .ag-sunset-spark { animation: agSparkRise .95s ease-out forwards; }
+.ag-sunset-btn.is-sunset .ag-sunset-spark.s2 { animation-delay: .08s; } .ag-sunset-btn.is-sunset .ag-sunset-spark.s3 { animation-delay: .14s; } .ag-sunset-btn.is-sunset .ag-sunset-spark.s4 { animation-delay: .05s; }
+@keyframes agSunburst { 0% { opacity: 0; transform: scale(.45) rotate(-18deg); } 28% { opacity: 1; transform: scale(1.12) rotate(8deg); } 100% { opacity: 0; transform: scale(1.28) rotate(26deg); } }
+@keyframes agSparkRise { 0% { opacity: 0; transform: translateY(8px) scale(.5); } 30% { opacity: 1; transform: translateY(-6px) scale(1.1); } 100% { opacity: 0; transform: translateY(-22px) scale(.4); } }
+.ag-hero-photo-img { transition: filter .45s ease; }
+.ag-hero-photo.is-golden .ag-hero-photo-img { filter: saturate(1.2) brightness(1.06) sepia(.12); }
+@media (prefers-reduced-motion: reduce) { .ag-sunset-img, .ag-sunset-btn.is-sunset .ag-sunset-img, .ag-sunset-btn.is-sunset .ag-sunset-fx::before, .ag-sunset-btn.is-sunset .ag-sunset-spark, .ag-hero-photo-img { animation: none !important; transition: none !important; } .ag-sunset-btn:hover .ag-sunset-img { transform: none; } }
+
+/* === Dec 12 round 5: postcard craft on the three middle sections === */
+.ag-hand { font-family: "Caveat", "Segoe Script", cursive; font-weight: 700; font-size: 1.7rem; line-height: 1.1; color: #9E3054; text-align: center; margin: 0 0 8px !important; }
+.ag-badge { position: absolute; z-index: 2; top: -14px; left: 50%; transform: translateX(-50%); white-space: nowrap; background: #F4C430; color: #1D242B; border-radius: 999px; padding: 4px 14px; font-family: "Fredoka", sans-serif; font-weight: 700; font-size: .84rem; line-height: 1.3; box-shadow: 0 3px 8px rgba(84,62,40,.2); }
+.ag-size .ag-modes svg { stroke: var(--ik); }
+.ag-go { margin: 14px 0 0 !important; min-height: 0; }
+.ag-go a { display: inline-flex; align-items: center; justify-content: center; width: 100%; min-height: 44px; padding: 10px 16px; border-radius: 999px; background: #FCEADE; border: 1px solid rgba(224,122,95,.30); color: #1D242B !important; font-weight: 700; text-align: center; text-decoration: none !important; transition: transform .2s ease-out, box-shadow .2s ease-out, background .2s; }
+.ag-size.m .ag-go a { background: #DDF0F9; border-color: rgba(58,134,168,.28); }
+.ag-size.l .ag-go a { background: #F4C430; border-color: rgba(29,36,43,.14); }
+.ag-go a:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(84,62,40,.16); }
+.ag-size.l .ag-go a:hover { background: #E5B420; }
+.ag-go a:focus-visible { outline: 3px solid #1D242B; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .ag-go a { transition: none; } .ag-go a:hover { transform: none; } }
+.ag-form-card { overflow: hidden; box-shadow: 0 16px 36px rgba(84,62,40,.16), 0 2px 6px rgba(84,62,40,.08); }
+.ag-form-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: #E07A5F; }
+.ag-rider { height: 54px; }
+.ag-dots-in { padding-top: 66px; }
+.ag-dots-in::before { content: ""; position: absolute; left: 5px; right: 5px; top: 70px; border-top: 2px dashed rgba(29,36,43,.16); pointer-events: none; }
+.ag-dots span { position: relative; z-index: 1; }
+
+/* the burst layer's ink can poke 1px past the viewport on phones: clip sideways only */
+.ag { overflow-x: clip; }

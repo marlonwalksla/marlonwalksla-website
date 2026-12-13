@@ -1,4 +1,5 @@
-"""Nov 25, 2026: Good to Know FAQ for the new Home and /es (7 questions people search for).
+"""Dec 11, 2026: Home now shows only 4 FAQs (tools/build_home_sunlit.py is the source; page JSON-LD updated to match). This file is the old 7-question set, reference only.
+Nov 25, 2026: Good to Know FAQ for the new Home and /es (7 questions people search for).
 One source for the accordion (make_home_draft.py), the FAQPage JSON-LD and the crawler text."""
 FAQ = {
  "en": [

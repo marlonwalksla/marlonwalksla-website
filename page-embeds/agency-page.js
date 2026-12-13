@@ -511,3 +511,58 @@
         boot();
       }
     })();
+
+/* Dec 12: Ernesto stickers (same idea as the Home hero, no idle timers or loops) and strict single-open Good to know.
+   Camera Ernesto: flash + tilt on tap or hover, the photo frame straightens for the moment (same as Home).
+   Explorer Ernesto (Venice hero): a small hop on tap (hover is pure CSS). Pointing Ernesto (Good to know): a small wave on tap. */
+try {
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function pulse(el, cls, ms, frame) {
+    if (reduce || !el) return;
+    if (el._t) clearTimeout(el._t);
+    el.classList.remove(cls);
+    void el.offsetWidth;
+    el.classList.add(cls);
+    if (frame) frame.style.transform = 'rotate(0deg)';
+    el._t = setTimeout(function () { el.classList.remove(cls); if (frame) frame.style.transform = ''; }, ms);
+  }
+  function run() {
+    [].forEach.call(document.querySelectorAll('.ag-sticker-btn:not(.ag-explorer)'), function (cam) {
+      var frame = cam.closest('.ag-pol');
+      function go() { pulse(cam, 'is-flashing', 460, frame); }
+      cam.addEventListener('click', go);
+      cam.addEventListener('mouseenter', go);
+    });
+    (function () {
+      var btn = document.querySelector('.ag-sunset-btn');
+      if (!btn) return;
+      var photoFrame = btn.closest('.ag-hero-photo');
+      var timer = null;
+      btn.addEventListener('click', function () {
+        if (timer) clearTimeout(timer);
+        btn.classList.remove('is-sunset');
+        if (photoFrame) photoFrame.classList.remove('is-golden');
+        void btn.offsetWidth;
+        btn.classList.add('is-sunset');
+        if (photoFrame) photoFrame.classList.add('is-golden');
+        timer = setTimeout(function () {
+          btn.classList.remove('is-sunset');
+          if (photoFrame) photoFrame.classList.remove('is-golden');
+        }, 1100);
+      });
+    })();
+    [].forEach.call(document.querySelectorAll('.ag-ern-point'), function (pt) {
+      pt.addEventListener('click', function () { pulse(pt, 'is-pop', 520); });
+    });
+    var items = document.querySelectorAll('.ag-faq details');
+    [].forEach.call(items, function (d) {
+      d.addEventListener('toggle', function () {
+        if (!d.open) return;
+        [].forEach.call(items, function (o) { if (o !== d && o.open) o.open = false; });
+      });
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+})();
+} catch (e) { console.error('[agency-page] camera/faq', e); }
