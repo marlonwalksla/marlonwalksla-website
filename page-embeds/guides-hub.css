@@ -96,12 +96,12 @@ body:has(#mwg.mwg) { background: #F6EFE4; } /* Layer 1: linen canvas behind the 
   transition: transform .18s ease, box-shadow .18s ease; }
 .mwg-card:hover { transform: translateY(-3px); box-shadow: 0 14px 32px rgba(84,62,40,.13); }
 .mwg-card:active { transform: translateY(0) scale(.99); }
-.mwg-card .mwg-pills { justify-content: space-between; }
-.mwg-card-nm { font-family: "Lilita One", sans-serif; font-weight: 400; font-size: 22px; line-height: 1.2; margin: 8px 0 6px; }
+.mwg-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.mwg-card-top .mwg-pill { flex-shrink: 0; margin-top: 2px; }
+.mwg-card-nm { font-family: "Lilita One", sans-serif; font-weight: 400; font-size: 22px; line-height: 1.2; margin: 0 0 6px; min-width: 0; }
 .mwg-card-tg { font-size: 16px; line-height: 1.45; color: var(--text); margin: 0 0 12px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-.mwg-card-foot { margin-top: auto; display: flex; justify-content: flex-end; align-items: center; gap: 10px; }
-.mwg-card-foot.has-by { justify-content: space-between; padding-top: 10px; border-top: 1px solid rgba(92,69,45,.12); }
-.mwg-card-by { font-family: "Fredoka", sans-serif; font-size: 13px; color: var(--text); }
+.mwg-card-foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.mwg-card-by { font-family: "Fredoka", sans-serif; font-size: 13px; color: var(--text); margin: -4px 0 12px; }
 .mwg-card-cue { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 15px; color: var(--pt); }
 .mwg-card-cue svg { width: 14px; height: 14px; transition: transform .18s ease; }
 .mwg-card:hover .mwg-card-cue svg { transform: translateX(3px); }
@@ -161,7 +161,6 @@ body:has(#mwg.mwg) footer.custom-footer { border-top: 0 !important; }
   .mwg-photo { transform: rotate(-1deg); }
   .mwg-grid { grid-template-columns: 1fr; gap: 16px; }
   .mwg-card { padding: 20px 16px 16px; text-align: left; }
-  .mwg-card .mwg-pills { justify-content: space-between; }
   .mwg-card-nm { font-size: 20px; }
   .mwg-exit { width: 100%; }
   .mwg-end .mwg-ern { width: 56px; }
