@@ -1,0 +1,179 @@
+/* LA Guides overview (/guides, /guias), Sunlit redesign Dec 13, 2026 (Gemini spec, built by Claude).
+   Layer 1 shell from claude/design-system-sunlit.md: linen page, cream bookends with papel picado, white 14px cards, one yellow tape.
+   Layer 2: Guides = Bougainvillea pink (frame #F0B6C6, accent #D46A8C, text #B43E63, fill #FBE8EC).
+   Category colors (card bar, pill, filter): start-here blue, food orange, areas-coast green, local-picks pink.
+   Built into the hub embeds by tools/build_guides_hub_v2.py; script: guides-hub.js. */
+.mwg { --ink: #1D242B; --text: #3A4148; --linen: #F6EFE4; --cream: #FFFDF8; --sun: #F4C430; --sun-h: #E5B420;
+  --pen: #9E3054; --pink: #D46A8C; --pink-t: #B43E63; --blush: #FBE8EC; --sky: #DDF0F9; --deep: #2A6C8A;
+  --line: rgba(29,36,43,.08); --soft: 0 10px 28px rgba(84,62,40,.08); --tape: rgba(244,206,100,.78);
+  box-sizing: border-box; width: 100%; max-width: 1120px; margin: 0 auto 56px; padding: 28px 32px 0;
+  font-family: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); font-size: 1.0625rem; line-height: 1.6; }
+.mwg *, .mwg *::before, .mwg *::after { box-sizing: border-box; }
+.mwg [hidden] { display: none !important; }
+.mwg p { margin: 0 0 10px; }
+.mwg img { max-width: 100%; }
+.mwg a { color: inherit; }
+.mwg a:focus-visible, .mwg button:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; }
+.mwg > section + section { margin-top: 28px; }
+
+/* ---------- surfaces ---------- */
+.mwg-surf { position: relative; border-radius: 22px; padding: 40px 44px; }
+.mwg-bookend { background: var(--cream); border: 1px solid var(--line); box-shadow: var(--soft); padding-top: 82px; }
+.mwg-banner { position: absolute; top: 0; left: 0; right: 0; height: 50px; z-index: 1; pointer-events: none; user-select: none;
+  border-radius: 22px 22px 0 0; overflow: hidden; clip-path: inset(0 round 22px 22px 0 0);
+  background: url("https://cdn.prod.website-files.com/6a050f29c558b4d909196aad/6b1ca03bfaaf7380cc267c43_papel-picado-110.webp") left top / auto 100%; background-repeat: round no-repeat;
+  filter: drop-shadow(0 3px 2px rgba(39,48,46,.12)); }
+.mwg-pc { --fill: var(--blush); background: var(--fill); border: 1px solid var(--line); box-shadow: var(--soft); }
+.mwg-pc::after { content: ""; position: absolute; inset: 10px; border: 1.5px solid rgba(92,69,45,.14); border-radius: 15px; pointer-events: none; }
+.mwg-pc > * { position: relative; z-index: 1; }
+.mwg-pc.is-sky { --fill: var(--sky); }
+.mwg-open { padding: 8px 0 4px; }
+
+/* ---------- type ---------- */
+.mwg-h1 { font-family: "Lilita One", sans-serif; font-weight: 400; font-size: 46px; line-height: 1.05; margin: 0 0 6px; color: var(--ink); }
+.mwg-h2 { font-family: "Lilita One", sans-serif; font-weight: 400; font-size: 34px; line-height: 1.1; margin: 0 0 4px; color: var(--ink); }
+.mwg-h3 { font-family: "Lilita One", sans-serif; font-weight: 400; font-size: 26px; line-height: 1.15; margin: 4px 0 8px; color: var(--ink); }
+.mwg-hand { font-family: "Caveat", "Segoe Script", cursive; font-weight: 700; font-size: 29px; line-height: 1.1; color: var(--pen); margin: 0 0 12px !important; }
+.mwg-body { color: var(--text); max-width: 34em; }
+.mwg-center { text-align: center; }
+.mwg-center .mwg-body { margin-left: auto; margin-right: auto; }
+
+/* ---------- buttons and pills ---------- */
+.mwg-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 12px 26px; border: 0; border-radius: 999px;
+  font-family: "Lilita One", sans-serif; font-weight: 400; font-size: 1.15rem; line-height: 1.15; text-align: center; text-decoration: none !important;
+  background: var(--sun); color: var(--ink) !important; box-shadow: 0 4px 12px rgba(212,160,23,.28); cursor: pointer; transition: background .18s ease, transform .18s ease; }
+.mwg-btn:hover { background: var(--sun-h); transform: translateY(-1px); }
+.mwg-btn.is-soft { background: var(--blush); border: 1.5px solid var(--pink); box-shadow: none; }
+.mwg-btn.is-soft:hover { background: #F7DCE3; }
+.mwg-btns { display: flex; flex-wrap: wrap; gap: 12px 14px; margin-top: 18px; }
+.mwg-center .mwg-btns { justify-content: center; }
+.mwg-exit { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 10px 22px; border-radius: 999px;
+  font-family: "Fredoka", sans-serif; font-weight: 500; font-size: 1.05rem; text-decoration: none !important; color: var(--ink) !important;
+  border: 1px solid rgba(29,36,43,.12); transition: transform .18s ease, filter .18s ease; }
+.mwg-exit:hover { transform: translateY(-1px); filter: brightness(.97); }
+.mwg-exit.is-palm { background: #DFF0E3; }
+.mwg-exit.is-apricot { background: #FCDCC4; }
+.mwg-pill { display: inline-flex; align-items: center; min-height: 28px; padding: 3px 11px; border-radius: 999px;
+  font-family: "Fredoka", sans-serif; font-weight: 500; font-size: .9rem; line-height: 1.2; white-space: nowrap; background: var(--pf, #F1E6D4); color: var(--pt, var(--ink)); }
+.mwg-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
+.mwg-trust { font-family: "Fredoka", sans-serif; font-weight: 500; font-size: 1rem; color: var(--deep); margin: 4px 0 0 !important; }
+
+/* category tokens: bar, pill fill, pill and cue text (AA on white and on the fill) */
+.mwg [data-cat="start-here"] { --cb: #3A86A8; --pf: #DDF0F9; --pt: #2A6C8A; }
+.mwg [data-cat="food"] { --cb: #E07A5F; --pf: #FCEADE; --pt: #9E442C; }
+.mwg [data-cat="areas-coast"] { --cb: #5A9367; --pf: #DFF0E3; --pt: #2E6B3E; }
+.mwg [data-cat="local-picks"], .mwg [data-cat=""] { --cb: #D46A8C; --pf: #FBE8EC; --pt: #B43E63; }
+.mwg-pill.is-count { background: #F6EFE4; color: var(--text); }
+
+/* ---------- 1. hero ---------- */
+.mwg-hero { display: grid; grid-template-columns: 1fr 128px; gap: 24px; align-items: center; }
+.mwg-ern { display: block; width: 128px; height: auto; border: 0; padding: 0; background: none; cursor: pointer; transition: transform .26s ease-out; }
+.mwg-ern img { display: block; width: 100%; height: auto; }
+.mwg-ern.hop { transform: translateY(-6px) rotate(2deg); }
+
+/* ---------- 2. featured guide ---------- */
+.mwg-feat { display: grid; grid-template-columns: 54fr 46fr; gap: 40px; align-items: center; }
+.mwg-frame { position: relative; margin: 8px 6px; padding: 12px 12px 8px; border-radius: 10px; background: var(--cream); transform: rotate(1deg);
+  box-shadow: 0 1px 2px rgba(38,29,18,.16), 0 10px 28px rgba(84,62,40,.12); }
+.mwg-frame::before { content: ""; position: absolute; z-index: 2; top: -11px; left: 50%; width: 78px; height: 22px; transform: translateX(-50%) rotate(-1.5deg); background: var(--tape); }
+.mwg-frame a { display: block; }
+.mwg-map { display: block; width: 100%; aspect-ratio: 600 / 400; border-radius: 4px; background: #FFFDF8; overflow: hidden; }
+.mwg-map svg { display: block; width: 100%; height: 100%; }
+.mwg-frame figcaption { font-family: "Caveat", "Segoe Script", cursive; font-weight: 700; font-size: 1.35rem; line-height: 1.1; text-align: center; color: var(--ink); margin: 8px 4px 2px; }
+
+/* ---------- 3. directory ---------- */
+.mwg-dirhead { text-align: center; margin-bottom: 18px; }
+.mwg-filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 0 22px; padding: 0; list-style: none; }
+.mwg-filter { min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(29,36,43,.14); background: #fff; color: var(--ink);
+  font-family: "Fredoka", sans-serif; font-weight: 500; font-size: 15px; cursor: pointer; transition: background .18s ease, color .18s ease; }
+.mwg-filter:hover { background: #FFF8EE; }
+.mwg-filter[aria-pressed="true"] { background: var(--pt, var(--pink-t)); border-color: var(--pt, var(--pink-t)); color: #fff; }
+.mwg-filter[data-f="all"] { --pt: #B43E63; }
+.mwg-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.mwg-card { position: relative; display: flex; flex-direction: column; height: 100%; min-height: 172px; padding: 22px 20px 18px; border-radius: 14px; overflow: hidden;
+  background: #fff; border: 1px solid rgba(29,36,43,.08); box-shadow: var(--soft); text-decoration: none !important; color: var(--ink) !important;
+  transition: transform .18s ease, box-shadow .18s ease; }
+.mwg-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--cb); }
+.mwg-card:hover { transform: translateY(-3px); box-shadow: 0 14px 32px rgba(84,62,40,.13); }
+.mwg-card:active { transform: translateY(0) scale(.99); }
+.mwg-card .mwg-pills { justify-content: space-between; }
+.mwg-card-nm { font-family: "Lilita One", sans-serif; font-weight: 400; font-size: 22px; line-height: 1.2; margin: 8px 0 6px; }
+.mwg-card-tg { font-size: 16px; line-height: 1.45; color: var(--text); margin: 0 0 12px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.mwg-card-by { font-family: "Fredoka", sans-serif; font-size: 13px; color: var(--text); margin: 0 0 10px; padding-top: 8px; border-top: 1px solid rgba(92,69,45,.12); }
+.mwg-card-cue { margin-top: auto; display: inline-flex; align-items: center; gap: 6px; font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 15px; color: var(--pt); }
+.mwg-card-cue svg { width: 14px; height: 14px; transition: transform .18s ease; }
+.mwg-card:hover .mwg-card-cue svg { transform: translateX(3px); }
+.mwg-more { display: flex; justify-content: center; margin-top: 22px; }
+.mwg-empty { text-align: center; color: var(--text); }
+
+/* ---------- 4. free tour ---------- */
+.mwg-tour { display: grid; grid-template-columns: 56fr 44fr; gap: 40px; align-items: center; }
+.mwg-photo { position: relative; margin: 8px 6px; padding: 12px 12px 8px; border-radius: 4px; background: var(--cream); transform: rotate(-1.2deg);
+  box-shadow: 0 1px 2px rgba(29,36,43,.10), 0 8px 22px rgba(29,36,43,.10); }
+.mwg-photo::before { content: ""; position: absolute; z-index: 2; top: -11px; left: 50%; width: 78px; height: 22px; transform: translateX(-50%) rotate(-3deg); background: var(--tape); }
+.mwg-photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 2px; }
+.mwg-photo figcaption { font-family: "Caveat", "Segoe Script", cursive; font-weight: 700; font-size: 1.35rem; line-height: 1.1; text-align: center; color: var(--ink); margin: 8px 4px 2px; }
+
+/* ---------- 5. keep exploring ---------- */
+.mwg-end { max-width: 680px; margin: 0 auto; text-align: center; }
+.mwg-end .mwg-ern { width: 68px; margin: 0 auto 6px; }
+
+/* ---------- tablet ---------- */
+@media (max-width: 1023px) {
+  .mwg { padding: 24px 24px 0; }
+  .mwg-surf { padding: 32px 28px; }
+  .mwg-bookend { padding-top: 72px; }
+  .mwg-banner { height: 46px; }
+  .mwg-h1 { font-size: 40px; } .mwg-h2 { font-size: 30px; } .mwg-h3 { font-size: 24px; }
+  .mwg-hero { grid-template-columns: 1fr 104px; }
+  .mwg-ern { width: 104px; }
+  .mwg-feat { grid-template-columns: 52fr 48fr; gap: 28px; }
+  .mwg-tour { gap: 28px; }
+  .mwg-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  .mwg { font-size: 1rem; }
+}
+/* ---------- phone ---------- */
+@media (max-width: 767px) {
+  .mwg { padding: 16px 16px 0; margin-bottom: 40px; }
+  .mwg > section + section { margin-top: 22px; }
+  .mwg-surf { padding: 24px 18px; border-radius: 20px; }
+  .mwg-bookend { padding-top: 62px; }
+  .mwg-banner { height: 42px; border-radius: 20px 20px 0 0; clip-path: inset(0 round 20px 20px 0 0); }
+  .mwg-pc::after { inset: 6px; }
+  .mwg-h1 { font-size: 34px; } .mwg-h2 { font-size: 28px; } .mwg-h3 { font-size: 22px; }
+  .mwg-hand { font-size: 26px; }
+  .mwg-hero, .mwg-feat, .mwg-tour { grid-template-columns: 1fr; gap: 18px; text-align: center; }
+  .mwg-hero .mwg-body, .mwg-feat .mwg-body, .mwg-tour .mwg-body { margin-left: auto; margin-right: auto; }
+  .mwg-hero .mwg-ern { width: 72px; margin: 0 auto; grid-row: 1; }
+  .mwg-pills { justify-content: center; }
+  .mwg-btns { flex-direction: column; align-items: stretch; }
+  .mwg-btn { width: 100%; }
+  .mwg-frame, .mwg-photo { max-width: 340px; margin: 8px auto; transform: rotate(.6deg); }
+  .mwg-photo { transform: rotate(-.6deg); }
+  .mwg-grid { grid-template-columns: 1fr; gap: 16px; }
+  .mwg-card { padding: 20px 16px 16px; text-align: left; }
+  .mwg-card .mwg-pills { justify-content: space-between; }
+  .mwg-card-nm { font-size: 20px; }
+  .mwg-exit { width: 100%; }
+  .mwg-end .mwg-ern { width: 56px; }
+}
+@media (max-width: 400px) {
+  .mwg { padding: 14px 14px 0; }
+  .mwg-surf { padding: 22px 16px; }
+  .mwg-bookend { padding-top: 60px; }
+  .mwg-h1 { font-size: 32px; } .mwg-h2 { font-size: 26px; }
+  .mwg-frame, .mwg-photo { max-width: 320px; }
+}
+@media (max-width: 370px) {
+  .mwg { padding: 12px 12px 0; }
+  .mwg-surf { padding: 20px 14px; }
+  .mwg-bookend { padding-top: 56px; }
+  .mwg-banner { height: 38px; }
+  .mwg-h1 { font-size: 30px; }
+  .mwg-filter { padding: 0 13px; font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mwg-btn, .mwg-card, .mwg-card-cue svg, .mwg-ern, .mwg-exit, .mwg-filter { transition: none !important; }
+  .mwg-card:hover, .mwg-btn:hover, .mwg-exit:hover { transform: none; }
+  .mwg-ern.hop { transform: none; }
+}
