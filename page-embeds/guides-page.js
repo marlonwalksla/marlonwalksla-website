@@ -140,7 +140,6 @@
   function bar(p) { return '<div class="mwg-prog"><span class="mwg-bar"><i style="width:' + (p.t ? Math.round(100 * p.d / p.t) : 0) + '%"></i></span><span>' + esc(T.of(p.d, p.t)) + '</span></div>'; }
 
   function stampSvg(s, uid) { try { return MWStamp.svg({ uid: uid, top: L(s.top), bottom: L(s.bottom), icon: s.icon, year: s.year, ink: s.ink, rot: s.rot, seed: s.seed }); } catch (e) { return ''; } }
-  function guideStamp(g, uid) { var s = g.stops[0] || {}; try { return MWStamp.svg({ uid: uid, top: L(g.name).toUpperCase(), bottom: ES ? 'LOS ÁNGELES' : 'LOS ANGELES', icon: s.icon || 'pin', year: '', ink: g.ink, rot: -4, seed: 4 }); } catch (e) { return ''; } }
   function pageUrl(g) { return g.page ? HUB + '/' + L(g.slug) : MAP + '?passport=' + encodeURIComponent(g.id) + '&from=guides'; }
 
   /* ---------- illustrated map, drawn from the real coordinates ---------- */
@@ -177,6 +176,11 @@
     o += '<path d="' + path(HILLS, true) + '" fill="#D6EDC6"/>';
     o += '<path d="' + ocean + '" fill="#BFE3F2"/><path d="' + beach + '" fill="none" stroke="#F6E3B5" stroke-width="9" stroke-linejoin="round"/><path d="' + beach + '" fill="none" stroke="#8ECFEA" stroke-width="2.5"/>';
     ROADS.forEach(function (r) { o += '<path d="' + path(r) + '" fill="none" stroke="#F4B942" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>'; });
+    /* Dec 12, 2026: small cards on the guides overview page: one dot per location, no numbers (green when visited) */
+    if (opt.dots) {
+      pts.forEach(function (s) { var p = P(s.coords); o += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="' + (opt.r || 5) + '" fill="' + (has(s) ? '#2E9E57' : g.ink) + '" stroke="#fff" stroke-width="2"/>'; });
+      return o + '</svg>';
+    }
     /* pins: push apart the ones that overlap (Downtown and Hollywood stops sit close together) */
     var R = opt.r || 14, nodes = pts.map(function (s) { var p = P(s.coords); return { s: s, x: p[0], y: p[1], ox: p[0], oy: p[1] }; });
     for (var it = 0; it < 120; it++) {
@@ -258,7 +262,7 @@
     var BG = ['#FFE6EF', '#E8F6DF', '#FFE9D9', '#F0E8F8', '#FFF6D6', '#E0F1F8'];
     rest.forEach(function (g, i) {
       var p = prog(g);
-      h += '<a class="mwg-card" data-g="' + g.id + '" href="' + pageUrl(g) + '" style="--bg:' + BG[i % BG.length] + ';--ink:' + g.ink + '"><span class="art" aria-hidden="true">' + guideStamp(g, 'mwgh' + i) + '</span>' +
+      h += '<a class="mwg-card" data-g="' + g.id + '" href="' + pageUrl(g) + '" style="--bg:' + BG[i % BG.length] + ';--ink:' + g.ink + '"><span class="art" aria-hidden="true">' + mapSvg(g, 300, 170, { uid: 'c' + i, static: 1, dots: 1, r: g.stops.length > 30 ? 3.5 : 6 }) + '</span>' +
         '<span class="nm">' + esc(L(g.name)) + '</span><span class="tg">' + esc(L(g.tagline)) + '</span>' +
         '<span class="ft"><span>' + esc(T.of(p.d, p.t)) + '</span>' + (g.page ? '' : '<small>' + esc(T.onMap) + '</small>') + '</span></a>';
     });
