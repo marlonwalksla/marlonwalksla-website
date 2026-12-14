@@ -1232,3 +1232,6 @@ html.mws-page .mws-places .mwp-av a{color:var(--pt)!important;font-weight:600;te
 /* stepper arrows look tappable, like the white Home pill */
 #mwg.mws .mws-sb{background:#fff!important;color:#1D242B!important;border:1px solid rgba(29,36,43,.18)!important;box-shadow:0 1px 4px rgba(29,36,43,.18)}
 #mwg.mws .mws-sb:hover{background:#FFFDF8!important;box-shadow:0 2px 8px rgba(29,36,43,.25)}
+
+/* intro quotes (Alex's own words) */
+#mwg.mws .mws-ab blockquote{margin:14px 0;padding:12px 18px;border-left:4px solid var(--pt);background:#fff;border-radius:0 14px 14px 0;font:500 19px/1.45 "Nunito",sans-serif;color:#1D242B}
