@@ -1235,3 +1235,5 @@ html.mws-page .mws-places .mwp-av a{color:var(--pt)!important;font-weight:600;te
 
 /* intro quotes (Alex's own words) */
 #mwg.mws .mws-ab blockquote{margin:14px 0;padding:12px 18px;border-left:4px solid var(--pt);background:#fff;border-radius:0 14px 14px 0;font:500 19px/1.45 "Nunito",sans-serif;color:#1D242B}
+
+#mwg.mws .mws-nh{font-weight:700}

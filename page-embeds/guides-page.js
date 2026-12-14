@@ -447,7 +447,7 @@
         var a = cmsParts(r); if (/^http/.test(a[1])) a = [a[0], '', a[1], a[2]];
         var q = (a[0] + ', ' + area).replace(/ /g, '+').replace(/&/g, '%26');
         var x = { n: a[0], d: a[1], m: 'https://www.google.com/maps/search/?api=1&query=' + q };
-        if (a[2] && a[3]) { x.u = a[2]; x.ul = a[3]; } else if (a[2]) x.m = a[2];
+        if (a[2] && a[3]) { x.u = a[2]; x.ul = a[3]; } else if (a[2] && /^(https?:|\/)/.test(a[2])) { x.m = a[2]; x.hist = /\/(history|historias)\//.test(a[2]); }
         return x;
       });
       if (nr.length) st.near2 = cmsDual(nr);
@@ -1131,7 +1131,7 @@
     if (!gets.length && s.metro && s.metro.st && s.metro.mi <= 1.5) rows.push('<li><b>' + esc(ES ? 'Transporte público' : 'Public transit') + '</b>Metro ' + s.metro.ln.map(lnBadge).join('') + ' · ' + esc(s.metro.st) + ' · ' + esc(s.metro.mi) + ' mi</li>');
     if (hrs && hrs.length > 28) rows.push('<li><b>' + esc(SUN.hrsL) + '</b>' + esc(hrs) + '</li>');
     if (s.ig) rows.push('<li><b>' + esc(SUN.ig) + '</b><a href="https://www.instagram.com/' + esc(s.ig.replace(/^@/, '')) + '" target="_blank" rel="noopener" data-out>' + esc(s.ig.charAt(0) === '@' ? s.ig : '@' + s.ig) + ' ↗</a></li>');
-    if (nears.length) rows.push('<li><b>' + esc(T.nearH8) + '</b>' + esc(nears.map(function (x) { return x.n; }).join(', ')) + '</li>');
+    if (nears.length) rows.push('<li><b>' + esc(T.nearH8) + '</b>' + nears.map(function (x) { var u = x.m || x.u; if (!u) return esc(x.n); var ext = /^https?:/.test(u) && !/marlonwalksla/.test(u); return '<a href="' + esc(u) + '"' + (ext ? ' target="_blank" rel="noopener" data-out' : '') + (x.hist ? ' class="mws-nh"' : '') + '>' + esc(x.n) + '</a>'; }).join(', ') + '</li>');
     var nm = L(s.name), first = selectedStopId === 1, hood = food || LISTG ? '' : L(s.hood);
     var pic = s.photo ? '<img src="' + esc(s.photo) + '" alt="' + esc((ES ? 'Foto de ' : 'Photo of ') + nm) + '" width="800" height="450" ' + (first ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"') + ' decoding="async">' : '';
     var pinSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
