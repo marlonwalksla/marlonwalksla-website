@@ -1285,7 +1285,7 @@ html.mws-page .mws-places .mwp-av a{color:var(--pt)!important;font-weight:600;te
 .mws-oc b{font:400 20px/1.15 "Lilita One",sans-serif}
 .mws-oc span{font:500 14.5px/1.35 "Fredoka",sans-serif;color:#4A5450}
 .mws-oc i{position:absolute;right:14px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#FFD43B;color:#1D242B;font-style:normal}
-.mws-oc.is-guide i{background:#F7E3D6;color:#8A3400}
+.mws-oc.is-guide i{background:#E07A5F;color:#1D242B}
 .mws-alls{display:flex;align-items:center;justify-content:center;gap:10px;margin:10px 0 4px;font:600 15px "Fredoka",sans-serif;color:#8A938F}
 #mwg.mws .mws-alls a{min-height:40px;display:inline-flex;align-items:center;color:var(--ink2,#1D242B)!important;text-decoration:underline!important;text-underline-offset:3px}
 #mwg.mws .mws-contact{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:16px 0 0}
@@ -1372,3 +1372,6 @@ html.mws-page .mws-places .mwp-av a{color:var(--pt)!important;font-weight:600;te
 #mwg.mws .mws-allb a:hover{transform:translateY(-1px)}
 #mwg.mws .mws-allb a:focus-visible{outline:3px solid #1D242B;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){#mwg.mws .mws-allb a{transition:none}}
+
+/* free tour: booking button right after the intro */
+#mwg.mws .mws-abook{justify-content:flex-start;margin:14px 0 0}

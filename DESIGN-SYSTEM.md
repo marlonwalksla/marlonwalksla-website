@@ -41,6 +41,9 @@ Every page follows the same 3 layers. Layer 1 never changes. Layer 2 gives each 
 - **Editorial:** no em dashes. Never the word "Polaroid" (say "photo" or "instant photo"). No "on foot" or "a pie" next to "walking tour" or "Free Tour". FAQ "Good to know" / "Bueno saberlo" opens one item at a time, #1 open on load. Ernesto Easter eggs cost nothing while idle and stay on the page. No corner postage stamps on section cards. Also: simple words, "Explore" as the key verb, "Latin America" in full, no emoji.
 - **Speed and AI crawlability:** aim for 95+ mobile Performance. All core copy and FAQs sit in the server-rendered Webflow HTML (no JS-fetched `.html` drafts). Use `papel-picado-110.webp`. Card photos 640 to 800px wide as WebP or AVIF with explicit `width` and `height`. Hero LCP image `loading="eager" fetchpriority="high"`. No duplicate font loads.
 - **Publishing:** test site first. Live only after Marlon types the go-live phrase.
+- **Arrows (Marlon, Dec 14):** an arrow means "this takes you to another page". Links and link cards that leave the page carry an arrow (circle arrows on cards, arrows inside "Explore all" pills). Anything that stays on the page has no arrow: jump links, filters, Near me, toggles, form buttons. This replaces the older "solid pills = no arrows" reading of the agency jump pills.
+- **Card styles:** info cards use the 2px outline in their color (Layer 3 default). Link cards that go to another page (guide sign-off offers) use a 4px top bar in their color, with the arrow circle in the same color as the matching "Explore all" pill.
+- **Guide map pins:** to explore = Bougainvillea pink `#B43E63` with a white icon for the kind of place; saved = yellow `#FFD43B` with a dark icon; been there = green `#2E6B3E` with a white check instead of the place icon (also when saved).
 
 ## New page checklist
 1. Pick the page's signature color (Layer 2) and write it at the top of the page's CSS.
