@@ -1223,6 +1223,24 @@ html.mws-page .mws-places .mwp-av a{color:var(--pt)!important;font-weight:600;te
 #mwg.mws .mws-rows{align-content:start;grid-auto-rows:max-content}
 @media (min-width:1024px){#mwg.mws .mws-rows{flex:1 1 0!important;min-height:0!important;overflow-y:auto!important;max-height:none!important}}
 #mwg.mws .mws-f select,#mwg.mws .mws-f input[type=search]{height:44px!important;min-height:44px!important;margin:0!important;line-height:1.2!important}
+
+/* Dec 14 round 3: pins are plain dots (no numbers). Pink = to explore, yellow = saved, green = been there.
+   Same colors as the bookmark and check buttons in the cards. The tap area stays 34px. */
+#mwg.mws .mwg-mk{--mk:#B43E63;width:34px!important;height:34px!important;background:transparent!important;border:0!important;box-shadow:none!important;font-size:0!important;color:transparent!important;opacity:1!important;display:grid;place-items:center}
+#mwg.mws .mwg-mk::before{content:"";width:18px;height:18px;box-sizing:border-box;border-radius:50%;background:var(--mk);border:3px solid #fff;box-shadow:0 1px 5px rgba(29,36,43,.45);transition:transform .18s ease-out}
+#mwg.mws .mwg-mk.sv{--mk:#FFD43B;box-shadow:none!important}
+#mwg.mws .mwg-mk.vd{--mk:#2E6B3E}
+#mwg.mws .mwg-mk.vd::after{display:none!important}
+#mwg.mws .mwg-mk:hover::before{transform:scale(1.2)}
+#mwg.mws .mwg-mk.sel{z-index:3}
+#mwg.mws .mwg-mk.sel::before{width:28px;height:28px;border-width:5px;box-shadow:0 0 0 2px rgba(29,36,43,.28),0 3px 10px rgba(29,36,43,.45)}
+#mwg.mws .mwg-mk .mwg-mk-lab{font-size:14px;color:#1D242B}
+/* card buttons match the map: saved = yellow, been there = green */
+#mwg.mws .mws-bm[aria-pressed="true"]{background:#FFD43B!important;border-color:#E0B000!important;color:#1D242B!important}
+#mwg.mws .mws-ck[aria-pressed="true"]{background:#2E6B3E!important;border-color:#2E6B3E!important;color:#fff!important}
+/* stepper arrows look tappable, like the white Home pill */
+#mwg.mws .mws-sb{background:#fff!important;color:#1D242B!important;border:1px solid rgba(29,36,43,.18)!important;box-shadow:0 1px 4px rgba(29,36,43,.18)}
+#mwg.mws .mws-sb:hover{background:#FFFDF8!important;box-shadow:0 2px 8px rgba(29,36,43,.25)}
 </style>
 <script>
 (function () {
@@ -2118,7 +2136,7 @@ html.mws-page .mws-places .mwp-av a{color:var(--pt)!important;font-weight:600;te
       var sel = s.n === selectedStopId; if (BIG && !sel) return; if (!sel && vis.indexOf(s) < 0) return;
       var el = document.createElement('button');
       el.type = 'button'; el.className = 'mwg-mk' + (sel ? ' sel' : '');
-      el.setAttribute('aria-label', s.n + '. ' + L(s.name)); el.textContent = s.n; el.__s = s; el.classList.toggle('sv', svHas(s)); el.classList.toggle('vd', has(s));
+      el.setAttribute('aria-label', L(s.name)); el.setAttribute('title', L(s.name)); el.__s = s; el.classList.toggle('sv', svHas(s)); el.classList.toggle('vd', has(s));
       if (sel) { var lb = document.createElement('span'); lb.className = 'mwg-mk-lab'; lb.setAttribute('aria-hidden', 'true'); lb.textContent = L(s.name); el.appendChild(lb); }
       el.addEventListener('click', function (e) { e.stopPropagation(); ga('guide_pin_select', { guide: G.id, stop: s.id, n: s.n, map: 'mapbox' }); openStop(s.n, 'pin'); });
       mbMarkers.push(new mapboxgl.Marker({ element: el }).setLngLat(s.coords).addTo(mbMap));
@@ -2134,8 +2152,7 @@ html.mws-page .mws-places .mwp-av a{color:var(--pt)!important;font-weight:600;te
       mbMap.addSource('mws-st', { type: 'geojson', data: clusterFC(shownStops()), cluster: true, clusterRadius: 42, clusterMaxZoom: 14 });
       mbMap.addLayer({ id: 'mws-cl', type: 'circle', source: 'mws-st', filter: ['has', 'point_count'], paint: { 'circle-color': col, 'circle-opacity': 0.92, 'circle-radius': ['step', ['get', 'point_count'], 17, 10, 21, 25, 26], 'circle-stroke-color': '#fff', 'circle-stroke-width': 3 } });
       mbMap.addLayer({ id: 'mws-clc', type: 'symbol', source: 'mws-st', filter: ['has', 'point_count'], layout: { 'text-field': ['get', 'point_count_abbreviated'], 'text-font': ['DIN Pro Bold', 'Arial Unicode MS Bold'], 'text-size': 14, 'text-allow-overlap': true }, paint: { 'text-color': '#fff' } });
-      mbMap.addLayer({ id: 'mws-pt', type: 'circle', source: 'mws-st', filter: ['!', ['has', 'point_count']], paint: { 'circle-color': ['case', ['==', ['get', 'vd'], 1], '#fff', col], 'circle-radius': 13, 'circle-stroke-color': ['case', ['==', ['get', 'sv'], 1], '#E0A800', ['==', ['get', 'vd'], 1], col, '#fff'], 'circle-stroke-width': ['case', ['==', ['get', 'sv'], 1], 3.5, 2] } });
-      mbMap.addLayer({ id: 'mws-ptn', type: 'symbol', source: 'mws-st', filter: ['!', ['has', 'point_count']], layout: { 'text-field': ['to-string', ['get', 'n']], 'text-font': ['DIN Pro Bold', 'Arial Unicode MS Bold'], 'text-size': 12, 'text-allow-overlap': true }, paint: { 'text-color': ['case', ['==', ['get', 'vd'], 1], '#8E4157', '#fff'] } });
+      mbMap.addLayer({ id: 'mws-pt', type: 'circle', source: 'mws-st', filter: ['!', ['has', 'point_count']], paint: { 'circle-color': ['case', ['==', ['get', 'vd'], 1], '#2E6B3E', ['==', ['get', 'sv'], 1], '#FFD43B', col], 'circle-radius': 8, 'circle-stroke-color': '#fff', 'circle-stroke-width': 2.5 } });
       mbMap.on('click', 'mws-cl', function (e) { var f = e.features[0]; mbMap.getSource('mws-st').getClusterExpansionZoom(f.properties.cluster_id, function (err, z) { if (!err) mbMap.easeTo({ center: f.geometry.coordinates, zoom: z + 0.3 }); }); });
       mbMap.on('click', 'mws-pt', function (e) { var n = +e.features[0].properties.n; ga('guide_pin_select', { guide: G.id, n: n, map: 'cluster' }); openStop(n, 'pin'); });
       ['mws-cl', 'mws-pt'].forEach(function (l) { mbMap.on('mouseenter', l, function () { mbMap.getCanvas().style.cursor = 'pointer'; }); mbMap.on('mouseleave', l, function () { mbMap.getCanvas().style.cursor = ''; }); });
@@ -2167,6 +2184,7 @@ html.mws-page .mws-places .mwp-av a{color:var(--pt)!important;font-weight:600;te
   }
   function focusStop(anim) {
     var s = G.stops[selectedStopId - 1]; if (!mbMap || !s || !s.coords) return;
+    mbMap.resize(); setTimeout(function () { if (mbMap && G.stops[selectedStopId - 1] === s) { mbMap.resize(); if (!mbMap.getBounds().contains(s.coords)) mbMap.jumpTo({ center: s.coords }); } }, 80);
     mbMap.easeTo({ center: s.coords, zoom: Math.max(mbMap.getZoom(), 13), duration: anim ? 600 : 0 });
   }
   function resizeMap() { if (mbMap) mbMap.resize(); }
