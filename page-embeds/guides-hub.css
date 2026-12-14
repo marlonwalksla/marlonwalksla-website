@@ -91,7 +91,7 @@ body:has(#mwg.mwg) { background: #F6EFE4; } /* Layer 1: linen canvas behind the 
 .mwg-filter[aria-pressed="true"] { background: var(--pt, var(--pink-t)); border-color: var(--pt, var(--pink-t)); color: #fff; }
 .mwg-filter[data-f="all"] { --pt: #B43E63; }
 .mwg-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
-.mwg-grid > .mwg-card { flex: 0 1 calc((100% - 40px) / 3); }
+.mwg-grid > .mwg-card { flex: 0 1 calc((100% - 40px) / 3); height: auto; }
 .mwg-card { position: relative; display: flex; flex-direction: column; height: 100%; min-height: 172px; padding: 20px 20px 18px; border-radius: 20px; overflow: hidden;
   background: #fff; border: 2px solid var(--cb); box-shadow: var(--soft); text-decoration: none !important; color: var(--ink) !important;
   transition: transform .18s ease, box-shadow .18s ease; }
