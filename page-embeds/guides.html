@@ -1253,6 +1253,9 @@ html.mws-page .mws-places .mwp-av a{color:var(--pt)!important;font-weight:600;te
 #mwg.mws .mwg-mk::before{width:28px;height:28px;border-width:2.5px}
 #mwg.mws .mwg-mk .mwg-ic{width:15px;height:15px;color:#fff;pointer-events:none;transition:transform .18s ease-out}
 #mwg.mws .mwg-mk.sv .mwg-ic{color:#1D242B}
+/* been there wins: saved + visited is green with a white icon; no leftover white disc behind visited pins */
+#mwg.mws .mwg-mk.vd,#mwg.mws .mwg-mk.vd:not(.sel){background:transparent!important;border:0!important;box-shadow:none!important}
+#mwg.mws .mwg-mk.sv.vd .mwg-ic{color:#fff}
 #mwg.mws .mwg-mk:hover .mwg-ic{transform:scale(1.2)}
 #mwg.mws .mwg-mk.sel::before{width:40px;height:40px;border-width:4px}
 #mwg.mws .mwg-mk.sel .mwg-ic{width:21px;height:21px}
@@ -1308,7 +1311,7 @@ html.mws-page .mws-places .mwp-av a{color:var(--pt)!important;font-weight:600;te
 .mws-menu .mws-seg{background:rgba(255,255,255,.18)}
 .mws-menu .mws-segb{color:#fff}
 .mws-menu .mws-segb[aria-pressed="true"]{background:#fff;color:var(--pt)}
-.mws-menu > .mws-near{margin-left:auto}
+.mws-menu > .mws-near{margin-left:0}
 .mws-menu .mws-f{flex:1 1 100%;margin:0;padding:0;background:transparent;border-radius:0}
 .mws-menu .mws-near[aria-pressed="true"]{background:#fff;color:var(--pt)}
 .mws-menu .mws-segb:focus-visible,.mws-menu .mws-near:focus-visible,.mws-menu select:focus-visible,.mws-menu input:focus-visible{outline:3px solid #fff!important;outline-offset:2px}
@@ -1332,6 +1335,16 @@ html.mws-page .mws-places .mwp-av a{color:var(--pt)!important;font-weight:600;te
 .mws-abio{margin:14px 0 0;padding:14px 16px;border-radius:16px;background:#fff;border:1px solid rgba(29,36,43,.08)}
 .mws-abio h3{margin:0 0 6px;font:600 17px/1.2 "Fredoka",sans-serif;color:#1D242B}
 .mws-abio p{margin:0;font:400 15.5px/1.6 "Nunito",sans-serif;color:#3A4148}
+
+/* About: text columns are capped by characters (about 70 per line), not pixels or percent. With a guest bio, desktop shows intro and bio side by side. */
+#mwg.mws .mws-ab{max-width:70ch}
+.mws-abio{max-width:70ch}
+.mws-abio a{color:var(--pt);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+@media (min-width:960px){
+  #mwg.mws .mws-about.has-bio .mws-about-g{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:28px;align-items:start}
+  #mwg.mws .mws-about.has-bio .mws-ab{max-width:none}
+  #mwg.mws .mws-about.has-bio .mws-abio{margin:0;max-width:none}
+}
 </style>
 <script>
 (function () {
@@ -1364,7 +1377,7 @@ html.mws-page .mws-places .mwp-av a{color:var(--pt)!important;font-weight:600;te
     start: 'Empieza aquí', featT: '¿Primera vez en LA? 12 lugares imperdibles', open: 'Abrir la guía', onMap: 'Se abre en el Mapa de LA',
     more: 'Más guías',
     of: function (d, t) { return d + ' de ' + t + ' visitados'; }, stops: function (n) { return n + ' paradas'; },
-    back: '← Todas las guías de LA', by: 'Marlon, tu guía turístico en LA · ★ 4,9 en 525+ reseñas · Actualizada en diciembre de 2026', guide: 'Guía de LA',
+    back: '← Todas las guías de LA', by: 'Marlon, tu guía turístico de LA · ★ 4,9 en 525+ reseñas · Actualizada en diciembre de 2026', guide: 'Guía de LA',
     mapH: 'El mapa de la guía', openMap: 'Abrir el mapa real', laMap: 'Verla en el Mapa de LA', hint: 'Toca un número para ir a esa parada.',
     tip: 'Tip de Marlon:', stampIt: 'Coleccionar', stamped: '¡Coleccionado!', honest: 'Colecciónalo cuando llegues.', got: 'Ya estuviste aquí. Toca ¡Coleccionado! para quitarlo.',
     tabTips: 'Tips', todoH: 'Qué hacer', goodH: 'Bueno saber', getH8: 'Cómo llegar aquí', nearH8: 'Cerca', tabAct: 'Actividades', addrH: 'Dirección', tabTours: 'Tours', ownH: 'Por tu cuenta', tixP: 'Reservar boleto', stTap: 'Toca a Ernesto cuando llegues', stOn: '¡Llegaste!', guidesH: 'Más guías', nPl: function (n) { return n + ' lugares'; }, openG: 'Abrir guía', onMapG: 'En el Mapa de LA', btn: { dir: 'Cómo llegar', audio: 'Audio tour', ex: 'Exhibiciones', tix: 'Boletos', ven: 'Puestos', ig: 'Instagram' }, withH: 'Con Marlon', ask: 'Pregunta el precio', freeTag: 'Gratis', bookT: 'Reservar', askT: 'Inscríbete', here: 'Estoy aquí', hereV: 'Visitado', goal: function (d, t) { return d + '/' + t + ' visitados. Visita los ' + t + ', escríbele a Marlon y recibe tu premio.'; }, goalDone: function (t) { return '¡Visitaste los ' + t + '! Escríbele a Marlon por tu premio.'; }, goalB: 'Escríbele a Marlon', goalMsg: function (d, t, g) { return '¡Hola Marlon! Visité ' + d + ' de ' + t + ' lugares de tu guía ' + g + '.'; }, tapCollect: 'Toca para coleccionar', tallyL: function (n) { return n + ' Ernestos coleccionados'; }, todoAll: '¡Lo hiciste todo! Ernesto está orgulloso.', todoTap: 'Toca para marcar', hereTap8: '¿Ya llegaste? Toca a Ernesto para coleccionarlo y abrir su invitación.', tabGet: 'Cómo llegar', invite: 'Una invitación de Marlon y Ernesto', hereTap: '¿Ya llegaste? Toca a Ernesto para coleccionarlo.', hereOn: '¡Visitado! Ernesto ya está en tu guía.', tabNear: 'Cerca', tabLinks: 'Historia', since: function (y) { return 'Desde ' + y; }, fCost: 'Costo', fTime: 'Tiempo', fBest: 'Mejor', fBook: 'Reserva', fHours: 'Horario', resNone: 'No hace falta', resRec: 'Recomendada', resReq: 'Obligatoria', knowB: 'Antes de ir:', moreT: function (n) { return 'Más tips (' + n + ')'; }, fewerT: 'Menos tips', storyL: 'Lee la historia completa', dir: 'Cómo llegar', onLA: 'En el Mapa de LA', story: 'Leer la historia', free: 'En mi free tour a pie →',
@@ -1444,7 +1457,7 @@ html.mws-page .mws-places .mwp-av a{color:var(--pt)!important;font-weight:600;te
   var CATMAP = { 'la-tourist': 'start-here', 'downtown-classic': 'start-here', 'free-la': 'start-here', 'la-tacos': 'food', 'alex-top-100': 'food', 'downtown-la': 'areas-coast', 'beaches': 'areas-coast', 'hollywood': 'areas-coast' };
   var SUN = ES ? {
     back: 'Todas las guías', n: function (k) { return k + ' lugares'; }, cats: { 'start-here': 'Empieza aquí', food: 'Comida', 'areas-coast': 'Barrios y costa', 'local-picks': 'Favoritos' },
-    by: function (a) { return 'Por ' + a; }, article: 'Lee su artículo', noteH: 'Nota de Marlon', sig: 'Marlon, tu guía turístico en LA · 4,9 en más de 525 reseñas', upd: 'Actualizado en diciembre de 2026', paidP: 'Entrada de paga', tixF: 'Reservar boleto', hrsL: 'Horario', p1: 'Hola, soy Marlon, tu guía local en LA. Después de que miles de personas me preguntaran qué hacer y adónde ir, creé estas guías gratis para ayudarte a explorar mi ciudad y llevarte recuerdos para toda la vida.', p2: '¿Prefieres evitar el estrés del tráfico, descubrir buenos lugares locales para comer y explorar LA con Ernesto y conmigo? Mira mis tours abajo.',
+    by: function (a) { return 'Por ' + a; }, article: 'Lee su artículo', noteH: 'Nota de Marlon', sig: 'Marlon, tu guía turístico de LA · 4,9 en más de 525 reseñas', upd: 'Actualizado en diciembre de 2026', paidP: 'Entrada de paga', tixF: 'Reservar boleto', hrsL: 'Horario', p1: 'Hola, soy Marlon, tu guía local en LA. Después de que miles de personas me preguntaran qué hacer y adónde ir, creé estas guías gratis para ayudarte a explorar mi ciudad y llevarte recuerdos para toda la vida.', p2: '¿Prefieres evitar el estrés del tráfico, descubrir buenos lugares locales para comer y explorar LA con Ernesto y conmigo? Mira mis tours abajo.',
     q: '¿Quieres explorar LA con un local?', b1: 'Explorar tours en LA', u1: '/excursiones-los-angeles', b2: 'Todas las guías de LA', allTours: 'Todos los tours', e1: 'Hola, soy Marlon. He caminado LA con miles de personas, y algunas querían que un local les enseñara la ciudad. Estas son mis dos formas favoritas de conocerla:', e2: 'También me preguntan dónde comer, así que aquí van dos listas que me encantan:', oBeach: 'Día de playa', oBeachD: 'El Muelle de Santa Mónica y Venice Beach, con un local', oSun: 'Caminata al atardecer', oSunD: 'El letrero de Hollywood y el Observatorio Griffith en la hora dorada', oAlex: 'Los 100 de Alex Canter', oAlexD: 'Los mejores restaurantes de LA, elegidos por un experto local', oTaco: 'Tacos de LA', oTacoD: '10 paradas, 10 estilos, una ciudad', oAllD: 'Playas, barrios, comida y más', wa: 'WhatsApp a Marlon',
     allH: 'Todos los lugares en esta guía', allS: 'Toca un lugar para verlo en el mapa', more: function (k) { return 'Ver los ' + k + ' lugares'; }, helper: '', onMap: 'Ver en el mapa', allN: function (n) { return 'Ver los ' + n + ' lugares'; }, allM: function (n) { return 'Ver los ' + n; }, prev: 'Ant.', next: 'Sig.', ofD: function (a, b) { return a + ' / ' + b; }, ofM: function (a, b) { return a + ' de ' + b; }, saved: function (n) { return 'Guardados (' + n + ')'; }, saveL: function (nm) { return 'Guardar ' + nm; }, backStop: function (n) { return 'Volver a la parada ' + n; }, stopsL: 'Paradas', tipH: 'Tip de Ernesto', bookFree: 'Reservar el Free Tour', expPriv: 'Explorar tours privados', expTours: 'Explorar tours', wantL: 'Quiero ir', beenL: 'Ya fui', allP: function () { return 'Ver todos los lugares'; }, backTo: 'Volver al lugar', histH: 'Un poco de historia', segAll: function (n) { return 'Todos (' + n + ')'; }, segMine: function (n) { return 'Mi lista (' + n + ')'; }, tipA: function (a) { return 'Nota de ' + a; }, revL: function (a) { return 'Lee la reseña completa de ' + a; }, aboutH: 'Sobre esta guía', aboutP: function (a) { return 'Sobre ' + a; }, moreG: 'Más guías de LA', sponL: 'Socio', noSaved: 'Aún no hay nada. Toca el marcador en los lugares que quieres visitar.', howH: 'Tu lista está vacía', howS: 'Toca el marcador en los lugares que quieres visitar.', howV: 'Toca la palomita en los lugares donde ya fuiste.', howN: 'Tu lista se guarda en este teléfono o computadora.', homeL: 'Inicio', vMap: 'Mapa', vList: 'Lista', fSearch: 'Buscar por nombre', fArea: 'Todas las zonas', fCuis: 'Toda la comida', fType: 'Todos los tipos', fPrice: 'Cualquier precio', nearMe: 'Cerca de mí', nearWait: 'Buscándote...', nearNo: 'No pudimos ver tu ubicación. Revisa los permisos.', showing: function (n, t) { return 'Mostrando ' + n + ' de ' + t; }, clear: 'Quitar filtros', none: 'Ningún lugar coincide. Prueba quitar un filtro.', fromYou: function (d) { return 'a ' + d + ' mi'; }, homeH: function (n) { return 'Explora ' + n + ' lugares'; }, ig: 'Instagram', byP: 'Los 100 están en orden alfabético, no es un ranking. Su plato favorito está en cada tarjeta. ¿Crees que se le olvidó uno? Díselo en Instagram a @deliboyswag.', filtL: 'Filtros'
   } : {
@@ -1858,8 +1871,10 @@ html.mws-page .mws-places .mwp-av a{color:var(--pt)!important;font-weight:600;te
     var h = '<div class="mwg-wrap mwg-v5">' + sunHead(LISTG ? listAuthor() : '');
     /* Dec 14 round 6 (Marlon): the intro sits above the map, for context while the map loads. No "More LA guides" row (the sign-off links them). */
     var abio = LISTG ? ((src && src.getAttribute('data-a-bio')) || '').trim() : '', anm2 = authorName();
-    h += '<section class="mws-about" id="mws-about"><h2 class="mws-ah">' + esc(SUN.aboutH) + '</h2><div class="mws-ab" id="mwg-i"></div>' +
-      (abio && anm2 ? '<div class="mws-abio" id="mws-abio"><h3>' + esc(SUN.aboutP(anm2)) + '</h3><p>' + esc(abio) + '</p></div>' : '') +
+    /* bio links: the CMS bio can hold [text](https://...) so guest writers' projects link out */
+    var bioH = esc(abio).replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, function (m, t, u) { return '<a href="' + u + '" target="_blank" rel="noopener">' + t + '</a>'; });
+    h += '<section class="mws-about' + (abio && anm2 ? ' has-bio' : '') + '" id="mws-about"><h2 class="mws-ah">' + esc(SUN.aboutH) + '</h2><div class="mws-about-g"><div class="mws-ab" id="mwg-i"></div>' +
+      (abio && anm2 ? '<div class="mws-abio" id="mws-abio"><h3>' + esc(SUN.aboutP(anm2)) + '</h3><p>' + bioH + '</p></div>' : '') + '</div>' +
       '<aside class="mws-spon" id="mws-spon" hidden><p class="mws-spon-l">' + esc(SUN.sponL) + '</p></aside></section>';
     h += '<section class="mwg-env mws-bench is-home v-map" id="mwg-env">' +
       '<div class="mws-vt" id="mws-vt" role="group" aria-label="' + esc(SUN.vMap + ' / ' + SUN.vList) + '"><button type="button" data-vt="map" aria-pressed="true">' + SVG_MAPI + '<span>' + esc(SUN.vMap) + '</span></button><button type="button" data-vt="list" aria-pressed="false">' + SVG_LISTI + '<span>' + esc(SUN.vList) + '</span></button></div>' +
@@ -2295,9 +2310,11 @@ html.mws-page .mws-places .mwp-av a{color:var(--pt)!important;font-weight:600;te
     getJSON(DATA.replace('guides.json', 'metro-lines.json')).then(function (g) {
       var add = function () {
         if (!mbMap || mbMap.getSource('mws-metro')) return;
-        var first = (mbMap.getStyle().layers.filter(function (l) { return l.type === 'symbol'; })[0] || {}).id;
+        /* Dec 14: draw the Metro lines above every street and bridge layer (they used to sit under the roads, so busy areas hid them) and under the labels */
+        var ls = mbMap.getStyle().layers, last = -1; ls.forEach(function (l, i) { if (l.type === 'line' && /^(road|bridge|tunnel)/.test(l.id)) last = i; });
+        var first = (ls.slice(last + 1).filter(function (l) { return l.type === 'symbol'; })[0] || {}).id;
         mbMap.addSource('mws-metro', { type: 'geojson', data: { type: 'FeatureCollection', features: g.features.filter(function (f) { return f.properties && f.properties.l; }) } });
-        mbMap.addLayer({ id: 'mws-metro', type: 'line', source: 'mws-metro', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': ['match', ['get', 'l'], 'A', '#0072BC', 'B', '#E3131B', 'C', '#58A738', 'D', '#A05DA5', 'E', '#F7B618', 'K', '#E96BB0', '#8A8F94'], 'line-width': ['interpolate', ['linear'], ['zoom'], 9, 1.6, 14, 4], 'line-opacity': 0.65 } }, first);
+        mbMap.addLayer({ id: 'mws-metro', type: 'line', source: 'mws-metro', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': ['match', ['get', 'l'], 'A', '#0072BC', 'B', '#E3131B', 'C', '#58A738', 'D', '#A05DA5', 'E', '#F7B618', 'K', '#E96BB0', '#8A8F94'], 'line-width': ['interpolate', ['linear'], ['zoom'], 9, 1.6, 14, 4], 'line-opacity': 0.75 } }, first);
       };
       if (mbMap.isStyleLoaded()) add(); else mbMap.once('load', add);
     }).catch(function () {});

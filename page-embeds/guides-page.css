@@ -1244,6 +1244,9 @@ html.mws-page .mws-places .mwp-av a{color:var(--pt)!important;font-weight:600;te
 #mwg.mws .mwg-mk::before{width:28px;height:28px;border-width:2.5px}
 #mwg.mws .mwg-mk .mwg-ic{width:15px;height:15px;color:#fff;pointer-events:none;transition:transform .18s ease-out}
 #mwg.mws .mwg-mk.sv .mwg-ic{color:#1D242B}
+/* been there wins: saved + visited is green with a white icon; no leftover white disc behind visited pins */
+#mwg.mws .mwg-mk.vd,#mwg.mws .mwg-mk.vd:not(.sel){background:transparent!important;border:0!important;box-shadow:none!important}
+#mwg.mws .mwg-mk.sv.vd .mwg-ic{color:#fff}
 #mwg.mws .mwg-mk:hover .mwg-ic{transform:scale(1.2)}
 #mwg.mws .mwg-mk.sel::before{width:40px;height:40px;border-width:4px}
 #mwg.mws .mwg-mk.sel .mwg-ic{width:21px;height:21px}
@@ -1299,7 +1302,7 @@ html.mws-page .mws-places .mwp-av a{color:var(--pt)!important;font-weight:600;te
 .mws-menu .mws-seg{background:rgba(255,255,255,.18)}
 .mws-menu .mws-segb{color:#fff}
 .mws-menu .mws-segb[aria-pressed="true"]{background:#fff;color:var(--pt)}
-.mws-menu > .mws-near{margin-left:auto}
+.mws-menu > .mws-near{margin-left:0}
 .mws-menu .mws-f{flex:1 1 100%;margin:0;padding:0;background:transparent;border-radius:0}
 .mws-menu .mws-near[aria-pressed="true"]{background:#fff;color:var(--pt)}
 .mws-menu .mws-segb:focus-visible,.mws-menu .mws-near:focus-visible,.mws-menu select:focus-visible,.mws-menu input:focus-visible{outline:3px solid #fff!important;outline-offset:2px}
@@ -1323,3 +1326,13 @@ html.mws-page .mws-places .mwp-av a{color:var(--pt)!important;font-weight:600;te
 .mws-abio{margin:14px 0 0;padding:14px 16px;border-radius:16px;background:#fff;border:1px solid rgba(29,36,43,.08)}
 .mws-abio h3{margin:0 0 6px;font:600 17px/1.2 "Fredoka",sans-serif;color:#1D242B}
 .mws-abio p{margin:0;font:400 15.5px/1.6 "Nunito",sans-serif;color:#3A4148}
+
+/* About: text columns are capped by characters (about 70 per line), not pixels or percent. With a guest bio, desktop shows intro and bio side by side. */
+#mwg.mws .mws-ab{max-width:70ch}
+.mws-abio{max-width:70ch}
+.mws-abio a{color:var(--pt);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+@media (min-width:960px){
+  #mwg.mws .mws-about.has-bio .mws-about-g{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:28px;align-items:start}
+  #mwg.mws .mws-about.has-bio .mws-ab{max-width:none}
+  #mwg.mws .mws-about.has-bio .mws-abio{margin:0;max-width:none}
+}
