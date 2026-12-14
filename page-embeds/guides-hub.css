@@ -33,7 +33,7 @@ body:has(#mwg.mwg) { background: #F6EFE4; } /* Layer 1: linen canvas behind the 
 /* ---------- type ---------- */
 .mwg-h1 { font-family: "Lilita One", sans-serif; font-weight: 400; font-size: 46px; line-height: 1.05; margin: 0 0 6px; color: var(--ink); text-wrap: balance; }
 .mwg-h2 { font-family: "Lilita One", sans-serif; font-weight: 400; font-size: 34px; line-height: 1.1; margin: 0 0 4px; color: var(--ink); }
-.mwg-h3 { font-family: "Lilita One", sans-serif; font-weight: 400; font-size: 30px; line-height: 1.15; margin: 10px 0 8px; color: var(--ink); text-wrap: balance; }
+.mwg-h3 { font-family: "Lilita One", sans-serif; font-weight: 400; font-size: 34px; line-height: 1.15; margin: 10px 0 8px; color: var(--ink); text-wrap: balance; }
 .mwg-hand { font-family: "Caveat", "Segoe Script", cursive; font-weight: 700; font-size: 29px; line-height: 1.1; color: var(--pen); margin: 0 0 12px !important; }
 .mwg-body { color: var(--text); max-width: 34em; }
 .mwg-center { text-align: center; }
@@ -90,20 +90,21 @@ body:has(#mwg.mwg) { background: #F6EFE4; } /* Layer 1: linen canvas behind the 
 .mwg-filter:hover { background: #FFF8EE; }
 .mwg-filter[aria-pressed="true"] { background: var(--pt, var(--pink-t)); border-color: var(--pt, var(--pink-t)); color: #fff; }
 .mwg-filter[data-f="all"] { --pt: #B43E63; }
-.mwg-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.mwg-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+.mwg-grid > .mwg-card { flex: 0 1 calc((100% - 40px) / 3); }
 .mwg-card { position: relative; display: flex; flex-direction: column; height: 100%; min-height: 172px; padding: 20px 20px 18px; border-radius: 20px; overflow: hidden;
   background: #fff; border: 2px solid var(--cb); box-shadow: var(--soft); text-decoration: none !important; color: var(--ink) !important;
   transition: transform .18s ease, box-shadow .18s ease; }
 .mwg-card:hover { transform: translateY(-3px); box-shadow: 0 14px 32px rgba(84,62,40,.13); }
 .mwg-card:active { transform: translateY(0) scale(.99); }
-.mwg-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-.mwg-card-top .mwg-pill { flex-shrink: 0; margin-top: 2px; }
+.mwg-card-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
+.mwg-card-top .mwg-pill { flex-shrink: 0; }
 .mwg-card-nm { font-family: "Lilita One", sans-serif; font-weight: 400; font-size: 22px; line-height: 1.2; margin: 0 0 6px; min-width: 0; }
 .mwg-card-tg { font-size: 16px; line-height: 1.45; color: var(--text); margin: 0 0 12px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .mwg-card-foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-.mwg-card-by { font-family: "Fredoka", sans-serif; font-size: 13px; color: var(--text); margin: -4px 0 12px; }
+.mwg-card-by { font-family: "Fredoka", sans-serif; font-size: 13.5px; color: var(--text); margin: 0; }
 .mwg-card-cue { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 15px; color: var(--pt); }
-.mwg-card-cue svg { width: 14px; height: 14px; transition: transform .18s ease; }
+.mwg-card-cue svg { width: 16px; height: 16px; transition: transform .18s ease; }
 .mwg-card:hover .mwg-card-cue svg { transform: translateX(3px); }
 .mwg-more { display: flex; justify-content: center; margin-top: 22px; }
 .mwg-empty { text-align: center; color: var(--text); }
@@ -116,8 +117,29 @@ body:has(#mwg.mwg) { background: #F6EFE4; } /* Layer 1: linen canvas behind the 
 .mwg-photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 2px; }
 .mwg-photo figcaption { font-family: "Caveat", "Segoe Script", cursive; font-weight: 700; font-size: 1.35rem; line-height: 1.1; text-align: center; color: var(--ink); margin: 8px 4px 2px; }
 
-/* ---------- 5. keep exploring ---------- */
-.mwg-end { max-width: 680px; margin: 0 auto; text-align: center; }
+/* ---------- 5. keep exploring (Dec 14: same pieces as the guide pages' sign-off) ---------- */
+.mwg-end { max-width: 720px; margin: 0 auto; text-align: center; }
+.mwg-end .mwg-body { margin-left: auto; margin-right: auto; }
+.mwg-end .mwg-btns { justify-content: center; }
+.mwg-btn svg, .mwg-exit svg { width: 18px; height: 18px; flex: none; }
+.mwg-exit { gap: 8px; }
+.mwg-exit.is-gold { background: var(--sun); border-color: transparent; box-shadow: 0 4px 12px rgba(212,160,23,.28); font-weight: 600; }
+.mwg-offers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 16px 0 4px; text-align: left; }
+.mwg-oc { position: relative; display: block; min-height: 96px; padding: 18px 64px 16px 18px; border-radius: 16px; overflow: hidden; background: #fff;
+  border: 1px solid rgba(29,36,43,.1); box-shadow: 0 6px 18px rgba(84,62,40,.08); text-decoration: none !important; color: var(--ink) !important; transition: transform .18s ease; }
+.mwg-oc::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: #FFD43B; }
+.mwg-oc:hover { transform: translateY(-2px); }
+.mwg-oc b { display: block; font-family: "Lilita One", sans-serif; font-weight: 400; font-size: 21px; line-height: 1.15; margin: 0 0 4px; }
+.mwg-oc span { display: block; font-family: "Fredoka", sans-serif; font-size: 15px; line-height: 1.35; color: var(--text); }
+.mwg-oc i { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #FFD43B; color: var(--ink); font-style: normal; }
+.mwg-oc i svg { width: 18px; height: 18px; }
+.mwg-sig { font-family: "Caveat", "Segoe Script", cursive; font-weight: 700; font-size: 26px; line-height: 1.15; color: var(--pen); margin: 22px 0 12px !important; }
+.mwg-contact { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 !important; }
+.mwg-ci { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border-radius: 999px; color: #fff !important; text-decoration: none !important;
+  font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 15px; box-shadow: 0 2px 6px rgba(29,36,43,.15); }
+.mwg-ci svg { width: 18px; height: 18px; flex: none; }
+.mwg-ci.is-whatsapp { background: #157A3B; } .mwg-ci.is-instagram { background: #B43E63; } .mwg-ci.is-email { background: #2A6C8A; }
+.mwg-ci:hover { filter: brightness(1.08); }
 .mwg-end .mwg-ern { width: 68px; margin: 0 auto 6px; }
 
 /* ---------- footer: no pink top line, same as Home and the agency page ---------- */
@@ -138,7 +160,8 @@ body:has(#mwg.mwg) footer.custom-footer { border-top: 0 !important; }
   .mwg-ern { width: 104px; }
   .mwg-feat { grid-template-columns: 52fr 48fr; gap: 28px; }
   .mwg-tour { gap: 28px; }
-  .mwg-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  .mwg-grid { gap: 18px; }
+  .mwg-grid > .mwg-card { flex-basis: calc((100% - 18px) / 2); }
   .mwg { font-size: 1rem; }
 }
 /* ---------- phone ---------- */
@@ -159,12 +182,16 @@ body:has(#mwg.mwg) footer.custom-footer { border-top: 0 !important; }
   .mwg-btn { width: 100%; }
   .mwg-frame, .mwg-photo { width: 90%; max-width: 340px; margin: 10px auto 8px; transform: rotate(1deg); }
   .mwg-photo { transform: rotate(-1deg); }
-  .mwg-grid { grid-template-columns: 1fr; gap: 16px; }
+  .mwg-grid { gap: 16px; }
+  .mwg-grid > .mwg-card { flex-basis: 100%; }
   .mwg-card { padding: 20px 16px 16px; text-align: left; }
   .mwg-card-nm { font-size: 20px; }
   .mwg-exit { width: 100%; }
   .mwg-end .mwg-ern { width: 56px; }
+  .mwg-offers { grid-template-columns: 1fr; }
+  .mwg-sig { font-size: 23px; }
 }
+@media (max-width: 400px) { .mwg-contact { flex-wrap: nowrap; gap: 5px; } .mwg-ci { padding: 0 9px; gap: 4px; font-size: 13px; } .mwg-ci svg { width: 16px; height: 16px; } }
 @media (max-width: 400px) {
   .mwg { padding: 14px 14px 0; }
   .mwg-surf { padding: 22px 16px; }
@@ -181,7 +208,7 @@ body:has(#mwg.mwg) footer.custom-footer { border-top: 0 !important; }
   .mwg-filter { padding: 0 13px; font-size: 14px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .mwg-btn, .mwg-card, .mwg-card-cue svg, .mwg-ern, .mwg-exit, .mwg-filter { transition: none !important; }
+  .mwg-btn, .mwg-card, .mwg-card-cue svg, .mwg-ern, .mwg-exit, .mwg-filter, .mwg-oc { transition: none !important; }
   .mwg-card:hover, .mwg-btn:hover, .mwg-exit:hover { transform: none; }
   .mwg-ern.hop { transform: none; }
 }

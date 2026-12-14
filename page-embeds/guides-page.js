@@ -541,7 +541,7 @@
       '<div class="mws-vt" id="mws-vt" role="group" aria-label="' + esc(SUN.vMap + ' / ' + SUN.vList) + '"><button type="button" data-vt="map" aria-pressed="true">' + SVG_MAPI + '<span>' + esc(SUN.vMap) + '</span></button><button type="button" data-vt="list" aria-pressed="false">' + SVG_LISTI + '<span>' + esc(SUN.vList) + '</span></button></div>' +
       '<div class="mws-menu" id="mws-menu"></div>' +
       '<div class="mwg-mapwrap" id="mwg-mapwrap"><div class="mwg-map5" id="mwg-map"></div><button type="button" class="mwg-showall" id="mwg-all">' + esc(T.showAll) + '</button></div>' +
-      '<div class="mws-panel" id="mws-panel"><div class="mws-top" id="mws-top"><button type="button" class="mws-allp" id="mws-allp">' + SVG_HOME + '<span class="t"></span></button>' +
+      '<div class="mws-panel" id="mws-panel"><div class="mws-top" id="mws-top"><button type="button" class="mws-allp" id="mws-allp">' + SVG_LISTI + '<span class="t"></span></button>' +
       '<div class="mws-stp"><button type="button" class="mws-sb" data-sgo="-1" aria-label="' + esc(T.prev) + '"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span class="mws-sc" id="mws-sc" aria-live="polite"></span>' +
       '<button type="button" class="mws-sb" data-sgo="1" aria-label="' + esc(T.nextS) + '"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>' +
       '<div class="mws-cardwrap" id="mwg-card" hidden></div><div class="mwg-list5 mws-listv" id="mwg-list"></div></div></section>';
@@ -1087,7 +1087,7 @@
   }
   function syncTop() {
     var b = document.getElementById('mws-allp'); if (!b) return;
-    b.querySelector('.t').textContent = SUN.homeL;
+    b.querySelector('.t').textContent = SUN.segAll(G.stops.length); /* Dec 14: "All 9" back to the guide's map and list, not the website Home */
     var a = shownStops(); if (!a.length) a = G.stops; var i = a.indexOf(G.stops[(selectedStopId || 1) - 1]);
     document.getElementById('mws-sc').textContent = SUN.ofD(i < 0 ? 1 : i + 1, a.length);
   }

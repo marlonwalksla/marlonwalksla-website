@@ -28,13 +28,15 @@
   }).filter(function (g) { return g.id && g.slug; });
   guides.sort(function (a, b) { return a.order - b.order; });
 
+  /* Dec 14: pills on top, full-width title, tagline, then credit + "Explore guide ->" on the bottom line */
+  var ARR = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   function card(g) {
     return '<a class="mwg-card" data-cat="' + esc(g.cat) + '" data-g="' + esc(g.id) + '" href="' + HUB + esc(g.slug) + '">' +
-      '<span class="mwg-card-top"><span class="mwg-card-nm">' + esc(g.name) + '</span><span class="mwg-pill is-count">' + esc(T.places(g.locs.length)) + '</span></span>' +
+      '<span class="mwg-card-top"><span class="mwg-pill">' + esc(T.cats[g.cat] || T.cats['local-picks']) + '</span><span class="mwg-pill is-count">' + esc(T.places(g.locs.length)) + '</span></span>' +
+      '<span class="mwg-card-nm">' + esc(g.name) + '</span>' +
       '<span class="mwg-card-tg">' + esc(g.tag) + '</span>' +
-      (g.by ? '<span class="mwg-card-by">' + esc(T.by + g.by) + '</span>' : '') +
-      '<span class="mwg-card-foot"><span class="mwg-pill">' + esc(T.cats[g.cat] || T.cats['local-picks']) + '</span>' +
-      '<span class="mwg-card-cue">' + esc(T.cue) + ' ' + CHEV + '</span></span></a>';
+      '<span class="mwg-card-foot">' + (g.by ? '<span class="mwg-card-by">' + esc(T.by + g.by) + '</span>' : '') +
+      '<span class="mwg-card-cue">' + esc(T.cue) + ' ' + ARR + '</span></span></a>';
   }
 
   var grid = root.querySelector('.mwg-grid'), moreWrap = root.querySelector('.mwg-more'), empty = root.querySelector('.mwg-empty');
@@ -108,7 +110,7 @@
       o += '<text x="' + p[0].toFixed(0) + '" y="' + p[1].toFixed(0) + '" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="600" font-size="14" fill="' + (l[4] ? '#2A6C8A' : '#3A4148') + '" stroke="#F6EFE4" stroke-width="4" paint-order="stroke">' + esc(txt) + '</text>';
     });
     nodes.forEach(function (n) {
-      o += '<g><circle cx="' + n.x.toFixed(1) + '" cy="' + n.y.toFixed(1) + '" r="' + R + '" fill="#B43E63" stroke="#FFFFFF" stroke-width="2.5"/>' +
+      o += '<g><circle cx="' + n.x.toFixed(1) + '" cy="' + n.y.toFixed(1) + '" r="' + R + '" fill="#3A86A8" stroke="#FFFFFF" stroke-width="2.5"/>' +
         '<text x="' + n.x.toFixed(1) + '" y="' + (n.y + R * 0.4).toFixed(1) + '" text-anchor="middle" font-family="Lilita One, sans-serif" font-size="' + Math.round(R * 1.05) + '" fill="#FFFFFF">' + n.n + '</text></g>';
     });
     return o + '</svg>';
