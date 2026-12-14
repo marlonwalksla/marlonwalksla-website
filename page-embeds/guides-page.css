@@ -3,7 +3,8 @@
 #mwg{--ink:#1D6F8F;--dark:#27302E;--paper:#FFF6E6;--yellow:#FFD43B;color:#27302E;font-family:"Nunito",system-ui,sans-serif;background:#FFF6E6;padding:18px 0 34px}
 #mwg *,#mwg *::before,#mwg *::after{box-sizing:border-box}
 #mwg a{color:inherit}
-.mwg-load{text-align:center;padding:80px 20px;font-family:"Fredoka",sans-serif;color:#5B6663}
+.mwg-load{max-width:1088px;min-height:clamp(480px,78vh,760px);margin:12px auto 0;padding:80px 20px;border-radius:28px;background:#FFFDF8;text-align:center;font:500 15px "Fredoka",sans-serif;color:#8A938F}
+#mwg:has(> .mwg-load){background:#F6EFE4}
 .mwg-wrap{max-width:1080px;margin:0 auto;padding:0 16px}
 /* postcard: airmail edge like the Home sections */
 .mwg-pc{position:relative;background:var(--pc,#FFFDF8);padding:30px 26px;margin:0 0 22px;border-radius:4px}
@@ -1242,3 +1243,30 @@ html.mws-page .mws-places .mwp-av a{color:var(--pt)!important;font-weight:600;te
 #mwg.mws a.mws-nh:hover{background:var(--pt);color:#fff}
 #mwg.mws a.mws-nh:hover .mws-nh-t{background:#fff;color:var(--pt)}
 #mwg.mws .mws-nh-t{padding:1px 7px;border-radius:999px;background:var(--pt);color:#fff;font:600 11.5px/1.4 "Fredoka",sans-serif;letter-spacing:.02em}
+
+/* Dec 14: breadcrumb at the top (no pills), specific offers in the sign-off, one small contact row */
+.mws-crumb{display:flex;align-items:center;gap:8px;min-width:0;margin:0 0 10px;font:500 15px/1.2 "Fredoka",sans-serif;color:#5B6663}
+#mwg.mws .mws-crumb .mws-back{flex:none;min-height:40px;padding:0 14px 0 10px;border-radius:999px;background:var(--pf);color:var(--pt)!important;font-weight:600}
+#mwg.mws .mws-crumb .mws-back:hover{background:var(--pt);color:#fff!important}
+#mwg.mws .mws-crumb .mws-back:hover span{text-decoration:none}
+.mws-crumb-s{flex:none;color:#A3ABA7}
+.mws-crumb-c{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mws-offers{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:620px;margin:14px auto 6px;text-align:left}
+@media (max-width:520px){.mws-offers{grid-template-columns:1fr}}
+#mwg.mws a.mws-oc{position:relative;display:flex;flex-direction:column;gap:3px;min-height:84px;padding:16px 44px 14px 16px;border-radius:18px;background:#fff;border:1px solid rgba(29,36,43,.12);box-shadow:0 1px 4px rgba(29,36,43,.08);color:#1D242B!important;text-decoration:none!important;overflow:hidden;transition:transform .18s ease-out,box-shadow .18s ease-out}
+#mwg.mws a.mws-oc::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:#FFD43B}
+#mwg.mws a.mws-oc.is-guide::before{background:#B84A00}
+#mwg.mws a.mws-oc:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(29,36,43,.14)}
+.mws-oc b{font:400 20px/1.15 "Lilita One",sans-serif}
+.mws-oc span{font:500 14.5px/1.35 "Fredoka",sans-serif;color:#4A5450}
+.mws-oc i{position:absolute;right:14px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#FFD43B;color:#1D242B;font-style:normal}
+.mws-oc.is-guide i{background:#F7E3D6;color:#8A3400}
+.mws-alls{display:flex;align-items:center;justify-content:center;gap:10px;margin:10px 0 4px;font:600 15px "Fredoka",sans-serif;color:#8A938F}
+#mwg.mws .mws-alls a{min-height:40px;display:inline-flex;align-items:center;color:var(--ink2,#1D242B)!important;text-decoration:underline!important;text-underline-offset:3px}
+#mwg.mws .mws-contact{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:16px 0 0}
+#mwg.mws .mws-contact a.mws-ci{width:auto!important;min-height:40px!important;display:inline-flex;align-items:center;gap:6px;padding:0 11px!important;border-radius:999px;background:#fff!important;border:1px solid rgba(29,36,43,.16);color:#1D242B!important;font:600 14px "Fredoka",sans-serif;text-decoration:none!important}
+#mwg.mws .mws-contact a.mws-ci.is-whatsapp{color:#157A3B!important}
+#mwg.mws .mws-contact a.mws-ci.is-instagram{color:#B43E63!important}
+#mwg.mws .mws-contact a.mws-ci:hover{border-color:currentColor}
+#mwg.mws .mws-contact a.mws-ci span{color:#1D242B}
+@media (max-width:400px){#mwg.mws .mws-contact{gap:5px;flex-wrap:nowrap}#mwg.mws .mws-contact a.mws-ci{padding:0 8px!important;gap:4px;font-size:12.5px;min-height:44px!important}#mwg.mws .mws-contact a.mws-ci svg{width:16px;height:16px}}
