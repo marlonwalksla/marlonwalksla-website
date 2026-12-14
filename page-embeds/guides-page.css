@@ -1202,10 +1202,15 @@ html.mws-page .mws-places .mwp-av a{color:var(--pt)!important;font-weight:600;te
   .mws-rows{flex:1 1 0;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-right:4px}
 }
 
-/* Dec 14 pin colors: dark pins read on every map (parks, water, roads), whatever the guide color.
+/* Dec 14 pin colors: Bougainvillea pink pins (Ernesto) read on every map (parks, water, roads), whatever the guide color.
    Selected = sunshine, visited = white with a green check, saved = sunshine ring. */
-#mwg.mws .mwg-mk{background:#1D242B!important;color:#fff!important;border-color:#fff!important}
+#mwg.mws .mwg-mk{background:#B43E63!important;color:#fff!important;border-color:#fff!important}
 #mwg.mws .mwg-mk.sel{background:var(--sun,#FFD43B)!important;color:#1D242B!important}
-#mwg.mws .mwg-mk.vd:not(.sel){opacity:1;background:#fff!important;color:#5B6663!important;border-color:#1D242B!important}
+#mwg.mws .mwg-mk.vd:not(.sel){opacity:1;background:#fff!important;color:#8E4157!important;border-color:#B43E63!important}
 #mwg.mws .mwg-mk.sv{box-shadow:0 0 0 3px #fff,0 0 0 6px #E0A800!important}
 #mwg.mws .mws-map-wait{background:var(--pf)}
+
+/* Dec 14: list scrolls inside the panel on desktop; rows stay at the top; every filter control is the same height */
+#mwg.mws .mws-rows{align-content:start;grid-auto-rows:max-content}
+@media (min-width:1024px){#mwg.mws .mws-rows{flex:1 1 0!important;min-height:0!important;overflow-y:auto!important;max-height:none!important}}
+#mwg.mws .mws-f select,#mwg.mws .mws-f input[type=search]{height:44px!important;min-height:44px!important;margin:0!important;line-height:1.2!important}

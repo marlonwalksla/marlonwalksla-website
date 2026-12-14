@@ -904,12 +904,12 @@
   function clusterData(vis) {
     if (!mbMap) return; var src0 = mbMap.getSource('mws-st'); if (src0) { src0.setData(clusterFC(vis)); return; }
     var add = function () {
-      if (!mbMap || mbMap.getSource('mws-st')) return; var col = '#1D242B';
+      if (!mbMap || mbMap.getSource('mws-st')) return; var col = '#B43E63';
       mbMap.addSource('mws-st', { type: 'geojson', data: clusterFC(shownStops()), cluster: true, clusterRadius: 42, clusterMaxZoom: 14 });
       mbMap.addLayer({ id: 'mws-cl', type: 'circle', source: 'mws-st', filter: ['has', 'point_count'], paint: { 'circle-color': col, 'circle-opacity': 0.92, 'circle-radius': ['step', ['get', 'point_count'], 17, 10, 21, 25, 26], 'circle-stroke-color': '#fff', 'circle-stroke-width': 3 } });
       mbMap.addLayer({ id: 'mws-clc', type: 'symbol', source: 'mws-st', filter: ['has', 'point_count'], layout: { 'text-field': ['get', 'point_count_abbreviated'], 'text-font': ['DIN Pro Bold', 'Arial Unicode MS Bold'], 'text-size': 14, 'text-allow-overlap': true }, paint: { 'text-color': '#fff' } });
       mbMap.addLayer({ id: 'mws-pt', type: 'circle', source: 'mws-st', filter: ['!', ['has', 'point_count']], paint: { 'circle-color': ['case', ['==', ['get', 'vd'], 1], '#fff', col], 'circle-radius': 13, 'circle-stroke-color': ['case', ['==', ['get', 'sv'], 1], '#E0A800', ['==', ['get', 'vd'], 1], col, '#fff'], 'circle-stroke-width': ['case', ['==', ['get', 'sv'], 1], 3.5, 2] } });
-      mbMap.addLayer({ id: 'mws-ptn', type: 'symbol', source: 'mws-st', filter: ['!', ['has', 'point_count']], layout: { 'text-field': ['to-string', ['get', 'n']], 'text-font': ['DIN Pro Bold', 'Arial Unicode MS Bold'], 'text-size': 12, 'text-allow-overlap': true }, paint: { 'text-color': ['case', ['==', ['get', 'vd'], 1], '#5B6663', '#fff'] } });
+      mbMap.addLayer({ id: 'mws-ptn', type: 'symbol', source: 'mws-st', filter: ['!', ['has', 'point_count']], layout: { 'text-field': ['to-string', ['get', 'n']], 'text-font': ['DIN Pro Bold', 'Arial Unicode MS Bold'], 'text-size': 12, 'text-allow-overlap': true }, paint: { 'text-color': ['case', ['==', ['get', 'vd'], 1], '#8E4157', '#fff'] } });
       mbMap.on('click', 'mws-cl', function (e) { var f = e.features[0]; mbMap.getSource('mws-st').getClusterExpansionZoom(f.properties.cluster_id, function (err, z) { if (!err) mbMap.easeTo({ center: f.geometry.coordinates, zoom: z + 0.3 }); }); });
       mbMap.on('click', 'mws-pt', function (e) { var n = +e.features[0].properties.n; ga('guide_pin_select', { guide: G.id, n: n, map: 'cluster' }); openStop(n, 'pin'); });
       ['mws-cl', 'mws-pt'].forEach(function (l) { mbMap.on('mouseenter', l, function () { mbMap.getCanvas().style.cursor = 'pointer'; }); mbMap.on('mouseleave', l, function () { mbMap.getCanvas().style.cursor = ''; }); });
@@ -960,7 +960,7 @@
     if (!box.__built) {
       box.innerHTML = '<div class="mws-lh"><h2 class="mws-lt" id="mws-lt" tabindex="-1">' + esc(SUN.homeH(nn)) + '</h2><div class="mws-seg" role="group" aria-label="' + esc(SUN.n(nn)) + '">' +
         '<button type="button" class="mws-segb" data-seg="all" aria-pressed="true">' + esc(SUN.segAll(nn)) + '</button><button type="button" class="mws-segb" data-seg="mine" aria-pressed="false">' + esc(SUN.segMine(nSv)) + '</button></div></div>' +
-        filtersHtml() + '<p class="mws-res" id="mws-res" aria-live="polite"></p><ol class="mwg-rows5 mwg-cap mws-rows" id="mws-rows"></ol>';
+        filtersHtml() + '<p class="mws-res" id="mws-res" aria-live="polite"></p><ol class="mwg-rows5 mws-rows" id="mws-rows"></ol>';
       box.__built = true; bindFilters(box);
     }
     box.querySelectorAll('[data-seg]').forEach(function (b) { b.setAttribute('aria-pressed', String((b.getAttribute('data-seg') === 'mine') === savedOnly)); });
@@ -975,7 +975,8 @@
   function drawRows() {
     var ol = document.getElementById('mws-rows'); if (!ol) return;
     var rows = shownStops(), nn = G.stops.length, res = document.getElementById('mws-res');
-    if (res) res.innerHTML = (anyF2() || savedOnly ? esc(SUN.showing(rows.length, nn)) : '') + (anyF2() ? ' <button type="button" class="mws-clr" id="mws-clr">' + esc(SUN.clear) + '</button>' : '');
+    var base = savedOnly ? G.stops.filter(svHas).length : nn;
+    if (res) res.innerHTML = (anyF2() ? esc(SUN.showing(rows.length, base)) : '') + (anyF2() ? ' <button type="button" class="mws-clr" id="mws-clr">' + esc(SUN.clear) + '</button>' : '');
     ol.innerHTML = rows.length ? rows.map(function (x) {
       var ln = LISTG ? '' : L(x.line);
       return '<li class="mws-lrow"><button type="button" class="mwg-r5' + (x.n === selectedStopId ? ' cur' : '') + '" id="stop-' + x.n + '" data-stop="' + x.n + '"><span class="n" aria-hidden="true">' + x.n + '</span>' +
