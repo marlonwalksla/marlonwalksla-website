@@ -29,6 +29,7 @@ MarlonWalksLA is Marlon Gonzalez's walking-tour business in Los Angeles: free to
 - Self-guided tours: `tour-dtla.js`, `tour-hollywood.js`. History stories: `history-water.js`, `history-transportation.js`.
 
 ## Rules
+- **Always end a reply about a page change with the direct test-site link(s)** to every page that changed (EN and ES), as full https://marlonwalksla.webflow.io/... URLs, plus a note on how fresh it is (code from GitHub shows within 1 to 3 minutes; Webflow edits need a test publish). Never make Marlon ask for the link.
 - **Never publish to the live domain (marlonwalksla.com) without Marlon's explicit OK.** Publish to the test site only: Webflow `publish_site` with `customDomains: []` and `publishToWebflowSubdomain: true` (marlonwalksla.webflow.io).
 - Business email is **marlonwalksla@gmail.com**. Never use marlon@marlonwalksla.com (it does not exist).
 - Copy: simple words ("if every word cost $1000"), English and Spanish, "Explore" as the key verb, no "hidden history", no em dashes.
