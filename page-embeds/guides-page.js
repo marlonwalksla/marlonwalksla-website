@@ -26,7 +26,7 @@
   var T = ES ? {
     kick: 'Guías de LA', h1: 'Guías de LA gratis, por un local', sub: 'Elige una guía. Explora. Encuentra a Ernesto.',
     note: 'Hechas por Marlon y Ernesto.',
-    start: 'Empieza aquí', featT: '¿Primera vez en LA? 12 lugares imperdibles', open: 'Abrir la guía', onMap: 'Se abre en el Mapa de LA',
+    start: 'Lo esencial de LA', featT: '¿Primera vez en LA? 12 lugares imperdibles', open: 'Abrir la guía', onMap: 'Se abre en el Mapa de LA',
     more: 'Más guías',
     of: function (d, t) { return d + ' de ' + t + ' visitados'; }, stops: function (n) { return n + ' paradas'; },
     back: '← Todas las guías de LA', by: 'Marlon, tu guía turístico de LA · ★ 4,9 en 525+ reseñas · Actualizada en diciembre de 2026', guide: 'Guía de LA',
@@ -48,7 +48,7 @@
   } : {
     kick: 'LA Guides', h1: 'Free LA Guides from a Local', sub: 'Pick a guide. Explore. Find Ernesto.',
     note: 'Made by Marlon and Ernesto.',
-    start: 'Start here', featT: 'First time in LA? 12 must-see places', open: 'Open the guide', onMap: 'Opens on the LA Map',
+    start: 'LA Essentials', featT: 'First time in LA? 12 must-see places', open: 'Open the guide', onMap: 'Opens on the LA Map',
     more: 'More guides',
     of: function (d, t) { return d + ' of ' + t + ' visited'; }, stops: function (n) { return n + ' stops'; },
     back: '← All LA Guides', by: 'Marlon, Your LA Tour Guide · ★ 4.9 from 525+ reviews · Updated December 2026', guide: 'LA Guide',
