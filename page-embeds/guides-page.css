@@ -1147,7 +1147,7 @@ html.mws-page .mws-places .mwp-av a{color:var(--pt)!important;font-weight:600;te
 .mws-card .mws-tip{margin:16px 0 4px}
 /* history, open under the description; chapters when the field has 2+ ### lines */
 .mws-hs{margin:16px 0 0}
-.mws-hh{margin:0 0 4px;font:700 26px/1.1 "Caveat",cursive;color:#9E3054}
+.mws-hh{margin:0 0 6px;font:600 19px/1.2 "Fredoka",sans-serif;color:#1D242B;letter-spacing:.01em}
 .mws-hp{margin:0;font:400 15.5px/1.6 "Nunito",sans-serif;color:#1D242B}
 .mws-hl{margin:4px 0 0 18px;padding:0;font:400 15.5px/1.6 "Nunito",sans-serif;color:#1D242B}
 .mws-hl li{margin:0 0 4px}
@@ -1201,3 +1201,11 @@ html.mws-page .mws-places .mwp-av a{color:var(--pt)!important;font-weight:600;te
   #mwg.mws .mws-listv[hidden]{display:none}
   .mws-rows{flex:1 1 0;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-right:4px}
 }
+
+/* Dec 14 pin colors: dark pins read on every map (parks, water, roads), whatever the guide color.
+   Selected = sunshine, visited = white with a green check, saved = sunshine ring. */
+#mwg.mws .mwg-mk{background:#1D242B!important;color:#fff!important;border-color:#fff!important}
+#mwg.mws .mwg-mk.sel{background:var(--sun,#FFD43B)!important;color:#1D242B!important}
+#mwg.mws .mwg-mk.vd:not(.sel){opacity:1;background:#fff!important;color:#5B6663!important;border-color:#1D242B!important}
+#mwg.mws .mwg-mk.sv{box-shadow:0 0 0 3px #fff,0 0 0 6px #E0A800!important}
+#mwg.mws .mws-map-wait{background:var(--pf)}

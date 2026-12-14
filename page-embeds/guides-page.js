@@ -338,7 +338,7 @@
   /* Dec 14, 2026: pocket workbench state, zero-login bookmarks, map guardrails */
   var MAP_BOUNDS = [[-119.1, 33.55], [-117.6, 34.45]], BMKK = 'marlon_guide_bookmarks', savedOnly = false, wantFocus = false, viewMode = 'stop', memB = [];
   /* Dec 14 step 3: one template for every guide. Home = map + filterable list; a place opens its card. */
-  var LISTG = false, BIG = false, F2 = { q: '', area: '', type: '', price: '' }, ME = null, vt = 'map';
+  var mbFail = false, LISTG = false, BIG = false, F2 = { q: '', area: '', type: '', price: '' }, ME = null, vt = 'map';
   var GLX = { 'American & French': 'Estadounidense y francesa', 'BBQ & Burgers': 'Barbacoa y hamburguesas', 'Caribbean, Latin & more': 'Caribe, Latinoamérica y más', 'Chinese & Taiwanese': 'China y taiwanesa', 'Delis, Bakeries & Cafes': 'Delis, panaderías y cafés', 'Italian & Pizza': 'Italiana y pizza', 'Korean': 'Coreana', 'Middle Eastern & Mediterranean': 'Medio Oriente y Mediterráneo', 'Seafood': 'Mariscos', 'Sushi & Japanese': 'Sushi y japonesa', 'Tacos & Mexican': 'Tacos y mexicana', 'Thai & Southeast Asian': 'Tailandesa y del sudeste asiático' };
   var WALKABLE = /^free-tour-downtown-la$/, CATHEX = { 'start-here': '#2A6C8A', food: '#9E442C', 'areas-coast': '#2E6B3E', 'local-picks': '#B43E63' };
   /* Dec 14: official LA Metro line colors (badge fill, text) */
@@ -547,9 +547,9 @@
     document.querySelectorAll('[data-gsw]').forEach(function (a) { a.addEventListener('click', function () { ga('guide_switch', { from: G.id, dir: a.getAttribute('data-gsw') }); }); });
     document.querySelectorAll('[data-sign]').forEach(function (a) { a.addEventListener('click', function () { ga('guide_signoff_click', { guide: G.id, link: a.getAttribute('data-sign') }); }); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && viewMode === 'stop' && !(e.target && /INPUT|SELECT/.test(e.target.tagName))) showHome('esc'); });
-    var mbGo = function () { if (mbGo.d) return; mbGo.d = 1; loadMapbox().then(mountMapbox).catch(function () {}); };
+    var mbGo = function () { if (mbGo.d) return; mbGo.d = 1; loadMapbox().then(mountMapbox).catch(function () { mbFail = true; drawMap(); }); };
     ['pointerdown', 'touchstart', 'scroll', 'keydown', 'mousemove'].forEach(function (ev) { window.addEventListener(ev, mbGo, { passive: true, once: true }); });
-    setTimeout(function () { if (window.requestIdleCallback) requestIdleCallback(mbGo, { timeout: 4000 }); else mbGo(); }, 9000);
+    setTimeout(function () { if (window.requestIdleCallback) requestIdleCallback(mbGo, { timeout: 1200 }); else mbGo(); }, 0);
     var qs = new URLSearchParams(location.search), sk = qs.get('spot'), sp = sk ? G.stops.filter(function (x) { return ids(x).indexOf(sk) > -1 || x.id === sk; })[0] : null;
     var q = qs.get('stop') || (sp ? String(sp.n) : ''), hm = (location.hash.match(/^#stop-(\d+)$/) || [])[1], ss = 0;
     var dn = +(q || hm || ss || 0), have = !!(dn && G.stops[dn - 1]);
@@ -842,7 +842,7 @@
   /* ---------- map: drawn map first (instant), then the real Mapbox map ---------- */
   function drawMap() {
     if (mbReady) return drawMarkers();
-    var m = document.getElementById('mwg-map');
+    var m = document.getElementById('mwg-map'); if (!mbFail) { m.innerHTML = ''; return; }
     m.innerHTML = mapSvg(G, 600, 420, { uid: 'g' });
     m.querySelectorAll('.mwg-pin').forEach(function (p) {
       var pn = +p.getAttribute('data-n');
@@ -881,7 +881,7 @@
       if (selectedStopId !== null && wantFocus) focusStop(false);
       mbMap.once('load', function () { mbMap.resize(); if (selectedStopId !== null && wantFocus) focusStop(false); else fitAll(false); });
       ga('guide_map_ready', { guide: G.id });
-    } catch (e) { mbReady = false; mbMap = null; m.innerHTML = keep; drawMap(); }
+    } catch (e) { mbReady = false; mbMap = null; mbFail = true; drawMap(); }
   }
   function drawMarkers() {
     if (!mbMap) return;
@@ -904,12 +904,12 @@
   function clusterData(vis) {
     if (!mbMap) return; var src0 = mbMap.getSource('mws-st'); if (src0) { src0.setData(clusterFC(vis)); return; }
     var add = function () {
-      if (!mbMap || mbMap.getSource('mws-st')) return; var col = CATHEX[sunCat()] || '#2A6C8A';
+      if (!mbMap || mbMap.getSource('mws-st')) return; var col = '#1D242B';
       mbMap.addSource('mws-st', { type: 'geojson', data: clusterFC(shownStops()), cluster: true, clusterRadius: 42, clusterMaxZoom: 14 });
       mbMap.addLayer({ id: 'mws-cl', type: 'circle', source: 'mws-st', filter: ['has', 'point_count'], paint: { 'circle-color': col, 'circle-opacity': 0.92, 'circle-radius': ['step', ['get', 'point_count'], 17, 10, 21, 25, 26], 'circle-stroke-color': '#fff', 'circle-stroke-width': 3 } });
       mbMap.addLayer({ id: 'mws-clc', type: 'symbol', source: 'mws-st', filter: ['has', 'point_count'], layout: { 'text-field': ['get', 'point_count_abbreviated'], 'text-font': ['DIN Pro Bold', 'Arial Unicode MS Bold'], 'text-size': 14, 'text-allow-overlap': true }, paint: { 'text-color': '#fff' } });
-      mbMap.addLayer({ id: 'mws-pt', type: 'circle', source: 'mws-st', filter: ['!', ['has', 'point_count']], paint: { 'circle-color': col, 'circle-opacity': ['case', ['==', ['get', 'vd'], 1], 0.5, 1], 'circle-radius': 13, 'circle-stroke-color': ['case', ['==', ['get', 'sv'], 1], '#1D242B', '#fff'], 'circle-stroke-width': ['case', ['==', ['get', 'sv'], 1], 3, 2] } });
-      mbMap.addLayer({ id: 'mws-ptn', type: 'symbol', source: 'mws-st', filter: ['!', ['has', 'point_count']], layout: { 'text-field': ['to-string', ['get', 'n']], 'text-font': ['DIN Pro Bold', 'Arial Unicode MS Bold'], 'text-size': 12, 'text-allow-overlap': true }, paint: { 'text-color': '#fff' } });
+      mbMap.addLayer({ id: 'mws-pt', type: 'circle', source: 'mws-st', filter: ['!', ['has', 'point_count']], paint: { 'circle-color': ['case', ['==', ['get', 'vd'], 1], '#fff', col], 'circle-radius': 13, 'circle-stroke-color': ['case', ['==', ['get', 'sv'], 1], '#E0A800', ['==', ['get', 'vd'], 1], col, '#fff'], 'circle-stroke-width': ['case', ['==', ['get', 'sv'], 1], 3.5, 2] } });
+      mbMap.addLayer({ id: 'mws-ptn', type: 'symbol', source: 'mws-st', filter: ['!', ['has', 'point_count']], layout: { 'text-field': ['to-string', ['get', 'n']], 'text-font': ['DIN Pro Bold', 'Arial Unicode MS Bold'], 'text-size': 12, 'text-allow-overlap': true }, paint: { 'text-color': ['case', ['==', ['get', 'vd'], 1], '#5B6663', '#fff'] } });
       mbMap.on('click', 'mws-cl', function (e) { var f = e.features[0]; mbMap.getSource('mws-st').getClusterExpansionZoom(f.properties.cluster_id, function (err, z) { if (!err) mbMap.easeTo({ center: f.geometry.coordinates, zoom: z + 0.3 }); }); });
       mbMap.on('click', 'mws-pt', function (e) { var n = +e.features[0].properties.n; ga('guide_pin_select', { guide: G.id, n: n, map: 'cluster' }); openStop(n, 'pin'); });
       ['mws-cl', 'mws-pt'].forEach(function (l) { mbMap.on('mouseenter', l, function () { mbMap.getCanvas().style.cursor = 'pointer'; }); mbMap.on('mouseleave', l, function () { mbMap.getCanvas().style.cursor = ''; }); });
@@ -1165,7 +1165,7 @@
     if (!(hl.length || s.year || story)) return '';
     var intro = [], chs = [], cur = null;
     hl.forEach(function (ln) { var m = ln.match(/^#{2,3}\s*(.+)$/); if (m) { cur = { h: m[1], b: [] }; chs.push(cur); } else if (cur) cur.b.push(ln); else intro.push(ln); });
-    var head = '<h3 class="mws-hh">' + esc(s.year ? T.since(s.year) : SUN.histH) + '</h3>', link = story ? '<p class="mwg-st8"><a href="' + esc(story) + '">' + esc(T.storyL) + '</a></p>' : '';
+    var head = '<h3 class="mws-hh">' + esc(ES ? 'Historia' : 'History') + '</h3>', link = story ? '<p class="mwg-st8"><a href="' + esc(story) + '">' + esc(T.storyL) + '</a></p>' : '';
     var lst = function (a) { return a.length > 1 ? '<ul class="mws-hl">' + a.map(function (h) { return '<li>' + esc(h) + '</li>'; }).join('') + '</ul>' : a.length ? '<p class="mws-hp">' + esc(a[0]) + '</p>' : ''; };
     if (chs.length >= 2) return '<section class="mws-hs">' + head + lst(intro) + '<div class="mws-chs">' + chs.map(function (c, i) {
       return '<details class="mws-ch" name="mwh-' + esc(s.id) + '"><summary>' + esc(c.h) + '</summary><div class="mws-chb">' + lst(c.b) + '</div></details>'; }).join('') + '</div>' + link + '</section>';
