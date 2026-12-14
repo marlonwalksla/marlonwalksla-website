@@ -10,11 +10,14 @@
   root.setAttribute('data-ready', '1');
   var ES = root.getAttribute('data-lang') === 'es';
   var HUB = ES ? '/guias/' : '/guides/';
-  var FEATURED = 'la-tourist', PAGE = 12;
+  var FEATURED = 'la-tourist', CATS = ['start-here', 'food', 'areas-coast', 'local-picks'];
+  /*ICONS*/
   var T = ES ? { places: function (n) { return n + (n === 1 ? ' lugar' : ' lugares'); }, cue: 'Explorar guía', by: 'Por ', more: 'Ver más guías',
-      cats: { 'start-here': 'Lo esencial de LA', food: 'Comida', 'areas-coast': 'Playas y parques', 'local-picks': 'Favoritos de Marlon' }, mapAlt: 'Mapa con los lugares de la guía' }
+      cats: { 'start-here': 'Lo esencial de LA', food: 'Comida', 'areas-coast': 'Playas y parques', 'local-picks': 'Favoritos de Marlon' },
+      subs: { 'start-here': 'Barrios clave, lugares famosos y planes gratis', food: 'Tacos y favoritos locales', 'areas-coast': 'Playas, parques y caminatas', 'local-picks': 'Cultura, cine, música y fotos' }, mapAlt: 'Mapa con los lugares de la guía' }
     : { places: function (n) { return n + (n === 1 ? ' place' : ' places'); }, cue: 'Explore guide', by: 'By ', more: 'Show more guides',
-      cats: { 'start-here': 'LA Essentials', food: 'Food', 'areas-coast': 'Beaches and parks', 'local-picks': "Marlon's picks" }, mapAlt: 'Map of the places in this guide' };
+      cats: { 'start-here': 'LA Essentials', food: 'Food', 'areas-coast': 'Beaches and parks', 'local-picks': "Marlon's picks" },
+      subs: { 'start-here': 'Core neighborhoods, landmarks, and free picks', food: 'Tacos and local favorites', 'areas-coast': 'Beaches, parks, and scenic walks', 'local-picks': 'Culture, film, music, and photo spots' }, mapAlt: 'Map of the places in this guide' };
   var CHEV = '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function rows(t) { return (t || '').split('\n').map(function (r) { return r.trim(); }).filter(Boolean); }
@@ -28,43 +31,34 @@
   }).filter(function (g) { return g.id && g.slug; });
   guides.sort(function (a, b) { return a.order - b.order; });
 
-  /* Dec 14: pills on top, full-width title, tagline, then credit + "Explore guide ->" on the bottom line */
+  /* Dec 14 (shelves): icon + count on top, title and tagline, then credit + "Explore guide ->". One shelf per category, fixed order. */
   var ARR = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  function icon(g) { return ICONS[g.id] || ICONS[CAT_ICON[g.cat] || 'photo-spots']; }
   function card(g) {
     return '<a class="mwg-card" data-cat="' + esc(g.cat) + '" data-g="' + esc(g.id) + '" href="' + HUB + esc(g.slug) + '">' +
-      '<span class="mwg-card-top"><span class="mwg-pill">' + esc(T.cats[g.cat] || T.cats['local-picks']) + '</span><span class="mwg-pill is-count">' + esc(T.places(g.locs.length)) + '</span></span>' +
-      '<span class="mwg-card-nm">' + esc(g.name) + '</span>' +
-      '<span class="mwg-card-tg">' + esc(g.tag) + '</span>' +
+      '<span class="mwg-card-top"><span class="mwg-ic">' + icon(g) + '</span><span class="mwg-pill is-count">' + esc(T.places(g.locs.length)) + '</span></span>' +
+      '<span class="mwg-card-main"><span class="mwg-card-nm">' + esc(g.name) + '</span><span class="mwg-card-tg">' + esc(g.tag) + '</span></span>' +
       '<span class="mwg-card-foot">' + (g.by ? '<span class="mwg-card-by">' + esc(T.by + g.by) + '</span>' : '') +
       '<span class="mwg-card-cue">' + esc(T.cue) + ' ' + ARR + '</span></span></a>';
   }
-
-  var grid = root.querySelector('.mwg-grid'), moreWrap = root.querySelector('.mwg-more'), empty = root.querySelector('.mwg-empty');
-  var filter = 'all', expanded = false;
-  if (grid && guides.length) {
-    grid.innerHTML = guides.filter(function (g) { return g.id !== FEATURED; }).map(card).join('');
-  }
-  function apply() {
-    if (!grid) return;
-    var cards = [].slice.call(grid.querySelectorAll('.mwg-card')), shown = 0, match = 0;
-    cards.forEach(function (c) {
-      var ok = filter === 'all' || c.getAttribute('data-cat') === filter;
-      if (ok) match++;
-      var vis = ok && (filter !== 'all' || expanded || match <= PAGE);
-      c.hidden = !vis; if (vis) shown++;
-    });
-    if (moreWrap) moreWrap.hidden = !(filter === 'all' && !expanded && match > PAGE);
-    if (empty) empty.hidden = match > 0;
+  var box = root.querySelector('.mwg-shelves');
+  if (box && guides.length) {
+    var keys = CATS.slice();
+    guides.forEach(function (g) { if (keys.indexOf(g.cat) < 0) keys.push(g.cat); });
+    box.innerHTML = keys.map(function (k) {
+      var mine = guides.filter(function (g) { return g.cat === k; });
+      if (!mine.length) return '';
+      return '<div class="mwg-shelf" data-cat="' + esc(k) + '" data-n="' + mine.length + '"><div class="mwg-shelf-h"><h3 class="mwg-sh">' + esc(T.cats[k] || k) + '</h3>' +
+        '<p class="mwg-sh-sub">' + esc(T.subs[k] || '') + '</p></div><div class="mwg-grid">' + mine.map(card).join('') + '</div></div>';
+    }).join('');
   }
   root.querySelectorAll('.mwg-filter').forEach(function (b) {
     b.addEventListener('click', function () {
-      filter = b.getAttribute('data-f');
+      var f = b.getAttribute('data-f');
       root.querySelectorAll('.mwg-filter').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-      apply();
+      root.querySelectorAll('.mwg-shelf').forEach(function (sh) { sh.hidden = !(f === 'all' || sh.getAttribute('data-cat') === f); });
     });
   });
-  if (moreWrap) { var mb = moreWrap.querySelector('button'); if (mb) mb.addEventListener('click', function () { expanded = true; apply(); }); }
-  apply();
 
   /* ---------- featured map ---------- */
 /*MAPDATA*/
@@ -94,10 +88,16 @@
       }
       nodes.forEach(function (n) { n.x = Math.max(R + 2, Math.min(W - R - 2, n.x)); n.y = Math.max(R + 2, Math.min(H - R - 2, n.y)); });
     }
-    LABELS.forEach(function (l) { var p = P([l[0], l[1]]), txt = ES ? l[3] : l[2], hw = txt.length * 3.9 + 4;
-      if (p[0] - hw < 4 || p[0] + hw > W - 4 || p[1] < 14 || p[1] > H - 8) return;
-      if (nodes.some(function (n) { return Math.abs(n.x - p[0]) < hw + R && n.y > p[1] - 12 - R && n.y < p[1] + 4 + R; })) return;
-      o += '<text x="' + p[0].toFixed(0) + '" y="' + p[1].toFixed(0) + '" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="600" font-size="14" fill="' + (l[4] ? '#2A6C8A' : '#3A4148') + '" stroke="#F6EFE4" stroke-width="4" paint-order="stroke">' + esc(txt) + '</text>';
+    /* Dec 14: the four area names always show (nudged off the pins) so the 12 pins make sense; the ocean label only when it fits */
+    LABELS.forEach(function (l) {
+      var p = P([l[0], l[1]]), txt = ES ? l[3] : l[2], hw = txt.length * 4.3 + 6, sea = !!l[4];
+      var area = ['Hollywood', 'Beverly Hills', 'Santa Monica', 'Downtown LA'].indexOf(l[2]) >= 0;
+      if (!area && !sea) return;
+      function hit(x, y) { return x - hw < 4 || x + hw > W - 4 || y < 18 || y > H - 8 || nodes.some(function (n) { return Math.abs(n.x - x) < hw + R - 2 && n.y > y - 14 - R && n.y < y + 5 + R; }); }
+      var tries = [[0, 0], [0, -30], [0, 30], [0, -52], [0, 52], [-46, 0], [46, 0], [-46, -30], [46, -30], [-46, 30], [46, 30]], pick = null;
+      for (var k = 0; k < tries.length && !pick; k++) { var x = p[0] + tries[k][0], y = p[1] + tries[k][1]; if (!hit(x, y)) pick = [x, y]; }
+      if (!pick) { if (!area) return; pick = [Math.max(hw + 4, Math.min(W - hw - 4, p[0])), Math.max(20, Math.min(H - 10, p[1]))]; }
+      o += '<text x="' + pick[0].toFixed(0) + '" y="' + pick[1].toFixed(0) + '" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="600" font-size="' + (sea ? 14 : 16) + '" fill="' + (sea ? '#2A6C8A' : '#1D242B') + '" stroke="#FFFDF8" stroke-width="5" stroke-linejoin="round" paint-order="stroke">' + esc(txt) + '</text>';
     });
     nodes.forEach(function (n) {
       o += '<g><circle cx="' + n.x.toFixed(1) + '" cy="' + n.y.toFixed(1) + '" r="' + R + '" fill="#3A86A8" stroke="#FFFFFF" stroke-width="2.5"/>' +
