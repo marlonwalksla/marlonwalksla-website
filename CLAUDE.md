@@ -16,6 +16,8 @@ MarlonWalksLA is Marlon Gonzalez's walking-tour business in Los Angeles: free to
 
 - **Shared photo slider:** `mw-slider.css` and `mw-slider.js` (on `main`) run every image slider (Team, Free tour, Private). Slide kinds: `.mws-print` (CSS Polaroid, optional custom `--frame`), `.mws-raw` (already framed), `.mws-photo`, `.mws-card`. Details in the CSS header. Each embed loads the two files itself.
 
+- **Guide places (Dec 14, 2026):** the Webflow `Places` collection (`6b1f983988792f24e019bc93`) holds one item per landmark (photo, address, parking, transit, history, nearby...). Each `Guide Places` stop links one Place through its `Place` field; the guide templates bind both (`data-*` = the stop, `data-p-*` = the Place). guides.html: facts come from the Place, the guide's own words (one-liner, tips, map callout) from the stop. Edit facts once in Places. Alex Canter's 98 restaurants that appear in no other guide still keep their facts on their stop rows. Backup of all stop rows before the change: `tools/cms-backups/guide-places-2026-12-14.json`.
+
 ## Design system
 - **Read `DESIGN-SYSTEM.md` before any page work.** It is the locked 3-layer "Sunlit colors of Ernesto" standard (fixed shell, page signature color, where the other colors go) plus site-wide editorial, accessibility and speed rules. Its "Known deviations" list says where old code still disagrees (for example WhatsApp `#1C9B4B` in `home-sunlit.css`; the standard is `#157A3B`). Craft rules in short: Caveat subheads, 4px top accent bars, color-matched circular icon badges, tinted tier header bands, soft tinted or gold CTA pills; NO corner postage stamps on sections; zero em dashes, zero "Polaroid" wording, zero-idle-CPU Ernesto Easter eggs, static server-rendered HTML for crawlers, 95+ mobile Performance and 100 Accessibility.
 
@@ -29,6 +31,7 @@ MarlonWalksLA is Marlon Gonzalez's walking-tour business in Los Angeles: free to
 - Self-guided tours: `tour-dtla.js`, `tour-hollywood.js`. History stories: `history-water.js`, `history-transportation.js`.
 
 ## Rules
+- **Always end a reply about a page change with the direct test-site link(s)** to every page that changed (EN and ES), as full https://marlonwalksla.webflow.io/... URLs, plus a note on how fresh it is (code from GitHub shows within 1 to 3 minutes; Webflow edits need a test publish). Never make Marlon ask for the link.
 - **Never publish to the live domain (marlonwalksla.com) without Marlon's explicit OK.** Publish to the test site only: Webflow `publish_site` with `customDomains: []` and `publishToWebflowSubdomain: true` (marlonwalksla.webflow.io).
 - Business email is **marlonwalksla@gmail.com**. Never use marlon@marlonwalksla.com (it does not exist).
 - Copy: simple words ("if every word cost $1000"), English and Spanish, "Explore" as the key verb, no "hidden history", no em dashes.
