@@ -546,6 +546,13 @@
     /* Round 3.5: an intro that only repeats the Marlon bio (the sign-off below already says it) stays hidden until Marlon writes the guide's own overview */
     if (ii && /^\s*(hi,? i.?m marlon|hola,? soy marlon)/i.test(ii.textContent || '')) ii = null;
     if (ii) { document.getElementById('mwg-i').appendChild(ii); var an0 = document.querySelector('.mws-aunote'); if (an0) an0.remove(); } else if (!document.getElementById('mws-abio')) document.getElementById('mws-about').hidden = true;
+    /* Dec 14 (Marlon): the intro lives in the white title card, so the map comes sooner */
+    (function () {
+      var ab = document.getElementById('mws-about'), hd = root.querySelector('.mws-head'); if (!ab || !hd) return;
+      hd.appendChild(ab); ab.classList.add('in-head');
+      var bq = ab.querySelector('#mwg-i blockquote'), g = ab.querySelector('.mws-about-g');
+      if (bq && g && document.getElementById('mws-abio')) { var tail = document.createElement('div'); tail.className = 'mws-ab mws-ab2'; while (bq.nextSibling) tail.appendChild(bq.nextSibling); if (tail.textContent.trim()) g.parentNode.insertBefore(tail, g.nextSibling); }
+    })();
     var spn = src && src.querySelector('.mwg-sponsor'); if (spn) { var sb = document.getElementById('mws-spon'); sb.appendChild(spn); sb.hidden = false; document.getElementById('mws-about').hidden = false; }
     sunShell(document.getElementById('mwg-env'));
     drawMap(); drawProgress(); drawPostcard();
@@ -1103,12 +1110,15 @@
   function showHome(source) {
     var from = selectedStopId; viewMode = 'home';
     var env = document.getElementById('mwg-env'); env.classList.add('is-home'); env.classList.remove('has-card', 'is-list');
-    if (source === 'btn' || source === 'esc') setVt('list', true);
+    var phone = window.innerWidth < 1024;
+    if (source === 'btn' || source === 'esc') setVt(phone ? 'map' : 'list', true);
     document.getElementById('mwg-card').hidden = true; document.getElementById('mwg-list').hidden = false;
     drawList(); syncTop();
     try { history.replaceState(history.state, '', location.pathname + location.search.replace(/([?&])(stop|spot)=[^&]*&?/g, '$1').replace(/[?&]$/, '')); } catch (e) {}
     selectedStopId = null; markSel(); resizeMap(); if (source !== 'init') fitAll(true);
-    if (source !== 'init') { var r = from && document.getElementById('stop-' + from), h = document.getElementById('mws-lt'); (r || h) && (r || h).focus({ preventScroll: !r }); }
+    /* Dec 14 (Marlon): on phone, Home goes back to the map at the top of the map box, never to the middle of the list */
+    if (source !== 'init' && phone) { var h0 = document.getElementById('mws-lt'); if (h0) h0.focus({ preventScroll: true }); var e0 = document.getElementById('mwg-env'); if (e0) { var t0 = e0.getBoundingClientRect().top; if (t0 < 0 || t0 > window.innerHeight * 0.5) window.scrollTo({ top: window.scrollY + t0 - 72, behavior: 'auto' }); } }
+    if (source !== 'init' && !phone) { var r = from && document.getElementById('stop-' + from), h = document.getElementById('mws-lt'); (r || h) && (r || h).focus({ preventScroll: !r }); }
     if (source !== 'init') ga('guide_home', { guide: G.id, source: source });
   }
   /* phone only: Map or List in Home (desktop shows both side by side) */
@@ -1141,9 +1151,9 @@
     var f = [];
     if (nn > 15) f.push('<input type="search" class="w" id="mws-fq" placeholder="' + esc(SUN.fSearch) + '" aria-label="' + esc(SUN.fSearch) + '" autocomplete="off">');
     var useful = function (k) { return k >= 3 && k <= Math.max(3, Math.floor(nn * 0.6)); };
-    if (useful(areas.length) && nn >= 8) f.push('<select id="mws-fa" aria-label="' + esc(SUN.fArea) + '">' + opt(areas, SUN.fArea) + '</select>');
-    if (useful(types.length) && nn >= 8) f.push('<select id="mws-ft" aria-label="' + esc(LISTG ? SUN.fCuis : SUN.fType) + '">' + opt(types, LISTG ? SUN.fCuis : SUN.fType, function (x) { return ES && GLX[x] ? GLX[x] : x; }) + '</select>');
-    if (prices.length >= 2) f.push('<select id="mws-fp" aria-label="' + esc(SUN.fPrice) + '">' + opt(['$', '$$', '$$$', '$$$$'].filter(function (x) { return prices.indexOf(x) > -1; }), SUN.fPrice) + '</select>');
+    if (useful(areas.length) && nn > 15) f.push('<select id="mws-fa" aria-label="' + esc(SUN.fArea) + '">' + opt(areas, SUN.fArea) + '</select>');
+    if (useful(types.length) && nn > 15) f.push('<select id="mws-ft" aria-label="' + esc(LISTG ? SUN.fCuis : SUN.fType) + '">' + opt(types, LISTG ? SUN.fCuis : SUN.fType, function (x) { return ES && GLX[x] ? GLX[x] : x; }) + '</select>');
+    if (prices.length >= 2 && nn > 15) f.push('<select id="mws-fp" aria-label="' + esc(SUN.fPrice) + '">' + opt(['$', '$$', '$$$', '$$$$'].filter(function (x) { return prices.indexOf(x) > -1; }), SUN.fPrice) + '</select>');
     var near = nn >= 8 && navigator.geolocation ? '<button type="button" class="mws-near" id="mws-near" aria-pressed="false">' + SVG_PIN + '<span>' + esc(SUN.nearMe) + '</span></button>' : '';
     /* Near me sits in the filter bar when there are filters; with nothing to filter it moves up beside All / My list. */
     if (!f.length) return { bar: '', near: near };

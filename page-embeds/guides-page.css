@@ -1309,7 +1309,7 @@ html.mws-page .mws-places .mwp-av a{color:var(--pt)!important;font-weight:600;te
 .mws-menu select,.mws-menu input[type=search]{border-color:transparent!important}
 #mwg.mws .mws-top{background:var(--pt);border-bottom:0}
 #mwg.mws .mws-top .mws-sc{color:#fff}
-@media (max-width:1023px){#mwg.mws .mwg-env.has-card .mws-menu{display:none}}
+
 @media (max-width:430px){.mws-menu:not(.has-f){flex-wrap:nowrap}.mws-menu:not(.has-f) .mws-segb{padding:0 11px;font-size:14px}.mws-menu > .mws-near{padding:0 12px;gap:5px;font-size:14px}}
 @media (min-width:1024px){
   #mwg.mws .mwg-env.mws-bench{grid-template-rows:auto minmax(0,1fr);height:700px}
@@ -1336,3 +1336,19 @@ html.mws-page .mws-places .mwp-av a{color:var(--pt)!important;font-weight:600;te
   #mwg.mws .mws-about.has-bio .mws-ab{max-width:none}
   #mwg.mws .mws-about.has-bio .mws-abio{margin:0;max-width:none}
 }
+
+/* Dec 14 round 8: intro inside the title card */
+#mwg.mws .mws-about.in-head{max-width:none;margin:16px 0 0;padding:16px 0 0;background:transparent;border-radius:0;border-top:1px solid rgba(29,36,43,.08)}
+#mwg.mws .mws-about.in-head .mws-ah{position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important}
+#mwg.mws .mws-about.in-head .mws-ab p:last-child{margin-bottom:0}
+#mwg.mws .mws-about.in-head .mws-abio{background:#F6EFE4;border:0}
+#mwg.mws .mws-ab2{max-width:none!important;margin-top:4px}
+@media (min-width:960px){#mwg.mws .mws-about.in-head.has-bio .mws-ab2{margin-top:14px}}
+/* menu: All / My list sits at the right on desktop, above the list it controls; Near me next to it */
+@media (min-width:1024px){
+  #mwg.mws .mws-menu .mws-f{order:1}
+  #mwg.mws .mws-menu > .mws-near{order:2;margin-left:auto}
+  #mwg.mws .mws-menu .mws-seg{order:3}
+}
+/* phone: never push Near me out of the band */
+@media (max-width:430px){.mws-menu:not(.has-f){flex-wrap:wrap}.mws-menu:not(.has-f) .mws-seg{flex:0 1 auto;min-width:0}}
