@@ -44,7 +44,8 @@ Every page follows the same 3 layers. Layer 1 never changes. Layer 2 gives each 
 - **Arrows (Marlon, Dec 14):** an arrow means "this takes you to another page". Links and link cards that leave the page carry an arrow (circle arrows on cards, arrows inside "Explore all" pills). Anything that stays on the page has no arrow: jump links, filters, Near me, toggles, form buttons. This replaces the older "solid pills = no arrows" reading of the agency jump pills.
 - **Card styles:** info cards use the 2px outline in their color (Layer 3 default). Link cards that go to another page (guide sign-off offers) use a 4px top bar in their color, with the arrow circle in the same color as the matching "Explore all" pill.
 - **Guide map pins (Marlon, Dec 14):** to explore = the guide's color with a white icon for the kind of place (Start here blue `#3A86A8`, Food orange `#CF6A47`, Areas and coast light green `#5A9367`, Local picks pink `#D46A8C`); saved = yellow `#FFD43B` with a dark icon; been there = dark green `#2E6B3E` with a white check instead of the place icon (also when saved). On green guides this reads light green to dark green. Pink stays for Marlon and Ernesto, not the maps.
-- **Guide colors:** green only for nature guides (parks, beaches, coast). Hollywood moved to blue (Start here) on Dec 14.
+- **Guide categories (Dec 14):** LA Essentials / Lo esencial de LA = blue (LA Tourist, Free Tour, Downtown LA, Free LA, Hollywood); Food / Comida = orange (Alex, Tacos); Beaches and parks / Playas y parques = green, nature only (Beaches and Coast); Marlon's picks / Favoritos de Marlon = pink (Film and TV, Photo Spots, Latino LA, Music). CMS option slugs stay start-here, food, areas-coast, local-picks.
+- **Guide sign-off cards:** every guide card is pink, next to the yellow tour cards (Ernesto's colors).
 
 ## New page checklist
 1. Pick the page's signature color (Layer 2) and write it at the top of the page's CSS.
