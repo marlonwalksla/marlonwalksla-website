@@ -1126,3 +1126,38 @@ html.mws-page .mws-places .mwp-av a{color:var(--pt)!important;font-weight:600;te
 #mwg.mws .mws-lrow .mwg-r5 .tx{display:flex;flex-direction:column;gap:1px;white-space:normal;overflow:visible;text-overflow:clip}
 #mwg.mws .mws-lrow .mwg-r5 .tx b,#mwg.mws .mws-lrow .mwg-r5 .tx small{display:block;margin:0;white-space:normal;overflow:visible;text-overflow:clip}
 @media (max-width:430px){.mws-top{padding:6px 4px 6px 8px}.mws-allp{padding:0 12px;gap:6px;font-size:14px}.mws-sc{min-width:44px;font-size:14px}.mws-sb{width:40px}}
+/* Round 3.5: neighborhood, name and address stacked over the photo */
+.mws-ph.has-ov::after{background:linear-gradient(180deg,rgba(23,29,35,.08) 0%,rgba(23,29,35,.45) 40%,rgba(23,29,35,.88) 100%)}
+.mws-phov{padding:10px 16px 2px}
+.mws-hd{margin:0 0 2px;font:500 13px/1.3 "Fredoka",sans-serif;color:rgba(255,253,248,.9);text-shadow:0 1px 3px rgba(0,0,0,.45)}
+.mws-ph.has-ov .mws-ct{text-shadow:0 1px 4px rgba(0,0,0,.45)}
+.mws-ph.has-ov .mws-ad{margin:0 0 0 -2px;padding:0 2px;color:#FFFDF8!important;font:600 14px/1.3 "Nunito",sans-serif;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.mws-ph.has-ov .mws-ad span{text-decoration:none}
+.mws-ph.has-ov .mws-ad:hover span,.mws-ph.has-ov .mws-ad:focus-visible span{text-decoration:underline;text-underline-offset:3px}
+.mws-stk{flex:1 1 auto;min-width:0}
+.mws-stk .mws-hd{color:#3A4148;text-shadow:none}
+.mws-stk .mws-ct{padding-top:0}
+.mws-stk .mws-ad{margin-top:0}
+.mws-card .mws-tr{align-items:flex-start}
+.mws-tags{margin:2px 0 0}
+/* bulleted tip box at the bottom */
+.mws-tl{margin:4px 0 0 18px;padding:0}
+.mws-tl li{margin:0 0 6px;font:400 15.5px/1.55 "Nunito",sans-serif;color:#1D242B}
+.mws-tl li:last-child{margin-bottom:0}
+.mws-card .mws-tip{margin:16px 0 4px}
+/* history, open under the description; chapters when the field has 2+ ### lines */
+.mws-hs{margin:16px 0 0}
+.mws-hh{margin:0 0 4px;font:700 26px/1.1 "Caveat",cursive;color:#9E3054}
+.mws-hp{margin:0;font:400 15.5px/1.6 "Nunito",sans-serif;color:#1D242B}
+.mws-hl{margin:4px 0 0 18px;padding:0;font:400 15.5px/1.6 "Nunito",sans-serif;color:#1D242B}
+.mws-hl li{margin:0 0 4px}
+.mws-chs{display:grid;gap:8px;margin-top:10px}
+.mws-ch{border-radius:12px;background:#F6EFE4;overflow:hidden}
+.mws-ch[open]{background:#fff;box-shadow:inset 0 0 0 1.5px #F6EFE4}
+.mws-ch summary{display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:0 14px;list-style:none;cursor:pointer;font:500 15.5px/1.3 "Fredoka",sans-serif;color:#1D242B}
+.mws-ch summary::-webkit-details-marker{display:none}
+.mws-ch summary::after{content:"";flex:none;width:8px;height:8px;margin:-3px 2px 0 12px;border:solid #3A4148;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s ease-out}
+.mws-ch[open] summary::after{margin-top:3px;transform:rotate(-135deg)}
+.mws-ch summary:focus-visible{outline:3px solid #1D242B;outline-offset:-3px;border-radius:12px}
+.mws-chb{padding:0 14px 12px}
+@media (prefers-reduced-motion:reduce){.mws-ch summary::after{transition:none}}
