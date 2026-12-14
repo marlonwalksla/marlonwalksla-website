@@ -1037,3 +1037,92 @@ html.mws-page .mws-places .mwp-av a{color:var(--pt)!important;font-weight:600;te
 }
 @media (prefers-reduced-motion:reduce){.mws-ps{transition:none}}
 
+/* Dec 14 polish: fixed top bar, zero-tab card, photo overlay, Want to go / Been there, pins, About section, bookend */
+.mws-vh{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap}
+#mwg.mws .mws-panel{display:flex;flex-direction:column;min-width:0}
+.mws-top{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px;background:var(--pf);border-bottom:1px solid rgba(29,36,43,.08);border-radius:14px 14px 0 0}
+.mws-allp{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid rgba(29,36,43,.18);border-radius:999px;background:#fff;color:var(--ink2);font:600 15px/1 "Fredoka",sans-serif;box-shadow:0 1px 4px rgba(29,36,43,.12);cursor:pointer;white-space:nowrap}
+.mws-allp.is-on{border-color:var(--pt);color:var(--pt)}
+.mws-allp svg{flex:none}
+.mws-stp{display:flex;align-items:center;gap:2px}
+.mws-sb{width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:50%;background:transparent;color:var(--ink2);cursor:pointer}
+.mws-sb:hover{background:rgba(255,255,255,.75)}
+.mws-sc{min-width:54px;text-align:center;font:600 15px/1 "Fredoka",sans-serif;color:var(--ink2);white-space:nowrap}
+@media (max-width:374px){.mws-allp{padding:0 12px;font-size:14px}.mws-sc{min-width:46px}}
+/* Want to go and Been there */
+#mwg.mws .mws-bm,#mwg.mws .mws-ck{flex:none;width:44px;height:44px;margin:0;display:grid;place-items:center;border:1.5px solid rgba(29,36,43,.18);border-radius:50%;background:#FFFDF8;color:var(--ink2);box-shadow:0 2px 8px rgba(0,0,0,.18);cursor:pointer}
+#mwg.mws .mws-bm:hover,#mwg.mws .mws-ck:hover{background:#fff}
+#mwg.mws .mws-bm[aria-pressed="true"]{background:var(--pt);border-color:var(--pt);color:#fff}
+#mwg.mws .mws-ck[aria-pressed="true"]{background:#2E6B3E;border-color:#2E6B3E;color:#fff}
+.mws-acts{display:flex;gap:8px;flex:none}
+.mws-tr{align-items:center}
+/* photo with the name over it */
+.mws-card .mws-cscroll{padding-top:0}
+.mws-ph.has-ov{position:relative;margin:0 -2px 12px;width:calc(100% + 4px);aspect-ratio:16/9;max-height:210px;overflow:hidden;border-radius:0;background:var(--pf)}
+.mws-ph.has-ov img{display:block;width:100%;height:100%;border-radius:0;object-fit:cover}
+.mws-ph.has-ov::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(23,29,35,.06) 0%,rgba(23,29,35,.25) 45%,rgba(23,29,35,.84) 100%);pointer-events:none}
+.mws-phov{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:12px 16px}
+.mws-ph.has-ov .mws-ct{padding:0;color:#fff;font-size:26px;text-wrap:balance}
+.mws-pha{position:absolute;top:10px;right:10px;z-index:2;display:flex;gap:8px}
+.mws-card .mws-tr{padding-top:12px}
+.mws-ad{margin-top:4px}
+/* practical info: parking, transit, official Metro badges */
+.mws-info{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px}
+.mws-info li{font:400 15px/1.55 "Nunito",sans-serif;color:#1D242B}
+.mws-info b{margin-right:6px;font:600 14px "Fredoka",sans-serif;color:var(--pt)}
+.mws-info a{color:#1D242B!important;font-weight:600;text-decoration:underline!important;text-underline-offset:3px}
+.mws-ln{display:inline-grid;place-items:center;width:22px;height:22px;margin:0 2px;border-radius:50%;font:800 12px/1 "Nunito",sans-serif;font-style:normal;vertical-align:-5px;text-decoration:none}
+.mws-rev{display:inline-flex;align-items:center;min-height:44px;font:700 15px "Nunito",sans-serif;color:#9E3054!important;text-decoration:underline!important;text-underline-offset:3px}
+.mwl-aq{margin:8px 0 0}
+/* history: one quiet toggle at the bottom of the card */
+.mws-hist{margin:14px 0 0;border-top:1px solid rgba(29,36,43,.1)}
+.mws-hist summary{display:flex;align-items:center;justify-content:space-between;min-height:44px;cursor:pointer;list-style:none;font:500 15px "Fredoka",sans-serif;color:#3A4148}
+.mws-hist summary::-webkit-details-marker{display:none}
+.mws-hist summary::after{content:"+";font-size:22px;line-height:1}
+.mws-hist[open] summary::after{content:"\2212"}
+.mws-hist-b{padding:2px 0 8px;font:400 15.5px/1.6 "Nunito",sans-serif;color:#1D242B}
+.mws-hist-b ul{margin:6px 0 0 18px;padding:0}
+.mws-hist-b .mwg-yr8{margin:0 0 4px;font:600 14px "Fredoka",sans-serif;color:var(--pt)}
+/* list view: All N | My list (k), rows with their own buttons */
+.mws-seg{display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:var(--pf)}
+.mws-segb{min-height:44px;padding:0 16px;border:0;border-radius:999px;background:transparent;color:var(--pt);font:600 14.5px/1 "Fredoka",sans-serif;white-space:nowrap;cursor:pointer}
+.mws-segb[aria-pressed="true"]{background:var(--pt);color:#fff}
+.mws-lrow{display:flex;align-items:center;gap:6px;list-style:none}
+.mws-lrow .mwg-r5{flex:1 1 auto;width:auto;min-width:0}
+.mws-ract{display:flex;gap:6px;flex:none}
+.mws-ract .mws-bm,.mws-ract .mws-ck{box-shadow:none}
+.mws-lempty{list-style:none;padding:14px 4px;font:400 15.5px/1.5 "Nunito",sans-serif;color:#3A4148}
+@media (min-width:1024px){
+  #mwg.mws .mws-cardwrap:not([hidden]),#mwg.mws .mws-listv:not([hidden]){display:flex;flex-direction:column;flex:1 1 0;height:auto;min-height:0}
+  #mwg.mws .mws-card{flex:1 1 0;height:auto;min-height:0}
+  #mwg.mws .mws-listv{overflow-y:auto}
+}
+/* pins: saved = ring in the guide color, been there = small green check */
+#mwg.mws .mwg-mk.sv{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--pt)!important}
+#mwg.mws .mwg-mk.vd::after{content:"";position:absolute;top:-7px;right:-7px;width:19px;height:19px;box-sizing:border-box;border:2px solid #fff;border-radius:50%;background:#2E6B3E url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='white' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
+#mwg.mws .mwl-mk.bm{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--pt)!important}
+#mwg.mws .mwl-bm.on svg{fill:var(--pt);stroke:var(--pt)}
+#mwg.mws .mwl-ern.on{background:#2E6B3E!important;border-color:#2E6B3E!important}
+.mwl-ln{font-weight:800}
+/* About this guide (warm linen), below the workbench */
+.mws-about{max-width:1088px;margin:0 auto 26px;padding:26px 30px;background:#F6EFE4;border-radius:22px}
+.mws-ah{margin:0 0 10px;font:400 clamp(24px,3.4vw,30px)/1.15 "Lilita One",sans-serif;color:#1D242B}
+.mws-ab{max-width:720px;font:400 16px/1.7 "Nunito",sans-serif;color:#1D242B}
+.mws-ab p{margin:0 0 12px}
+.mws-ab a{color:var(--pt)!important;font-weight:700;text-decoration:underline!important;text-underline-offset:3px}
+.mws-moreg{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.mws-moreg a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid rgba(29,36,43,.14);border-radius:999px;background:#fff;color:#1D242B!important;font:500 15px "Fredoka",sans-serif;text-decoration:none!important}
+.mws-moreg a:hover{background:var(--pf)}
+.mws-spon{margin:16px 0 0;padding:14px 16px;border-radius:14px;background:#FFFDF8}
+.mws-spon-l{margin:0 0 6px;font:600 12px "Fredoka",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#5B6663}
+@media (max-width:767px){.mws-about{margin:0 16px 24px;padding:22px 18px}}
+/* bookend: title first, then Marlon's promise */
+#mws-end .mws-q{margin:6px 0 0}
+.mws-p{max-width:640px;margin:12px auto 0;font:400 16px/1.65 "Nunito",sans-serif;color:#1D242B;text-wrap:pretty}
+#mws-end .mws-mnote{margin-top:18px}
+#mws-end .mws-sig{margin-top:18px}
+
+#mwg.mws .mws-lrow .mwg-r5{height:auto;min-height:52px}
+#mwg.mws .mws-lrow .mwg-r5 .tx{display:flex;flex-direction:column;gap:1px;white-space:normal;overflow:visible;text-overflow:clip}
+#mwg.mws .mws-lrow .mwg-r5 .tx b,#mwg.mws .mws-lrow .mwg-r5 .tx small{display:block;margin:0;white-space:normal;overflow:visible;text-overflow:clip}
+@media (max-width:430px){.mws-top{padding:6px 4px 6px 8px}.mws-allp{padding:0 12px;gap:6px;font-size:14px}.mws-sc{min-width:44px;font-size:14px}.mws-sb{width:40px}}
