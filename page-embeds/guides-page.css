@@ -1005,6 +1005,13 @@ html.mws-page .mws-places .mwp-av a{color:var(--pt)!important;font-weight:600;te
 .mwg-mk-lab{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);max-width:190px;padding:5px 11px;border-radius:999px;background:#fff;color:#1D242B;font:600 14px/1.2 "Fredoka",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 2px 8px rgba(29,36,43,.25);pointer-events:none}
 .mws-lh{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 0 8px}
 .mws-lt{margin:0;font:400 22px/1.15 "Lilita One",sans-serif;color:#1D242B}
+.mws-lhow{display:grid;gap:10px;padding:18px 16px!important;text-align:left!important;font:500 15.5px/1.45 "Nunito",sans-serif;color:#1D242B}
+.mws-lhow b{font:600 17px/1.2 "Fredoka",sans-serif}
+.mws-lhow span{display:flex;align-items:center;gap:10px}
+.mws-lhow span svg{flex:0 0 auto;width:36px;height:36px;padding:7px;box-sizing:border-box;border-radius:50%;background:#fff;border:1px solid rgba(29,36,43,.16)}
+.mws-lhow span:nth-of-type(1) svg{background:#FFD43B;border-color:#FFD43B}
+.mws-lhow span:nth-of-type(2) svg{background:#2E6B3E;border-color:#2E6B3E;color:#fff}
+.mws-lhow small{font-size:13.5px;color:#4A5560}
 .mws-sr{position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important}
 .mws-lh .mws-near{min-height:44px}
 @media (max-width:430px){.mws-lh:has(.mws-near){flex-wrap:nowrap}.mws-lh:has(.mws-near) .mws-segb{padding:0 11px;font-size:14px}.mws-lh .mws-near{padding:0 12px;gap:5px;font-size:14px}}
@@ -1230,6 +1237,18 @@ html.mws-page .mws-places .mwp-av a{color:var(--pt)!important;font-weight:600;te
 #mwg.mws .mwg-mk.sel{z-index:3}
 #mwg.mws .mwg-mk.sel::before{width:28px;height:28px;border-width:5px;box-shadow:0 0 0 2px rgba(29,36,43,.28),0 3px 10px rgba(29,36,43,.45)}
 #mwg.mws .mwg-mk .mwg-mk-lab{font-size:14px;color:#1D242B}
+#mwg.mws .mwg-mk.sel .mwg-mk-lab{grid-area:auto}
+/* Dec 14: icon pins. Dot in the state color, white icon (dark on yellow). */
+#mwg.mws .mwg-mk{width:38px!important;height:38px!important}
+#mwg.mws .mwg-mk::before,#mwg.mws .mwg-mk .mwg-ic{grid-area:1/1}
+#mwg.mws .mwg-mk::before{width:28px;height:28px;border-width:2.5px}
+#mwg.mws .mwg-mk .mwg-ic{width:15px;height:15px;color:#fff;pointer-events:none;transition:transform .18s ease-out}
+#mwg.mws .mwg-mk.sv .mwg-ic{color:#1D242B}
+#mwg.mws .mwg-mk:hover .mwg-ic{transform:scale(1.2)}
+#mwg.mws .mwg-mk.sel::before{width:40px;height:40px;border-width:4px}
+#mwg.mws .mwg-mk.sel .mwg-ic{width:21px;height:21px}
+@media (prefers-reduced-motion:reduce){#mwg.mws .mwg-mk::before,#mwg.mws .mwg-mk .mwg-ic{transition:none}}
+
 /* card buttons match the map: saved = yellow, been there = green */
 #mwg.mws .mws-bm[aria-pressed="true"]{background:#FFD43B!important;border-color:#E0B000!important;color:#1D242B!important}
 #mwg.mws .mws-ck[aria-pressed="true"]{background:#2E6B3E!important;border-color:#2E6B3E!important;color:#fff!important}
@@ -1273,3 +1292,34 @@ html.mws-page .mws-places .mwp-av a{color:var(--pt)!important;font-weight:600;te
 #mwg.mws .mws-contact a.mws-ci:hover{border-color:currentColor}
 #mwg.mws .mws-contact a.mws-ci span{color:#1D242B}
 @media (max-width:400px){#mwg.mws .mws-contact{gap:5px;flex-wrap:nowrap}#mwg.mws .mws-contact a.mws-ci{padding:0 8px!important;gap:4px;font-size:12.5px;min-height:44px!important}#mwg.mws .mws-contact a.mws-ci svg{width:16px;height:16px}}
+
+/* Dec 14 round 6: one menu band across the top of the map box, in the guide's darker color, so the controls read as a menu.
+   The card's top bar (Home, arrows) uses the same color. */
+.mws-menu{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px;margin:0 0 10px;border-radius:16px;background:var(--pt)}
+.mws-menu .mws-seg{background:rgba(255,255,255,.18)}
+.mws-menu .mws-segb{color:#fff}
+.mws-menu .mws-segb[aria-pressed="true"]{background:#fff;color:var(--pt)}
+.mws-menu > .mws-near{margin-left:auto}
+.mws-menu .mws-f{flex:1 1 100%;margin:0;padding:0;background:transparent;border-radius:0}
+.mws-menu .mws-near[aria-pressed="true"]{background:#fff;color:var(--pt)}
+.mws-menu .mws-segb:focus-visible,.mws-menu .mws-near:focus-visible,.mws-menu select:focus-visible,.mws-menu input:focus-visible{outline:3px solid #fff!important;outline-offset:2px}
+.mws-menu select,.mws-menu input[type=search]{border-color:transparent!important}
+#mwg.mws .mws-top{background:var(--pt);border-bottom:0}
+#mwg.mws .mws-top .mws-sc{color:#fff}
+@media (max-width:1023px){#mwg.mws .mwg-env.has-card .mws-menu{display:none}}
+@media (max-width:430px){.mws-menu:not(.has-f){flex-wrap:nowrap}.mws-menu:not(.has-f) .mws-segb{padding:0 11px;font-size:14px}.mws-menu > .mws-near{padding:0 12px;gap:5px;font-size:14px}}
+@media (min-width:1024px){
+  #mwg.mws .mwg-env.mws-bench{grid-template-rows:auto minmax(0,1fr);height:700px}
+  #mwg.mws .mws-menu{grid-column:1/-1;grid-row:1;margin:0 0 12px;flex-wrap:nowrap}
+  #mwg.mws .mwg-env.mws-bench .mwg-mapwrap,#mwg.mws .mws-panel{grid-row:2}
+  #mwg.mws .mws-menu .mws-f{flex:1 1 0;min-width:0;flex-wrap:nowrap;align-items:center}
+  #mwg.mws .mws-menu .mws-seg,#mwg.mws .mws-menu .mws-near{flex:none}
+  #mwg.mws .mws-menu .mws-f .w{flex:1.3 1 0;min-width:140px}
+  #mwg.mws .mws-menu .mws-f select{flex:1 1 0;min-width:112px}
+}
+
+/* intro above the map */
+#mwg.mws .mws-about{margin:0 0 18px}
+.mws-abio{margin:14px 0 0;padding:14px 16px;border-radius:16px;background:#fff;border:1px solid rgba(29,36,43,.08)}
+.mws-abio h3{margin:0 0 6px;font:600 17px/1.2 "Fredoka",sans-serif;color:#1D242B}
+.mws-abio p{margin:0;font:400 15.5px/1.6 "Nunito",sans-serif;color:#3A4148}
