@@ -1378,3 +1378,25 @@ html.mws-page .mws-places .mwp-av a{color:var(--pt)!important;font-weight:600;te
 
 /* list row icon badge (mixed guides): guide tint circle, icon in the guide ink */
 #mwg.mws .mws-rows .mwg-r5 .n.is-ic svg{width:17px;height:17px;color:var(--pt);display:block}
+
+/* Dec 14 round 11 */
+#mwg.mws{--pin:#D46A8C}
+#mwg.mws[data-cat="start-here"]{--pin:#3A86A8}
+#mwg.mws[data-cat="food"]{--pin:#CF6A47}
+#mwg.mws[data-cat="areas-coast"]{--pin:#5A9367}
+#mwg.mws .mwg-mk{--mk:var(--pin)}
+#mwg.mws .mwg-mk.sv{--mk:#FFD43B}
+#mwg.mws .mwg-mk.vd{--mk:#2E6B3E}
+/* sign-off: the "explore" guide card is pink, like the Explore all LA guides pill */
+#mwg.mws a.mws-oc.is-guide2::before{background:#D46A8C}
+.mws-oc.is-guide2 i{background:#F0B6C6;color:#1D242B}
+/* phone: the menu controls fill the band; the tour button is centered */
+@media (max-width:1023px){
+  #mwg.mws .mws-menu .mws-seg{flex:1 1 auto}
+  #mwg.mws .mws-menu .mws-segb{flex:1 1 0}
+  #mwg.mws .mws-menu.has-f .mws-seg{flex-basis:100%}
+  #mwg.mws .mws-menu.has-f .mws-f .mws-near{flex:1 1 100%;justify-content:center}
+  #mwg.mws .mws-abook{justify-content:center}
+}
+/* desktop: the map box fits the screen */
+@media (min-width:1024px){#mwg.mws .mwg-env.mws-bench{height:min(700px,calc(100vh - 96px));min-height:540px}}
