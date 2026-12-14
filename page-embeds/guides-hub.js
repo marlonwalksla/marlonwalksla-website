@@ -12,9 +12,9 @@
   var HUB = ES ? '/guias/' : '/guides/';
   var FEATURED = 'la-tourist', PAGE = 12;
   var T = ES ? { places: function (n) { return n + (n === 1 ? ' lugar' : ' lugares'); }, cue: 'Explorar guía', by: 'Por ', more: 'Ver más guías',
-      cats: { 'start-here': 'Empieza aquí', food: 'Comida', 'areas-coast': 'Barrios y costa', 'local-picks': 'Favoritos' }, mapAlt: 'Mapa con los lugares de la guía' }
+      cats: { 'start-here': 'Lo esencial de LA', food: 'Comida', 'areas-coast': 'Playas y parques', 'local-picks': 'Favoritos de Marlon' }, mapAlt: 'Mapa con los lugares de la guía' }
     : { places: function (n) { return n + (n === 1 ? ' place' : ' places'); }, cue: 'Explore guide', by: 'By ', more: 'Show more guides',
-      cats: { 'start-here': 'Start here', food: 'Food', 'areas-coast': 'Areas and coast', 'local-picks': 'Local picks' }, mapAlt: 'Map of the places in this guide' };
+      cats: { 'start-here': 'LA Essentials', food: 'Food', 'areas-coast': 'Beaches and parks', 'local-picks': "Marlon's picks" }, mapAlt: 'Map of the places in this guide' };
   var CHEV = '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function rows(t) { return (t || '').split('\n').map(function (r) { return r.trim(); }).filter(Boolean); }
