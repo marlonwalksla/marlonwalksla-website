@@ -1541,6 +1541,13 @@ html.mws-page .mws-places .mwp-av a{color:var(--pt)!important;font-weight:600;te
   /* Dec 12, 2026: guide data from the Webflow CMS. The guide page template binds each Guide Place's fields to data-* attributes
      on a hidden .mwp-pl item (and the guide's own fields on .mwg-src). When they are there, they win over guides.json, so a new
      guide is CMS data entry. guides.json stays as the fallback (photos, icons, stamp art, legacy keys, Top 100 data). */
+  /* Dec 14, 2026: shared Places. Each guide stop links one Place (data-p-* attributes). Facts come from the Place so they
+     match on every guide; the guide's own words (one-liner, tips, map callout) come from the stop. Either side fills a gap. */
+  var PVOICE = { line: 1, tips: 1, callout: 1 };
+  function pick(el, k, voice) {
+    var r = (el.getAttribute('data-' + k) || '').trim(), p = (el.getAttribute('data-p-' + k) || '').trim();
+    return (voice || PVOICE[k]) ? (r || p) : (p || r);
+  }
   function cmsRows(t) { return (t || '').split('\n').map(function (r) { return r.trim(); }).filter(Boolean); }
   function cmsParts(r) { var a = r.split(' | ').map(function (x) { return x.trim(); }); while (a.length < 4) a.push(''); return a; }
   function cmsDual(v) { return { en: v, es: v }; }
@@ -1562,7 +1569,7 @@ html.mws-page .mws-places .mwp-av a{color:var(--pt)!important;font-weight:600;te
       /* Dec 12, 2026: list guides read their places from the CMS too (one Guide Places item per restaurant) */
       var seen = {}; (g.stops || []).forEach(function (x) { seen[x.id] = x; });
       var ls = items.sort(function (a, b) { return +a.getAttribute('data-order') - +b.getAttribute('data-order'); }).map(function (el, i) {
-        var a = function (k) { return (el.getAttribute('data-' + k) || '').trim(); }, o = seen[el.id] || {}, nmx = a('name') || L(o.name);
+        var a = function (k) { return pick(el, k, k === 'story' || k === 'tips'); }, o = seen[el.id] || {}, nmx = a('name') || L(o.name);
         var st = { id: el.id, n: +a('order') || i + 1, name: cmsDual(nmx), icon: o.icon || 'pin', addr: a('addr'), price: a('price'), grp: a('grp'), ig: a('ig'), down: a('down').toLowerCase() === 'yes', note: a('know'), coords: null, metro: null, aq: (a('tips') || '').split('\n')[0].trim(), areview: /^https?:/i.test(a('story')) ? a('story') : '' };
         st.hood = cmsDual(a('hood')); st.cat = cmsDual(a('cat'));
         var ps = a('pos').split(',').map(function (x) { return parseFloat(x); });
@@ -1577,7 +1584,7 @@ html.mws-page .mws-places .mwp-av a{color:var(--pt)!important;font-weight:600;te
     }
     var old2 = {}; (g.stops || []).forEach(function (x) { old2[x.id] = x; });
     var stops = items.sort(function (a, b) { return +a.getAttribute('data-order') - +b.getAttribute('data-order'); }).map(function (el, i) {
-      var id = el.id, at = function (k) { return (el.getAttribute('data-' + k) || '').trim(); }, o = old2[id] || {};
+      var id = el.id, at = function (k) { return pick(el, k); }, o = old2[id] || {};
       var st = Object.assign({ id: id, mapId: null, legacyKey: null, icon: 'pin', year: '', ink: g.ink, rot: -6, seed: (i * 7 + 3) % 11, draft: false, free: false, history: null, tours: [] }, o);
       st.n = i + 1; st.ink = o.ink || g.ink;
       var name = at('name'); if (name) { st.name = cmsDual(name); if (!o.top) { st.top = name; st.bottom = ''; } }
