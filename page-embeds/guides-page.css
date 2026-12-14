@@ -1368,10 +1368,13 @@ html.mws-page .mws-places .mwp-av a{color:var(--pt)!important;font-weight:600;te
 .mws-allb{display:flex;justify-content:center;margin:14px 0 24px}
 #mwg.mws .mws-allb a{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:600 16.5px/1 "Fredoka",sans-serif;color:#1D242B!important;text-decoration:none!important;box-shadow:0 3px 10px rgba(29,36,43,.14);transition:transform .15s ease-out}
 #mwg.mws .mws-allb a.is-tours{background:#FFD43B}
-#mwg.mws .mws-allb a.is-guides{background:#E07A5F}
+#mwg.mws .mws-allb a.is-guides{background:#F0B6C6}
 #mwg.mws .mws-allb a:hover{transform:translateY(-1px)}
 #mwg.mws .mws-allb a:focus-visible{outline:3px solid #1D242B;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){#mwg.mws .mws-allb a{transition:none}}
 
 /* free tour: booking button right after the intro */
 #mwg.mws .mws-abook{justify-content:flex-start;margin:14px 0 0}
+
+/* list row icon badge (mixed guides): guide tint circle, icon in the guide ink */
+#mwg.mws .mws-rows .mwg-r5 .n.is-ic svg{width:17px;height:17px;color:var(--pt);display:block}
