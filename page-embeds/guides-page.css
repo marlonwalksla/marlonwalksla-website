@@ -870,15 +870,6 @@ html.mws-page .mws-places .mws-more-x{display:none}
 .mws-contact{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;margin:16px 0 0}
 .mws-contact a{min-height:44px;display:inline-flex;align-items:center;font:500 16px "Fredoka",sans-serif;color:var(--ink2)!important;text-decoration:underline!important;text-underline-offset:3px}
 .mws-contact .mws-wa{color:#157A3B!important}
-@media (min-width:1024px){
-  #mwg.mws .mwg-env.mws-bench{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0 14px;align-items:start}
-  #mwg.mws .mwg-env.mws-bench .mwg-mapwrap{grid-column:1;grid-row:1;position:sticky;top:84px;height:560px!important}
-  #mwg.mws .mwg-env.mws-bench .mwg-list5,#mwg.mws .mwg-env.mws-bench .mwg-cardslot{grid-column:2;grid-row:1;margin-top:0}
-  #mwg.mws .mwg-env.mws-bench .mwg-list5{max-height:560px;overflow-y:auto;padding-right:2px}
-  #mwg.mws .mwg-env.has-card .mwg-mapwrap{height:560px!important}
-  #mwg.mws .mwg-pan8{height:auto!important;max-height:300px}
-  html.mws-page .mws-places .w-dyn-items{grid-template-columns:1fr 1fr}
-}
 @media (max-width:767px){
   #mwg.mws .mwg-wrap.mwg-v5,#mwg.mws .mwl{padding:16px 14px 0}
   #mwg.mws .mwg-mapwrap{height:340px!important}
@@ -962,28 +953,87 @@ html.mws-page .mws-places .mwp-av a{color:var(--pt)!important;font-weight:600;te
 }
 @media (prefers-reduced-motion:reduce){html.mws-page .mws-places .mws-chev{transition:none}}
 
-/* Dec 13 compact accordion + mobile workbench */
-.mws-helper{display:none}
+/* Dec 14: pocket workbench (map + pills + always-open stop card; desktop split) */
+.mws-seo{position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;border:0!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;clip-path:inset(50%)!important;white-space:nowrap}
 .mws-sig{text-wrap:balance}
-html.mws-page .mws-places .w-dyn-items{align-items:start;gap:10px}
-html.mws-page .mws-places .mwp-pl.mws-acc-on{padding:0;border:1px solid color-mix(in srgb,var(--cb) 38%,#fff)!important;border-radius:14px!important;box-shadow:0 6px 18px rgba(84,62,40,.06)!important;background:#fff}
-html.mws-page .mws-places .mwp-pl.mws-acc-on.is-open{border:2px solid var(--cb)!important;border-radius:20px!important;box-shadow:var(--soft)!important}
-html.mws-page .mws-places .mws-acc-orig{display:none!important}
-html.mws-page .mws-places .mws-acc-h{margin:0;font:inherit}
-html.mws-page .mws-places .mws-acc{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:0 14px;border:0;background:transparent;border-radius:inherit;text-align:left;cursor:pointer;color:var(--ink2)}
-html.mws-page .mws-places .mws-acc-n{flex:none;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--pf);color:var(--pt);font:600 15px/1 "Fredoka",sans-serif}
-html.mws-page .mws-places .mws-acc-t{flex:1;min-width:0;display:flex;flex-direction:column}
-html.mws-page .mws-places .mws-acc-name{font:400 18px/1.2 "Lilita One",sans-serif;color:#1D242B;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-html.mws-page .mws-places .mws-acc-hood{font:400 14px/1.3 "Nunito",sans-serif;color:#3A4148;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-html.mws-page .mws-places .mws-acc-c{flex:none;color:var(--pt);transition:transform .2s ease-out}
-html.mws-page .mws-places .mws-acc[aria-expanded="true"] .mws-acc-c{transform:rotate(180deg)}
-html.mws-page .mws-places .mws-acc-b{padding:4px 16px 14px}
-html.mws-page .mws-places .mws-acc-b[hidden]{display:none}
-html.mws-page .mws-places .mws-onmap{display:flex;justify-content:flex-end;margin-top:6px}
-html.mws-page .mws-places .mws-onmap-b{min-height:44px;padding:0 6px;border:0;background:transparent;color:var(--pt);font:600 15.5px "Fredoka",sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-html.mws-page .mws-places .mws-more{background:var(--pf);color:var(--pt);border:0}
+#mwg.mws .mwg-env.mws-bench{display:block;position:relative;padding:12px!important;overflow:hidden}
+#mwg.mws .mwg-env.mws-bench .mwg-mapwrap{height:280px!important;min-height:0!important;position:relative;border-radius:16px!important}
+.mws-pillbar{position:relative;display:flex;gap:8px;overflow-x:auto;padding:10px 2px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.mws-pillbar::-webkit-scrollbar{display:none}
+.mws-pills-in{display:flex;gap:8px}
+.mws-ps,.mws-sv{flex:none;min-height:44px;padding:0 14px;border:1.5px solid color-mix(in srgb,var(--cb) 45%,#fff);border-radius:999px;background:#fff;color:var(--ink2);font:500 15px/1 "Fredoka",sans-serif;white-space:nowrap;cursor:pointer}
+.mws-ps b{font-weight:600;color:var(--pt)}
+.mws-ps.is-active{background:var(--pt);border-color:var(--pt);color:#fff}
+.mws-ps.is-active b{color:#fff}
+.mws-sv{background:var(--pf);color:var(--pt);border-color:transparent;font-weight:600}
+.mws-sv[aria-pressed="true"]{background:var(--pt);color:#fff}
+.mws-ps[hidden],.mws-sv[hidden]{display:none}
+.mws-panel{min-width:0}
+.mws-card{display:flex;flex-direction:column;min-width:0}
+.mws-cbar{display:flex;align-items:center;gap:8px;padding:2px 0 6px;border-bottom:1px solid var(--line,rgba(29,36,43,.1))}
+.mws-step{display:flex;align-items:center;gap:6px}
+.mws-st-b{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:44px;height:44px;padding:0 12px;border:0;border-radius:999px;background:#F6EFE4;color:var(--ink2);font:500 15px/1 "Fredoka",sans-serif;cursor:pointer}
+.mws-st-b:hover{background:#EFE4D2}
+.mws-st-c{min-width:62px;text-align:center;font:600 15px/1 "Fredoka",sans-serif;color:var(--ink2)}
+.mws-all-b{min-height:44px;padding:0 6px;border:0;background:transparent;color:var(--pt);font:600 15px/1 "Fredoka",sans-serif;cursor:pointer;margin-left:auto;white-space:nowrap}
+.mws-all-b:hover{text-decoration:underline;text-underline-offset:3px}
+.mws-card .d{display:none}
+.mws-cscroll{padding:12px 2px 6px}
+.mws-tr{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.mws-ct{margin:0;padding-top:4px;font:400 22px/1.15 "Lilita One",sans-serif;color:#1D242B;min-width:0;overflow-wrap:anywhere}
+.mws-bm{flex:none;width:44px;height:44px;display:grid;place-items:center;margin:-4px -6px 0 0;border:0;border-radius:50%;background:transparent;color:var(--pt);cursor:pointer}
+.mws-bm:hover{background:var(--pf)}
+.mws-ad{display:inline-flex;align-items:center;gap:6px;min-height:44px;font:600 14.5px/1.3 "Nunito",sans-serif;color:var(--pt)!important;text-decoration:none!important}
+.mws-ad span{text-decoration:underline;text-underline-offset:3px}
+.mws-ad svg{flex:none}
+.mws-meta{margin:0;font:500 14px/1.5 "Fredoka",sans-serif;color:#3A4148}
+.mws-sepb{font-style:normal;margin:0 8px;color:#3A4148;opacity:.45}
+.mws-pr{color:#1D242B;font-weight:600}
+.mws-pr-d{opacity:.28}
+.mws-tags{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.mws-tags li{padding:4px 12px;border-radius:999px;background:var(--pf);color:var(--pt);font:500 13.5px/1.3 "Fredoka",sans-serif}
+.mws-desc{margin:12px 0 0;font:400 16px/1.6 "Nunito",sans-serif;color:#1D242B}
+.mws-tip{margin:12px 0 0;padding:10px 14px;border-radius:14px;background:#FDEFC8}
+.mws-tip .mws-tip-h{margin:0 0 2px;font:700 22px/1.1 "Caveat",cursive;color:#9E3054}
+.mws-tip p{margin:0 0 6px;font:400 15.5px/1.55 "Nunito",sans-serif;color:#1D242B}
+.mws-tip p:last-child{margin-bottom:0}
+.mws-ph{margin:12px 0 0}
+.mws-ph img{display:block;width:100%;height:170px;object-fit:cover;border-radius:12px;background:var(--pf)}
+.mws-card .mwg-tabs8{margin-top:14px}
+.mws-card .mwg-pan8{height:auto!important;max-height:none!important;min-height:0!important;overflow:visible!important}
+.mwg-mk-lab{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);max-width:190px;padding:5px 11px;border-radius:999px;background:#fff;color:#1D242B;font:600 14px/1.2 "Fredoka",sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 2px 8px rgba(29,36,43,.25);pointer-events:none}
+.mws-lh{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 0 8px}
+.mws-lt{margin:0;font:400 22px/1.15 "Lilita One",sans-serif;color:#1D242B}
+.mws-listv .mwg-r5.cur{border-color:var(--cb)!important;background:var(--pf)}
+.mws-rbm{flex:none;margin-left:auto;color:var(--pt)}
+.mws-backstop{margin:12px 0 0;min-height:44px;padding:0 6px;border:0;background:transparent;color:var(--pt);font:600 15px "Fredoka",sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#mws-end .mws-mnote{max-width:620px;margin:0 auto 14px;text-align:left;background:#FCEADE;border-radius:16px;padding:16px 18px}
+#mws-end .mws-mnote p{font-size:16px;line-height:1.6;margin:0 0 8px;color:var(--text)}
 @media (max-width:1023px){
-  #mwg.mws .mwg-env.mws-bench .mwg-list5{display:none!important}
-  #mwg.mws .mwg-env.mws-bench:not(.has-card) .mws-helper{display:block;margin:0;padding:12px 4px 2px;text-align:center;font:600 15px/1.3 "Nunito",sans-serif;color:var(--text)}
+  .mws-all-b{margin-left:auto}
+  .mws-card .m{display:inline}
+  .mws-card .mws-st-b .m{display:inline}
 }
-@media (prefers-reduced-motion:reduce){html.mws-page .mws-places .mws-acc-c{transition:none}}
+@media (max-width:374px){
+  #mwg.mws .mwg-env.mws-bench .mwg-mapwrap{height:270px!important}
+  .mws-st-b{padding:0 8px}
+  .mws-st-c{min-width:54px}
+}
+@media (min-width:1024px){
+  #mwg.mws .mwg-env.mws-bench{display:grid;grid-template-columns:minmax(0,56fr) minmax(0,44fr);gap:0 16px;height:640px;box-sizing:border-box;align-items:stretch}
+  #mwg.mws .mwg-env.mws-bench .mwg-mapwrap{grid-column:1;grid-row:1;height:100%!important}
+  .mws-pillbar{display:none}
+  .mws-panel{grid-column:2;grid-row:1;height:100%;min-height:0;overflow:hidden;display:flex;flex-direction:column}
+  .mws-cardwrap{height:100%;min-height:0}
+  .mws-card{height:100%;min-height:0}
+  .mws-cscroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-right:6px}
+  .mws-listv{height:100%;overflow-y:auto;overscroll-behavior:contain;padding-right:4px}
+  .mws-card .d{display:inline}
+  .mws-card .m{display:none}
+  .mws-all-b{order:-1;margin-left:0}
+  .mws-step{margin-left:auto}
+  .mws-ct{font-size:24px}
+  .mws-st-b{padding:0;width:44px}
+}
+@media (prefers-reduced-motion:reduce){.mws-ps{transition:none}}
+
