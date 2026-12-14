@@ -463,6 +463,9 @@
     if (!G) { root.innerHTML = '<div class="mwg-wrap"><p class="mwg-load">' + esc(T.nf) + ' <a href="' + HUB + '">' + esc(T.back) + '</a></p></div>'; return; }
     root.style.setProperty('--ink', G.ink);
     if (G.mode === 'list') return renderList();
+    /* speed: the first stop's photo is the biggest thing on screen; ask for it right away (the card builds a moment later) */
+    try { var p1 = document.querySelector('.mwp-pl[data-order="1"] img[data-k="photo"]'), u1 = p1 && (p1.getAttribute('src') || '').trim();
+      if (/^https?:/.test(u1) && !/^#stop-(?!1$)/.test(location.hash)) { var pl = document.createElement('link'); pl.rel = 'preload'; pl.as = 'image'; pl.href = u1; pl.setAttribute('fetchpriority', 'high'); document.head.appendChild(pl); } } catch (e) {}
     [['en', '/guides/' + G.slug.en], ['es', '/guias/' + G.slug.es], ['x-default', '/guides/' + G.slug.en]].forEach(function (x) {
       var l = document.createElement('link'); l.rel = 'alternate'; l.hreflang = x[0]; l.href = 'https://www.marlonwalksla.com' + x[1]; document.head.appendChild(l);
     });
