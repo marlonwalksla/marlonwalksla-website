@@ -30,7 +30,8 @@ body { background: #F6EFE4; }
 .eg-sec.is-trivia { --ac: var(--pink); --tint: var(--pink-t); --acc-i: var(--pink-i); }
 .eg-sec.is-missions { --ac: var(--green); --tint: var(--green-t); --acc-i: var(--green-i); }
 .eg-head { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; padding: 12px 18px; background: none; border: 0; cursor: pointer; text-align: left; }
-.eg-head h2 { flex: 1 1 auto; margin: 0; font-family: "Lilita One", sans-serif; font-weight: 400; font-size: 1.4rem; line-height: 1.15; color: var(--ink); }
+.eg-h2 { margin: 0; font-size: inherit; line-height: inherit; }
+.eg-ht { flex: 1 1 auto; font-family: "Lilita One", sans-serif; font-weight: 400; font-size: 1.4rem; line-height: 1.15; color: var(--ink); }
 .eg-tally { flex: none; padding: 3px 12px; border-radius: 999px; background: var(--tint); color: var(--acc-i); font: 600 .95rem "Fredoka", sans-serif; }
 .eg-chev { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--tint); position: relative; }
 .eg-chev::before { content: ""; position: absolute; left: 50%; top: 45%; width: 8px; height: 8px; border-right: 2.5px solid var(--acc-i); border-bottom: 2.5px solid var(--acc-i); transform: translate(-50%, -50%) rotate(45deg); }

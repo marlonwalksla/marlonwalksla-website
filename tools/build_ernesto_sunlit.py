@@ -41,8 +41,8 @@ def task(text, p, extra=""):
 
 
 def sec(cls, sid, title, tally_id, body):
-    return (f'<section class="eg-sec {cls}" id="{sid}"><button type="button" class="eg-head" aria-expanded="true" aria-controls="{sid}-b">'
-            f'<h2>{title}</h2><span class="eg-tally" id="{tally_id}">0 pts</span><span class="eg-chev" aria-hidden="true"></span></button>'
+    return (f'<section class="eg-sec {cls}" id="{sid}"><h2 class="eg-h2"><button type="button" class="eg-head" aria-expanded="true" aria-controls="{sid}-b">'
+            f'<span class="eg-ht">{title}</span><span class="eg-tally" id="{tally_id}">0 pts</span><span class="eg-chev" aria-hidden="true"></span></button></h2>'
             f'<div class="eg-body" id="{sid}-b">{body}</div></section>')
 
 
