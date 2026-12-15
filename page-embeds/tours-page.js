@@ -12,6 +12,7 @@
   function faq() {
     var q = document.querySelector('.tvq'); if (!q || q.dataset.on) return; q.dataset.on = '1';
     var all = q.querySelectorAll('details');
+    if (all.length && !q.querySelector('details[open]')) all[0].open = true; /* Dec 14: first answer open on load */
     all.forEach(function (d) { d.addEventListener('toggle', function () {
       if (!d.open) return; all.forEach(function (o) { if (o !== d) o.open = false; });
       try { if (window.gtag) gtag('event', 'tours_faq_open', { question: d.querySelector('summary').textContent, page_path: location.pathname }); } catch (e) {}
