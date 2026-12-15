@@ -183,7 +183,8 @@ def check_images(pg, raw_text):
             out.append(('Image size', f'no width/height: {name}'))
         if i >= LAZY_FREE_IMAGES and (a.get('loading') or '').lower() != 'lazy' and (a.get('fetchpriority') or '').lower() != 'high':
             out.append(('Lazy loading', f'image #{i+1} has no loading="lazy": {name}'))
-    for m in re.finditer(r'raw\.githubusercontent\.com[^\s"\'<>)]*', raw_text):
+    # HTML comments are notes, not fetches: skip them
+    for m in re.finditer(r'raw\.githubusercontent\.com[^\s"\'<>)]*', re.sub(r'<!--.*?-->', '', raw_text, flags=re.S)):
         out.append(('Raw GitHub fetch', m.group(0)[:120]))
     return out
 
@@ -318,7 +319,7 @@ def main():
                 except Exception:
                     continue
                 f = repo_findings.setdefault(rel, [])
-                for m in re.finditer(r'raw\.githubusercontent\.com[^\s"\'<>)]*', raw):
+                for m in re.finditer(r'raw\.githubusercontent\.com[^\s"\'<>)]*', re.sub(r'<!--.*?-->', '', raw, flags=re.S)):
                     f.append(('Raw GitHub fetch', m.group(0)[:120]))
                 if fn.endswith('.html'):
                     pg = Page(); pg.feed(raw)
