@@ -1,0 +1,29 @@
+/* About (/about) and Sobre mi (/sobre-mi), Dec 14, 2026. Signature pink. Needs sunlit-core.css first.
+   Words live in each page's Webflow embed (tools/build_about_sunlit.py); this file is the look only. */
+.sl-about .ab-hero .sl-frame { --ar: 1 / 1; --pos: 50% 85%; max-width: 380px; justify-self: center; width: 100%; }
+.sl-about .ab-rate { font-family: "Fredoka", sans-serif; font-weight: 600; margin: 0 0 18px; color: var(--text); }
+.sl-about .ab-rate span { color: #B8860B; letter-spacing: 1px; margin-right: 4px; }
+.sl-about .ab-hl { background: linear-gradient(transparent 58%, #F7D3DE 58%); padding: 0 2px; }
+.sl-about .ab-story { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 30px; align-items: start; }
+.sl-about .ab-story .sl-card { --ac: #D46A8C; padding: 24px 24px 14px; }
+.sl-about .ab-story .sl-card:nth-of-type(2) { --ac: #3A86A8; } .sl-about .ab-story .sl-card:nth-of-type(3) { --ac: #5A9367; } .sl-about .ab-story .sl-card:nth-of-type(4) { --ac: #E07A5F; }
+.sl-about .ab-ch { font-family: "Caveat", "Segoe Script", cursive; font-weight: 700; font-size: 1.35rem; color: var(--hand); margin: 0 0 2px; }
+.sl-about .ab-story .sl-frame { margin: 14px 10px; }
+.sl-about .ab-story .sl-frame.is-b { --rot: -1.4deg; --fr: #F0B6C6; }
+.sl-about .ab-story a { color: var(--sig-ink); font-weight: 700; }
+.sl-about .ab-head { max-width: 720px; margin: 0 auto 26px; text-align: center; }
+.sl-about .ab-cols .sl-card h3 { margin-bottom: 4px; }
+.sl-about .ab-tag { display: inline-block; font-family: "Fredoka", sans-serif; font-weight: 600; font-size: .85rem; padding: 2px 10px; border-radius: 999px; background: #DFF0E3; color: #2E6B3E; margin: 0 0 8px; }
+.sl-about .ab-tag.is-blue { background: #DDF0F9; color: #2A6C8A; }
+.sl-about .ab-gap { margin-top: 30px; }
+.sl-about .ab-ern { display: grid; grid-template-columns: minmax(0, .55fr) minmax(0, 1.45fr); gap: 36px; align-items: center; }
+.sl-about .ab-ern img { display: block; width: 100%; max-width: 230px; height: auto; margin: 0 auto; }
+.sl-about .ab-end { text-align: center; }
+.sl-about .ab-end .sl-btns { justify-content: center; }
+@media (max-width: 860px) {
+  .sl-about .ab-hero .sl-frame { order: -1; max-width: 320px; }
+  .sl-about .ab-story { grid-template-columns: 1fr; }
+  .sl-about .ab-story .sl-frame { max-width: 420px; margin: 8px auto; width: 100%; }
+  .sl-about .ab-ern { grid-template-columns: 1fr; gap: 14px; text-align: center; }
+  .sl-about .ab-ern img { max-width: 170px; }
+}
