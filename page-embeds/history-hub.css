@@ -1,7 +1,8 @@
 /* History hubs (/history, /historia-de-los-angeles) on the Sunlit shell, Dec 15, 2026. Signature pink. Needs sunlit-core.css first.
    Words live in each hub's Webflow embed (tools/build_history_hub_sunlit.py); this file is the look only. */
 .sl-hist .hh-head { max-width: 720px; margin: 0 auto 26px; text-align: center; }
-.sl-hist .hh-stops { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 24px; }
+.sl-hist .hh-stops { display: flex; flex-wrap: wrap; justify-content: center; gap: 22px; }
+.sl-hist .hh-stops .hh-card { flex: 0 1 196px; }
 .sl-hist .hh-card { display: flex; flex-direction: column; text-decoration: none !important; color: var(--ink) !important; background: #FFFFFF; border: 2px solid #D46A8C; border-radius: 20px;
   box-shadow: var(--soft); overflow: hidden; transition: transform .18s ease-out, box-shadow .18s ease-out; }
 .sl-hist .hh-card:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(84, 62, 40, .12); }
@@ -19,5 +20,5 @@
 .sl-hist .hh-more { font-family: "Fredoka", sans-serif; font-weight: 600; color: var(--sig-ink); }
 .sl-hist .hh-end { text-align: center; }
 .sl-hist .hh-end .sl-btns { justify-content: center; }
-@media (max-width: 640px) { .sl-hist .hh-big { grid-template-columns: 1fr; } .sl-hist .hh-stops { grid-template-columns: 1fr; max-width: 360px; margin: 0 auto; } }
+@media (max-width: 640px) { .sl-hist .hh-big { grid-template-columns: 1fr; } .sl-hist .hh-stops .hh-card { flex: 1 1 100%; max-width: 360px; } }
 @media (prefers-reduced-motion: reduce) { .sl-hist .hh-card { transition: none; } .sl-hist .hh-card:hover { transform: none; } }
