@@ -34,6 +34,22 @@ CDN = "https://cdn.prod.website-files.com/6a050f29c558b4d909196aad/"
 SITE = "https://www.marlonwalksla.com"
 WA = "https://wa.me/12692670410"
 
+# Dec 14, 2026: explicit width/height on every photo (no layout jump; QA linter). Sizes cached in tools/tour-img-dims.json.
+import json as _json, io as _io, urllib.request as _ur
+_DIMS_F = ROOT / "tools" / "tour-img-dims.json"
+_DIMS = _json.loads(_DIMS_F.read_text()) if _DIMS_F.exists() else {}
+def wh(url):
+    if url not in _DIMS:
+        from PIL import Image
+        data = _ur.urlopen(_ur.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=60).read()
+        w, h = Image.open(_io.BytesIO(data)).size
+        _DIMS[url] = [w, h]
+        _DIMS_F.write_text(_json.dumps(_DIMS, indent=1))
+    w, h = _DIMS[url]
+    return f'width="{w}" height="{h}" '
+# Dec 14, 2026: notes added in Webflow after Dec 9, kept here so a rebuild does not drop them.
+EXTRA_NOTE = {("sunset", "en"): "Bring comfortable shoes and water. If extreme heat or rain is expected, Marlon messages your group before the tour and you decide together."}
+
 # Cal.com event types. price = what the tour costs the group; deposit = what Cal.com takes at booking (half).
 CAL = {
     "sunset": dict(link="marlonwalksla/sunset-hike", price=189, deposit=94.50),
@@ -59,7 +75,7 @@ UI = {
    wa_q="¿Quieres algo distinto, o son un grupo más grande?", wa_a="Escríbele a Marlon",
    pay_dep="Reserva con {d} hoy (la mitad) y el resto el día del tour: efectivo, tarjeta, Venmo, PayPal o Revolut. Cancelación gratis hasta 48 horas antes.",
    pay_nodep="No pagas nada ahora. Pagas el día del tour: efectivo, tarjeta, Venmo, PayPal o Revolut. Cancelación gratis hasta 48 horas antes.",
-   group="por grupo", stops_h="Qué vas a hacer", say_h="Lo que dicen los invitados", faq_h="Bueno saber",
+   group="por grupo", stops_h="Qué vas a hacer", say_h="Lo que dicen los invitados", faq_h="Bueno saberlo",
    diy_h="¿Prefieres ir por tu cuenta?", diy_a="Abre la guía gratis Turista en LA", guide="/guias/turista-en-la",
    stars="5 estrellas", lang="es"),
 }
@@ -267,12 +283,13 @@ def embed(key, lang):
         pay += f'\n   <p class="tq-pay" data-for="full">{pay_line(L, t["add"])}</p>'
     cam = ""
     if d.get("cam_h"):
-        prints = "".join(f'<img src="{CDN + p}" alt="{a(al)}" loading="lazy" decoding="async">' for p, al in zip(t["prints"], d["prints_alt"]))
-        cam = (f'\n  <div class="tq-cam"><figure class="tq-ph"><img src="{CDN + t["cam_img"]}" alt="{a(d["cam_alt"])}" loading="lazy" decoding="async"></figure>'
+        prints = "".join(f'<img {wh(CDN + p)}src="{CDN + p}" alt="{a(al)}" loading="lazy" decoding="async">' for p, al in zip(t["prints"], d["prints_alt"]))
+        cam = (f'\n  <div class="tq-cam"><figure class="tq-ph"><img {wh(CDN + t["cam_img"])}src="{CDN + t["cam_img"]}" alt="{a(d["cam_alt"])}" loading="lazy" decoding="async"></figure>'
                f'<div><h2>{d["cam_h"]}</h2>' + "".join(f"<p>{p}</p>" for p in d["cam_p"])
                + f'<div class="tq-prints">{prints}</div></div></div>')
     diy = d.get("diy") or DRIVE_DIY[lang]
-    return f"""<!-- Tour page: {key} ({lang}). Words live here; look and booking script: page-embeds/tour-page.css/.js @ {SHA[:7]}. Built by tools/build_tour_pages.py (Dec 9, 2026). -->
+    extra = f'\n  <p class="tq-note">{EXTRA_NOTE[(key, lang)]}</p>' if (key, lang) in EXTRA_NOTE else ""
+    return f"""<!-- Tour page: {key} ({lang}). Words live here; look and booking script: page-embeds/tour-page.css/.js @ {SHA[:7]}. Built by tools/build_tour_pages.py (Dec 9, 2026; Sunlit green Dec 14). -->
 <link rel="stylesheet" href="{GH}tour-page.css">
 <section class="tq" id="tour" data-tone="{t['tone']}" data-cal-tour="{c['link']}"{full_attr} data-en="/{t['slug']['en']}" data-es="/{t['slug']['es']}" lang="{L['lang']}">
  <div class="tq-env"><div class="tq-in">
@@ -285,11 +302,11 @@ def embed(key, lang):
     <p class="tq-lead">{d['lead']}</p>
     <a class="tq-btn" href="#tq-book">{d['btn']}</a>
    </div>
-   <figure class="tq-ph"><img src="{CDN + t['img']}" alt="{a(d['alt'])}" decoding="async" fetchpriority="high"></figure>
+   <figure class="tq-ph"><img {wh(CDN + t['img'])}src="{CDN + t['img']}" alt="{a(d['alt'])}" loading="eager" decoding="async" fetchpriority="high"></figure>
   </div>{cam}
   <h2 class="tq-h2">{L['stops_h']}</h2>
   <ol class="tq-stops">{stops}</ol>
-  <p class="tq-note">{note}</p>
+  <p class="tq-note">{note}</p>{extra}
   <h2 class="tq-h2">{L['say_h']}</h2>
   <div class="tq-qs">{quotes}</div>
   <div class="tq-book" id="tq-book">
