@@ -20,5 +20,15 @@
 .sl-hist .hh-more { font-family: "Fredoka", sans-serif; font-weight: 600; color: var(--sig-ink); }
 .sl-hist .hh-end { text-align: center; }
 .sl-hist .hh-end .sl-btns { justify-content: center; }
-@media (max-width: 640px) { .sl-hist .hh-big { grid-template-columns: 1fr; } .sl-hist .hh-stops .hh-card { flex: 1 1 100%; max-width: 360px; } }
+@media (max-width: 640px) {
+  .sl-hist .hh-big { grid-template-columns: 1fr; }
+  /* Phone: each stop is a row (photo left, words right) so all five fit in about two screens */
+  .sl-hist .hh-stops { gap: 14px; }
+  .sl-hist .hh-stops .hh-card { flex: 1 1 100%; max-width: 480px; flex-direction: row; align-items: center; gap: 4px; padding: 14px 12px 14px 16px; }
+  .sl-hist .hh-card .sl-frame { flex: 0 0 96px; width: 96px; margin: 6px 0; padding: 6px; }
+  .sl-hist .hh-card .sl-frame::before { width: 40px; height: 12px; top: -6px; }
+  .sl-hist .hh-body { padding: 0 0 0 12px; text-align: left; }
+  .sl-hist .hh-stop { margin-bottom: 4px; }
+  .sl-hist .hh-body p { font-size: .95rem; line-height: 1.45; }
+}
 @media (prefers-reduced-motion: reduce) { .sl-hist .hh-card { transition: none; } .sl-hist .hh-card:hover { transform: none; } }
