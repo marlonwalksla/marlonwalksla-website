@@ -1039,7 +1039,7 @@ body, .main-wrapper {
   color: #ffffff; 
   padding: 2.5rem 0 1rem 0; 
   width: 100%;
-  border-top: 2px solid #ff007f; /* Ernesto's Magenta */
+  border-top: 0; /* Dec 15, 2026: magenta top line removed site-wide (Sunlit footer) */
 }
 
 .custom-footer .container {
