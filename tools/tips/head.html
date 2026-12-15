@@ -1,0 +1,30 @@
+<!-- Nov 10, 2026: /tips virtual tipping page. Restyled Dec 15, 2026 (Sunlit Wave 3), same look as /gracias: linen page, one cream card with the papel picado banner, white buttons with soft shadows, the card button (Stripe) in gold as the main action. No airmail border, grid paper, black outlines or offset shadows. Markup and links come from the page footer script (unchanged: card, PayPal, Revolut, Venmo, Back; GA "qr_tap"). Not for search: noindex. Language: set from ?lang= or the phone's language BEFORE the site scripts run; the header EN|ES switch reloads with ?lang=. The duplicated group embed (.gv) is hidden. Copy in the repo: tools/tips/head.html. -->
+<meta name="robots" content="noindex, nofollow">
+<script>(function(){var q=new URLSearchParams(location.search).get('lang');document.documentElement.lang=q==='es'||q==='en'?q:((navigator.language||'en').toLowerCase().indexOf('es')===0?'es':'en');})();</script>
+<style>
+.gv{display:none!important}
+body{background:#F6EFE4}
+.et{--ink:#1D242B;--text:#3F4750;--line:rgba(84,62,40,.12);--soft:0 8px 22px rgba(84,62,40,.08);--hand:#9E3054;display:block;background:#F6EFE4;color:var(--ink);font-family:"Nunito",system-ui,sans-serif;font-size:17px;line-height:1.5;overflow-x:clip}
+.et *,.et *::before,.et *::after{box-sizing:border-box}
+.et-wrap{max-width:540px;margin:0 auto;padding:16px 12px 48px}
+.et-card{position:relative;background:#FFFDF8 url("https://cdn.prod.website-files.com/6a050f29c558b4d909196aad/6b1ca03bfaaf7380cc267c43_papel-picado-110.webp") center 10px/auto 40px repeat-x;border:1px solid var(--line);border-radius:24px;box-shadow:0 10px 28px rgba(84,62,40,.08);padding:62px 16px 20px}
+.et-mark{display:none!important}
+.et h1{font-family:"Lilita One","Fredoka",sans-serif;font-weight:400;font-size:clamp(1.9rem,7.5vw,2.5rem);line-height:1.05;text-align:center;margin:0 0 8px;color:var(--ink);text-wrap:balance}
+.et-sub{text-align:center;font-weight:600;color:var(--text);margin:0 auto 16px;max-width:28em}
+.et-sub[style*="1E6B3A"]{display:table;padding:4px 14px;border-radius:999px;background:#DFF0E3;color:#2E6B3E!important}
+.et-list{display:grid;gap:12px}
+.et-btn{display:flex;align-items:center;gap:12px;min-height:58px;width:100%;text-align:left;font:600 1.08rem "Fredoka",sans-serif;color:var(--ink)!important;text-decoration:none!important;background:#fff;border:1px solid var(--line);border-radius:18px;padding:8px 16px 8px 10px;box-shadow:var(--soft);cursor:pointer;transition:transform .18s ease-out,box-shadow .18s ease-out}
+.et-btn:hover{transform:translateY(-1px);box-shadow:0 12px 26px rgba(84,62,40,.12)}
+.et-btn:focus-visible{outline:3px solid #2A6C8A;outline-offset:3px}
+.et-btn.main{background:#F4C430;border-color:transparent;box-shadow:0 8px 20px rgba(244,196,48,.35)}
+.et-btn.main small{color:#3B3320}
+.et-ico{flex:none;width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:50%;border:0;background:#fff!important}
+.et-ico.logo{border-radius:0;background:transparent!important}.et-ico.logo svg{width:40px;height:40px;display:block}
+.et-ico.logo svg rect[stroke]{stroke:rgba(84,62,40,.18)}
+.et-ern{flex:none;width:44px;height:54px;display:flex;align-items:center;justify-content:center;margin:-4px 0}.et-ern img{max-width:100%;max-height:100%;width:auto;height:auto;display:block}
+.et-btn>span:last-child{min-width:0}
+.et-btn small{display:block;font:500 .85rem "Nunito",sans-serif;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.et-sign{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:20px;font-family:"Caveat","Fredoka",cursive;font-weight:700;font-size:1.9rem;line-height:1;color:var(--hand);transform:rotate(-2deg)}
+.et-sign img{height:64px;width:auto;transform:rotate(4deg)}
+@media(prefers-reduced-motion:reduce){.et-btn{transition:none}}
+</style>

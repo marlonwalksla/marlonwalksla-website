@@ -1,0 +1,37 @@
+/* Terms (/terms) and Privacy (/privacy-policy) on the Sunlit shell. Dec 15, 2026 (Wave 3).
+   Same markup as the Oct drafts (.tp, .tp-wrap, .tp-h1, .tp-h2, .tp-todo, .tp-draft-bar), so the words in
+   Webflow stay as they are. Replaces tour-pages.css on these two pages. Needs sunlit-core.css first.
+   Look: linen page, one cream reading card (max 760px) with the papel picado banner, Nunito body,
+   Lilita headings, gold accent under each section heading. .tp-todo stays red on purpose (to fill in). */
+body { background: #F6EFE4; }
+.tp { --ink: #1D242B; --text: #3F4750; --line: rgba(84, 62, 40, .12); background: #F6EFE4; color: var(--text); padding: 18px 14px 64px; }
+.tp *, .tp *::before, .tp *::after { box-sizing: border-box; }
+.tp-draft-bar {
+  display: table; margin: 0 auto 16px; padding: 6px 16px; border-radius: 999px;
+  background: #FDEFC8; color: #6B4E00; font: 600 .9rem/1.4 "Fredoka", sans-serif; text-align: center;
+}
+.tp .tp-section { padding: 0; background: transparent; }
+.tp .tp-wrap {
+  max-width: 760px !important; margin: 0 auto; padding: 72px 40px 40px;
+  background: #FFFDF8 url("https://cdn.prod.website-files.com/6a050f29c558b4d909196aad/6b1ca03bfaaf7380cc267c43_papel-picado-110.webp") center 12px / auto 44px repeat-x;
+  border: 1px solid var(--line); border-radius: 26px; box-shadow: 0 10px 28px rgba(84, 62, 40, .08);
+  font-family: "Nunito", system-ui, sans-serif; font-size: 1.0625rem; line-height: 1.7;
+}
+.tp .tp-h1 { font-family: "Lilita One", sans-serif; font-weight: 400; font-size: clamp(2.1rem, 6vw, 3rem); line-height: 1.05; color: var(--ink); margin: 0 0 6px; text-align: center; }
+.tp .tp-h1 + p { text-align: center; margin: 0 0 26px; font-family: "Fredoka", sans-serif; font-weight: 500; }
+.tp .tp-h2 {
+  font-family: "Lilita One", sans-serif !important; font-weight: 400; font-size: 1.4rem !important; line-height: 1.2; color: var(--ink);
+  margin: 32px 0 10px !important; padding-bottom: 6px; background: linear-gradient(#F4C430, #F4C430) left bottom / 44px 4px no-repeat;
+}
+.tp p, .tp li { color: var(--text) !important; }
+.tp p { margin: 0 0 1em; }
+.tp ul { padding-left: 1.3em; margin: 0 0 1.1em; }
+.tp li { margin-bottom: .5em; }
+.tp li::marker { color: #E0A800; }
+.tp strong { color: var(--ink); font-weight: 700; }
+.tp a { color: #2A6C8A; font-weight: 700; text-decoration: underline; text-decoration-color: #9ECDE6; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.tp .tp-todo { color: #B42318 !important; background: #FDECEC; border-radius: 4px; padding: 0 4px; }
+@media (max-width: 640px) {
+  .tp { padding: 12px 10px 48px; }
+  .tp .tp-wrap { padding: 60px 18px 28px; border-radius: 22px; background-size: auto 36px; }
+}
