@@ -1,0 +1,235 @@
+/* ==========================================================================
+   story-page.css - MarlonWalksLA
+   Dec 15, 2026 (Sunlit Wave 2). The History articles (/history/<slug>, /historias/<slug>)
+   on the locked Sunlit shell, signature pink. Replaces story-postcard.css (Dec 8).
+   Same markup and opt-in: the CMS templates mark <main data-mw-story="en|es"> and link this
+   file pinned to a commit, after sunlit-core.css (fonts and the footer fix come from there).
+   Order: cream top bookend (eyebrow, title, photo) > Quick answers > 720px reading column on
+   the linen with a blush facts note > cream sign-off bookend (free tour + LA Guides).
+   No hard black borders, no offset shadows, no airmail, no grid paper.
+   ========================================================================== */
+
+[data-mw-story] {
+  --ink: #1D242B;
+  --text: #3F4750;
+  --linen: #F6EFE4;
+  --cream: #FFFDF8;
+  --gold: #F4C430;
+  --sig: #D46A8C;
+  --sig-soft: #F0B6C6;
+  --sig-ink: #B43E63;
+  --sig-tint: #FBE8EC;
+  --hand: #9E3054;
+  --line: rgba(84, 62, 40, .12);
+  --soft: 0 10px 28px rgba(84, 62, 40, .08);
+  --tape: rgba(244, 206, 100, .78);
+  --banner: url("https://cdn.prod.website-files.com/6a050f29c558b4d909196aad/6b1ca03bfaaf7380cc267c43_papel-picado-110.webp");
+  display: block;
+  color: var(--ink);
+  background: var(--linen);
+}
+[data-mw-story] > .section { background: transparent; padding: 22px 16px 64px; }
+[data-mw-story] .container { max-width: 1080px; margin-left: auto; margin-right: auto; row-gap: 0; }
+
+/* ---------- Top bookend: cream card with the papel picado banner ---------- */
+/* The header and the photo sit inside one cream bookend: the header draws the top half,
+   the photo block draws the bottom half, so the two read as one card. */
+[data-mw-story] .container > .header {
+  position: relative; width: 100%; max-width: none; flex: 0 0 100%; box-sizing: border-box;
+  margin: 0; padding: 62px 28px 8px; text-align: center;
+  background: var(--cream) var(--banner) center 10px / auto 44px repeat-x;
+  border: 1px solid var(--line); border-bottom: 0; border-radius: 26px 26px 0 0;
+}
+[data-mw-story] [data-mw="eyebrow"] {
+  display: inline-block; margin: 0 auto 12px; padding: 3px 12px;
+  font-family: "Fredoka", sans-serif; font-weight: 600; font-size: .95rem; letter-spacing: .02em;
+  color: var(--sig-ink); background: var(--sig-tint); border-radius: 999px; transform: none;
+}
+[data-mw-story] .heading_hero {
+  font-family: "Lilita One", sans-serif; font-weight: 400;
+  font-size: clamp(2.3rem, 6vw, 3.9rem); line-height: 1.04; margin: 0 auto 14px; max-width: 18ch; color: var(--ink);
+}
+[data-mw-story] .heading_hero + div:not([class]) {
+  max-width: 40ch; margin: 0 auto 6px;
+  font-family: "Caveat", cursive; font-weight: 700; font-size: 1.6rem; line-height: 1.2; color: var(--hand);
+}
+[data-mw-story] .button-group { display: none; }
+
+/* Photo: pink frame with yellow tape, bottom half of the bookend */
+[data-mw-story] .container > .grid-item-manual {
+  position: relative; width: 100%; flex: 0 0 100%; max-width: none; box-sizing: border-box;
+  margin: 0 0 34px; padding: 22px 28px 40px; background: var(--cream);
+  border: 1px solid var(--line); border-top: 0; border-radius: 0 0 26px 26px;
+  box-shadow: var(--soft); transform: none;
+}
+[data-mw-story] .container > .grid-item-manual::before { display: none; }
+[data-mw-story] .image-ratio_3x2 {
+  position: relative; width: 100%; max-width: 600px; margin: 0 auto; aspect-ratio: 3 / 2; overflow: visible;
+  background: var(--sig-soft); padding: 12px; box-sizing: border-box; border-radius: 6px;
+  box-shadow: 0 12px 26px rgba(84, 62, 40, .14); transform: rotate(-1deg);
+}
+[data-mw-story] .image-ratio_3x2::before {
+  content: ""; position: absolute; top: -12px; left: 50%; width: 104px; height: 24px; margin-left: -52px;
+  background: var(--tape); transform: rotate(-3deg); z-index: 2; pointer-events: none;
+}
+[data-mw-story] .image-ratio_3x2 .image_cover {
+  position: absolute; inset: 12px; width: calc(100% - 24px); height: calc(100% - 24px);
+  object-fit: cover; display: block; border-radius: 2px;
+}
+
+/* ---------- Reading column on the linen ---------- */
+[data-mw-story] .container > .w-richtext {
+  position: relative; width: 100%; max-width: 720px; margin: 0 auto; padding: 0; box-sizing: border-box;
+  background: transparent; border: 0; border-radius: 0; box-shadow: none;
+  font-family: "Nunito", system-ui, sans-serif; font-size: 1.125rem; line-height: 1.72; color: var(--text);
+}
+[data-mw-story] .container > .w-richtext p,
+[data-mw-story] .container > .w-richtext li { font-size: inherit; line-height: inherit; color: var(--text); }
+[data-mw-story] .container > .w-richtext p { margin: 0 0 1.1em; }
+[data-mw-story] .container > .w-richtext h2 {
+  font-family: "Lilita One", sans-serif; font-weight: 400; font-size: clamp(1.6rem, 3.4vw, 2.1rem);
+  line-height: 1.12; margin: 1.7em 0 .5em; color: var(--ink);
+}
+[data-mw-story] .container > .w-richtext h3 {
+  font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 1.3rem; line-height: 1.25; margin: 1.4em 0 .4em; color: var(--ink);
+}
+[data-mw-story] .container > .w-richtext > h2:first-child { margin-top: 0; }
+[data-mw-story] .container > .w-richtext ul { padding-left: 1.3em; margin: 0 0 1.2em; }
+[data-mw-story] .container > .w-richtext li { margin-bottom: .45em; }
+[data-mw-story] .container > .w-richtext li::marker { color: var(--sig); }
+[data-mw-story] .container > .w-richtext strong { font-weight: 800; color: var(--ink); }
+[data-mw-story] .container > .w-richtext blockquote {
+  margin: 1.4em 0; padding: 4px 0 4px 18px; border-left: 4px solid var(--sig-soft);
+  font-family: "Caveat", cursive; font-weight: 700; font-size: 1.6rem; line-height: 1.25; color: var(--hand);
+}
+[data-mw-story] .container > .w-richtext figure { margin: 1.6em 0; }
+[data-mw-story] .container > .w-richtext img { border-radius: 14px; }
+
+/* The first paragraph (tickets, hours, where / perfect for) is a soft blush facts callout */
+[data-mw-story] .container > .w-richtext > p:first-child {
+  position: relative; margin: 0 0 1.8em; padding: 20px 22px 16px;
+  background: var(--sig-tint); border: 0; border-top: 4px solid var(--sig); border-radius: 14px;
+  box-shadow: none; transform: none; font-size: 1.05rem; line-height: 1.65; color: var(--ink);
+}
+[data-mw-story] .container > .w-richtext > p:first-child::before { display: none; }
+
+/* The article bodies end with a booking question + booking links; the sign-off bookend
+   is the one call to action, so those two closing lines are not shown. */
+[data-mw-story] .container > .w-richtext > p:last-child:has(a[href*="free-"], a[href*="#book"]),
+[data-mw-story] .container > .w-richtext > p:has(> strong:only-child):has(+ p:last-child a[href*="free-"], + p:last-child a[href*="#book"]) { display: none; }
+[data-mw-story] .container > .w-richtext > :nth-last-child(3):has(+ p + p:last-child a[href*="free-"]) { margin-bottom: 0; }
+[data-mw-story] .container > .w-richtext > p:last-child { margin-bottom: 0; }
+
+/* Links: pink ink with a soft underline (passes 4.5:1 on the linen) */
+[data-mw-story] .w-richtext a {
+  color: var(--sig-ink); font-weight: 700; text-decoration: underline;
+  text-decoration-color: var(--sig-soft); text-decoration-thickness: 2px; text-underline-offset: 3px;
+}
+[data-mw-story] .w-richtext a:hover { text-decoration-color: var(--sig); }
+
+/* ---------- Visual order (HTML order unchanged) ---------- */
+[data-mw-story] .container > .header { order: 0; }
+[data-mw-story] .container > .grid-item-manual { order: 1; }
+[data-mw-story] .container > .story-faq { order: 2; }
+[data-mw-story] .container > .w-richtext { order: 3; }
+[data-mw-story] .container > .story-data { order: 4; }
+[data-mw-story] .container > .w-embed { order: 5; }
+
+/* ---------- Quick answers: white cards with a pink top bar ---------- */
+[data-mw-story] .story-faq { width: 100%; max-width: 720px; margin: 0 auto 46px; padding-top: 0; border-top: 0; box-sizing: border-box; }
+[data-mw-story] .container > .w-richtext > p.mw-dup { display: none; }
+[data-mw-story] .story-faq > h2 {
+  font-family: "Lilita One", sans-serif; font-weight: 400; font-size: clamp(1.8rem, 4vw, 2.4rem);
+  line-height: 1.05; margin: 0 0 18px; color: var(--ink);
+}
+[data-mw-story] .story-faq .w-richtext h3 {
+  position: relative; margin: 16px 0 0; padding: 18px 22px 6px;
+  background: #fff; border: 1px solid var(--line); border-bottom: 0; border-top: 4px solid var(--sig);
+  border-radius: 18px 18px 0 0; box-shadow: none;
+  font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 1.2rem; line-height: 1.25; color: var(--ink);
+}
+[data-mw-story] .story-faq .w-richtext h3::before { display: none; }
+[data-mw-story] .story-faq .w-richtext h3 + p {
+  position: relative; margin: 0; padding: 2px 22px 18px;
+  background: #fff; border: 1px solid var(--line); border-top: 0; border-radius: 0 0 18px 18px;
+  box-shadow: var(--soft);
+  font-family: "Nunito", system-ui, sans-serif; font-size: 1.05rem; line-height: 1.6; color: var(--text);
+}
+[data-mw-story] .story-faq .w-richtext h3 + p::after { display: none; }
+[data-mw-story] .story-faq .w-richtext h3:first-child { margin-top: 0; }
+
+/* Tap-to-open answers (if a template uses details.mw-q) */
+[data-mw-story] .story-faq details.mw-q {
+  position: relative; margin: 0 0 14px; background: #fff; border: 1px solid var(--line);
+  border-top: 4px solid var(--sig); border-radius: 18px; box-shadow: var(--soft);
+}
+[data-mw-story] .story-faq details.mw-q::before { display: none; }
+[data-mw-story] .story-faq details.mw-q summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  min-height: 52px; padding: 12px 16px 12px 20px;
+}
+[data-mw-story] .story-faq details.mw-q summary::-webkit-details-marker { display: none; }
+[data-mw-story] .story-faq details.mw-q summary h3 {
+  margin: 0; padding: 0; border: 0; box-shadow: none; background: none;
+  font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 1.15rem; line-height: 1.25; color: var(--ink);
+}
+[data-mw-story] .story-faq details.mw-q summary::after {
+  content: "+"; flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%;
+  background: var(--sig-tint); color: var(--sig-ink); font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 1.2rem; line-height: 1;
+}
+[data-mw-story] .story-faq details.mw-q[open] summary::after { content: "\2212"; }
+[data-mw-story] .story-faq details.mw-q summary:focus-visible { outline: 3px solid var(--sig); outline-offset: 3px; border-radius: 12px; }
+[data-mw-story] .story-faq details.mw-q > p { margin: 0; padding: 0 20px 18px; font-family: "Nunito", system-ui, sans-serif; font-size: 1.05rem; line-height: 1.6; color: var(--text); }
+
+/* ---------- Sign-off: cream bottom bookend with the banner ---------- */
+[data-mw-story] .container > .w-embed { width: 100%; flex: 0 0 100%; }
+[data-mw-story] .mw-signoff {
+  position: relative; width: 100%; max-width: none; margin: 60px 0 0; box-sizing: border-box;
+  padding: 64px 28px 30px; text-align: center;
+  background: var(--cream) var(--banner) center 10px / auto 44px repeat-x;
+  border: 1px solid var(--line); border-radius: 26px; box-shadow: var(--soft);
+}
+[data-mw-story] .mw-signoff::before { display: none; }
+[data-mw-story] .mw-signoff-in { position: relative; padding: 0; max-width: 720px; margin: 0 auto; }
+[data-mw-story] .mw-signoff h2 {
+  font-family: "Lilita One", sans-serif; font-weight: 400; font-size: clamp(1.8rem, 4vw, 2.4rem);
+  line-height: 1.05; margin: 0 0 10px; color: var(--ink);
+}
+[data-mw-story] .mw-signoff p {
+  margin: 0 auto; max-width: 34em; font-family: "Nunito", system-ui, sans-serif; font-weight: 400;
+  font-size: 1.1rem; line-height: 1.55; color: var(--text);
+}
+[data-mw-story] .mw-signoff-row { display: flex; align-items: center; justify-content: center; gap: 18px; margin: 22px 0 18px; }
+[data-mw-story] .mw-signoff-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+[data-mw-story] .mw-ernesto { flex: none; display: block; width: 104px; height: auto; }
+[data-mw-story] .mw-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 10px 24px;
+  border: 0; border-radius: 999px; box-shadow: none;
+  font-family: "Lilita One", sans-serif; font-size: 1.05rem; color: var(--ink) !important; text-decoration: none !important;
+  background: var(--sig-tint); transition: transform .18s ease-out, filter .18s ease-out;
+}
+[data-mw-story] .mw-btn::after { content: "\2192"; }
+[data-mw-story] .mw-btn.is-sun { background: var(--gold); box-shadow: 0 6px 16px rgba(244, 196, 48, .35); }
+[data-mw-story] .mw-btn:hover { transform: translateY(-1px); filter: brightness(.97); }
+[data-mw-story] .mw-btn:focus-visible { outline: 3px solid var(--sig); outline-offset: 3px; }
+[data-mw-story] .mw-signoff .mw-sign {
+  margin: 0; font-family: "Caveat", cursive; font-weight: 700; font-size: 1.9rem; line-height: 1; color: var(--hand);
+}
+
+/* ---------- Phone ---------- */
+@media (max-width: 767px) {
+  [data-mw-story] > .section { padding: 14px 12px 44px; }
+  [data-mw-story] .container > .header { padding: 56px 18px 6px; border-radius: 22px 22px 0 0; background-size: auto 36px; }
+  [data-mw-story] .container > .grid-item-manual { padding: 18px 14px 30px; margin-bottom: 28px; border-radius: 0 0 22px 22px; }
+  [data-mw-story] .image-ratio_3x2 { padding: 8px; }
+  [data-mw-story] .image-ratio_3x2 .image_cover { inset: 8px; width: calc(100% - 16px); height: calc(100% - 16px); }
+  [data-mw-story] .container > .w-richtext { font-size: 1.0625rem; padding: 0 4px; }
+  [data-mw-story] .container > .w-richtext > p:first-child { padding: 16px 16px 12px; }
+  [data-mw-story] .story-faq { margin-bottom: 36px; }
+  [data-mw-story] .mw-signoff { padding: 56px 16px 24px; margin-top: 44px; border-radius: 22px; background-size: auto 36px; }
+  [data-mw-story] .mw-signoff-row { gap: 8px; }
+  [data-mw-story] .mw-signoff-btns { flex-direction: column; align-items: stretch; flex: 1 1 auto; max-width: 300px; }
+  [data-mw-story] .mw-btn { padding: 10px 16px; }
+  [data-mw-story] .mw-ernesto { width: 70px; }
+}
+@media (prefers-reduced-motion: reduce) { [data-mw-story] .mw-btn { transition: none; } }
