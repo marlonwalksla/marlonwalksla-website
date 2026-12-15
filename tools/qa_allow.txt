@@ -1,0 +1,9 @@
+# Exceptions you accept for tools/qa_lint.py, one per line: <page path or repo file>|<text>
+# The finding is hidden when its type or its detail contains <text> (any case). Use * for every page.
+# Viator answers 403 to robots; the link works in a browser.
+*|viator.com
+# Test-only loader kept for reference; the live head code is handled separately.
+tools/head-loader-v3.html|raw.githubusercontent.com
+# The Ernesto points game uses emoji on purpose for now (Dec 15).
+/ernesto|emoji
+/ernesto-es|emoji

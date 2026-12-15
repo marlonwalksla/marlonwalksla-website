@@ -123,7 +123,7 @@ T = {
   "m_h2": "Meet your local guide", "m_hand": "Hi, I'm Marlon",
   "m_body": ["I was born 5 minutes from Downtown LA, and I grew up speaking Spanish at home. In college I studied abroad in China for a year (<span lang=\"zh\">大家好，我叫马龙！</span> D\u00e0ji\u0101 h\u01ceo, w\u01d2 ji\u00e0o M\u01ce L\u00f3ng!), and just like you, I love to travel, get to know new places and explore the world.",
              "Welcome to my city! Welcome to LA! I want you and your group to see the best of what LA has to offer. Today I guide solo travelers, families and travel agency groups from Latin America, the US, Canada and Europe, in English and Spanish, with my mascot Ernesto leading the way."],
-  "m_link": "Read my story", "m_alt": "Marlon with open arms above the Hollywood Sign, with Los Angeles spread out behind him", "m_cap": "Above the Hollywood Sign",
+  "m_link": "Read my story", "m_href": "/about", "m_alt": "Marlon with open arms above the Hollywood Sign, with Los Angeles spread out behind him", "m_cap": "Above the Hollywood Sign",
   "ig_h2": "Capturing moments in LA", "ig_intro": "Photos from our tours and from my own adventures around the city.", "ig_btn": "Follow on Instagram",
   "f_fact": ("Tap for an LA fun fact", "Ernesto with a photo frame. Tap for an LA fun fact."), "f_h2": "Good to know", "f_intro": "Quick answers before you book.",
   "f_b1": ("Explore my tours", "/los-angeles-tours"), "f_b2": ("Explore Ernesto's guides", "/guides"),
@@ -188,7 +188,7 @@ T = {
   "m_h2": "Conoce a tu guía local", "m_hand": "Hola, soy Marlon",
   "m_body": ["Nací a 5 minutos del centro de LA y crecí hablando español en casa. En la universidad estudié un año en China (<span lang=\"zh\">大家好，我叫马龙！</span> D\u00e0ji\u0101 h\u01ceo, w\u01d2 ji\u00e0o M\u01ce L\u00f3ng!) y, como tú, me encanta viajar, conocer lugares nuevos y explorar el mundo.",
              "¡Bienvenidos a mi ciudad! ¡Bienvenidos a LA! Quiero que tú y tu grupo vean lo mejor que LA tiene para ofrecer. Hoy guío a viajeros solos, familias y grupos de agencias de Latinoamérica, Estados Unidos, Canadá y Europa, en español y en inglés, con mi mascota Ernesto al frente."],
-  "m_link": "Conoce mi historia", "m_alt": "Marlon con los brazos abiertos sobre el letrero de Hollywood, con Los Ángeles detrás", "m_cap": "Sobre el letrero de Hollywood",
+  "m_link": "Conoce mi historia", "m_href": "/sobre-mi", "m_alt": "Marlon con los brazos abiertos sobre el letrero de Hollywood, con Los Ángeles detrás", "m_cap": "Sobre el letrero de Hollywood",
   "ig_h2": "Capturando momentos en LA", "ig_intro": "Fotos de nuestros tours y de mis aventuras por la ciudad.", "ig_btn": "Seguir en Instagram",
   "f_fact": ("Toca para un dato de LA", "Ernesto con un marco de foto. Toca para un dato de LA."), "f_h2": "Bueno saberlo", "f_intro": "Respuestas rápidas antes de reservar.",
   "f_b1": ("Explorar mis tours", "/excursiones-los-angeles"), "f_b2": ("Explorar las guías de Ernesto", "/guias"),
@@ -386,7 +386,7 @@ def meet(t, lang):
     <h2 class="hm-h2" id="hm-m-h">{e(t["m_h2"])}</h2>
     <p class="hm-hand">{e(t["m_hand"])}</p>
     {"".join('<p class="hm-body">%s</p>' % x for x in t["m_body"])}
-    <a class="hm-btn" href="/about">{e(t["m_link"])}</a>
+    <a class="hm-btn" href="{t["m_href"]}">{e(t["m_link"])}</a>
    </div>
   </div>
  </div>

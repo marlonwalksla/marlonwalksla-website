@@ -30,6 +30,8 @@
       io.observe(box);
     } else show('tour');
     if (location.hash === '#full' && OPTS.full) { var f = root.querySelector('[data-cal="full"]'); if (f) setTimeout(function () { f.click(); box.scrollIntoView({ block: 'start' }); }, 400); }
+    /* Good to know: first answer open on load, one open at a time */
+    var dl = root.querySelectorAll('.tq-faq details'); if (dl.length && !root.querySelector('.tq-faq details[open]')) dl[0].open = true;
     root.querySelectorAll('details').forEach(function (d) { d.addEventListener('toggle', function () { if (d.open) root.querySelectorAll('details').forEach(function (o) { if (o !== d) o.open = false; }); }); });
     /* Header EN | ES switch jumps to the twin tour page (the site footer script leaves links marked data-mw-pair alone) */
     var en = document.getElementById('mwhd-en'), es = document.getElementById('mwhd-es'), isEs = (document.documentElement.lang || '').indexOf('es') === 0;

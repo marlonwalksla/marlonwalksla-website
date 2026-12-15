@@ -1,0 +1,118 @@
+/* ==============================================================================
+   MARLONWALKSLA - SUNLIT CORE (Dec 14, 2026)
+   The shared "Sunlit colors of Ernesto" shell (DESIGN-SYSTEM.md, layers 1 to 3) in one small file,
+   so pages stop copying base tokens. Load it pinned to a commit from jsDelivr.
+   Prefix: .sl  (page wrapper)   Page signature: <div class="sl" data-sig="pink|green|orange|blue|gold">
+   Pieces: .sl-surf + .sl-bookend (+ .sl-banner) / .sl-pc (+ .is-sky .is-sun .is-palm .is-peach .is-blush) / .sl-open,
+           .sl-card, .sl-frame (+ .is-sig .is-cream), .sl-h1 .sl-h2 .sl-h3 .sl-hand .sl-lead,
+           .sl-btn (+ .is-wa .is-soft .is-go), .sl-faq (details name="..." = one open at a time),
+           footer (.custom-footer) without the magenta line.
+   ============================================================================== */
+.sl { --ink: #1D242B; --text: #3A4148; --linen: #F6EFE4; --cream: #FFFDF8; --white: #FFFFFF;
+  --sun: #F4C430; --sun-h: #E5B420; --wa: #157A3B; --wa-h: #116530; --tape: rgba(244, 206, 100, 0.78);
+  --sky: #DDF0F9; --butter: #FDEFC8; --palm: #DFF0E3; --peach: #FCEADE; --blush: #FBE8EC; --apricot: #FCDCC4;
+  --hand: #9E3054; --line: rgba(29, 36, 43, .08); --soft: 0 10px 28px rgba(84, 62, 40, .08);
+  --banner: url("https://cdn.prod.website-files.com/6a050f29c558b4d909196aad/6b1ca03bfaaf7380cc267c43_papel-picado-110.webp");
+  /* page signature (Layer 2), default pink */
+  --sig-fr: #F0B6C6; --sig-bar: #D46A8C; --sig-ink: #B43E63; --sig-fill: #FBE8EC;
+  box-sizing: border-box; width: 100%; max-width: 1100px; margin: 0 auto; padding: 28px 20px 56px;
+  font-family: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); font-size: 1.05rem; line-height: 1.6; overflow-x: clip; }
+.sl[data-sig="green"]  { --sig-fr: #B7DEC2; --sig-bar: #5A9367; --sig-ink: #2E6B3E; --sig-fill: #DFF0E3; }
+.sl[data-sig="orange"] { --sig-fr: #F8CE9A; --sig-bar: #E07A5F; --sig-ink: #9E442C; --sig-fill: #FCEADE; }
+.sl[data-sig="blue"]   { --sig-fr: #9ECDE6; --sig-bar: #3A86A8; --sig-ink: #2A6C8A; --sig-fill: #DDF0F9; }
+.sl[data-sig="gold"]   { --sig-fr: #F8CE9A; --sig-bar: #D4A017; --sig-ink: #1D242B; --sig-fill: #FDEFC8; }
+body:has(.sl) { background: #F6EFE4; }
+.sl *, .sl *::before, .sl *::after { box-sizing: border-box; }
+.sl p { margin: 0 0 12px; }
+.sl img { max-width: 100%; }
+.sl a { color: inherit; }
+.sl a:focus-visible, .sl button:focus-visible, .sl summary:focus-visible { outline: 3px solid #3A86A8; outline-offset: 3px; }
+
+/* ---------- surfaces ---------- */
+.sl-surf { position: relative; border-radius: 22px; padding: 48px 44px; margin: 0 0 28px; }
+.sl-bookend { background: var(--cream); border: 1px solid var(--line); box-shadow: var(--soft); padding-top: 84px; }
+.sl-banner { position: absolute; top: 0; left: 0; right: 0; height: 54px; z-index: 1; pointer-events: none; user-select: none;
+  border-radius: 20px 20px 0 0; overflow: hidden; clip-path: inset(0 round 20px 20px 0 0);
+  background: var(--banner) left top / auto 100%; background-repeat: round no-repeat; filter: drop-shadow(0 3px 2px rgba(39, 48, 46, .12)); }
+.sl-pc { --fill: var(--sky); background: var(--fill); border: 1px solid var(--line); box-shadow: var(--soft); }
+.sl-pc::after { content: ""; position: absolute; inset: 10px; border: 1.5px solid rgba(92, 69, 45, .14); border-radius: 15px; pointer-events: none; }
+.sl-pc > * { position: relative; z-index: 1; }
+.sl-pc.is-sky { --fill: var(--sky); } .sl-pc.is-sun { --fill: var(--butter); } .sl-pc.is-palm { --fill: var(--palm); }
+.sl-pc.is-peach { --fill: var(--peach); } .sl-pc.is-blush { --fill: var(--blush); } .sl-pc.is-sig { --fill: var(--sig-fill); }
+.sl-open { padding: 40px 8px; margin: 0 0 28px; }
+.sl-card { background: var(--white); border-radius: 14px; box-shadow: var(--soft); padding: 22px 22px 18px; }
+.sl-card.is-out { border: 2px solid var(--ac, var(--sig-bar)); border-radius: 20px; }
+.sl-card.is-bar { border-top: 4px solid var(--ac, var(--sig-bar)); }
+
+/* ---------- type ---------- */
+.sl-h1, .sl-h2, .sl-h3 { font-family: "Lilita One", sans-serif; font-weight: 400; color: var(--ink); letter-spacing: .005em; }
+.sl-h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1.04; margin: 0 0 12px; }
+.sl-h2 { font-size: clamp(1.75rem, 3.8vw, 2.4rem); line-height: 1.1; margin: 0 0 6px; }
+.sl-h3 { font-size: 1.3rem; line-height: 1.2; margin: 0 0 6px; }
+.sl-hand { font-family: "Caveat", "Segoe Script", cursive; font-weight: 700; font-size: clamp(1.45rem, 2.8vw, 1.8rem); line-height: 1.15; color: var(--hand); margin: 0 0 16px; }
+.sl-eyebrow { display: inline-block; font-family: "Fredoka", sans-serif; font-weight: 600; font-size: .95rem; color: var(--sig-ink); margin: 0 0 8px; }
+.sl-lead { font-size: 1.15rem; line-height: 1.6; color: var(--text); margin: 0 0 18px; }
+.sl-center { text-align: center; }
+.sl-prose { max-width: 720px; }
+.sl-prose p, .sl-card p { color: var(--text); }
+
+/* ---------- buttons: gold = main action, green = WhatsApp only, soft = exit to another pillar ---------- */
+.sl-btns { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; }
+.sl-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 12px 26px; border: 0; border-radius: 999px;
+  font-family: "Lilita One", sans-serif; font-weight: 400; font-size: 1.12rem; line-height: 1.1; text-align: center; text-decoration: none !important; cursor: pointer;
+  background: var(--sun); color: var(--ink) !important; box-shadow: 0 4px 12px rgba(244, 196, 48, .28); transition: background .18s ease-out, transform .18s ease-out; }
+.sl-btn:hover { background: var(--sun-h); transform: translateY(-1px); }
+.sl-btn.is-go::after { content: "\2192"; font-family: "Fredoka", sans-serif; font-weight: 600; }
+.sl-btn.is-wa { background: var(--wa); color: #FFFFFF !important; box-shadow: 0 4px 12px rgba(21, 122, 59, .22); }
+.sl-btn.is-wa:hover { background: var(--wa-h); }
+.sl-btn.is-wa svg { width: 20px; height: 20px; flex: none; }
+.sl-btn.is-soft { --sf: var(--sig-fill); background: var(--sf); color: var(--ink) !important; border: 1px solid rgba(29, 36, 43, .12); box-shadow: none; font-family: "Fredoka", sans-serif; font-weight: 600; }
+.sl-btn.is-soft.to-free { --sf: #DDF0F9; } .sl-btn.is-soft.to-agency { --sf: #FCDCC4; } .sl-btn.is-soft.to-private { --sf: #DFF0E3; } .sl-btn.is-soft.to-guides { --sf: #FBE8EC; }
+.sl-btn.is-soft:hover { filter: brightness(.97); }
+.sl-link { font-family: "Fredoka", sans-serif; font-weight: 600; color: var(--sig-ink) !important; text-decoration: underline !important; text-underline-offset: 3px; }
+
+/* ---------- photo frames: signature color on white or cream, cream frame on a colored postcard ---------- */
+.sl-frame { position: relative; margin: 0; padding: 12px 12px 8px; border-radius: 4px; background: var(--fr, var(--sig-fr)); transform: rotate(var(--rot, 1.2deg));
+  box-shadow: 0 1px 2px rgba(38, 29, 18, .2), 0 10px 22px rgba(38, 29, 18, .13); }
+.sl-frame::before { content: ""; position: absolute; z-index: 2; top: -11px; left: 50%; width: 78px; height: 22px; transform: translateX(-50%) rotate(-3deg); background: var(--tape); }
+.sl-frame.is-cream { --fr: var(--cream); box-shadow: 0 1px 2px rgba(29, 36, 43, .10), 0 8px 22px rgba(29, 36, 43, .10); }
+.sl-frame img { display: block; width: 100%; height: auto; aspect-ratio: var(--ar, 4 / 3); object-fit: cover; object-position: var(--pos, 50% 50%); border-radius: 2px; }
+.sl-frame figcaption { font-family: "Caveat", "Segoe Script", cursive; font-weight: 700; font-size: clamp(1.25rem, 2.3vw, 1.55rem); line-height: 1.1; text-align: center; color: #1D242B; margin: 8px 4px 2px; }
+
+/* ---------- Good to know: <details name="x"> opens one at a time, first one has open ---------- */
+.sl-faq { max-width: 760px; margin: 0 auto; }
+.sl-faq details { background: var(--white); border-radius: 14px; box-shadow: var(--soft); margin: 0 0 10px; }
+.sl-faq summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; padding: 12px 18px;
+  font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 1.08rem; color: var(--ink); }
+.sl-faq summary::-webkit-details-marker { display: none; }
+.sl-faq summary::after { content: "+"; flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--sig-fill); color: var(--sig-ink); display: grid; place-items: center; font-weight: 700; }
+.sl-faq details[open] summary::after { content: "\2212"; }
+.sl-faq details p { margin: 0; padding: 0 18px 16px; line-height: 1.6; color: var(--text); }
+
+/* ---------- grids ---------- */
+.sl-two { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 40px; align-items: center; }
+.sl-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+
+@media (max-width: 860px) {
+  .sl-two { grid-template-columns: 1fr; gap: 26px; }
+  .sl-surf { padding: 40px 26px; }
+  .sl-bookend { padding-top: 72px; }
+}
+@media (max-width: 640px) {
+  .sl { padding: 18px 12px 40px; }
+  .sl-surf { padding: 32px 18px; border-radius: 18px; }
+  .sl-bookend { padding-top: 64px; }
+  .sl-banner { height: 46px; border-radius: 16px 16px 0 0; clip-path: inset(0 round 16px 16px 0 0); }
+  .sl-cols { grid-template-columns: 1fr; }
+  .sl-btns .sl-btn { flex: 1 1 100%; }
+  .sl-open { padding: 28px 4px; }
+}
+@media (prefers-reduced-motion: reduce) { .sl-btn { transition: none; } .sl-btn:hover { transform: none; } }
+
+/* ---------- footer (component, every page): Sunlit dark, no magenta line, 4 columns in one row on desktop ---------- */
+.custom-footer { background-color: #171D23 !important; border-top: 0 !important; }
+.custom-footer .footer-list a:hover { color: #F4C430 !important; }
+@media (min-width: 980px) {
+  .custom-footer .footer-top-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr)); gap: 32px; }
+  .custom-footer .footer-brand-col { grid-column: auto; margin-right: 0; padding-right: 0; }
+}
