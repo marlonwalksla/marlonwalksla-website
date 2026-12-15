@@ -1924,6 +1924,7 @@ html.mws-page .mws-places .mwp-av a{color:var(--pt)!important;font-weight:600;te
     try { var p1 = document.querySelector('.mwp-pl[data-order="1"] img[data-k="photo"]'), u1 = p1 && (p1.getAttribute('src') || '').trim();
       if (/^https?:/.test(u1) && /^#stop-1$/.test(location.hash)) { var pl = document.createElement('link'); pl.rel = 'preload'; pl.as = 'image'; pl.href = u1; pl.setAttribute('fetchpriority', 'high'); document.head.appendChild(pl); } } catch (e) {}
     [['en', '/guides/' + G.slug.en], ['es', '/guias/' + G.slug.es], ['x-default', '/guides/' + G.slug.en]].forEach(function (x) {
+      if (document.querySelector('link[rel=alternate][hreflang="' + x[0] + '"]')) return; /* Dec 15: template head now prints these server side */
       var l = document.createElement('link'); l.rel = 'alternate'; l.hreflang = x[0]; l.href = 'https://www.marlonwalksla.com' + x[1]; document.head.appendChild(l);
     });
     var hen = document.getElementById('mwhd-en'), hes = document.getElementById('mwhd-es');
