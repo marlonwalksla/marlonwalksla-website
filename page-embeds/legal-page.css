@@ -4,6 +4,8 @@
    Look: linen page, one cream reading card (max 760px) with the papel picado banner, Nunito body,
    Lilita headings, gold accent under each section heading. .tp-todo stays red on purpose (to fill in). */
 body { background: #F6EFE4; }
+/* Webflow's shared CSS has an old .tp class (a tape strip: absolute, 70px wide, rotated). Undo it here. */
+.w-embed > .tp { position: static; width: auto; height: auto; margin: 0; transform: none; top: auto; left: auto; z-index: auto; }
 .tp { --ink: #1D242B; --text: #3F4750; --line: rgba(84, 62, 40, .12); background: #F6EFE4; color: var(--text); padding: 18px 14px 64px; }
 .tp *, .tp *::before, .tp *::after { box-sizing: border-box; }
 .tp-draft-bar {
