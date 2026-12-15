@@ -1,0 +1,4 @@
+# Exceptions you accept for tools/qa_lint.py, one per line: <page path or repo file>|<exact phrase>
+# Use * as the page to allow a phrase everywhere. Examples:
+# /privacy-policy|Polaroids
+# *|passport
