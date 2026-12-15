@@ -304,7 +304,7 @@ def main():
     # repo files
     repo_findings = {}
     if args.embeds:
-        skip_dirs = {'legacy', '.git', '__pycache__', 'cms-backups', 'node_modules'}
+        skip_dirs = {'legacy', 'archive', '.git', '__pycache__', 'cms-backups', 'node_modules'}
         for root, dirs, files in os.walk(REPO):
             dirs[:] = [d for d in dirs if d not in skip_dirs]
             for fn in files:
@@ -335,6 +335,14 @@ def main():
         findings[w] = [x for x in findings[w] if x not in sitewide]
     if sitewide:
         findings['Sitewide (head code, header or footer)'] = [(k, f'{d} (on {c} of {n} pages)') for (k, d), c in sitewide.items()]
+    def keep(where, kind, detail):
+        for w, p in allow:
+            if (w == '*' or w == where) and (p in kind.lower() or p in detail.lower()):
+                return False
+        return True
+    for group in (findings, repo_findings):
+        for w in group:
+            group[w] = [(k, d) for k, d in group[w] if keep(w, k, d)]
     write_report(args, base, pages, findings, repo_findings)
 
 ORDER = ['Page', 'Broken internal link', 'Broken hreflang link', 'Broken booking/OTA link', 'hreflang', 'FAQ mismatch',
