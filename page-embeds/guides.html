@@ -8,6 +8,7 @@
      Map: an illustrated postcard map drawn from the real coordinates; "Open the real map" swaps in Mapbox. -->
 <div id="mwg" class="mwg" aria-live="polite"><p class="mwg-load">Loading...</p></div>
 <!-- Dec 16 (PageSpeed CLS): the guide shell is set in Fredoka 500 and 600. Ask for both files now, so the text does not re-flow when they arrive. Same commit as the site head and sunlit-base.css. -->
+<link rel="preload" as="image" href="https://cdn.prod.website-files.com/6a050f29c558b4d909196aad/6b1ca03bfaaf7380cc267c43_papel-picado-110.webp" fetchpriority="high">
 <link rel="preload" as="font" type="font/woff2" href="https://cdn.jsdelivr.net/gh/marlonwalksla/marlonwalksla-website@987473858f9c2b819b0d6c95e60b4282d9efe8da/fonts/fredoka-latin-600-normal.woff2" crossorigin />
 <link rel="preload" as="font" type="font/woff2" href="https://cdn.jsdelivr.net/gh/marlonwalksla/marlonwalksla-website@987473858f9c2b819b0d6c95e60b4282d9efe8da/fonts/fredoka-latin-500-normal.woff2" crossorigin />
 <style>
@@ -2385,7 +2386,7 @@ html.mws-page .mws-places .mwp-av a{color:var(--pt)!important;font-weight:600;te
       el.setAttribute('aria-label', L(s.name)); el.setAttribute('title', L(s.name)); el.__s = s; el.classList.toggle('sv', svHas(s)); el.classList.toggle('vd', has(s)); el.insertAdjacentHTML('beforeend', pinSvg(has(s) ? 'done' : pinKind(s)));
       if (sel) { var lb = document.createElement('span'); lb.className = 'mwg-mk-lab'; lb.setAttribute('aria-hidden', 'true'); lb.textContent = L(s.name); el.appendChild(lb); }
       el.addEventListener('click', function (e) { e.stopPropagation(); ga('guide_pin_select', { guide: G.id, stop: s.id, n: s.n, map: 'mapbox' }); openStop(s.n, 'pin'); });
-      mbMarkers.push(new mapboxgl.Marker({ element: el }).setLngLat(s.coords).addTo(mbMap));
+      mbMarkers.push(new mapboxgl.Marker({ element: el }).setLngLat(s.coords).addTo(mbMap)); el.removeAttribute('role'); /* Mapbox adds role=img to a custom marker; it is a button */
     });
     if (ME) { var me = document.createElement('div'); me.className = 'mws-me-dot'; me.setAttribute('aria-hidden', 'true'); mbMarkers.push(new mapboxgl.Marker({ element: me }).setLngLat(ME).addTo(mbMap)); }
   }
