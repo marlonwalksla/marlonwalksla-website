@@ -2545,7 +2545,7 @@ html.mws-page .mws-places .mwp-av a{color:var(--pt)!important;font-weight:600;te
   }
   function syncTop() {
     var b = document.getElementById('mws-allp'); if (!b) return;
-    b.querySelector('.t').textContent = SUN.segAll(G.stops.length); /* Dec 14: "All 9" back to the guide's map and list, not the website Home */
+    b.querySelector('.t').textContent = SUN.vList; /* Dec 14: "All 9" back to the guide's map and list, not the website Home */
     var a = shownStops(); if (!a.length) a = G.stops; var i = a.indexOf(G.stops[(selectedStopId || 1) - 1]);
     document.getElementById('mws-sc').textContent = SUN.ofD(i < 0 ? 1 : i + 1, a.length);
   }
