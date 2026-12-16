@@ -62,11 +62,10 @@ T = {
   langs=[("English", "Free tour at 12:30 PM, plus private and group tours."),
          ("Espa&ntilde;ol", "My first language at home. Free tour at 9:30 AM, and more than half my reviews are in Spanish.")],
   ern_h="Meet Ernesto", ern_hand="My pi&ntilde;ata sidekick",
-  ern=["Ernesto is a pi&ntilde;ata donkey and the heart of every tour. He hides along the route as stickers, and guests compete to find the most.",
+  ern=["Ernesto is a pi&ntilde;ata donkey and the heart of every tour.",
        "About a year and a half into guiding, I wanted a symbol for my tours. Every tour ended at Placita Olvera, and there I kept seeing a pi&ntilde;ata donkey. That donkey became Ernesto. At first I wanted to tell the story of the first donkey in Los Angeles, who became the elder Ernesto learns LA history from.",
-       "Ernesto is the fun little guy who takes you around the city and shows you places. He's happy and colorful because that's who I am. I love that he's a pi&ntilde;ata: candy, treats, fireworks, confetti, joy and celebration. Ernesto is what LA raised in me to share with the world, and I hope every Ernesto I give away travels the world with people, starting with meeting them here in Los Angeles.",
-       "It makes me smile seeing how much grown adults enjoy competing to find Ernesto, because we're all kids on the inside."],
-  ern_alt="Ernesto, the pi&ntilde;ata donkey tour guide", ern_link=("/ernesto", "Play the Ernesto hunt"),
+       "Ernesto is the fun little guy who takes you around the city and shows you places. He's happy and colorful because that's who I am. I love that he's a pi&ntilde;ata: candy, treats, fireworks, confetti, joy and celebration. Ernesto is what LA raised in me to share with the world, and I hope every Ernesto I give away travels the world with people, starting with meeting them here in Los Angeles."],
+  ern_alt="Ernesto, the pi&ntilde;ata donkey tour guide", ern_link=None,
   end_h="Come walk with me", end_hand="See you in LA!",
   end_p="Free tours in English and Spanish, private tours with hotel pickup, and groups for travel agencies.",
   b_free2=("/#book", "Book a free tour"), wa="Message on WhatsApp",
@@ -107,11 +106,10 @@ T = {
   langs=[("Espa&ntilde;ol", "Mi primer idioma en casa. Free tour a las 9:30 AM, y m&aacute;s de la mitad de mis rese&ntilde;as est&aacute;n en espa&ntilde;ol."),
          ("English", "Free tour a las 12:30 PM, adem&aacute;s de tours privados y de grupo.")],
   ern_h="Conoce a Ernesto", ern_hand="Mi compa&ntilde;ero pi&ntilde;ata",
-  ern=["Ernesto es un burro pi&ntilde;ata y el coraz&oacute;n de cada tour. Se esconde en el recorrido como sticker, y los viajeros compiten para encontrar m&aacute;s.",
+  ern=["Ernesto es un burro pi&ntilde;ata y el coraz&oacute;n de cada tour.",
        "M&aacute;s o menos al a&ntilde;o y medio de guiar, quise crear un s&iacute;mbolo para mis tours. Cada tour terminaba en la Placita Olvera, y ah&iacute; siempre ve&iacute;a un burro pi&ntilde;ata. Ese burro se convirti&oacute; en Ernesto. Al principio quer&iacute;a contar la historia del primer burro de Los &Aacute;ngeles, que se volvi&oacute; el sabio de quien Ernesto aprende la historia de LA.",
-       "Ernesto es el personaje divertido que te lleva por la ciudad y te muestra lugares. Es alegre y colorido porque as&iacute; soy yo. Me encanta que sea una pi&ntilde;ata: dulces, sorpresas, fuegos artificiales, confeti, alegr&iacute;a y fiesta. Ernesto es lo que LA sembr&oacute; en m&iacute; para compartir con el mundo, y espero que cada Ernesto que regalo viaje por el mundo con la gente, empezando por conocerla aqu&iacute; en Los &Aacute;ngeles.",
-       "Me hace sonre&iacute;r ver cu&aacute;nto disfrutan los adultos competir para encontrar a Ernesto, porque por dentro todos somos ni&ntilde;os."],
-  ern_alt="Ernesto, el burro pi&ntilde;ata gu&iacute;a de turistas", ern_link=("/ernesto-es", "Juega a encontrar a Ernesto"),
+       "Ernesto es el personaje divertido que te lleva por la ciudad y te muestra lugares. Es alegre y colorido porque as&iacute; soy yo. Me encanta que sea una pi&ntilde;ata: dulces, sorpresas, fuegos artificiales, confeti, alegr&iacute;a y fiesta. Ernesto es lo que LA sembr&oacute; en m&iacute; para compartir con el mundo, y espero que cada Ernesto que regalo viaje por el mundo con la gente, empezando por conocerla aqu&iacute; en Los &Aacute;ngeles."],
+  ern_alt="Ernesto, el burro pi&ntilde;ata gu&iacute;a de turistas", ern_link=None,
   end_h="Ven a caminar conmigo", end_hand="&iexcl;Nos vemos en LA!",
   end_p="Free tours en espa&ntilde;ol e ingl&eacute;s, tours privados con recogida en tu hotel y grupos para agencias de viaje.",
   b_free2=("/es#book", "Reserva el free tour"), wa="Escr&iacute;beme por WhatsApp",
@@ -142,7 +140,7 @@ def build(k):
     places = "".join(f'<div class="sl-card"><span class="ab-tag">{t["tag"]}</span><h3 class="sl-h3">{h}</h3><p>{p}</p></div>' for h, p in t["places"])
     langs = "".join(f'<div class="sl-card"><span class="ab-tag is-blue">{"ES" if "Espa" in h else "EN"}</span><h3 class="sl-h3">{h}</h3><p>{p}</p></div>' for h, p in t["langs"])
     ern = "".join(f"<p>{p}</p>" for p in t["ern"])
-    return f"""<!-- MARLONWALKSLA - {t['comment']}. Sunlit shell, signature pink. Built by tools/build_about_sunlit.py (Dec 14, 2026); sunlit-core.css @ {SHA[:7]} loads in the page head. -->
+    return f"""<!-- MARLONWALKSLA - {t['comment']}. Sunlit shell, signature pink. Built by tools/build_about_sunlit.py (Dec 14, 2026; Dec 16: Ernesto game removed); sunlit-core.css @ {SHA[:7]} loads in the page head. -->
 <div class="sl sl-about" data-sig="pink" lang="{t['lang']}">
  <section class="sl-surf sl-bookend ab-hero" aria-labelledby="ab-h1">
   <div class="sl-banner" aria-hidden="true"></div>
@@ -183,7 +181,7 @@ def build(k):
     <h2 class="sl-h2" id="ab-ern-h">{t['ern_h']}</h2>
     <p class="sl-hand" style="color:#8E4157">{t['ern_hand']}</p>
     {ern}
-    <a class="sl-link" href="{t['ern_link'][0]}">{t['ern_link'][1]} &rarr;</a>
+    {f'<a class="sl-link" href="{t["ern_link"][0]}">{t["ern_link"][1]} &rarr;</a>' if t['ern_link'] else ''}
    </div>
   </div>
  </section>

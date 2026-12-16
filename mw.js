@@ -1,4 +1,4 @@
-/* MarlonWalksLA section loader (loader-v2)
+/* MarlonWalksLA section loader (loader-v3)
  *
  * Each Webflow HTML embed holds ONE line:
  *   <script src="https://cdn.jsdelivr.net/gh/marlonwalksla/marlonwalksla-website@50683478626ed739694449b34e582d1456ebe644/mw.js" data-s="home-hero"></script>
@@ -11,9 +11,12 @@
  *   everything else (webflow.io, Designer)     -> "test"
  *   Add ?mw=live or ?mw=test to a non-live address to preview the other branch.
  *
- * It uses a synchronous request on purpose: the section appears in place,
- * before the browser keeps parsing, and its scripts run in the same order as
- * before. Webflow pins this file to one commit (see CLAUDE.md), so it never changes by accident.
+ * Dec 16, 2026 (loader-v3, PageSpeed): the request is now asynchronous (fetch). The old synchronous
+ * XMLHttpRequest froze the page while the 280 KB section downloaded. The section still lands exactly
+ * where the script tag sits. To stop the page below it (the footer) from jumping when it arrives, the
+ * embed line can carry data-minh="<css length>" (for example data-minh="max(115vh,700px)"): an empty
+ * placeholder of that height holds the place until the section replaces it in the same task.
+ * Webflow pins this file to one commit (see CLAUDE.md), so it never changes by accident.
  */
 (function () {
   'use strict';
@@ -40,18 +43,31 @@
   // serving an older copy of a branch for hours, and the test site must show the latest push within a minute.
   var urls = prod ? [cdn, raw] : [raw, cdn];
 
+  // Placeholder that keeps the room while the section downloads (optional, see header).
+  var slot = null, mh = s.getAttribute('data-minh');
+  if (mh && /^[0-9a-z.%(),+*\/\s-]{1,60}$/i.test(mh) && s.parentNode) {
+    slot = document.createElement('div');
+    slot.className = 'mw-slot';
+    slot.setAttribute('aria-hidden', 'true');
+    slot.style.minHeight = mh;
+    s.parentNode.insertBefore(slot, s);
+  }
+  function dropSlot() { if (slot && slot.parentNode) slot.parentNode.removeChild(slot); slot = null; }
+
   function put(html) {
     var p = s.parentNode;
-    if (!p) return;
+    if (!p) return dropSlot();
     var r = document.createRange();
     r.setStartBefore(s);
     p.insertBefore(r.createContextualFragment(html), s);
     p.removeChild(s);
+    dropSlot();
   }
 
   function fail(why) {
     console.error('[mw] could not load section "' + name + '" (' + ref + '):', why);
     s.setAttribute('data-mw-failed', '1');
+    dropSlot();
   }
 
   function viaFetch(i) {
@@ -62,20 +78,5 @@
       .catch(function () { viaFetch(i + 1); });
   }
 
-  for (var i = 0; i < urls.length; i++) {
-    try {
-      var x = new XMLHttpRequest();
-      x.open('GET', urls[i], false);
-      if (x.overrideMimeType) x.overrideMimeType('text/html; charset=utf-8');
-      x.send(null);
-      if (x.status >= 200 && x.status < 300 && x.responseText) {
-        put(x.responseText);
-        return;
-      }
-    } catch (e) {
-      // Synchronous request blocked or network error: use the async fallback.
-      return viaFetch(i);
-    }
-  }
-  fail('no source answered');
+  viaFetch(0);
 })();

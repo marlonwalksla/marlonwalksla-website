@@ -474,3 +474,17 @@ body:has(#agency) { background: #F6EFE4; }
 
 /* the burst layer's ink can poke 1px past the viewport on phones: clip sideways only */
 .ag { overflow-x: clip; }
+
+/* v29 (Dec 16, 2026): agency copy v3. "Your side" problem cards, "How I help" check list, stats inside "Why agencies trust me". */
+.ag-pain { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 6px 0 0; padding: 0; }
+.ag-pain li { list-style: none; position: relative; overflow: hidden; background: #fff; border: 1px solid rgba(224,122,95,.25); border-radius: 16px; box-shadow: var(--inner); padding: 22px 20px 18px; }
+.ag-pain li::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--coral); }
+.ag-pain b { display: block; font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 1.12rem; line-height: 1.3; color: var(--ink); margin-bottom: 6px; }
+.ag-pain span { display: block; font-size: 1.02rem; line-height: 1.55; color: var(--text); }
+.ag-help { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px 26px; max-width: 920px; margin: 8px auto 0; padding: 0; }
+.ag-help li { list-style: none; display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 12px; align-items: start; background: #fff; border-radius: 14px; padding: 16px 18px; box-shadow: var(--inner); line-height: 1.55; font-size: 1.02rem; color: var(--text); }
+.ag-help svg { width: 32px; height: 32px; box-sizing: border-box; padding: 6px; border-radius: 50%; background: #DFF0E3; fill: none; stroke: #2E6B3E; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.ag-help b { color: var(--ink); font-weight: 800; }
+.ag-card .ag-cov { margin: 10px auto 0; padding: 0; }
+.ag-card .ag-trust { margin: 8px 0 6px; }
+@media (max-width: 560px) { .ag-pain, .ag-help { grid-template-columns: 1fr; } .ag-help li { padding: 14px; } }
