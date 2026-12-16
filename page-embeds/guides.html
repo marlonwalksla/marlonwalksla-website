@@ -2650,7 +2650,7 @@ html.mws-page .mws-places .mwp-av a{color:var(--pt)!important;font-weight:600;te
         function () { b.querySelector('span').textContent = SUN.nearMe; var n = document.getElementById('mws-res'); if (n) n.textContent = SUN.nearNo; }, { timeout: 10000, maximumAge: 300000 });
     });
   }
-  function changed(why) { keepScroll(function () { drawRows(); }); drawMarkers(); fitAll(true); if (why && why !== 'search') ga('guide_filter', { guide: G.id, f: why }); }
+  function changed(why) { rowLimit = ROW_CHUNK; keepScroll(function () { drawRows(); }); drawMarkers(); fitAll(true); if (why && why !== 'search') ga('guide_filter', { guide: G.id, f: why }); }
   function markSel() {
     document.querySelectorAll('#mwg-map .mwg-pin').forEach(function (p) { p.classList.toggle('sel', +p.getAttribute('data-n') === selectedStopId); });
     if (mbMap) drawMarkers();
