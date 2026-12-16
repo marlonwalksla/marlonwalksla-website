@@ -140,7 +140,7 @@ def build(k):
     places = "".join(f'<div class="sl-card"><span class="ab-tag">{t["tag"]}</span><h3 class="sl-h3">{h}</h3><p>{p}</p></div>' for h, p in t["places"])
     langs = "".join(f'<div class="sl-card"><span class="ab-tag is-blue">{"ES" if "Espa" in h else "EN"}</span><h3 class="sl-h3">{h}</h3><p>{p}</p></div>' for h, p in t["langs"])
     ern = "".join(f"<p>{p}</p>" for p in t["ern"])
-    return f"""<!-- MARLONWALKSLA - {t['comment']}. Sunlit shell, signature pink. Built by tools/build_about_sunlit.py (Dec 14, 2026); sunlit-core.css @ {SHA[:7]} loads in the page head. -->
+    return f"""<!-- MARLONWALKSLA - {t['comment']}. Sunlit shell, signature pink. Built by tools/build_about_sunlit.py (Dec 14, 2026; Dec 16: Ernesto game removed); sunlit-core.css @ {SHA[:7]} loads in the page head. -->
 <div class="sl sl-about" data-sig="pink" lang="{t['lang']}">
  <section class="sl-surf sl-bookend ab-hero" aria-labelledby="ab-h1">
   <div class="sl-banner" aria-hidden="true"></div>

@@ -97,11 +97,11 @@ Q = {
 DRIVE_FAQ = {
  "en": [("What is included?", "Your guide, hotel pickup, drop-off, all the driving and parking, for up to 4 guests. Tickets and food are not included."),
         ("Is it in Spanish?", "Yes. Every tour runs fully in English or fully in Spanish. Pick the language when you book."),
-        ("Is it good for kids and grandparents?", "Yes. Your group sets the pace, and I plan breaks whenever the kids need them. We don't provide car seats."),
+        ("Is it good for kids and grandparents?", "Yes. Your group sets the pace, and Marlon plans breaks whenever the kids need them. We don't provide car seats."),
         ("How many people fit?", "Up to 4 guests in the car, one price for the group. Coming with more? Message Marlon.")],
  "es": [("¿Qué incluye?", "Tu guía, la recogida, el regreso al hotel, todo el manejo y el estacionamiento, para hasta 4 personas. Las entradas y la comida no están incluidas."),
         ("¿Es en español?", "Sí. Cada tour es todo en español o todo en inglés. Elige el idioma al reservar."),
-        ("¿Es bueno para niños y abuelos?", "Sí. El ritmo lo marca tu grupo, y hago pausas cuando los niños las necesiten. No tenemos sillas para el auto."),
+        ("¿Es bueno para niños y abuelos?", "Sí. El ritmo lo marca tu grupo, y Marlon hace pausas cuando los niños las necesiten. No tenemos sillas para el auto."),
         ("¿Cuántos caben?", "Hasta 4 personas en el auto, un solo precio por grupo. ¿Son más? Escríbele a Marlon.")],
 }
 
@@ -125,7 +125,7 @@ TOURS = {
             ("Griffith Park trail", "A short climb with the city opening up below you.", "20 to 30 min drive, then a 20 to 30 min hike"),
             ("Griffith Observatory", "Sunset over LA from the terraces, then the lights come on.", "1 hour"),
             ("Drop-off", "Back to your hotel, or keep going: add Date Night in Beverly Hills.", "20 to 40 min drive")],
-     add_t="Add Date Night in Beverly Hills", add_line="After the sunset, Rodeo Drive and Urban Light at night.", add_time="About 6 hours in all",
+     add_t="Add Date Night in Beverly Hills", add_line="After the sunset, Rodeo Drive and Urban Light or The Grove at night.", add_time="About 6 hours in all",
      faq=DRIVE_FAQ["en"],
      seo=("Hollywood Sign and Sunset Hike Tour | MarlonWalksLA",
           "Private Hollywood Sign and Griffith Observatory sunset hike with hotel pickup. About 3 hours, $189 for your group of up to 4, in English or Spanish.")),
@@ -139,7 +139,7 @@ TOURS = {
             ("Sendero de Griffith Park", "Una subida corta con la ciudad abriéndose abajo.", "20 a 30 min en auto, luego 20 a 30 min de caminata"),
             ("Observatorio Griffith", "El atardecer sobre LA desde las terrazas, y luego se prenden las luces.", "1 hora"),
             ("Regreso", "De vuelta a tu hotel, o sigue la noche: agrega la Noche en Beverly Hills.", "20 a 40 min en auto")],
-     add_t="Agrega la Noche en Beverly Hills", add_line="Después del atardecer, Rodeo Drive y Urban Light de noche.", add_time="Unas 6 horas en total",
+     add_t="Agrega la Noche en Beverly Hills", add_line="Después del atardecer, Rodeo Drive y Urban Light o The Grove de noche.", add_time="Unas 6 horas en total",
      faq=DRIVE_FAQ["es"],
      seo=("Letrero de Hollywood y Caminata al Atardecer | MarlonWalksLA",
           "Tour privado al letrero de Hollywood y al Observatorio Griffith al atardecer, te recogemos en tu hotel. Unas 3 horas, $189 por grupo de hasta 4, en español."))),
