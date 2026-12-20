@@ -1843,7 +1843,14 @@ html.mws-page .mws-places .mwp-av a{color:var(--pt)!important;font-weight:600;te
     var g = old || { id: gidA, slug: { en: slug, es: slug }, page: true, areas: [], stops: [] };
     var nm = src.getAttribute('data-gname'), ink = (src.getAttribute('data-ink') || '').trim(), tg = src.getAttribute('data-tagline'), ty = src.getAttribute('data-gtype');
     if (nm) g.name = cmsDual(nm);
-    if (slug) { g.slug = g.slug || {}; g.slug[ES ? 'es' : 'en'] = slug; if (!g.slug.en) g.slug.en = slug; if (!g.slug.es) g.slug.es = slug; }
+    /* Dec 20, 2026: the other language's page has its own slug (la-tourist / turista-en-la). The template binds the CMS "Twin slug" field to data-twin;
+       without it the EN | ES switch kept the same slug and landed on a 404. No twin = the switch goes to the other hub. */
+    if (slug) {
+      g.slug = g.slug || {}; g.slug[ES ? 'es' : 'en'] = slug;
+      var tw = (src.getAttribute('data-twin') || '').trim().replace(/^\/+|\/+$/g, '');
+      if (tw) { g.slug[ES ? 'en' : 'es'] = tw; g.noTwin = false; } else g.noTwin = true;
+      if (!g.slug.en) g.slug.en = slug; if (!g.slug.es) g.slug.es = slug;
+    }
     if (/^#[0-9a-f]{3,8}$/i.test(ink)) g.ink = ink; else if (!g.ink) g.ink = '#1D6F8F';
     if (tg) g.tagline = cmsDual(tg);
     if (ty === 'List' && !old) g.mode = 'list';
@@ -1942,7 +1949,7 @@ html.mws-page .mws-places .mwp-av a{color:var(--pt)!important;font-weight:600;te
       var l = document.createElement('link'); l.rel = 'alternate'; l.hreflang = x[0]; l.href = 'https://www.marlonwalksla.com' + x[1]; document.head.appendChild(l);
     });
     var hen = document.getElementById('mwhd-en'), hes = document.getElementById('mwhd-es');
-    if (hen && hes) { hen.href = '/guides/' + G.slug.en; hes.href = '/guias/' + G.slug.es; hen.setAttribute('data-mw-pair', '1'); hes.setAttribute('data-mw-pair', '1'); hen.setAttribute('aria-current', ES ? 'false' : 'true'); hes.setAttribute('aria-current', ES ? 'true' : 'false'); }
+    if (hen && hes) { hen.href = (ES && G.noTwin) ? '/guides' : '/guides/' + G.slug.en; hes.href = (!ES && G.noTwin) ? '/guias' : '/guias/' + G.slug.es; hen.setAttribute('data-mw-pair', '1'); hes.setAttribute('data-mw-pair', '1'); hen.setAttribute('aria-current', ES ? 'false' : 'true'); hes.setAttribute('aria-current', ES ? 'true' : 'false'); }
     var i0 = D.guides.indexOf(G), n0 = D.guides.length, pv = D.guides[(i0 - 1 + n0) % n0], nx = D.guides[(i0 + 1) % n0];
     /* Nov 28, 2026: schema for search engines: the 12 places (TouristAttraction) + breadcrumbs. No ratings (never invent them). */
     try {
@@ -2049,7 +2056,7 @@ html.mws-page .mws-places .mwp-av a{color:var(--pt)!important;font-weight:600;te
       var l = document.createElement('link'); l.rel = 'alternate'; l.hreflang = x[0]; l.href = base + x[1]; document.head.appendChild(l);
     });
     var hen0 = document.getElementById('mwhd-en'), hes0 = document.getElementById('mwhd-es');
-    if (hen0 && hes0) { hen0.href = '/guides/' + G.slug.en; hes0.href = '/guias/' + G.slug.es; hen0.setAttribute('data-mw-pair', '1'); hes0.setAttribute('data-mw-pair', '1'); hen0.setAttribute('aria-current', ES ? 'false' : 'true'); hes0.setAttribute('aria-current', ES ? 'true' : 'false'); }
+    if (hen0 && hes0) { hen0.href = (ES && G.noTwin) ? '/guides' : '/guides/' + G.slug.en; hes0.href = (!ES && G.noTwin) ? '/guias' : '/guias/' + G.slug.es; hen0.setAttribute('data-mw-pair', '1'); hes0.setAttribute('data-mw-pair', '1'); hen0.setAttribute('aria-current', ES ? 'false' : 'true'); hes0.setAttribute('aria-current', ES ? 'true' : 'false'); }
     var BMK = 'marlon_guide_bookmarks', cred = G.credit || {}, mp = null, mpMk = [], picked = null, vw = 'map', stay = {};
     var F = { q: '', area: '', cuisine: '', price: '', metro: '', st: 'all' }, ME = null, WALK = 0.5, LNS = G.lines || {}, LNK = Object.keys(LNS).sort();
     var AREAS = [], CUIS = [];
