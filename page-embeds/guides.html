@@ -1579,7 +1579,8 @@ html.mws-page .mws-places .mwp-av a{color:var(--pt)!important;font-weight:600;te
     var card = function (k, href, t, d, sig) { return '<a class="mws-oc is-' + k + '" data-sign="' + sig + '" href="' + href + '"><b>' + esc(t) + '</b><span>' + esc(d) + '</span><i aria-hidden="true">' + SVG_GO + '</i></a>'; };
     /* Dec 14: two tour cards from this order, skipping the tour the header button already offers */
     var TC = { beach: [SUN.oBeach, SUN.oBeachD], sunset: [SUN.oSun, SUN.oSunD], date: [SUN.oDate, SUN.oDateD], free: [SUN.oFree, SUN.oFreeD] };
-    var tours = ['beach', 'sunset', 'date', 'free'].filter(function (k) { return k !== HEAD_TOUR[G.id] && TR[k]; }).slice(0, 2).map(function (k) { return card('tour', TR[k][1], TC[k][0], TC[k][1], 'tour-' + k); }).join('');
+    /* Dec 21: the guide's own tour leads the sign-off, then the next favorite */
+    var hk0 = HEAD_TOUR[G.id], tours = (hk0 ? [hk0] : []).concat(['beach', 'sunset', 'date', 'free'].filter(function (k) { return k !== hk0; })).filter(function (k) { return TR[k]; }).slice(0, 2).map(function (k) { return card('tour', TR[k][1], TC[k][0], TC[k][1], 'tour-' + k); }).join('');
     /* Dec 14 (Marlon): one food guide and one guide to explore, never the page you are on */
     var gX = ES ? { t: '/guias/turista-en-la', d: '/guias/centro-de-la' } : { t: '/guides/la-tourist', d: '/guides/downtown-la' };
     var food = G.id !== 'alex-top-100' ? card('guide', gS.a, SUN.oAlex, SUN.oAlexD, 'guide-alex') : card('guide', gS.t, SUN.oTaco, SUN.oTacoD, 'guide-tacos');
@@ -1608,8 +1609,14 @@ html.mws-page .mws-places .mwp-av a{color:var(--pt)!important;font-weight:600;te
   }
 
   /* Dec 14: guides that match a tour get a gold button after the intro (and that tour is skipped in the sign-off) */
-  var HEAD_TOUR = { 'downtown-classic': 'free', 'downtown-la': 'free', 'beaches-and-coast': 'beach', 'hollywood': 'sunset' };
-  var HEAD_TOUR_L = ES ? { free: 'Reserva un free tour', beach: 'Explora el día de playa', sunset: 'Explora la caminata al atardecer' } : { free: 'Book the free tour', beach: 'Explore the Beach Day tour', sunset: 'Explore the Sunset Hike' };
+  /* Dec 21 (Marlon): every guide points to the tour that visits its places (Griffith -> Sunset Hike). Music and Film and TV have no tour stop, so no header button */
+  var HEAD_TOUR = { 'downtown-classic': 'free', 'downtown-la': 'free', 'latino-la': 'free', 'free-la': 'free', 'la-tacos': 'free', 'beaches-and-coast': 'beach', 'hollywood': 'sunset', 'la-tourist': 'sunset', 'photo-spots': 'sunset', 'alex-top-100': 'date' };
+  var HEAD_TOUR_L = ES ? { free: 'Reserva un free tour', beach: 'Explora el día de playa', sunset: 'Explora la caminata al atardecer', date: 'Explora la Noche en Beverly Hills' } : { free: 'Book the free tour', beach: 'Explore the Beach Day tour', sunset: 'Explore the Sunset Hike', date: 'Explore Date Night in Beverly Hills' };
+  /* Dec 21 (Marlon): the Places CMS "Tour" field says which tour visits a place (bound to data-tour on each list item). The stop card links to that tour */
+  var TOUR_OPT = { 'free tour': 'free', 'sunset hike': 'sunset', 'date night': 'date', 'beach walking tour': 'beach' };
+  var CARD_TOUR = ES ? { free: 'En mi free tour por el centro', sunset: 'En la caminata al letrero de Hollywood', date: 'En la Noche en Beverly Hills', beach: 'En el tour a pie por Santa Mónica y Venice' }
+    : { free: 'On my free Downtown walking tour', sunset: 'On the Hollywood Sign and Sunset Hike', date: 'On Date Night in Beverly Hills', beach: 'On the Santa Monica and Venice Beach Walking Tour' };
+  function placeTour(s) { return (s && s.ptour) || ''; }
   /* Tours a stop links to (keys come from guides.json "tours"; the first is the main button) */
   var TOURS = ES ? {
     free: ['Free tour por el centro', '/es#book'], date: ['Noche en Beverly Hills', '/noche-en-beverly-hills'], foodwalk: ['Ruta de comida en el centro', '/excursiones-los-angeles#group-tour'],
@@ -1891,6 +1898,7 @@ html.mws-page .mws-places .mwp-av a{color:var(--pt)!important;font-weight:600;te
       var bk = at('booking'); if (bk) st.book = bk;
       var tr = at('tour'); if (tr && !(o.tours && o.tours.length)) st.tours = [tr];
       var mi = at('mapid'); if (mi) st.mapId = mi;
+      var tke = el.querySelector('[data-tour]'), tkv = tke ? (tke.getAttribute('data-tour') || '').trim().toLowerCase() : ''; if (TOUR_OPT[tkv]) st.ptour = TOUR_OPT[tkv];
       var lk2 = at('legacy'); if (lk2) st.legacyKey = lk2;
       var ic = at('icon'); if (ic) st.icon = ic;
       var yr = at('year'); if (yr) st.year = yr;
@@ -2685,6 +2693,8 @@ html.mws-page .mws-places .mwp-av a{color:var(--pt)!important;font-weight:600;te
     if (hrs && hrs.length > 28) rows.push('<li><b>' + esc(SUN.hrsL) + '</b>' + esc(hrs) + '</li>');
     if (s.ig) rows.push('<li><b>' + esc(SUN.ig) + '</b><a href="https://www.instagram.com/' + esc(s.ig.replace(/^@/, '')) + '" target="_blank" rel="noopener" data-out>' + esc(s.ig.charAt(0) === '@' ? s.ig : '@' + s.ig) + ' ↗</a></li>');
     if (nears.length) rows.push('<li><b>' + esc(T.nearH8) + '</b>' + nears.map(function (x) { var u = x.m || x.u; if (!u) return esc(x.n); var ext = /^https?:/.test(u) && !/marlonwalksla/.test(u); return '<a href="' + esc(u) + '"' + (ext ? ' target="_blank" rel="noopener" data-out' : '') + (x.hist ? ' class="mws-nh" title="' + esc(ES ? 'Lee la historia' : 'Read the story') + '"' : '') + '>' + (x.hist ? SVG_BOOK : '') + esc(x.n) + (x.hist ? '<span class="mws-nh-t">' + esc(ES ? 'Historia' : 'Story') + '</span>' : '') + '</a>'; }).join(', ') + '</li>');
+    var tk = G.id !== 'downtown-classic' ? placeTour(s) : '';
+    if (tk && TOURS[tk]) rows.push('<li><b>' + esc(T.withH) + '</b><a class="mws-ptour" data-ptour="' + tk + '" href="' + esc(TOURS[tk][1]) + '">' + esc(CARD_TOUR[tk]) + ' &rarr;</a></li>');
     var nm = L(s.name), first = selectedStopId === 1, hood = food || LISTG ? '' : L(s.hood);
     var pic = s.photo ? '<img src="' + esc(s.photo) + '" alt="' + esc((ES ? 'Foto de ' : 'Photo of ') + nm) + '" width="800" height="450" ' + (first ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"') + ' decoding="async">' : '';
     var pinSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
@@ -2711,6 +2721,7 @@ html.mws-page .mws-places .mwp-av a{color:var(--pt)!important;font-weight:600;te
       if (on2 && window.MWStamp) { try { MWStamp.burst(ckb, ['#2E6B3E', '#FFD43B', '#E8742A']); } catch (er) {} } });
     var dd = box.querySelector('[data-dir]'); if (dd) dd.addEventListener('click', function () { ga('guide_directions_click', { guide: G.id, stop: s.id }); });
     box.querySelectorAll('[data-out]').forEach(function (a) { a.addEventListener('click', function () { ga('guide_card_link', { guide: G.id, stop: s.id, url: a.href }); }); });
+    var pt = box.querySelector('[data-ptour]'); if (pt) pt.addEventListener('click', function () { ga('guide_place_tour_click', { guide: G.id, stop: s.id, tour: pt.getAttribute('data-ptour') }); });
     var chs = [].slice.call(box.querySelectorAll('.mws-ch'));
     chs.forEach(function (d) { d.addEventListener('toggle', function () { if (d.open) chs.forEach(function (o) { if (o !== d) o.open = false; }); ga('guide_history_toggle', { guide: G.id, stop: s.id, open: d.open ? 1 : 0, chapter: (d.querySelector('summary') || {}).textContent || '' }); }); });
   }

@@ -208,6 +208,9 @@ body:has(.hm-hero) #team-split, body:has(.hm-hero) #private-split { display: non
 .hm .mwla-lang-name { white-space: nowrap; }
 .hm .mwla-book-cal { min-height: 380px; }
 .hm .mwla-meet { margin: 10px 0 0 !important; text-align: center; font-size: .9rem; color: var(--text); }
+/* Dec 21: backup link to the Cal.com page; the script hides it once the calendar shows */
+.hm .mwla-cal-alt { margin: 12px 0 0 !important; text-align: center; font-size: 1rem; font-weight: 700; }
+.hm .mwla-cal-alt a { color: var(--ink, #1D242B); text-decoration: underline; text-underline-offset: 3px; }
 
 /* ---------- 5. guides ---------- */
 .hm-guides { display: grid; grid-template-columns: minmax(0, 42fr) minmax(0, 58fr); gap: 40px; align-items: center; }
