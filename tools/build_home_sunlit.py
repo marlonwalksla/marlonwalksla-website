@@ -7,7 +7,7 @@ Words in Webflow, code in GitHub (same pattern as tools/build_agency_page.py):
   - words:     tools/home-sunlit-embeds/<lang>-<n>-<section>.html, one file per Webflow embed (ids below), pasted by API.
 The .css/.js load from jsDelivr pinned to the commit in tools/home-sunlit-sha.txt.
 
-Section order on the page (Dec 11): 1 hero, 2 three-door hub (#packages; cards Free, Private, Agency since Dec 21), 3 reviews, 4 free tour (#book), 5 Ernesto's guides,
+Section order on the page (Dec 11): 1 hero, 2 three-door hub (#packages; cards Free, Private, Agency since Dec 21; hero has one centered 'Explore all tours' button with a down arrow), 3 reviews, 4 free tour (#book), 5 Ernesto's guides,
 6 meet your local guide, 7 Instagram, 8 good to know (FAQ). In Webflow the packages and reviews sections are moved above
 the booking section, so each embed keeps holding the same section.
 
@@ -76,7 +76,7 @@ T = {
   "hero_h1": "Explore Los Angeles", "hero_hand": "with Marlon and Ernesto",
   "trust": ["4.9 stars", "525+ reviews", "7,000+ travelers"],
   "hero_body": "Explore Downtown LA on my [b|free walking tour] in English or Spanish, plan a [g|private day in LA], or partner with me for your [a|travel agency group].",
-  "hero_b1": "Explore tours", "hero_b2": "Book free tour",
+  "hero_b1": "Explore all tours", "hero_b2": "Book free tour",
   "hero_alt": "Free tour guests together in the Avila Adobe garden on Olvera Street", "hero_cap": "Welcome to my city!",
   "cam_label": "Ernesto with his camera. Tap for a photo flash.",
   "hub_h2": "Visiting LA made easy", "hub_hand": "Skip the traffic, stress, and guesswork", "hub_intro": "LA is huge. With a good plan, you see what you came for and don't miss out.",
@@ -141,7 +141,7 @@ T = {
   "hero_h1": "Explora Los Ángeles", "hero_hand": "con Marlon y Ernesto",
   "trust": ["4.9 estrellas", "525+ reseñas", "7,000+ viajeros"],
   "hero_body": "Descubre Downtown LA en mi [b|Free Tour] en español o inglés, arma un [g|día privado en LA] o trabaja conmigo para tu [a|grupo de agencia].",
-  "hero_b1": "Explorar tours", "hero_b2": "Reservar Free Tour",
+  "hero_b1": "Explorar todos los tours", "hero_b2": "Reservar Free Tour",
   "hero_alt": "Invitados del free tour juntos en el jardín del Avila Adobe en la Placita Olvera", "hero_cap": "¡Bienvenidos a mi ciudad!",
   "cam_label": "Ernesto con su cámara. Tócalo para un flash.",
   "hub_h2": "Visitar LA sin complicaciones", "hub_hand": "Sin estrés ni vueltas de más", "hub_intro": "LA es enorme. Con un buen plan, ves lo que viniste a ver y no te pierdes nada.",
@@ -240,7 +240,7 @@ def hero(t, lang):
     <p class="hm-hand">{e(t["hero_hand"])}</p>
     <p class="hm-trust">{trust}</p>
     <p class="hm-lead">{re.sub(r"\[([agb])\|(.*?)\]", r'<span class="hm-hl is-\1">\2</span>', e(t["hero_body"]))}</p>
-    <div class="hm-btns"><a class="hm-btn" href="#packages">{e(t["hero_b1"])}</a><a class="hm-btn is-sky" href="#book">{e(t["hero_b2"])}</a></div>
+    <div class="hm-btns" style="justify-content:center"><a class="hm-btn" href="#packages">{e(t["hero_b1"])} <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a></div>
    </div>
    <div class="hm-hero-photo">
     {frame(P["hero"], t["hero_alt"], t["hero_cap"], "is-pink", "1.5deg", " hm-hero-frame", eager=True)}

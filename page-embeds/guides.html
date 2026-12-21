@@ -1612,16 +1612,11 @@ html.mws-page .mws-places .mwp-av a{color:var(--pt)!important;font-weight:600;te
   /* Dec 21 (Marlon): every guide points to the tour that visits its places (Griffith -> Sunset Hike). Music and Film and TV have no tour stop, so no header button */
   var HEAD_TOUR = { 'downtown-classic': 'free', 'downtown-la': 'free', 'latino-la': 'free', 'free-la': 'free', 'la-tacos': 'free', 'beaches-and-coast': 'beach', 'hollywood': 'sunset', 'la-tourist': 'sunset', 'photo-spots': 'sunset', 'alex-top-100': 'date' };
   var HEAD_TOUR_L = ES ? { free: 'Reserva un free tour', beach: 'Explora el día de playa', sunset: 'Explora la caminata al atardecer', date: 'Explora la Noche en Beverly Hills' } : { free: 'Book the free tour', beach: 'Explore the Beach Day tour', sunset: 'Explore the Sunset Hike', date: 'Explore Date Night in Beverly Hills' };
-  /* Dec 21: places a tour visits (EN and ES names). The stop card links to that tour */
-  var PLACE_TOUR = [
-    ['free', /walt disney|^the broad$|angels flight|grand central|bradbury|evoluci[oó]n de la|evolution of la|city hall|ayuntamiento|hall of justice|palacio de justicia|olvera/i],
-    ['sunset', /griffith observatory|observatorio griffith|hollywood sign|letrero de hollywood/i],
-    ['date', /rodeo drive|^the grove$/i],
-    ['beach', /santa monica pier|muelle de santa m|santa monica beach|playa de santa m|venice beach/i]
-  ];
+  /* Dec 21 (Marlon): the Places CMS "Tour" field says which tour visits a place (bound to data-tour on each list item). The stop card links to that tour */
+  var TOUR_OPT = { 'free tour': 'free', 'sunset hike': 'sunset', 'date night': 'date', 'beach walking tour': 'beach' };
   var CARD_TOUR = ES ? { free: 'En mi free tour por el centro', sunset: 'En la caminata al letrero de Hollywood', date: 'En la Noche en Beverly Hills', beach: 'En el tour a pie por Santa Mónica y Venice' }
     : { free: 'On my free Downtown walking tour', sunset: 'On the Hollywood Sign and Sunset Hike', date: 'On Date Night in Beverly Hills', beach: 'On the Santa Monica and Venice Beach Walking Tour' };
-  function placeTour(s) { var n = (s && s.name) ? [s.name.en, s.name.es].join(' | ') : ''; for (var i = 0; i < PLACE_TOUR.length; i++) { if (n.split(' | ').some(function (x) { return PLACE_TOUR[i][1].test((x || '').trim()); })) return PLACE_TOUR[i][0]; } return ''; }
+  function placeTour(s) { return (s && s.ptour) || ''; }
   /* Tours a stop links to (keys come from guides.json "tours"; the first is the main button) */
   var TOURS = ES ? {
     free: ['Free tour por el centro', '/es#book'], date: ['Noche en Beverly Hills', '/noche-en-beverly-hills'], foodwalk: ['Ruta de comida en el centro', '/excursiones-los-angeles#group-tour'],
@@ -1903,6 +1898,7 @@ html.mws-page .mws-places .mwp-av a{color:var(--pt)!important;font-weight:600;te
       var bk = at('booking'); if (bk) st.book = bk;
       var tr = at('tour'); if (tr && !(o.tours && o.tours.length)) st.tours = [tr];
       var mi = at('mapid'); if (mi) st.mapId = mi;
+      var tke = el.querySelector('[data-tour]'), tkv = tke ? (tke.getAttribute('data-tour') || '').trim().toLowerCase() : ''; if (TOUR_OPT[tkv]) st.ptour = TOUR_OPT[tkv];
       var lk2 = at('legacy'); if (lk2) st.legacyKey = lk2;
       var ic = at('icon'); if (ic) st.icon = ic;
       var yr = at('year'); if (yr) st.year = yr;
