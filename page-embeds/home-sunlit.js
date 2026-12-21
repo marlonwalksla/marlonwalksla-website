@@ -11,6 +11,30 @@ try {
       es: { ns: "free-tour-dtla-es", link: "marlonwalksla/free-tour-dtla-espanol", el: "#mwla-cal-es" }
     };
     const loaded = {};
+    // Dec 21, 2026: a guest on Android saw a blank Spanish calendar. The card has a plain "Book here" link to the
+    // Cal.com page (works even if this script never runs). Once a calendar shows, the link hides; if it has not shown
+    // 10 s after it started loading (blocked, slow network, Cal.com down), the link comes back.
+    const calState = {};
+    let curLang = null;
+    function altSync() {
+      const box = document.getElementById("mwla-cal-alt"), a = document.getElementById("mwla-cal-alt-link");
+      if (!box || !curLang) return;
+      if (a) a.href = "https://cal.com/" + calEvents[curLang].link;
+      box.style.display = calState[curLang] === "fail" ? "" : "none";
+    }
+    function calShown(lang) {
+      const el = document.querySelector(calEvents[lang].el);
+      const ci = el && el.querySelector("cal-inline"), f = el && el.querySelector("iframe");
+      return !!((ci && ci.getAttribute("loading") === "done") || (f && f.offsetHeight > 150));
+    }
+    function watchCal(lang) {
+      const t0 = Date.now();
+      (function tick() {
+        if (calShown(lang)) { calState[lang] = "ok"; altSync(); return; }
+        if (Date.now() - t0 > 10000) { if (calState[lang] !== "fail") { calState[lang] = "fail"; altSync(); } }
+        if (Date.now() - t0 < 60000) setTimeout(tick, 1000);
+      })();
+    }
     // Oct 29, 2026 (speed): Cal.com starts after the first scroll, touch or key press (or 8 s), once the calendar is within 250 px of the screen.
     let gateOpen = false, gateArmed = false, pendingLang = null;
     const gateEvs = ["scroll", "touchstart", "pointerdown", "keydown", "mousemove"];
@@ -28,6 +52,8 @@ try {
     }
     gateEvs.forEach(function (e) { window.addEventListener(e, armGate, { passive: true, once: true }); });
     setTimeout(armGate, 8000);
+    // Dec 21: a link to #book means the guest came to book, so the calendar starts right away.
+    if (/^#(book|reserva)/i.test(location.hash)) setTimeout(openGate, 0);
     function loadCal(lang) {
       pendingLang = lang;
       if (gateOpen) doLoadCal(lang);
@@ -36,9 +62,12 @@ try {
       if (loaded[lang] || typeof Cal !== "function") return;
       const ev = calEvents[lang];
       Cal("init", ev.ns, { origin: "https://app.cal.com" });
+      const sc = document.querySelector('script[src="https://app.cal.com/embed/embed.js"]');
+      if (sc && !sc.__mwErr) { sc.__mwErr = 1; sc.addEventListener("error", function () { Object.keys(calEvents).forEach(function (l) { calState[l] = "fail"; }); altSync(); }); }
       Cal.ns[ev.ns]("inline", { elementOrSelector: ev.el, config: { layout: "month_view", theme: "light" }, calLink: ev.link });
       Cal.ns[ev.ns]("ui", { theme: "light", hideEventTypeDetails: true, layout: "month_view", cssVarsPerTheme: { light: { "cal-brand": "#F4C430", "cal-brand-emphasis": "#E5B420", "cal-brand-text": "#1D242B" } } }); // Dec 11: sunlit gold accent // details panel hidden; the line above the calendar says length and meeting point
       loaded[lang] = true;
+      watchCal(lang);
     }
     const T = {"en": {"eyebrow": "Free DTLA Walking Tour", "title": "Free walking tour: Historic Downtown LA", "tag": "Historic walking tour for first-time visitors", "sub": "Walk back in time through 240 years of Los Angeles history with a local guide. Booking takes under a minute.", "wa": "Questions? WhatsApp Marlon", "back": "Walk backwards through LA history", "pf1": "2.5 hours", "pf2": "English and Spanish", "tip": "Tip-based", "pf4": "On foot", "line": "A free, <mark class=\"mk\" data-tone=\"green\">2.5-hour walk</mark> through Downtown LA&#39;s history, to places guests say they&#39;d never have found. We go from Bunker Hill to Olvera Street (Placita Olvera), where the Spanish and Mexican pueblo began. It&#39;s <mark class=\"mk\" data-tone=\"orange\">tip-based</mark> and in <mark class=\"mk\" data-tone=\"blue\">English or Spanish</mark>.", "qt": "Marlon nos ha llevado durante dos horas por un Los Ángeles que no conocíamos.", "qwho": "Angel · Google (in Spanish)", "p1n": "Walt Disney Concert Hall", "p1l": "Where we meet", "p2n": "City Hall", "p2l": "The 1928 tower", "p3n": "Placita Olvera", "p3l": "Where LA began", "from": "From: Marlon · MarlonWalksLA, Los Angeles", "toL": "To:", "to": "you · Walt Disney Concert Hall, 600 W 1st St", "pm": "LOS ANGELES", "cardh": "Pick your date", "meet": "2.5 hours · We meet at Walt Disney Concert Hall, 600 W 1st St · Tip-based", "maplabel": "Route map", "waHref": "https://wa.me/12692670410?text=Hi%20Marlon,%20I'm%20interested%20in%20joining%20the%20free%20Downtown%20LA%20walking%20tour!"}, "es": {"eyebrow": "Free Tour por Downtown LA", "title": "Free tour a pie: Centro Histórico de LA", "tag": "Visita guiada histórica en español por el centro de LA", "sub": "Viaja hacia atrás en el tiempo por 240 años de historia de Los Ángeles con un guía local. Reservar toma menos de un minuto.", "wa": "¿Preguntas? Escríbele a Marlon por WhatsApp", "back": "Camina hacia atrás en la historia de LA", "pf1": "2,5 horas", "pf2": "Español e inglés", "tip": "Con propina", "pf4": "A pie", "line": "Una <mark class=\"mk\" data-tone=\"green\">caminata gratis de 2,5 horas</mark> por la historia del centro de LA, a lugares que los invitados dicen que nunca habrían encontrado solos. Vamos de Bunker Hill a la Placita Olvera (Olvera Street), donde nació el pueblo. Es <mark class=\"mk\" data-tone=\"orange\">a base de propinas</mark> y en <mark class=\"mk\" data-tone=\"blue\">español o inglés</mark>.", "qt": "Marlon nos ha llevado durante dos horas por un Los Ángeles que no conocíamos.", "qwho": "Angel · Google", "p1n": "Walt Disney Concert Hall", "p1l": "Punto de encuentro", "p2n": "City Hall", "p2l": "La torre de 1928", "p3n": "La Placita Olvera", "p3l": "Donde nació LA", "from": "De: Marlon · MarlonWalksLA, Los Ángeles", "toL": "Para:", "to": "ti · Walt Disney Concert Hall, 600 W 1st St", "pm": "LOS ÁNGELES", "cardh": "Elige tu fecha", "meet": "2,5 horas · Nos vemos en Walt Disney Concert Hall, 600 W 1st St · Con propina", "maplabel": "Mapa de la ruta", "waHref": "https://wa.me/12692670410?text=Hola%20Marlon,%20me%20interesa%20el%20free%20tour%20en%20espa%C3%B1ol"}};
     const root = document.getElementById("book");
@@ -58,6 +87,7 @@ try {
         const c = document.getElementById("mwla-cal-" + l);
         if (c) c.style.display = l === lang ? "" : "none";
       });
+      curLang = lang; altSync();
       loadCal(lang);
     }
     window.mwlaBookSet = apply;

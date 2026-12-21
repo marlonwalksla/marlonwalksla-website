@@ -112,7 +112,7 @@ T = {
             ("route", "<b>Stops:</b> <span>The Broad, Angels Flight, Grand Central Market, Bradbury Building, City Hall, Olvera Street</span>"),
             ("heart", "<b>Tip-based:</b> <span>pay what feels right at the end</span>")],
   "cardh": "Pick your date", "lang_label": "Tour language / Idioma del tour",
-  "book_meet": "Book in 60 seconds. Free cancellation.",
+  "book_meet": "Book in 60 seconds. Free cancellation.", "cal_alt": "Calendar not loading? Book here",
   "g_h2": "Ernesto's Guides", "g_hand": "Explore with confidence",
   "g_body": "Practical LA tips on transit, neighborhoods, and where to eat before you land.",
   "g_btn": "Explore all guides", "g_href": "/guides", "g_ern_label": "Ernesto with his backpack. Tap for a local LA tip.", "g_cue": "Read guide", "g_tap": "Tap Ernesto for a local tip",
@@ -177,7 +177,7 @@ T = {
             ("route", "<b>Paradas:</b> <span>The Broad, Angels Flight, Grand Central Market, Bradbury Building, City Hall, Placita Olvera</span>"),
             ("heart", "<b>Con propina:</b> <span>al final decides tu aporte</span>")],
   "cardh": "Elige tu fecha", "lang_label": "Tour language / Idioma del tour",
-  "book_meet": "Reserva en 60 segundos. Cancelación gratis.",
+  "book_meet": "Reserva en 60 segundos. Cancelación gratis.", "cal_alt": "¿No carga el calendario? Reserva aquí",
   "g_h2": "Las Guías de Ernesto", "g_hand": "Explora con confianza",
   "g_body": "Consejos prácticos sobre transporte, barrios y lugares para comer antes de tu viaje.",
   "g_btn": "Explorar todas las guías", "g_href": "/guias", "g_ern_label": "Ernesto con su mochila. Tócalo para un consejo local.", "g_tap": "Toca a Ernesto para un consejo local", "g_cue": "Leer guía",
@@ -314,7 +314,7 @@ def book(t, lang):
     ae, aen = a(es_on), a(not es_on)
     return f'''<link rel="stylesheet" href="{SLIDER_CSS}">
 <script src="{SLIDER_JS}" defer></script>
-<!-- Free tour booking: Cal.com inline calendars (EN cal.com/marlonwalksla/free-tour-dtla, ES .../free-tour-dtla-espanol). Live times and calendar logic unchanged; script in home-sunlit.js. -->
+<!-- Free tour booking: Cal.com inline calendars (EN cal.com/marlonwalksla/free-tour-dtla, ES .../free-tour-dtla-espanol). Live times and calendar logic unchanged; script in home-sunlit.js. Dec 21: plain backup link to the Cal.com page, hidden by the script once the calendar shows, so a guest can always book. -->
 <section class="hm hm-book" lang="{lang}" aria-labelledby="hm-book-h">
  <div class="hm-surf hm-pc is-sky">
   <div class="mwla-book" id="book">
@@ -340,6 +340,7 @@ def book(t, lang):
       <div class="mwla-book-cal" id="mwla-cal-en"{' style="display:none"' if es_on else ''}></div>
       <div class="mwla-book-cal" id="mwla-cal-es"{'' if es_on else ' style="display:none"'}></div>
      </div>
+     <p class="mwla-cal-alt" id="mwla-cal-alt"><a id="mwla-cal-alt-link" href="https://cal.com/marlonwalksla/{'free-tour-dtla-espanol' if es_on else 'free-tour-dtla'}" target="_blank" rel="noopener">{e(t["cal_alt"])}</a></p>
      <p class="mwla-meet">{e(t["book_meet"])}</p>
     </div>
    </div>
