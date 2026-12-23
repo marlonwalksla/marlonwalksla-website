@@ -10,7 +10,7 @@ import random
 X0, X1, H = -220, 860, 660
 
 
-def build(label):
+def build():
     rnd = random.Random(4)
     R = rnd.uniform
     s = []
@@ -105,4 +105,4 @@ def build(label):
         p(f"M{x} {y}Q{n(x - h * .24)} {n(y - h * .3)} {x} {y - h}Q{n(x + h * .24)} {n(y - h * .3)} {x} {y}Z", "bush")
     for a in [(100, 378, 46), (86, 388, 36), (392, 378, 48), (408, 386, 36), (-24, 428, 34), (-44, 432, 28), (500, 404, 34), (620, 420, 38), (636, 424, 28)]:
         cyp(*a)
-    return (f'<svg class="pg-art" viewBox="{X0} 0 {X1 - X0} {H}" role="img" aria-label="{label}">' + "".join(s) + "</svg>")
+    return (f'<svg class="pg-art" viewBox="{X0} 0 {X1 - X0} {H}" aria-hidden="true">' + "".join(s) + "</svg>")

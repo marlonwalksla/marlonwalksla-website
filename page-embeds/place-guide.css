@@ -21,7 +21,7 @@
   --lawn: #2A6B4A; --walk: #B99A6A; --road: #323C6B; --hill1: #2A3F66; --trail: #8E7F8E; --bush: #14463F; --shade: rgba(10, 16, 50, .3); --line: #0B1024; --title: #FFFDF8; }
 
 /* ---------- scene ---------- */
-.pg-scene { position: relative; overflow: hidden; background: var(--s2); container-type: inline-size; border-radius: 0; }
+.pg-scene { position: relative; overflow: hidden; background: linear-gradient(var(--s1), var(--s2) 28%, var(--s3) 50%, var(--hill1) 50%); }
 .pg-stage { position: relative; width: 100%; aspect-ratio: 390 / 660; }
 .pg-art { position: absolute; top: 0; left: -56.41%; width: 276.923%; height: 100%; max-width: none; display: block; }
 .pg-art path, .pg-art circle, .pg-art ellipse { transition: fill .6s ease-out, opacity .6s ease-out; }

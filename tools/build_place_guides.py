@@ -3,7 +3,8 @@
 
 Words live in Webflow (one embed per page, every word in the page HTML on load); look and taps live here:
 page-embeds/place-guide.css and place-guide.js, plus sunlit-core.css, pinned to the commits in tools/place-assets-sha.txt
-and tools/sunlit-core-sha.txt. The drawing comes from tools/place_scenes/<place>.py.
+and tools/sunlit-core-sha.txt. The drawing (no words in it) comes from tools/place_scenes/<place>.py and is written to
+page-embeds/place-scenes/<place>.js, shared by both languages; its space and sky color are held by the CSS, so nothing jumps.
 
 Writes tools/place-embeds/<slug>.html (page embed), <slug>.head.html (page head code) and <slug>.schema.json (page schema).
 Run from the repo root:  python3 tools/build_place_guides.py
@@ -114,7 +115,7 @@ def embed(t):
          '<div class="pg-view"><div class="pg-scene">',
          f'<div class="pg-top"><h1 class="sl-h1">{t["h1"]}</h1><div class="pg-times" role="group" aria-label="{t["when"]}">'
          + "".join(f'<button type="button" data-time="{k}" aria-pressed="{"true" if k == "sunset" else "false"}">{v}</button>' for k, v in t["times"]) + '</div></div>',
-         '<div class="pg-stage">', griffith.build(t["scene"])]
+         f'<div class="pg-stage"><div class="pg-draw" data-scene="griffith" role="img" aria-label="{t["scene"]}"></div>']
     for i, ((x, y), sp) in enumerate(zip(PINS, t["spots"]), 1):
         o.append(f'<button type="button" class="pg-pin" data-spot="{i}" style="--x:{x};--y:{y}" aria-label="{i}. {sp[0]}" aria-pressed="{"true" if i == 1 else "false"}">{i}</button>')
     u, w, h = IMG["ernesto-hiking"]
@@ -132,6 +133,7 @@ def embed(t):
     o.append(f'<section class="sl-surf sl-bookend pg-end"><div class="sl-banner" aria-hidden="true"></div><h2 class="sl-h2">{t["end"]}</h2><p class="sl-lead">{t["end_p"]}</p>'
              f'<div class="sl-btns"><a class="sl-btn is-go" href="{t["btn"][1]}">{t["btn"][0]}</a><a class="sl-btn is-soft is-go to-guides" href="{t["soft"][1]}">{t["soft"][0]}</a></div></section>')
     o.append('</div>')
+    o.append(f'<script src="{GH}{SHA}/page-embeds/place-scenes/griffith.js" defer></script>')
     o.append(f'<script src="{GH}{SHA}/page-embeds/place-guide.js" defer></script>')
     # The red line is for Marlon on the test site only.
     o.append("<script>if(/(^|\\.)marlonwalksla\\.com$/.test(location.hostname))document.querySelectorAll('.pg .tp-todo').forEach(function(e){e.remove()});</script>")
@@ -165,6 +167,10 @@ def schema(t):
 
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
+    scenes = ROOT / "page-embeds" / "place-scenes"
+    scenes.mkdir(exist_ok=True)
+    (scenes / "griffith.js").write_text("/* Built by tools/build_place_guides.py from tools/place_scenes/griffith.py. Drawing only, no words. */\n"
+        "(function(){var s=" + json.dumps(griffith.build()) + ";document.querySelectorAll('[data-scene=\"griffith\"]').forEach(function(e){e.innerHTML=s})})();\n")
     for t in T.values():
         e = embed(t)
         assert "\u2014" not in e, "em dash"

@@ -1,0 +1,37 @@
+{
+ "ernesto-hiking": [
+  "https://cdn.prod.website-files.com/6a050f29c558b4d909196aad/6ae4300bb3475c17e0bb3730_Hiking.avif",
+  208,
+  400
+ ],
+ "griffith-guide-city-dusk-640": [
+  "https://cdn.prod.website-files.com/6a050f29c558b4d909196aad/6b2c3a5ee7cdfe4fe45d5e00_griffith-guide-city-dusk-640.webp",
+  640,
+  480
+ ],
+ "griffith-guide-dome-blue-hour-640": [
+  "https://cdn.prod.website-files.com/6a050f29c558b4d909196aad/6b2c3a5ef581152e12b17e3d_griffith-guide-dome-blue-hour-640.webp",
+  640,
+  480
+ ],
+ "griffith-guide-trail-sunset-640": [
+  "https://cdn.prod.website-files.com/6a050f29c558b4d909196aad/6b2c3a5e1aabda545d3afbc2_griffith-guide-trail-sunset-640.webp",
+  640,
+  480
+ ],
+ "griffith-guide-dome-day-720": [
+  "https://cdn.prod.website-files.com/6a050f29c558b4d909196aad/6b2c3a5ef581152e12b17e5b_griffith-guide-dome-day-720.webp",
+  720,
+  900
+ ],
+ "griffith-guide-city-night-720": [
+  "https://cdn.prod.website-files.com/6a050f29c558b4d909196aad/6b2c3a5ef581152e12b17e28_griffith-guide-city-night-720.webp",
+  720,
+  900
+ ],
+ "griffith-guide-dome-night-720": [
+  "https://cdn.prod.website-files.com/6a050f29c558b4d909196aad/6b2c3a5ef581152e12b17e72_griffith-guide-dome-night-720.webp",
+  720,
+  900
+ ]
+}
