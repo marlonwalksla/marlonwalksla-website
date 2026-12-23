@@ -37,12 +37,12 @@
 .pg-top .sl-h1 { color: #FFFDF8; font-size: 2.3rem; line-height: 1; margin: 0 0 8px; }
 .pg-top p { margin: 0; max-width: 17em; color: #FFFDF8; font: 500 1.15rem/1.3 "Fredoka", sans-serif; }
 
-/* labeled buttons on the scene: each one jumps to its part of the page */
-.pg .pg-jump { position: absolute; z-index: 2; left: calc(var(--x) / 390 * 100%); top: calc(var(--y) / 660 * 100%); transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: 8px;
-  min-height: 48px; padding: 5px 6px 5px 16px; border-radius: 999px; background: #FFFDF8; color: #1D242B; font: 600 1.05rem/1 "Fredoka", sans-serif; white-space: nowrap; text-decoration: none;
-  box-shadow: 0 6px 18px rgba(29, 36, 43, .38); transition: background .18s ease-out; }
-.pg .pg-jump::after { content: "\2193"; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #F4C430; font-size: 1.2rem; }
-.pg .pg-jump:hover { background: #FFF1BF; }
+/* labeled buttons on the scene: each one jumps to its part of the page. Gold like every main button; no arrow, because they stay on the page */
+.pg .pg-jump { position: absolute; z-index: 2; left: calc(var(--x) / 390 * 100%); top: calc(var(--y) / 660 * 100%); transform: translate(-50%, -50%); display: grid; place-items: center;
+  min-height: 48px; padding: 6px 20px; border: 3px solid #FFFDF8; border-radius: 999px; background: #F4C430; color: #1D242B; font: 400 1.15rem/1 "Lilita One", sans-serif; white-space: nowrap; text-decoration: none;
+  box-shadow: 0 6px 18px rgba(29, 36, 43, .4); transition: background .18s ease-out, transform .18s ease-out; }
+.pg .pg-jump:hover { background: #FFD84D; transform: translate(-50%, -50%) scale(1.05); }
+.pg .pg-jump:active { transform: translate(-50%, -50%) scale(.97); }
 .pg-ern { position: absolute; z-index: 1; left: 71%; top: 65.8%; width: 25.6%; height: auto; pointer-events: none; }
 
 /* ---------- photos you can get here ---------- */
@@ -64,6 +64,7 @@
 
 /* ---------- cool things to see: the building cut open ---------- */
 .pg-cut { max-width: 860px; margin: 22px auto 0; }
+.pg-cut svg { stroke: #1D242B; stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; }
 .pg-dome { display: block; width: min(400px, 88%); height: auto; margin: 0 auto -2px; }
 .pg-floor { padding: 18px 20px 20px; }
 .pg-floor > h3 { margin: 0 0 12px; font: 400 1.35rem/1.1 "Lilita One", sans-serif; color: #1D242B; }

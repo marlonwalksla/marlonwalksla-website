@@ -116,19 +116,19 @@ T = {
 PINS = [(110, 158), (262, 404), (108, 522), (106, 606)]  # centers of the jump buttons in drawing coordinates, same order as jumps
 
 # Small ink-line drawings for the floor tiles (72 x 72), same sticker style as the scene. Decorative, so hidden from screen readers.
-K = 'stroke="#1D242B" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"'
+# Ink color, line width and round joins come from .pg-cut svg in the CSS.
 ICON = {
- "scope": f'<path d="M36 40L24 64M36 40l12 24M36 40v22" fill="none" {K}/><path d="M14 36L48 14l9 13L23 50z" fill="#2A6F7E" {K}/><path d="M48 14l6-4 11 16-8 2z" fill="#F4C430" {K}/><path d="M14 36l-6 6 6 9 9-1z" fill="#FF5E62" {K}/><circle cx="36" cy="42" r="4" fill="#FFFDF8" {K}/>',
- "pendulum": f'<ellipse cx="36" cy="57" rx="28" ry="9" fill="#FFD28A" {K}/><path d="M36 5L46 42" fill="none" {K}/><path d="M28 5h16" fill="none" {K}/><circle cx="47" cy="47" r="9" fill="#F4C430" {K}/><path d="M43 44q2-3 5-3" fill="none" stroke="#FFFDF8" stroke-width="2.4" stroke-linecap="round"/><path d="M14 54v-5M23 51v-5" fill="none" {K}/>',
- "galileo": f'<path d="M7 47L50 19l6 9L13 56z" fill="#D9692F" {K}/><path d="M50 19l9-5 7 11-10 3z" fill="#FFC873" {K}/><path d="M24 36l6 9M37 28l6 9" fill="none" {K}/><path d="M34 45v17M24 64h20" fill="none" {K}/><path d="M14 10l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#FFE14A" {K}/>',
- "elements": f'<path d="M6 14h18v18H6z" fill="#FF7FA8" {K}/><path d="M27 23h18v18H27z" fill="#7FD6F7" {K}/><path d="M48 14h18v18H48z" fill="#F4C430" {K}/><path d="M6 41h18v18H6z" fill="#7FD13F" {K}/><path d="M48 41h18v18H48z" fill="#B98AE0" {K}/><path d="M12 23h6M33 32h6M54 23h6M12 50h6M54 50h6" fill="none" {K}/>',
- "moon": f'<path d="M14 40l6-18 16-9 17 6 7 18-9 15-20 5-13-6z" fill="#C9CCD6" {K}/><circle cx="31" cy="28" r="5" fill="#A9AEBD" {K}/><circle cx="45" cy="40" r="6" fill="#A9AEBD" {K}/><circle cx="28" cy="45" r="3" fill="#A9AEBD" {K}/><path d="M10 64h52" fill="none" {K}/>',
- "planets": f'<circle cx="36" cy="35" r="17" fill="#FFB45C" {K}/><path d="M21 28q15 7 30 0M20 39q16 7 32 0" fill="none" {K}/><path d="M20 29C2 38 0 47 10 49q18 2 40-10t18-22q-5-5-17 0" fill="none" {K}/><circle cx="14" cy="14" r="6" fill="#FF5E62" {K}/><circle cx="60" cy="58" r="7" fill="#3FA7DC" {K}/>',
- "quake": f'<path d="M8 12h56v40H8z" fill="#FFFDF8" {K}/><path d="M12 33h9l4-8 5 17 6-26 6 30 5-18 4 5h9" fill="none" stroke="#E23A5E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M14 52v10M58 52v10M8 62h56" fill="none" {K}/>',
+ "scope": f'<path d="M36 40L24 64M36 40l12 24M36 40v22" fill="none"/><path d="M14 36L48 14l9 13L23 50z" fill="#2A6F7E"/><path d="M48 14l6-4 11 16-8 2z" fill="#F4C430"/><path d="M14 36l-6 6 6 9 9-1z" fill="#FF5E62"/><circle cx="36" cy="42" r="4" fill="#FFFDF8"/>',
+ "pendulum": f'<ellipse cx="36" cy="57" rx="28" ry="9" fill="#FFD28A"/><path d="M36 5L46 42" fill="none"/><path d="M28 5h16" fill="none"/><circle cx="47" cy="47" r="9" fill="#F4C430"/><path d="M43 44q2-3 5-3" fill="none" stroke="#FFFDF8" stroke-width="2.4" stroke-linecap="round"/><path d="M14 54v-5M23 51v-5" fill="none"/>',
+ "galileo": f'<path d="M7 47L50 19l6 9L13 56z" fill="#D9692F"/><path d="M50 19l9-5 7 11-10 3z" fill="#FFC873"/><path d="M24 36l6 9M37 28l6 9" fill="none"/><path d="M34 45v17M24 64h20" fill="none"/><path d="M14 10l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#FFE14A"/>',
+ "elements": f'<path d="M6 14h18v18H6z" fill="#FF7FA8"/><path d="M27 23h18v18H27z" fill="#7FD6F7"/><path d="M48 14h18v18H48z" fill="#F4C430"/><path d="M6 41h18v18H6z" fill="#7FD13F"/><path d="M48 41h18v18H48z" fill="#B98AE0"/><path d="M12 23h6M33 32h6M54 23h6M12 50h6M54 50h6" fill="none"/>',
+ "moon": f'<path d="M14 40l6-18 16-9 17 6 7 18-9 15-20 5-13-6z" fill="#C9CCD6"/><circle cx="31" cy="28" r="5" fill="#A9AEBD"/><circle cx="45" cy="40" r="6" fill="#A9AEBD"/><circle cx="28" cy="45" r="3" fill="#A9AEBD"/><path d="M10 64h52" fill="none"/>',
+ "planets": f'<circle cx="36" cy="35" r="17" fill="#FFB45C"/><path d="M21 28q15 7 30 0M20 39q16 7 32 0" fill="none"/><path d="M20 29C2 38 0 47 10 49q18 2 40-10t18-22q-5-5-17 0" fill="none"/><circle cx="14" cy="14" r="6" fill="#FF5E62"/><circle cx="60" cy="58" r="7" fill="#3FA7DC"/>',
+ "quake": f'<path d="M8 12h56v40H8z" fill="#FFFDF8"/><path d="M12 33h9l4-8 5 17 6-26 6 30 5-18 4 5h9" fill="none" stroke="#E23A5E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M14 52v10M58 52v10M8 62h56" fill="none"/>',
 }
 DOME = ('<svg class="pg-dome" viewBox="0 0 400 92" width="400" height="92" aria-hidden="true" focusable="false">'
-        f'<path d="M110 90a90 80 0 0 1 180 0z" fill="#2A6F7E" {K}/><path d="M200 10v80M156 22q-22 30-22 68M244 22q22 30 22 68" fill="none" {K}/>'
-        f'<path d="M22 90a34 32 0 0 1 68 0zM310 90a34 32 0 0 1 68 0z" fill="#2F8F83" {K}/><path d="M64 60L38 40" fill="none" stroke="#1D242B" stroke-width="8" stroke-linecap="round"/></svg>')
+        f'<path d="M110 90a90 80 0 0 1 180 0z" fill="#2A6F7E"/><path d="M200 10v80M156 22q-22 30-22 68M244 22q22 30 22 68" fill="none"/>'
+        f'<path d="M22 90a34 32 0 0 1 68 0zM310 90a34 32 0 0 1 68 0z" fill="#2F8F83"/><path d="M64 60L38 40" fill="none" stroke="#1D242B" stroke-width="8" stroke-linecap="round"/></svg>')
 
 
 def img(name, alt):
