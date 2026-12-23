@@ -16,7 +16,7 @@ FAQ = {
   ("How do private Los Angeles tours work, and do you offer hotel pickup?",
    "Private tours are for up to 4 guests. I pick you up at your hotel and drive. Choose the Sunset Hike (Hollywood Sign and Griffith Observatory) or Date Night in Beverly Hills, $189 for your group, or tell me where you want to go and I send you a price."),
   ("Where do we meet, and what about parking or Metro?",
-   "The free tour meets at Walt Disney Concert Hall, 600 W 1st St. By Metro, take the A or E line to Grand Av Arts/Bunker Hill, a short walk away; driving, park once in a Downtown garage since we stay on foot. Wear comfortable shoes and bring water."),
+   "The free tour meets at Walt Disney Concert Hall, 111 S Grand Ave. By Metro, take the A or E line to Grand Av Arts/Bunker Hill, a short walk away; driving, park once in a Downtown garage since we stay on foot. Wear comfortable shoes and bring water."),
  ],
  "es": [
   ("¿Cuál es el mejor tour a pie por Los Ángeles para quien viene por primera vez?",
@@ -32,7 +32,7 @@ FAQ = {
   ("¿Cómo funcionan los tours privados y las excursiones por Los Ángeles? ¿Me recogen en el hotel?",
    "Los tours privados son para hasta 4 personas. Te recojo en tu hotel y manejo yo. Elige la caminata al atardecer (letrero de Hollywood y Observatorio Griffith) o la Noche en Beverly Hills, $189 por grupo, o dime a dónde quieres ir y te mando un precio."),
   ("¿Dónde nos vemos? ¿Y el estacionamiento o el Metro?",
-   "El free tour sale del Walt Disney Concert Hall, 600 W 1st St. En Metro, toma la línea A o E hasta Grand Av Arts/Bunker Hill, a pocos pasos; si vienes en auto, estaciona una vez en un garaje del centro porque vamos a pie. Usa zapatos cómodos y trae agua."),
+   "El free tour sale del Walt Disney Concert Hall, 111 S Grand Ave. En Metro, toma la línea A o E hasta Grand Av Arts/Bunker Hill, a pocos pasos; si vienes en auto, estaciona una vez en un garaje del centro porque vamos a pie. Usa zapatos cómodos y trae agua."),
  ],
 }
 TXT = {"en": dict(title="Good to know", sub="Quick answers before you book.", more="Still have a question?", msg="Message Marlon"),

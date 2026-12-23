@@ -81,7 +81,7 @@ def pick(sec, tag, idx=0):
 FACTS = {
  "en": dict(
   h1="Explore LA with Marlon", lede="Free, team and private walking tours of Los Angeles with a local guide, in English and Spanish.",
-  free_h="Free Walking Tour of Downtown LA", free_extra="English tour at 12:30 PM and Spanish tour at 9:30 AM. Meet at Walt Disney Concert Hall, 600 W 1st St. Free to book, tip what feels right at the end. The walk takes about 2.5 hours and covers about 1.8 miles (2.9 km) on foot. Everyone gets a free Ernesto sticker. Food, drinks and parking are not included.",
+  free_h="Free Walking Tour of Downtown LA", free_extra="English tour at 12:30 PM and Spanish tour at 9:30 AM. Meet at Walt Disney Concert Hall, 111 S Grand Ave. Free to book, tip what feels right at the end. The walk takes about 2.5 hours and covers about 1.8 miles (2.9 km) on foot. Everyone gets a free Ernesto sticker. Food, drinks and parking are not included.",
   free_link=("/free-walking-tour-los-angeles", "Free walking tour in English"), free_link2=("/free-tour-los-angeles-espanol", "Free tour en español"),
   team_h="Team Outing Walking Tours", team_extra="Pricing for 5 to 20 guests: for example about $790 for 15 people (about $53 per person). The price per person goes down as the group grows. Lunch is either bought by each guest at Grand Central Market, or Marlon arranges catering for your group.",
   team_link=("/los-angeles-tours#group-tour", "Team outing walking tours in Downtown LA"),
@@ -92,7 +92,7 @@ FACTS = {
   faq_h="Good to Know", meet_h="Meet Your Local Guide"),
  "es": dict(
   h1="Explora LA con Marlon", lede="Tours a pie gratis, para equipos y privados por Los Ángeles con un guía local, en español e inglés.",
-  free_h="Free tour a pie por el centro de Los Ángeles", free_extra="Tour en español a las 9:30 AM y en inglés a las 12:30 PM. Punto de encuentro: Walt Disney Concert Hall, 600 W 1st St. Reserva gratis y deja la propina que quieras al final. El recorrido dura unas 2,5 horas y son unos 2,9 km (1,8 millas) a pie. Todos reciben una calcomanía de Ernesto gratis. La comida, las bebidas y el estacionamiento no están incluidos.",
+  free_h="Free tour a pie por el centro de Los Ángeles", free_extra="Tour en español a las 9:30 AM y en inglés a las 12:30 PM. Punto de encuentro: Walt Disney Concert Hall, 111 S Grand Ave. Reserva gratis y deja la propina que quieras al final. El recorrido dura unas 2,5 horas y son unos 2,9 km (1,8 millas) a pie. Todos reciben una calcomanía de Ernesto gratis. La comida, las bebidas y el estacionamiento no están incluidos.",
   free_link=("/free-tour-los-angeles-espanol", "Free tour por Los Ángeles en español"), free_link2=("/free-walking-tour-los-angeles", "Free tour in English"),
   team_h="Salidas de equipo a pie", team_extra="Precio para 5 a 20 personas: por ejemplo unos $790 para 15 personas (unos $53 por persona). El precio por persona baja a medida que crece el grupo. El almuerzo lo compra cada quien en Grand Central Market, o Marlon organiza un catering para tu grupo.",
   team_link=("/excursiones-los-angeles#group-tour", "Salidas de equipo a pie en el centro de LA"),
