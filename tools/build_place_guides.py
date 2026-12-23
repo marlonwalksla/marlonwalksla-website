@@ -51,7 +51,7 @@ T = {
    ("griffith-guide-terrace-night-640", "A guest looking at the city lights over the Griffith Observatory wall", "night", "City lights", "From the Observatory wall, after sunset."),
    ("griffith-guide-dome-night-720", "Griffith Observatory lit up at night, seen from Boy Scout Trail", "night", "The dome lit up", "From Boy Scout Trail. Marlon's favorite.")],
   do="Things to do", acts=[
-   ("griffith-guide-trail-up-640", "The start of Boy Scout Trail in late afternoon light", "Hike up to it", "Want a little challenge? Marlon highly recommends it. Take Boy Scout Trail, or start at Fern Dell, about 2 miles round trip."),
+   ("griffith-guide-trail-up-640", "A late afternoon view of LA from Boy Scout Trail", "Hike up to it", "Want a little challenge? Marlon highly recommends it. Take Boy Scout Trail, or start at Fern Dell, about 2 miles round trip."),
    ("griffith-guide-watching-sunset-640", "Three guests watching the sunset over Los Angeles from the trail", "Stay for sunset", "Come before the sun goes down. Stay until the city turns on its lights."),
    ("griffith-guide-hollywood-sign-640", "The Hollywood Sign on Mount Lee", "Hike to the Hollywood Sign", "Make a day of it. It's almost 9 miles round trip from the Observatory, and you end up above the letters. Start early.")],
   see="Cool things to see", see_p="It's free inside. Start at the top and work your way down.", floors=[
@@ -88,7 +88,7 @@ T = {
    ("griffith-guide-terrace-night-640", "Una invitada mira las luces de la ciudad desde el muro del Observatorio Griffith", "night", "Las luces de la ciudad", "Desde el muro del Observatorio, después del atardecer."),
    ("griffith-guide-dome-night-720", "El Observatorio Griffith iluminado de noche, visto desde Boy Scout Trail", "night", "La cúpula iluminada", "Desde Boy Scout Trail. La favorita de Marlon.")],
   do="Qué hacer", acts=[
-   ("griffith-guide-trail-up-640", "El inicio de Boy Scout Trail al caer la tarde", "Sube caminando", "¿Quieres un pequeño reto? Marlon lo recomienda mucho. Toma Boy Scout Trail, o empieza en Fern Dell, unas 2 millas (3 km) ida y vuelta."),
+   ("griffith-guide-trail-up-640", "Vista de LA desde Boy Scout Trail al caer la tarde", "Sube caminando", "¿Quieres un pequeño reto? Marlon lo recomienda mucho. Toma Boy Scout Trail, o empieza en Fern Dell, unas 2 millas (3 km) ida y vuelta."),
    ("griffith-guide-watching-sunset-640", "Tres invitados miran el atardecer sobre Los Ángeles desde el sendero", "Quédate al atardecer", "Llega antes de que baje el sol. Quédate hasta que la ciudad encienda sus luces."),
    ("griffith-guide-hollywood-sign-640", "El letrero de Hollywood en Mount Lee", "Camina al letrero de Hollywood", "Dedícale el día. Son casi 9 millas (14 km) ida y vuelta desde el Observatorio, y terminas arriba de las letras. Sal temprano.")],
   see="Lo que tienes que ver", see_p="Entrar es gratis. Empieza arriba y ve bajando.", floors=[
