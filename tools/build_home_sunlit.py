@@ -134,7 +134,7 @@ T = {
     ("How does a tip-based free walking tour work? How much should I tip?", "Booking is free. At the end you tip what the tour was worth to you, in cash or by card, Venmo, PayPal or Revolut. There is no minimum: pay what you feel."),
     ("How do private Los Angeles tours work, and do you offer hotel pickup?", "Private tours are for up to 4 guests. I pick you up at your hotel and drive. Choose the Sunset Hike (Hollywood Sign and Griffith Observatory) or Date Night in Beverly Hills, $189 for your group, or tell me where you want to go and I send you a price."),
     ("Do you work with travel agencies and tour operators?", "Yes. I am a local ground partner and guide for agencies and tour operators from Latin America, the US, Canada and Europe. We plan the itinerary together, then I guide your group in English or Spanish, from airport pickup to hotel drop-off. Send me your plan on the agency page and I reply with a quote."),
-    ("Where do we meet, and what about parking or Metro?", "The free tour meets at Walt Disney Concert Hall, 600 W 1st St. By Metro, take the A or E line to Grand Av Arts/Bunker Hill, a short walk away; driving, park once in a Downtown garage since we stay on foot. Wear comfortable shoes and bring water."),
+    ("Where do we meet, and what about parking or Metro?", "The free tour meets at Walt Disney Concert Hall, 111 S Grand Ave. By Metro, take the A or E line to Grand Av Arts/Bunker Hill, a short walk away; driving, park once in a Downtown garage since we stay on foot. Wear comfortable shoes and bring water."),
   ],
  },
  "es": {
@@ -199,7 +199,7 @@ T = {
     ("¿Cómo funciona un free tour con propina? ¿Cuánto debo dejar?", "Reservar es gratis. Al final dejas la propina que el tour valió para ti, en efectivo o con tarjeta, Venmo, PayPal o Revolut. No hay mínimo: paga lo que sientas."),
     ("¿Cómo funcionan los tours privados y las excursiones por Los Ángeles? ¿Me recogen en el hotel?", "Los tours privados son para hasta 4 personas. Te recojo en tu hotel y manejo yo. Elige la caminata al atardecer (letrero de Hollywood y Observatorio Griffith) o la Noche en Beverly Hills, $189 por grupo, o dime a dónde quieres ir y te mando un precio."),
     ("¿Trabajas con agencias de viaje y operadores turísticos?", "Sí. Soy socio local y guía para agencias y operadores de Latinoamérica, Estados Unidos, Canadá y Europa. Armamos el itinerario juntos y guío a tu grupo en español o inglés, desde la recogida en el aeropuerto hasta el hotel. Mándame tu plan en la página de agencias y te respondo con una cotización."),
-    ("¿Dónde nos vemos? ¿Y el estacionamiento o el Metro?", "El free tour sale del Walt Disney Concert Hall, 600 W 1st St. En Metro, toma la línea A o E hasta Grand Av Arts/Bunker Hill, a pocos pasos; si vienes en auto, estaciona una vez en un garaje del centro porque vamos a pie. Usa zapatos cómodos y trae agua."),
+    ("¿Dónde nos vemos? ¿Y el estacionamiento o el Metro?", "El free tour sale del Walt Disney Concert Hall, 111 S Grand Ave. En Metro, toma la línea A o E hasta Grand Av Arts/Bunker Hill, a pocos pasos; si vienes en auto, estaciona una vez en un garaje del centro porque vamos a pie. Usa zapatos cómodos y trae agua."),
   ],
  },
 }
