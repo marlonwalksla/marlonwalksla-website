@@ -1,0 +1,100 @@
+/* ==============================================================================
+   place-guide.css - MarlonWalksLA place guides ("Where are you going?"), Dec 23, 2026
+   Signature: pink (Guides). Load after sunlit-core.css, both pinned to a commit.
+   One big drawn scene with tap points, a Day / Sunset / Night switch, one card of words at a time.
+   Layered outline rule: dark ink lines and saturated color live on the scene and on Ernesto only.
+   Cards, pills and rows around them stay borderless or softly shadowed.
+   All words are in the Webflow embed (every tap point, every time of day). Built by tools/build_place_guides.py.
+   ============================================================================== */
+.pg .sl-bookend { padding: 54px 0 0; }
+.pg-hero { overflow: visible; }
+
+/* ---------- palettes ---------- */
+.pg-scene { --s1: #189FE0; --s2: #7FD6F7; --s3: #E4F8FF; --sunc: #FFE14A; --suny: 214px; --star: 0; --litn: 0; --cloud: #FFFFFF;
+  --far: #6FA86B; --basin: #BFE0B4; --tower: #6FA9CF; --block: #FFF3D6; --hill2: #7DB04A; --wall: #FFFDF4; --trim: #FFE3A8; --win: #5F86A0; --dome: #2F8F83; --door: #A8602C;
+  --lawn: #7FD13F; --walk: #FFE9BF; --road: #8C949C; --hill1: #E0A64A; --trail: #FFE2A6; --bush: #2F9A4C; --shade: rgba(29, 36, 43, .16); --line: #1D242B; --title: #1D242B; }
+.pg[data-time="sunset"] .pg-scene { --s1: #7A2E9E; --s2: #FF5E62; --s3: #FFD23F; --sunc: #FFF08A; --suny: 226px; --star: .2; --litn: .8; --cloud: #FF9A76;
+  --far: #A3467F; --basin: #C75C86; --tower: #6A3490; --block: #F39A7E; --hill2: #9A7A2E; --wall: #FFE7B8; --trim: #FFBE5C; --win: #C4482E; --dome: #2A6F7E; --door: #7A3524;
+  --lawn: #A3B23A; --walk: #FFD28A; --road: #7B5A78; --hill1: #D9692F; --trail: #FFC873; --bush: #3E6E3C; --shade: rgba(74, 20, 70, .26); --title: #FFFDF8; }
+.pg[data-time="night"] .pg-scene { --s1: #0A1440; --s2: #1F2F86; --s3: #6347A8; --sunc: #FFF6CF; --suny: 214px; --star: 1; --litn: 1; --cloud: #33439A;
+  --far: #22306E; --basin: #1C2A66; --tower: #131E52; --block: #2C3F86; --hill2: #1D4A50; --wall: #FFE08C; --trim: #F0AE45; --win: #FFFBE0; --dome: #2F5E7C; --door: #6B3A1E;
+  --lawn: #2A6B4A; --walk: #B99A6A; --road: #323C6B; --hill1: #2A3F66; --trail: #8E7F8E; --bush: #14463F; --shade: rgba(10, 16, 50, .3); --line: #0B1024; --title: #FFFDF8; }
+
+/* ---------- scene ---------- */
+.pg-scene { position: relative; overflow: hidden; background: var(--s2); container-type: inline-size; border-radius: 0; }
+.pg-stage { position: relative; width: 100%; aspect-ratio: 390 / 660; }
+.pg-art { position: absolute; top: 0; left: -56.41%; width: 276.923%; height: 100%; max-width: none; display: block; }
+.pg-art path, .pg-art circle, .pg-art ellipse { transition: fill .6s ease-out, opacity .6s ease-out; }
+.pg-art .k { stroke: var(--line); stroke-width: 2.6; stroke-linejoin: round; }
+.pg-art .t { stroke: var(--line); stroke-width: 1.5; stroke-linejoin: round; }
+.pg-art .l { fill: none; stroke: var(--line); stroke-width: 1.7; stroke-linecap: round; opacity: .55; }
+.pg-art .n { stroke: none; }
+.pg-art .tel { fill: none; stroke: var(--line); stroke-width: 7; stroke-linecap: round; }
+.pg-art .dash { fill: none; stroke: #FFFDF8; stroke-width: 2.4; stroke-dasharray: 11 10; }
+.pg-art .g1 { stop-color: var(--s1); } .pg-art .g2 { stop-color: var(--s2); } .pg-art .g3 { stop-color: var(--s3); }
+.pg-art .star { fill: #FFFFFF; opacity: var(--star); }
+.pg-art .lit { fill: #FFE066; opacity: var(--litn); }
+.pg-art .sun { transform: translate(var(--sunx, 0px), var(--suny)); transition: transform .6s ease-out; }
+.pg-art .sun circle { fill: var(--sunc); }
+.pg-art .sun .glow { opacity: .3; }
+
+.pg-top { position: absolute; z-index: 3; top: 18px; left: 16px; right: 16px; }
+.pg-top .sl-h1 { color: var(--title); font-size: 2.3rem; line-height: 1; margin: 0 0 12px; transition: color .6s ease-out; }
+.pg-times { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 999px; background: #FFFDF8; box-shadow: var(--soft); }
+.pg-times button { min-height: 44px; padding: 0 6px; border: 0; border-radius: 999px; background: transparent; color: #1D242B; font: 600 1.05rem/1 "Fredoka", sans-serif; cursor: pointer; transition: background .18s ease-out; }
+.pg-times button[aria-pressed="true"] { background: #F4C430; }
+
+.pg-pin { position: absolute; z-index: 2; left: calc(var(--x) / 390 * 100%); top: calc(var(--y) / 660 * 100%); width: 46px; height: 46px; padding: 0; border: 4px solid #FFFDF8; border-radius: 50%;
+  background: #B43E63; color: #FFFDF8; font: 400 1.3rem/1 "Lilita One", sans-serif; cursor: pointer; box-shadow: 0 4px 12px rgba(29, 36, 43, .38); transform: translate(-50%, -50%); transition: transform .18s ease-out, background .18s ease-out; }
+.pg-pin[aria-pressed="true"] { background: #F4C430; color: #1D242B; transform: translate(-50%, -50%) scale(1.14); }
+.pg-ern { position: absolute; z-index: 1; left: 71%; top: 65.8%; width: 25.6%; height: auto; pointer-events: none; }
+
+/* scene and card share this box, so the card floats on the scene on wide screens */
+.pg-view { position: relative; }
+
+/* ---------- one card of words at a time ---------- */
+.pg-says { position: relative; z-index: 4; margin: -26px 12px 0; }
+.pg-spot { background: #FFFFFF; border-radius: 18px; box-shadow: 0 10px 28px rgba(84, 62, 40, .16); padding: 16px; scroll-margin: 90px 0 16px; }
+.pg-spot + .pg-spot { margin-top: 12px; }
+.pg-spot .sl-h2 { font-size: 1.5rem; margin: 0 0 4px; }
+.pg-spot p { margin: 0; color: var(--text); line-height: 1.5; }
+.pg-row { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 14px; align-items: center; }
+.pg-row img { display: block; width: 104px; height: 104px; object-fit: cover; border-radius: 12px; }
+.pg.is-on .pg-spot { display: none; margin-top: 0; }
+.pg.is-on .pg-spot.is-cur { display: block; }
+.pg.is-on [data-when] { display: none; }
+.pg.is-on[data-time="day"] [data-when~="day"], .pg.is-on[data-time="sunset"] [data-when~="sunset"], .pg.is-on[data-time="night"] [data-when~="night"] { display: block; }
+
+/* ---------- words under the scene ---------- */
+.pg-body { padding: 30px 20px 30px; display: grid; gap: 30px; }
+.pg-body .sl-lead { margin: 6px 0 0; }
+.pg .tp-todo { display: inline-block; margin-top: 10px; color: #B42318; background: #FDECEC; border-radius: 6px; padding: 4px 8px; font-weight: 700; }
+.pg-facts { margin: 6px 0 0; }
+.pg-facts div { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 12px; padding: 11px 0; border-top: 1px solid rgba(84, 62, 40, .14); }
+.pg-facts dt { font-family: "Fredoka", sans-serif; font-weight: 600; color: var(--sig-ink); }
+.pg-facts dd { margin: 0; color: var(--text); }
+
+.pg-photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; margin-top: 24px; }
+.pg-photos .sl-frame { --ar: 4 / 5; }
+.pg-photos .sl-frame:nth-child(2) { --rot: -1.2deg; }
+.pg-end { text-align: center; }
+.pg.sl .pg-end.sl-bookend { padding: 80px 24px 36px; }
+.pg-end .sl-btns { justify-content: center; margin-top: 16px; }
+
+@media (min-width: 861px) {
+  .pg-stage { width: 402px; margin-left: 212px; }
+  .pg-top { top: 34px; left: 34px; right: auto; width: 400px; }
+  .pg-top .sl-h1 { font-size: 2.9rem; white-space: nowrap; }
+  .pg:not([data-time="sunset"]) .pg-scene { --sunx: 110px; --suny: 92px; }
+  .pg-says { position: absolute; right: 30px; bottom: 30px; width: 350px; margin: 0; }
+  .pg-spot { padding: 20px; }
+  .pg-row { grid-template-columns: minmax(0, 1fr); }
+  .pg-row img { width: 100%; height: 170px; }
+  .pg-body { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; padding: 40px 44px 44px; }
+}
+@media (max-width: 640px) {
+  .pg .sl-bookend { padding: 46px 0 0; overflow: clip; }
+  .pg-photos { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 6px -16px 0; padding: 18px 20px 24px; }
+  .pg-photos .sl-frame { flex: 0 0 72%; scroll-snap-align: center; }
+}
+@media (prefers-reduced-motion: reduce) { .pg *, .pg-art * { transition: none !important; } }
