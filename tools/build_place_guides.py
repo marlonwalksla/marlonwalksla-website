@@ -6,7 +6,7 @@ page-embeds/place-guide.css and place-guide.js, plus sunlit-core.css, pinned to 
 and tools/sunlit-core-sha.txt. The drawing (no words in it) comes from tools/place_scenes/<place>.py and is written to
 page-embeds/place-scenes/<place>.js, shared by both languages; its space and sky color are held by the CSS, so nothing jumps.
 
-Writes tools/place-embeds/<slug>.html (page embed), <slug>.head.html (page head code) and <slug>.schema.json (page schema).
+Writes tools/place-embeds/<slug>.html (page embed) and <slug>.head.html (page head code, with the place schema).
 Run from the repo root:  python3 tools/build_place_guides.py
 
 NOINDEX: while a guide is test only, its head code carries a robots noindex line. When Marlon types "publish live",
@@ -110,7 +110,7 @@ def embed(t):
     o = [f'<!-- Place guide: Griffith Observatory ({t["lang"]}). Words live here; look and taps: page-embeds/place-guide.css/.js @ {SHA[:7]}. Built by tools/build_place_guides.py. -->',
          f'<link rel="stylesheet" href="{GH}{CORE}/sunlit-core.css">',
          f'<link rel="stylesheet" href="{GH}{SHA}/page-embeds/place-guide.css">',
-         f'<div class="sl pg" data-sig="pink" data-time="sunset" lang="{t["lang"]}">',
+         f'<div class="sl pg is-on" data-sig="pink" data-time="sunset" lang="{t["lang"]}">',
          '<section class="sl-surf sl-bookend pg-hero"><div class="sl-banner" aria-hidden="true"></div>',
          '<div class="pg-view"><div class="pg-scene">',
          f'<div class="pg-top"><h1 class="sl-h1">{t["h1"]}</h1><div class="pg-times" role="group" aria-label="{t["when"]}">'
@@ -124,7 +124,7 @@ def embed(t):
     o.append('<div class="pg-says" aria-live="polite">')
     for i, (title, ph, alt, lines) in enumerate(t["spots"], 1):
         words = f'<div><h2 class="sl-h2">{title}</h2>' + "".join(f'<p data-when="{k}">{v}</p>' for k, v in lines) + '</div>'
-        o.append(f'<article class="pg-spot" data-spot="{i}">' + (f'<div class="pg-row">{img(ph, alt)}{words}</div>' if ph else words) + '</article>')
+        o.append(f'<article class="pg-spot{" is-cur" if i == 1 else ""}" data-spot="{i}">' + (f'<div class="pg-row">{img(ph, alt)}{words}</div>' if ph else words) + '</article>')
     o.append('</div></div>')
     o.append(f'<div class="pg-body"><div><h2 class="sl-h2">{t["worth"]}</h2><p class="sl-lead">{t["one"]}</p><p class="tp-todo">{t["todo"]}</p></div>'
              f'<div><h2 class="sl-h2">{t["go"]}</h2><dl class="pg-facts">' + "".join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in t["facts"]) + '</dl></div></div></section>')
@@ -135,6 +135,7 @@ def embed(t):
     o.append('</div>')
     o.append(f'<script src="{GH}{SHA}/page-embeds/place-scenes/griffith.js" defer></script>')
     o.append(f'<script src="{GH}{SHA}/page-embeds/place-guide.js" defer></script>')
+    o.append('<noscript><style>.pg .pg-spot,.pg [data-when]{display:block!important}.pg .pg-spot+.pg-spot{margin-top:12px!important}.pg .pg-says{position:static;width:auto;margin:12px}</style></noscript>')
     # The red line is for Marlon on the test site only.
     o.append("<script>if(/(^|\\.)marlonwalksla\\.com$/.test(location.hostname))document.querySelectorAll('.pg .tp-todo').forEach(function(e){e.remove()});</script>")
     return "\n".join(o) + "\n"
@@ -148,6 +149,7 @@ def head(t):
         o.append(f'<link rel="alternate" hreflang="{l}" href="{SITE}/{s}" />')
     if t["lang"] == "es":
         o.append("<script>document.documentElement.lang='es';</script>")
+    o.append('<script type="application/ld+json">' + json.dumps(schema(t), ensure_ascii=False, separators=(",", ":")) + "</script>")
     return "\n".join(o) + "\n"
 
 
@@ -176,5 +178,4 @@ if __name__ == "__main__":
         assert "\u2014" not in e, "em dash"
         (OUT / f'{t["slug"]}.html').write_text(e)
         (OUT / f'{t["slug"]}.head.html').write_text(head(t))
-        (OUT / f'{t["slug"]}.schema.json').write_text(json.dumps(schema(t), ensure_ascii=False, indent=1) + "\n")
         print(t["slug"], len(e), "characters (Webflow embed limit is 50,000)")
