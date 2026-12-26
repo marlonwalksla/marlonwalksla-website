@@ -98,7 +98,7 @@ T = {
      "img": "venice", "frame": "is-orange", "rot": "-1.2deg", "alt": "Marlon and a group at sunset on Venice Beach", "cap": "Group sunset at Venice Beach"},
   ],
   "rv_label": "Guest reviews", "rv_word": "reviews", "rv_avg": "4.9 average", "rv_five": "five-star reviews",
-  "rv_sub": "525 reviews on 5 platforms · 295 in Spanish", "rv_g": "Google reviews", "rv_g2": "4.95 out of 5 · Read them",
+  "rv_sub": "534 reviews on 5 platforms · 301 in Spanish", "rv_g": "Google reviews", "rv_g2": "4.96 out of 5 · Read them",
   "quotes": [
     ("Marlon was so awesome! I booked him to lead a birthday tour for me and my friends and he went above and beyond.", "Kara F.", "Google", ""),
     ("Marlon es un guía excepcional que te cuenta la historia de la ciudad con entusiasmo y cercanía. 100% recomendable!", "María L.", "Google", "in Spanish"),
@@ -163,7 +163,7 @@ T = {
      "img": "venice", "frame": "is-orange", "rot": "-1.2deg", "alt": "Marlon y un grupo al atardecer en Venice Beach", "cap": "Atardecer en grupo en Venice"},
   ],
   "rv_label": "Reseñas de invitados", "rv_word": "reseñas", "rv_avg": "4,9 de promedio", "rv_five": "reseñas de cinco estrellas",
-  "rv_sub": "525 reseñas en 5 plataformas · 295 en español", "rv_g": "reseñas en Google", "rv_g2": "4,95 de 5 · Léelas",
+  "rv_sub": "534 reseñas en 5 plataformas · 301 en español", "rv_g": "reseñas en Google", "rv_g2": "4,96 de 5 · Léelas",
   "quotes": [
     ("Marlon es un guía excepcional que te cuenta la historia de la ciudad con entusiasmo y cercanía. 100% recomendable!", "María L.", "Google", ""),
     ("Marlon was so awesome! I booked him to lead a birthday tour for me and my friends and he went above and beyond.", "Kara F.", "Google", "en inglés"),
@@ -286,12 +286,12 @@ def reviews(t, lang):
  <div class="hm-open">
   <div class="hm-rv-top">
    <div>
-    <div class="hm-rv-big"><span class="rv-num" data-count="525">525</span><span class="hm-rv-word">{e(t["rv_word"])}</span></div>
-    <p class="hm-rv-line"><span class="hm-stars" aria-hidden="true">{STARS}</span><strong>{e(t["rv_avg"])}</strong> &middot; <span class="rv-num" data-count="487">487</span> {e(t["rv_five"])}</p>
+    <div class="hm-rv-big"><span class="rv-num" data-count="534">534</span><span class="hm-rv-word">{e(t["rv_word"])}</span></div>
+    <p class="hm-rv-line"><span class="hm-stars" aria-hidden="true">{STARS}</span><strong>{e(t["rv_avg"])}</strong> &middot; <span class="rv-num" data-count="496">496</span> {e(t["rv_five"])}</p>
     <p class="hm-rv-sub">{e(t["rv_sub"])}</p>
    </div>
    <div class="hm-rv-side">
-    <a class="hm-rv-google" href="https://search.google.com/local/reviews?placeid=ChIJh5fQpBu_9qURkk_LmXUk7iI" target="_blank" rel="noopener noreferrer">{GOOGLE_SVG}<span><strong><span class="rv-num" data-count="329">329</span> {e(t["rv_g"])}</strong><em>{e(t["rv_g2"])}</em></span></a>
+    <a class="hm-rv-google" href="https://search.google.com/local/reviews?placeid=ChIJh5fQpBu_9qURkk_LmXUk7iI" target="_blank" rel="noopener noreferrer">{GOOGLE_SVG}<span><strong><span class="rv-num" data-count="338">338</span> {e(t["rv_g"])}</strong><em>{e(t["rv_g2"])}</em></span></a>
     <ul class="hm-rv-tags">
      <li><strong>4.7 {star}</strong> Civitatis &middot; 130</li>
      <li><strong>4.9 {star}</strong> GuruWalk &middot; 37</li>
