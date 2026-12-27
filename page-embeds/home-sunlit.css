@@ -56,6 +56,7 @@ body:has(.hm-hero) #team-split, body:has(.hm-hero) #private-split { display: non
 
 /* ---------- type ---------- */
 .hm-h1 { font-family: "Lilita One", sans-serif; font-weight: 400; font-size: clamp(2.3rem, 5.4vw, 3.6rem); line-height: 1.02; margin: 0 0 4px; color: var(--ink); }
+.hm-h1s { display: block; font-size: .56em; line-height: 1.15; margin-top: 4px; }
 .hm-h2 { font-family: "Lilita One", sans-serif; font-weight: 400; font-size: clamp(1.8rem, 4vw, 2.4rem); line-height: 1.1; margin: 0 0 10px; color: var(--ink); text-align: center; }
 .hm-h3 { font-family: "Lilita One", sans-serif; font-weight: 400; font-size: 1.32rem; line-height: 1.2; margin: 0 0 8px; color: var(--ink); }
 .hm-hand { font-family: "Caveat", "Segoe Script", cursive; font-weight: 700; font-size: 1.9rem; line-height: 1.1; color: var(--pen); margin: 0 0 12px !important; }

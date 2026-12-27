@@ -2595,7 +2595,7 @@ html.mws-page .mws-places .mwp-av a{color:var(--pt)!important;font-weight:600;te
     drawMap(); markSel(); resizeMap();
     if (source !== 'init' && source !== 'restore') focusStop(true);
     if (source === 'list' || source === 'back') { var t = document.getElementById('mwg-c5h'); if (t) { t.tabIndex = -1; t.focus({ preventScroll: source === 'list' }); } }
-    if (was === null || source !== 'arrow') ga('guide_stop_sheet_open', { guide: G.id, stop: s.id, n: n, source: source });
+    if (was === null || source !== 'arrow') ga('guide_stop_sheet_open', { guide: G.id, stop: s.id, n: n, opened_from: source });
   }
   function showList() { showHome('btn'); }
   function showHome(source) {
@@ -2610,7 +2610,7 @@ html.mws-page .mws-places .mwp-av a{color:var(--pt)!important;font-weight:600;te
     /* Dec 14 (Marlon): on phone, Home goes back to the map at the top of the map box, never to the middle of the list */
     if (source !== 'init' && phone) { var h0 = document.getElementById('mws-lt'); if (h0) h0.focus({ preventScroll: true }); var e0 = document.getElementById('mwg-env'); if (e0) { var t0 = e0.getBoundingClientRect().top; if (t0 < 0 || t0 > window.innerHeight * 0.5) window.scrollTo({ top: window.scrollY + t0 - 72, behavior: 'auto' }); } }
     if (source !== 'init' && !phone) { var r = from && document.getElementById('stop-' + from), h = document.getElementById('mws-lt'); (r || h) && (r || h).focus({ preventScroll: !r }); }
-    if (source !== 'init') ga('guide_home', { guide: G.id, source: source });
+    if (source !== 'init') ga('guide_home', { guide: G.id, opened_from: source });
   }
   /* phone only: Map or List in Home (desktop shows both side by side) */
   function setVt(v, quiet) {

@@ -66,6 +66,14 @@ try {
       if (sc && !sc.__mwErr) { sc.__mwErr = 1; sc.addEventListener("error", function () { Object.keys(calEvents).forEach(function (l) { calState[l] = "fail"; }); altSync(); }); }
       Cal.ns[ev.ns]("inline", { elementOrSelector: ev.el, config: { layout: "month_view", theme: "light" }, calLink: ev.link });
       Cal.ns[ev.ns]("ui", { theme: "light", hideEventTypeDetails: true, layout: "month_view", cssVarsPerTheme: { light: { "cal-brand": "#F4C430", "cal-brand-emphasis": "#E5B420", "cal-brand-text": "#1D242B" } } }); // Dec 11: sunlit gold accent // details panel hidden; the line above the calendar says length and meeting point
+      // Dec 26, 2026: count finished bookings in Google Analytics. Only the tour language is sent, never guest details.
+      let lastUid = null;
+      Cal.ns[ev.ns]("on", { action: "bookingSuccessfulV2", callback: function (e) {
+        const uid = (e && e.detail && e.detail.data && e.detail.data.uid) || "";
+        if (uid && uid === lastUid) return;
+        lastUid = uid;
+        try { if (window.gtag) gtag("event", "tour_booked", { tour: "free_tour", tour_language: lang, page_path: location.pathname }); } catch (err) {}
+      } });
       loaded[lang] = true;
       watchCal(lang);
     }

@@ -8,3 +8,5 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/marlonwalksla/marlonwalksla-website@987473858f9c2b819b0d6c95e60b4282d9efe8da/sunlit-base.css" />
 <!-- Spanish pages get html lang="es" before the page paints (Webflow writes en-US). Add new Spanish paths here. -->
 <script>(function(){var p=location.pathname.replace(/\/+$/,'')||'/';if(['/es','/ernesto-es','/excursiones-los-angeles','/historia-de-los-angeles','/guias','/sobre-mi','/tours-para-agencias-de-viaje'].indexOf(p)>-1||p.indexOf('/guias/')===0||p.indexOf('/historias/')===0)document.documentElement.lang='es';})();</script>
+<!-- Dec 26, 2026: Google Analytics. The test site is not counted (add ?ga=1 to check events there), and taps on any WhatsApp link are. Must stay in the head, before Webflow's own Analytics tag. -->
+<script>(function(){if(/\.webflow\.io$/.test(location.hostname)&&!/[?&]ga=1(&|$)/.test(location.search))window['ga-disable-G-XC85Y34EWV']=true;document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="wa.me/"]');if(!a)return;try{if(window.gtag)gtag('event','whatsapp_click',{page_path:location.pathname})}catch(err){}},true)})();</script>

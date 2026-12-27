@@ -73,7 +73,7 @@ WA = "https://wa.me/12692670410"
 
 T = {
  "en": {
-  "hero_h1": "Explore Los Angeles", "hero_hand": "with Marlon and Ernesto",
+  "hero_h1": "Explore Los Angeles", "hero_h1s": "on a free walking tour", "hero_hand": "with Marlon and Ernesto",
   "trust": ["4.9 stars", "525+ reviews", "7,000+ travelers"],
   "hero_body": "Explore Downtown LA on my [b|free walking tour] in English or Spanish, plan a [g|private day in LA], or partner with me for your [a|travel agency group].",
   "hero_b1": "Explore all tours", "hero_b2": "Book free tour",
@@ -138,7 +138,7 @@ T = {
   ],
  },
  "es": {
-  "hero_h1": "Explora Los Ángeles", "hero_hand": "con Marlon y Ernesto",
+  "hero_h1": "Explora Los Ángeles", "hero_h1s": "en un free tour a pie", "hero_hand": "con Marlon y Ernesto",
   "trust": ["4.9 estrellas", "525+ reseñas", "7,000+ viajeros"],
   "hero_body": "Descubre Downtown LA en mi [b|Free Tour] en español o inglés, arma un [g|día privado en LA] o trabaja conmigo para tu [a|grupo de agencia].",
   "hero_b1": "Explorar todos los tours", "hero_b2": "Reservar Free Tour",
@@ -236,7 +236,7 @@ def hero(t, lang):
  <div class="hm-surf hm-bookend"><span class="hm-banner" aria-hidden="true"></span>
   <div class="hm-hero-grid">
    <div class="hm-hero-text">
-    <h1 class="hm-h1" id="hm-h1">{e(t["hero_h1"])}</h1>
+    <h1 class="hm-h1" id="hm-h1">{e(t["hero_h1"])} <span class="hm-h1s">{e(t["hero_h1s"])}</span></h1>
     <p class="hm-hand">{e(t["hero_hand"])}</p>
     <p class="hm-trust">{trust}</p>
     <p class="hm-lead">{re.sub(r"\[([agb])\|(.*?)\]", r'<span class="hm-hl is-\1">\2</span>', e(t["hero_body"]))}</p>
