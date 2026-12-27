@@ -78,18 +78,18 @@ UI = {
 
 # Request form, the same on every page. The heading is each tour's "ask".
 FORM = {
- "en": dict(sub="Tell Marlon your day and he writes back to confirm.",
+ "en": dict(sub="Tell Marlon the day you have in mind. He writes back to plan it with you.",
    date="Your day", guests="How many guests?", lang="Tour language", name="Your name", email="Email", wa="WhatsApp or phone", opt="optional",
    notes="Anything Marlon should know?", send="Send my request", wait="Sending...",
    pay="No payment now. Free cancellation up to 48 hours before.",
-   done_h="Thank you!", done="Marlon got your request and will write back to confirm your tour.",
+   done_h="Thank you!", done="Marlon got your request and will write back to plan the day with you.",
    fail="That didn't go through. Try again, or message Marlon on WhatsApp.",
    need="Add your name, your email and the day you want.", ern="Ernesto the pi&ntilde;ata donkey ready for a hike"),
- "es": dict(sub="Dile a Marlon qu&eacute; d&iacute;a quieres ir y te escribe para confirmar.",
+ "es": dict(sub="Dile a Marlon qu&eacute; d&iacute;a tienes en mente. Te escribe para planearlo contigo.",
    date="Tu d&iacute;a", guests="&iquest;Cu&aacute;ntas personas?", lang="Idioma del tour", name="Tu nombre", email="Correo", wa="WhatsApp o tel&eacute;fono", opt="opcional",
    notes="&iquest;Algo que Marlon deba saber?", send="Enviar mi solicitud", wait="Enviando...",
    pay="No pagas nada ahora. Cancelaci&oacute;n gratis hasta 48 horas antes.",
-   done_h="&iexcl;Gracias!", done="Marlon recibi&oacute; tu solicitud y te va a escribir para confirmar tu tour.",
+   done_h="&iexcl;Gracias!", done="Marlon recibi&oacute; tu solicitud y te va a escribir para planear el d&iacute;a contigo.",
    fail="No se pudo enviar. Intenta otra vez o escr&iacute;bele a Marlon por WhatsApp.",
    need="Pon tu nombre, tu correo y el d&iacute;a que quieres ir.", ern="Ernesto, el burrito pi&ntilde;ata, listo para la caminata"),
 }
