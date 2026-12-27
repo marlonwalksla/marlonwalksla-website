@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Los Angeles Tours (/los-angeles-tours) and Excursiones (/excursiones-los-angeles) on the Sunlit shell (Dec 14, 2026).
 Reuses the words in tools/build_tours_v4.py (T, IMG, HREF) and only changes the layout around them:
-cream hero bookend -> agencies strip (peach, orange pillar) -> private tour cards on the linen (green pillar) ->
+cream hero bookend -> private tour cards on the linen (green pillar) ->
 free tour strip (sky, blue pillar) -> why Marlon (gold hub postcard) -> photos on the linen -> Good to know (cream bookend).
 Look = page-embeds/tours-page.css + tours-page.js pinned to tools/tours-assets-sha.txt. Writes tools/tours-embeds/<slug>.{top,bottom}.html.
 Run from the repo root:  python3 tools/build_tours_sunlit.py
@@ -33,14 +33,10 @@ def wh(url):
 
 # Dec 14 changes to the words: no "every day" (Marlon tours 2 to 4 days a week), no "a pie" next to Free tour, Bueno saberlo.
 X = {
- "en": dict(ag_b="Travel agency or tour operator?", ag_s="I guide your groups in English or Spanish, from airport pickup to hotel drop-off.",
-            ag_href="/travel-agency-group-tours", ag_btn="For agencies",
-            sec_h="Pick your private tour", sec_hand="I pick you up at your hotel",
+ "en": dict(sec_h="Pick your private tour", sec_hand="I pick you up at your hotel",
             free_s="9:30 AM in Spanish, 12:30 PM in English &middot; tip-based &middot; pick a date in the calendar",
             why_hand="Just relax. I'll get you there.", faq_h="Good to know"),
- "es": dict(ag_b="&iquest;Agencia de viajes u operador?", ag_s="Gu&iacute;o a tus grupos en espa&ntilde;ol o ingl&eacute;s, de la recogida en el aeropuerto a la llegada al hotel.",
-            ag_href="/tours-para-agencias-de-viaje", ag_btn="Para agencias",
-            sec_h="Elige tu tour privado", sec_hand="Te recojo en tu hotel",
+ "es": dict(sec_h="Elige tu tour privado", sec_hand="Te recojo en tu hotel",
             free_b="Free tour por el centro de LA",
             free_s="9:30 AM en espa&ntilde;ol, 12:30 PM en ingl&eacute;s &middot; a propinas &middot; elige la fecha en el calendario",
             why_hand="T&uacute; rel&aacute;jate. Yo te llevo.", faq_h="Bueno saberlo"),
@@ -79,7 +75,7 @@ def top(lang):
     cards = "\n".join(card(c, L, r) for c, r in zip(L["cards"], ["1.5deg", "-2deg", "2deg", "-1.5deg"]))
     proof = L["proof"].replace("&#9733;", "<b>&#9733;</b>", 1)
     big = f'<p class="tv-big">{L["big"]} <a href="{WA}?text={L["bigmsg"].replace(" ", "%20")}" target="_blank" rel="noopener">{L["big_a"]} &rarr;</a></p>'
-    return f"""<!-- Tours page ({lang}) top: hero, agencies, private tours, free tour. Words live here; look and script: page-embeds/tours-page.css/.js @ {SHA[:7]}. Built by tools/build_tours_sunlit.py (Dec 14, 2026, Sunlit). -->
+    return f"""<!-- Tours page ({lang}) top: hero, private tours, free tour. Words live here; look and script: page-embeds/tours-page.css/.js @ {SHA[:7]}. Built by tools/build_tours_sunlit.py (Dec 14, 2026, Sunlit). -->
 <link rel="stylesheet" href="{GH}tours-page.css">
 <section class="tv" id="tours" data-tour-pages='{json.dumps(v4.HREF[lang])}'>
  <div class="tv-env"><div class="tv-in">
@@ -88,7 +84,6 @@ def top(lang):
    <p class="tv-lead">{L['lead']}</p>
    <p class="tv-proof">{proof}</p>
   </div>
-  <div class="tv-pc tv-ag"><div><b>{x['ag_b']}</b><span>{x['ag_s']}</span></div><a class="tv-pill to-agency" href="{x['ag_href']}">{x['ag_btn']} &rarr;</a></div>
   <div class="tv-sec-h"><h2>{x['sec_h']}</h2><p>{x['sec_hand']}</p></div>
   <div class="tv-grid">
 {cards}

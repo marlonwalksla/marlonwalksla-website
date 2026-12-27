@@ -112,14 +112,14 @@ T = {
             ("heart", "<b>Tip-based:</b> <span>pay what feels right at the end</span>")],
   "cardh": "Pick your date", "lang_label": "Tour language / Idioma del tour",
   "book_meet": "Book in 60 seconds. Free cancellation.", "cal_alt": "Calendar not loading? Book here",
-  "g_h2": "Ernesto's Guides to Los Angeles", "g_hand": "Take Ernesto and he will guide you",
+  "g_h2": "Ernesto's Guides to Los Angeles",
   "g_body": "Where to go, how to get there and where to eat.",
   "g_btn": "Explore all guides", "g_href": "/guides", "g_ern_label": "Ernesto with his backpack. Tap for a local LA tip.", "g_cue": "Read guide", "g_tap": "Tap Ernesto for a local tip",
   "gcards": [
     ("Start Here", "#DDF0F9", "#2A6C8A", "First Time in LA (12 Places to See)", "The iconic LA landmarks and must-see attractions worth visiting on your first trip.", "/guides/la-tourist", "tourist", "Marlon smiling on the Santa Monica Pier"),
     ("Food", "#FCEADE", "#9E442C", "Alex Canter's Top 100 LA Restaurants", "Classic delis, neighborhood tacos, and local favorites across Los Angeles.", "/guides/alex-canters-top-100-la-restaurants", "food", "Marlon and guests with plates of tacos"),
   ],
-  "m_h2": "Meet Marlon|Your LA Tour Guide", "m_hand": "Hi, I'm Marlon",
+  "m_h2": "Meet Marlon|Your LA Tour Guide",
   "m_body": ["I was born 5 minutes from Downtown LA, and I grew up speaking Spanish at home. I studied in China for a year (<span lang=\"zh\">大家好，我叫马龙！</span> D\u00e0ji\u0101 h\u01ceo, w\u01d2 ji\u00e0o M\u01ce L\u00f3ng!), and just like you, I love to travel and explore new places.",
              "Welcome to my city. I want you to see the best of LA."],
   "m_link": "Read my story", "m_href": "/about", "m_alt": "Marlon with open arms above the Hollywood Sign, with Los Angeles spread out behind him", "m_cap": "Above the Hollywood Sign",
@@ -176,14 +176,14 @@ T = {
             ("heart", "<b>Con propina:</b> <span>al final decides tu aporte</span>")],
   "cardh": "Elige tu fecha", "lang_label": "Tour language / Idioma del tour",
   "book_meet": "Reserva en 60 segundos. Cancelación gratis.", "cal_alt": "¿No carga el calendario? Reserva aquí",
-  "g_h2": "Las Guías de Ernesto para Los Ángeles", "g_hand": "Lleva a Ernesto y él te guía",
+  "g_h2": "Las Guías de Ernesto para Los Ángeles",
   "g_body": "Qué hacer en Los Ángeles, cómo llegar y dónde comer.",
   "g_btn": "Explorar todas las guías", "g_href": "/guias", "g_ern_label": "Ernesto con su mochila. Tócalo para un consejo local.", "g_tap": "Toca a Ernesto para un consejo local", "g_cue": "Leer guía",
   "gcards": [
     ("Empieza aquí", "#DDF0F9", "#2A6C8A", "Tu primera vez en LA (12 lugares para ver)", "Los lugares icónicos y atracciones imperdibles de LA que vale la pena visitar en tu primer viaje.", "/guias/turista-en-la", "tourist", "Marlon sonriendo en el muelle de Santa Mónica"),
     ("Comida", "#FCEADE", "#9E442C", "Los 100 mejores restaurantes de LA de Alex Canter (en inglés)", "Clásicos locales, tacos de barrio y favoritos en todo Los Ángeles.", "/guides/alex-canters-top-100-la-restaurants", "food", "Marlon e invitados con platos de tacos"),
   ],
-  "m_h2": "Conoce a Marlon|Tu Guía Turístico de LA", "m_hand": "Hola, soy Marlon",
+  "m_h2": "Conoce a Marlon|Tu Guía Turístico de LA",
   "m_body": ["Nací a 5 minutos del centro de LA y crecí hablando español en casa. Estudié un año en China (<span lang=\"zh\">大家好，我叫马龙！</span> D\u00e0ji\u0101 h\u01ceo, w\u01d2 ji\u00e0o M\u01ce L\u00f3ng!) y, como tú, me encanta viajar y explorar lugares nuevos.",
              "Bienvenidos a mi ciudad. Quiero que vean lo mejor de LA."],
   "m_link": "Conoce mi historia", "m_href": "/sobre-mi", "m_alt": "Marlon con los brazos abiertos sobre el letrero de Hollywood, con Los Ángeles detrás", "m_cap": "Sobre el letrero de Hollywood",
@@ -236,12 +236,12 @@ def hero(t, lang):
     <p class="hm-hand">{e(t["hero_hand"])}</p>
     <p class="hm-trust">{trust}</p>
     <p class="hm-lead">{re.sub(r"\[([agb])\|(.*?)\]", r'<span class="hm-hl is-\1">\2</span>', e(t["hero_body"]))}</p>
-    <div class="hm-btns" style="justify-content:center"><a class="hm-btn" href="#packages">{e(t["hero_b1"])} <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a></div>
    </div>
    <div class="hm-hero-photo">
     {frame(P["hero"], t["hero_alt"], t["hero_cap"], "is-pink", "1.5deg", " hm-hero-frame", eager=True)}
     <button type="button" class="hm-ernesto-cam" aria-label="{e(t["cam_label"])}"><img src="{P["cam"]}" alt="" width="92" loading="lazy" decoding="async"><span class="hm-cam-flash" aria-hidden="true"></span></button>
    </div>
+   <div class="hm-btns hm-hero-cta"><a class="hm-btn" href="#packages">{e(t["hero_b1"])} <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a></div>
   </div>
  </div>
 </section>'''
@@ -353,7 +353,6 @@ def guides(t, lang):
   <div class="hm-guides">
    <div class="hm-guides-l">
     <h2 class="hm-h2" id="hm-g-h">{e(t["g_h2"])}</h2>
-    <p class="hm-hand">{e(t["g_hand"])}</p>
     <p class="hm-body">{e(t["g_body"])}</p>
     <div class="hm-guide-act">
      <span class="hm-ernesto-guide-wrap"><span class="hm-tip-bubble"></span><button type="button" class="hm-ernesto-guide-btn" aria-label="{e(t["g_ern_label"])}" aria-expanded="false"><img src="{P["hike"]}" alt="" width="92" loading="lazy" decoding="async"></button></span>
@@ -379,7 +378,6 @@ def meet(t, lang):
    <figure class="hm-frame is-cream" style="--rot:1.5deg;--zoom:1.15;--origin:62% 80%;--pos:50% 85%"><span class="hm-crop"><img src="{P["meet"]}" alt="{e(t["m_alt"])}" loading="lazy" decoding="async"></span><figcaption>{e(t["m_cap"])}</figcaption></figure>
    <div class="hm-meet-r">
     <h2 class="hm-h2" id="hm-m-h">{e(t["m_h2"]).replace("|", "<br>")}</h2>
-    <p class="hm-hand">{e(t["m_hand"])}</p>
     {"".join('<p class="hm-body">%s</p>' % x for x in t["m_body"])}
     <a class="hm-btn" href="{t["m_href"]}">{e(t["m_link"])}</a>
    </div>

@@ -31,14 +31,14 @@ HREF = {"en": {"sunset": "/hollywood-sign-sunset-hike", "date": "/date-night-bev
 T = {
  "en": dict(
   lang="en", free="/#book", tag="Private tours for couples, families and friends",
-  h1a="Private Los Angeles tours", h1b="Just relax. I'll get you there.",
+  h1a="Private Los&nbsp;Angeles tours", h1b="Just relax. I'll get you there.",
   lead="Sunset hikes, date nights in Beverly Hills and beach walks, in English or Spanish. Marlon picks you up, drives, parks and plans, so all you do is enjoy LA.",
   proof="&#9733; 4.9 from 525+ reviews &middot; hotel pickup &middot; English or Spanish",
   per="per person", book="Learn more", build_btn="Message Marlon", buildmsg="Hi Marlon, I want to build my own LA day", close="Close", perfect="Perfect for",
   cards=[
-   dict(k="sunset", tone="orange", area="Hollywood", name="Hollywood Sign and Sunset Hike", place="Lake Hollywood Park + Griffith Observatory",
+   dict(k="sunset", tone="orange", area="Hollywood", name="Hollywood Sign and Sunset Hike", place="Hollywood Sign + Walk of Fame + Griffith Observatory",
         facts="About 3 hours &middot; timed for the sunset &middot; hotel pickup", price="$189", per="for your group", fit="friends and families who like a walk",
-        text="See the Hollywood Sign up close, hike the Boy Scout trail up to Griffith Observatory and watch the sun go down over the city.",
+        text="See the Hollywood Sign up close, hike the Boy Scout trail up to Griffith Observatory and watch the sun go down over the city. Want the Walk of Fame too? We park at Ovation Hollywood, where you can eat and take a break.",
         q="Marlon is a fun guide. As a lifetime resident of LA, he is very knowledgeable about the city's history and geography.", qby="Phil G., Google",
         alt="Guests at Griffith Observatory with the city behind them"),
    dict(k="date", tone="pink", area="Beverly Hills", name="Date Night in Beverly Hills", place="Rodeo Drive + Urban Light or The Grove",
@@ -84,14 +84,14 @@ T = {
  ),
  "es": dict(
   lang="es", free="/es#book", tag="Tours privados para parejas, familias y amigos",
-  h1a="Tours privados en Los &Aacute;ngeles", h1b="T&uacute; rel&aacute;jate. Yo te llevo.",
+  h1a="Tours privados en Los&nbsp;&Aacute;ngeles", h1b="T&uacute; rel&aacute;jate. Yo te llevo.",
   lead="Caminatas al atardecer, noches en Beverly Hills y paseos por la playa, en espa&ntilde;ol o en ingl&eacute;s. Marlon te recoge, maneja, estaciona y planea, as&iacute; que t&uacute; solo disfrutas LA.",
   proof="&#9733; 4,9 en 525+ rese&ntilde;as &middot; te recogemos en tu hotel &middot; en espa&ntilde;ol o ingl&eacute;s",
   per="por persona", book="Conoce el tour", build_btn="Escr&iacute;bele a Marlon", buildmsg="Hola Marlon, quiero armar mi propio d&iacute;a en LA", close="Cerrar", perfect="Ideal para",
   cards=[
-   dict(k="sunset", tone="orange", area="Hollywood", name="Letrero de Hollywood y caminata al atardecer", place="Lake Hollywood Park + Observatorio Griffith",
+   dict(k="sunset", tone="orange", area="Hollywood", name="Letrero de Hollywood y caminata al atardecer", place="Letrero de Hollywood + Paseo de la Fama + Observatorio Griffith",
         facts="Unas 3 horas &middot; a la hora del atardecer &middot; te recogemos", price="$189", per="por grupo", fit="amigos y familias a quienes les gusta caminar",
-        text="Ve el letrero de Hollywood de cerca, sube por el sendero Boy Scout hasta el Observatorio Griffith y mira c&oacute;mo se pone el sol sobre la ciudad.",
+        text="Ve el letrero de Hollywood de cerca, sube por el sendero Boy Scout hasta el Observatorio Griffith y mira c&oacute;mo se pone el sol sobre la ciudad. &iquest;Quieres ver tambi&eacute;n el Paseo de la Fama? Estacionamos en Ovation Hollywood, donde puedes comer y descansar.",
         q="Marlon es un gu&iacute;a divertido. Como vive en LA de toda la vida, sabe mucho de la historia y la geograf&iacute;a de la ciudad.", qby="Phil G., Google (traducido del ingl&eacute;s)",
         alt="Invitados en el Observatorio Griffith con la ciudad detr&aacute;s"),
    dict(k="date", tone="pink", area="Beverly Hills", name="Noche en Beverly Hills", place="Rodeo Drive + Urban Light o The Grove",
