@@ -75,11 +75,11 @@ T = {
  "en": {
   "hero_h1": "Los Angeles Walking\u00a0Tours", "hero_hand": "with Marlon and Ernesto",
   "trust": ["4.9 stars", "525+ reviews", "7,000+ travelers"],
-  "hero_body": "Explore Downtown LA on my [b|free walking tour] in English or Spanish, plan a [g|private day in LA], or partner with me for your [a|travel agency group].",
+  "hero_body": "[b|Free walking tour] of Downtown Los Angeles in English or Spanish, plus [g|private day tours] around LA.",
   "hero_b1": "Explore all tours", "hero_b2": "Book free tour",
   "hero_alt": "Free tour guests together in the Avila Adobe garden on Olvera Street", "hero_cap": "Welcome to my city!",
   "cam_label": "Ernesto with his camera. Tap for a photo flash.",
-  "hub_h2": "Visiting LA made easy", "hub_hand": "Skip the traffic, stress, and guesswork", "hub_intro": "LA is huge. With a good plan, you see what you came for and don't miss out.",
+  "hub_h2": "Los Angeles City Tours", "hub_hand": "Visiting LA made easy: no traffic, stress, or guesswork", "hub_intro": "LA is huge. With a good plan, you see what you came for and don't miss out.",
   "doors": [
     {"cls": "is-pacific", "title": "Free Tour Downtown LA", "pills": ["Solo", "Couples", "Families"],
      "body": "A lively 2.5-hour tip-based walk through Historic Downtown LA in English or Spanish. Pay what feels right at the end.",
@@ -140,11 +140,11 @@ T = {
  "es": {
   "hero_h1": "Excursiones y Free\u00a0Tours en Los\u00a0Ángeles", "hero_hand": "con Marlon y Ernesto",
   "trust": ["4.9 estrellas", "525+ reseñas", "7,000+ viajeros"],
-  "hero_body": "Descubre Downtown LA en mi [b|Free Tour] en español o inglés, arma un [g|día privado en LA] o trabaja conmigo para tu [a|grupo de agencia].",
+  "hero_body": "[b|Free tour] por el centro de Los Ángeles en español o inglés, y [g|excursiones privadas] por toda la ciudad.",
   "hero_b1": "Explorar todos los tours", "hero_b2": "Reservar Free Tour",
   "hero_alt": "Invitados del free tour juntos en el jardín del Avila Adobe en la Placita Olvera", "hero_cap": "¡Bienvenidos a mi ciudad!",
   "cam_label": "Ernesto con su cámara. Tócalo para un flash.",
-  "hub_h2": "Visitar LA sin complicaciones", "hub_hand": "Sin estrés ni vueltas de más", "hub_intro": "LA es enorme. Con un buen plan, ves lo que viniste a ver y no te pierdes nada.",
+  "hub_h2": "Excursiones en Los Ángeles, California", "hub_hand": "Visitar LA sin complicaciones: sin tráfico ni estrés", "hub_intro": "LA es enorme. Con un buen plan, ves lo que viniste a ver y no te pierdes nada.",
   "doors": [
     {"cls": "is-pacific", "title": "Free Tour Downtown LA", "pills": ["Solos", "Parejas", "Familias"],
      "body": "Un recorrido de 2,5 horas por el Centro Histórico de LA en español o inglés. Al final decides tu aporte.",
