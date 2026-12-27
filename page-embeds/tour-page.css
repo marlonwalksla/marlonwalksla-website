@@ -63,7 +63,7 @@ body:has(#tour) { background: #F6EFE4; }
 .tq-q figcaption { margin-top: 10px; font-family: "Fredoka", sans-serif; font-size: .92rem; font-weight: 600; color: var(--text); }
 .tq-q figcaption span { color: #B8860B; letter-spacing: 1px; margin-right: 4px; }
 
-/* booking box: white card with a green top bar */
+/* request box: white card with a green top bar */
 .tq-book { margin: 46px auto 0; max-width: 900px; padding: 6px 24px 24px; background: #FFFFFF; border-top: 4px solid var(--bar); border-radius: 20px; box-shadow: 0 14px 34px rgba(84, 62, 40, .12); scroll-margin-top: 80px; }
 .tq-book .tq-h2 { margin-top: 24px; }
 .tq-choice { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 0 0 14px; }
@@ -78,10 +78,29 @@ body:has(#tour) { background: #F6EFE4; }
 .tq-opt.is-on { background: var(--fill); border-color: var(--bar); color: var(--ink); }
 .tq-opt.is-on::before { border-color: var(--bar); background: radial-gradient(circle, var(--gink) 0 5px, #FFFFFF 6px); }
 .tq-pay { text-align: center; font-size: .98rem; margin: 0 0 12px; color: var(--text); }
-.tq-pay[data-for="full"] { display: none; }
-.tq:has(.tq-opt[data-cal="full"].is-on) .tq-pay[data-for="full"] { display: block; }
-.tq:has(.tq-opt[data-cal="full"].is-on):has(.tq-pay[data-for="full"]) .tq-pay[data-for="tour"] { display: none; }
-.tq-cal { min-height: 460px; }
+/* request form (Dec 26; the calendars are gone) */
+.tq-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 18px 0 0; }
+.tq-form[hidden], .tq-done[hidden], .tq-fail[hidden] { display: none; }
+.tq-form .is-wide { grid-column: 1 / -1; }
+.tq-form label { display: flex; flex-direction: column; justify-content: flex-end; gap: 5px; margin: 0; font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 1rem; color: var(--ink); }
+.tq-form small { font-weight: 400; font-size: .9rem; color: var(--text); }
+.tq-form input, .tq-form select, .tq-form textarea { width: 100%; min-width: 0; min-height: 48px; margin: 0; padding: 10px 12px; border: 1.5px solid #8C9491; border-radius: 12px;
+  background: var(--cream); color: var(--ink); font-family: "Nunito", system-ui, sans-serif; font-weight: 400; font-size: 16px; line-height: 1.4; }
+.tq-form textarea { resize: vertical; }
+.tq-form :is(input, select, textarea):focus-visible { outline: 3px solid #3A86A8; outline-offset: 2px; }
+.tq-form [aria-invalid="true"] { border-color: #9C4A00; background: #FFF1E3; }
+.tq-err { margin: 0; text-align: center; font-weight: 700; color: #8A4100; }
+.tq-err:empty { display: none; }
+.tq-form .tq-btn { justify-self: center; min-width: 260px; cursor: pointer; }
+.tq-form .tq-btn:disabled { opacity: .65; cursor: default; }
+.tq-form .tq-pay { margin: 0; }
+.tq-done { margin: 18px 0 0; padding: 22px 18px; border-radius: 14px; background: var(--fill); text-align: center; }
+.tq-done img { display: block; width: auto; height: 150px; margin: 0 auto 8px; }
+.tq-done h3 { margin: 0 0 6px; font-family: "Lilita One", sans-serif; font-weight: 400; font-size: 1.7rem; color: var(--ink); }
+.tq-done p { margin: 0; font-size: 1.08rem; line-height: 1.5; color: var(--text); }
+.tq-fail { margin: 14px 0 0; padding: 14px 16px; border-radius: 14px; background: #FFF1E3; text-align: center; font-weight: 700; color: var(--ink); }
+/* The hidden native Webflow form stays rendered but out of sight, so Webflow's bot check can run (same as the agency page) */
+#tour-native { position: fixed; left: 0; top: 0; width: 2px; height: 2px; overflow: hidden; opacity: .01; pointer-events: none; z-index: -1; }
 /* WhatsApp line: the link is a WhatsApp green pill */
 .tq-wa { text-align: center; margin: 16px 0 0; color: var(--text); }
 .tq-wa a { display: inline-flex; align-items: center; min-height: 48px; margin: 8px 0 0 6px; padding: 10px 22px; border-radius: 999px; background: var(--wa); color: #FFFFFF !important;
@@ -128,4 +147,5 @@ body:has(#tour) { background: #F6EFE4; }
   .tq-btn { display: flex; width: 100%; }
   .tq-book { padding: 4px 14px 18px; } .tq-stops li { padding-left: 64px; } .tq-cam { padding: 22px 16px; } .tq-diy { padding: 70px 16px 26px; }
 }
+@media (max-width: 560px) { .tq-form { grid-template-columns: minmax(0, 1fr); } .tq-form .tq-btn { min-width: 0; } }
 @media (prefers-reduced-motion: reduce) { .tq-btn { transition: none; } .tq-btn:hover { transform: none; } }
