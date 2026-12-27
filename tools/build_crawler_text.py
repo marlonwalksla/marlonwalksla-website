@@ -91,8 +91,8 @@ FACTS = {
   map_link=("/maps", "Interactive LA map and trip planner"), about_link=("/about", "About Marlon"), hist_link=("/history", "LA history stories"),
   faq_h="Good to Know", meet_h="Meet Your Local Guide"),
  "es": dict(
-  h1="Explora LA con Marlon", lede="Tours a pie gratis, para equipos y privados por Los Ángeles con un guía local, en español e inglés.",
-  free_h="Free tour a pie por el centro de Los Ángeles", free_extra="Tour en español a las 9:30 AM y en inglés a las 12:30 PM. Punto de encuentro: Walt Disney Concert Hall, 111 S Grand Ave. Reserva gratis y deja la propina que quieras al final. El recorrido dura unas 2,5 horas y son unos 2,9 km (1,8 millas) a pie. Todos reciben una calcomanía de Ernesto gratis. La comida, las bebidas y el estacionamiento no están incluidos.",
+  h1="Explora LA con Marlon", lede="Free tours, tours para equipos y privados por Los Ángeles con un guía local, en español e inglés.",
+  free_h="Free tour por el centro de Los Ángeles", free_extra="Tour en español a las 9:30 AM y en inglés a las 12:30 PM. Punto de encuentro: Walt Disney Concert Hall, 111 S Grand Ave. Reserva gratis y deja la propina que quieras al final. El recorrido dura unas 2,5 horas y son unos 2,9 km (1,8 millas) a pie. Todos reciben una calcomanía de Ernesto gratis. La comida, las bebidas y el estacionamiento no están incluidos.",
   free_link=("/free-tour-los-angeles-espanol", "Free tour por Los Ángeles en español"), free_link2=("/free-walking-tour-los-angeles", "Free tour in English"),
   team_h="Salidas de equipo a pie", team_extra="Precio para 5 a 20 personas: por ejemplo unos $790 para 15 personas (unos $53 por persona). El precio por persona baja a medida que crece el grupo. El almuerzo lo compra cada quien en Grand Central Market, o Marlon organiza un catering para tu grupo.",
   team_link=("/excursiones-los-angeles#group-tour", "Salidas de equipo a pie en el centro de LA"),
