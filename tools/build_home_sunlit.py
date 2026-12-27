@@ -73,7 +73,7 @@ WA = "https://wa.me/12692670410"
 
 T = {
  "en": {
-  "hero_h1": "Explore Los Angeles", "hero_h1s": "on a free walking tour", "hero_hand": "with Marlon and Ernesto",
+  "hero_h1": "Los Angeles Walking Tours", "hero_hand": "with Marlon and Ernesto",
   "trust": ["4.9 stars", "525+ reviews", "7,000+ travelers"],
   "hero_body": "Explore Downtown LA on my [b|free walking tour] in English or Spanish, plan a [g|private day in LA], or partner with me for your [a|travel agency group].",
   "hero_b1": "Explore all tours", "hero_b2": "Book free tour",
@@ -138,7 +138,7 @@ T = {
   ],
  },
  "es": {
-  "hero_h1": "Explora Los Ángeles", "hero_h1s": "en un free tour a pie", "hero_hand": "con Marlon y Ernesto",
+  "hero_h1": "Free Tours en Los Ángeles", "hero_hand": "con Marlon y Ernesto",
   "trust": ["4.9 estrellas", "525+ reseñas", "7,000+ viajeros"],
   "hero_body": "Descubre Downtown LA en mi [b|Free Tour] en español o inglés, arma un [g|día privado en LA] o trabaja conmigo para tu [a|grupo de agencia].",
   "hero_b1": "Explorar todos los tours", "hero_b2": "Reservar Free Tour",
@@ -194,8 +194,8 @@ T = {
   "f_b1": ("Explorar mis tours", "/excursiones-los-angeles"), "f_b2": ("Explorar las guías de Ernesto", "/guias"),
   "f_link": ("Para agencias de viaje", "/tours-para-agencias-de-viaje"),
   "faq": [
-    ("¿Cuál es el mejor tour a pie por Los Ángeles para quien viene por primera vez?", "Empieza con el free tour a pie por el centro histórico de LA. En unas 2,5 horas ves dónde nació la ciudad y cómo creció, con un guía local que nació a pocos minutos de ahí. Los invitados le dan 4,9 estrellas en 525+ reseñas."),
-    ("¿Qué tour por Los Ángeles me conviene?", "Si viajas solo o con presupuesto ajustado: el free tour a pie por el centro histórico de LA, con propina. Parejas, familias y amigos que quieren recogida en el hotel y cero manejo: un tour privado, $189 por grupo de hasta 4. Si quieres un día de playa: el tour a pie por Santa Mónica y Venice Beach, $69 por persona. Agencias de viaje y operadores: mira la página de agencias."),
+    ("¿Cuál es el mejor walking tour en Los Ángeles para quien viene por primera vez?", "Empieza con el free tour por el centro histórico de LA. En unas 2,5 horas ves dónde nació la ciudad y cómo creció, con un guía local que nació a pocos minutos de ahí. Los invitados le dan 4,9 estrellas en 525+ reseñas."),
+    ("¿Qué tour por Los Ángeles me conviene?", "Si viajas solo o con presupuesto ajustado: el free tour por el centro histórico de LA, con propina. Parejas, familias y amigos que quieren recogida en el hotel y cero manejo: un tour privado, $189 por grupo de hasta 4. Si quieres un día de playa: el walking tour por Santa Mónica y Venice Beach, $69 por persona. Agencias de viaje y operadores: mira la página de agencias."),
     ("¿Cómo funciona un free tour con propina? ¿Cuánto debo dejar?", "Reservar es gratis. Al final dejas la propina que el tour valió para ti, en efectivo o con tarjeta, Venmo, PayPal o Revolut. No hay mínimo: paga lo que sientas."),
     ("¿Cómo funcionan los tours privados y las excursiones por Los Ángeles? ¿Me recogen en el hotel?", "Los tours privados son para hasta 4 personas. Te recojo en tu hotel y manejo yo. Elige la caminata al atardecer (letrero de Hollywood y Observatorio Griffith) o la Noche en Beverly Hills, $189 por grupo, o dime a dónde quieres ir y te mando un precio."),
     ("¿Trabajas con agencias de viaje y operadores turísticos?", "Sí. Soy socio local y guía para agencias y operadores de Latinoamérica, Estados Unidos, Canadá y Europa. Armamos el itinerario juntos y guío a tu grupo en español o inglés, desde la recogida en el aeropuerto hasta el hotel. Mándame tu plan en la página de agencias y te respondo con una cotización."),
@@ -236,7 +236,7 @@ def hero(t, lang):
  <div class="hm-surf hm-bookend"><span class="hm-banner" aria-hidden="true"></span>
   <div class="hm-hero-grid">
    <div class="hm-hero-text">
-    <h1 class="hm-h1" id="hm-h1">{e(t["hero_h1"])} <span class="hm-h1s">{e(t["hero_h1s"])}</span></h1>
+    <h1 class="hm-h1" id="hm-h1">{e(t["hero_h1"])}</h1>
     <p class="hm-hand">{e(t["hero_hand"])}</p>
     <p class="hm-trust">{trust}</p>
     <p class="hm-lead">{re.sub(r"\[([agb])\|(.*?)\]", r'<span class="hm-hl is-\1">\2</span>', e(t["hero_body"]))}</p>
