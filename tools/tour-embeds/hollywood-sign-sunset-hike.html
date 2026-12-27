@@ -1,6 +1,6 @@
-<!-- Tour page: sunset (en). Words live here; look and booking script: page-embeds/tour-page.css/.js @ 80fc13f. Built by tools/build_tour_pages.py (Dec 9, 2026; Sunlit green Dec 14). -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/marlonwalksla/marlonwalksla-website@80fc13f9c6a0c1026b103ca8d459746c953899e9/page-embeds/tour-page.css">
-<section class="tq" id="tour" data-tone="orange" data-cal-tour="marlonwalksla/sunset-hike" data-cal-full="marlonwalksla/full-day-la" data-en="/hollywood-sign-sunset-hike" data-es="/caminata-letrero-hollywood-atardecer" lang="en">
+<!-- Tour page: sunset (en). Words live here; look and form script: page-embeds/tour-page.css/.js @ 4c80784. Built by tools/build_tour_pages.py (Dec 9, 2026; Sunlit green Dec 14). -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/marlonwalksla/marlonwalksla-website@4c80784e822fecd8e9369b6c069fd85bcf29a4bf/page-embeds/tour-page.css">
+<section class="tq" id="tour" data-tone="orange" data-en="/hollywood-sign-sunset-hike" data-es="/caminata-letrero-hollywood-atardecer" lang="en">
  <div class="tq-env"><div class="tq-in">
   <p class="tq-back"><a href="/los-angeles-tours">&larr; All tours</a></p>
   <div class="tq-hero">
@@ -20,17 +20,29 @@
   <h2 class="tq-h2">What guests say</h2>
   <div class="tq-qs"><figure class="tq-q"><blockquote>Marlon is a fun guide. As a lifetime resident of LA, he is very knowledgeable about the city's history and geography.</blockquote><figcaption><span aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span> Phil G., Google</figcaption></figure><figure class="tq-q"><blockquote>Had so much fun and enjoyed his company.</blockquote><figcaption><span aria-label="5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span> Juan Manuel A., Google</figcaption></figure></div>
   <div class="tq-book" id="tq-book">
-   <h2 class="tq-h2">Pick your tour and date</h2>
-   <div class="tq-choice" role="radiogroup" aria-label="Pick your tour and date"><button type="button" class="tq-opt is-on" role="radio" aria-checked="true" data-cal="tour"><b>Just this tour</b><span>Hollywood Sign and Sunset Hike</span><i>About 3 hours</i><em>$189 for your group</em></button><button type="button" class="tq-opt" role="radio" aria-checked="false" data-cal="full"><b>Add Date Night in Beverly Hills</b><span>After the sunset, Rodeo Drive and Urban Light or The Grove at night.</span><i>About 6 hours in all</i><em>$289 for your group</em></button></div>
-   <p class="tq-pay" data-for="tour">Reserve with $94.50 today (half), the rest on tour day: cash, card, Venmo, PayPal or Revolut. Free cancellation up to 48 hours before.</p>
-   <p class="tq-pay" data-for="full">Reserve with $144.50 today (half), the rest on tour day: cash, card, Venmo, PayPal or Revolut. Free cancellation up to 48 hours before.</p>
-   <div class="tq-cal" id="tq-cal"></div>
+   <h2 class="tq-h2">Sunset hikes by request</h2>
+   <p class="tq-sub">Tell Marlon your day and he writes back to confirm.</p>
+   <div class="tq-choice" role="radiogroup" aria-label="Pick your tour"><button type="button" class="tq-opt is-on" role="radio" aria-checked="true" data-pick="tour"><b>Just this tour</b><span>Hollywood Sign and Sunset Hike</span><i>About 3 hours</i><em>$189 for your group</em></button><button type="button" class="tq-opt" role="radio" aria-checked="false" data-pick="full"><b>Add Date Night in Beverly Hills</b><span>After the sunset, Rodeo Drive and Urban Light or The Grove at night.</span><i>About 6 hours in all</i><em>$289 for your group</em></button></div>
+   <form class="tq-form" id="tq-form" novalidate data-tour="Sunset Hike ($189)" data-tour-full="Full Day: Sunset Hike + Date Night ($289)" data-need="Add your name, your email and the day you want." aria-label="Sunset hikes by request">
+    <label>Your day<input type="date" name="Preferred date" required></label>
+    <label>How many guests?<select name="Guests"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+    <label>Your name<input type="text" name="Name" autocomplete="name" required></label>
+    <label>Email<input type="email" name="Email" autocomplete="email" required></label>
+    <label><span>WhatsApp or phone <small>(optional)</small></span><input type="tel" name="WhatsApp" autocomplete="tel"></label>
+    <label>Tour language<select name="Language"><option value="English" selected>English</option><option value="Spanish">Espa&ntilde;ol</option></select></label>
+    <label class="is-wide"><span>Anything Marlon should know? <small>(optional)</small></span><textarea name="Notes" rows="3"></textarea></label>
+    <p class="tq-err is-wide" role="alert"></p>
+    <button type="submit" class="tq-btn is-wide" data-wait="Sending...">Send my request</button>
+    <p class="tq-pay is-wide">No payment now. Free cancellation up to 48 hours before.</p>
+   </form>
+   <div class="tq-done" tabindex="-1" hidden><img width="208" height="400" src="https://cdn.prod.website-files.com/6a050f29c558b4d909196aad/6ae4300bb3475c17e0bb3730_Hiking.avif" alt="Ernesto the pi&ntilde;ata donkey ready for a hike" loading="lazy" decoding="async"><h3>Thank you!</h3><p>Marlon got your request and will write back to confirm your tour.</p></div>
+   <p class="tq-fail" tabindex="-1" hidden>That didn't go through. Try again, or message Marlon on WhatsApp.</p>
    <p class="tq-wa">Want something different, or a bigger group? <a href="https://wa.me/12692670410" target="_blank" rel="noopener">Message Marlon &rarr;</a></p>
   </div>
   <h2 class="tq-h2">Good to know</h2>
-  <div class="tq-faq"><details><summary>What is included?</summary><p>Your guide, hotel pickup, drop-off, all the driving and parking, for up to 4 guests. Tickets and food are not included.</p></details><details><summary>Is it in Spanish?</summary><p>Yes. Every tour runs fully in English or fully in Spanish. Pick the language when you book.</p></details><details><summary>Is it good for kids and grandparents?</summary><p>Yes. Your group sets the pace, and Marlon plans breaks whenever the kids need them. We don't provide car seats.</p></details><details><summary>How many people fit?</summary><p>Up to 4 guests in the car, one price for the group. Coming with more? Message Marlon.</p></details></div>
+  <div class="tq-faq"><details><summary>What is included?</summary><p>Your guide, hotel pickup, drop-off, all the driving and parking, for up to 4 guests. Tickets and food are not included.</p></details><details><summary>Is it in Spanish?</summary><p>Yes. Every tour runs fully in English or fully in Spanish. Pick the language in the form.</p></details><details><summary>Is it good for kids and grandparents?</summary><p>Yes. Your group sets the pace, and Marlon plans breaks whenever the kids need them. We don't provide car seats.</p></details><details><summary>How many people fit?</summary><p>Up to 4 guests in the car, one price for the group. Coming with more? Message Marlon.</p></details></div>
   <div class="tq-diy"><h2>Rather explore on your own?</h2><p>Our free LA Tourist guide has the Hollywood Sign, Griffith Observatory and Rodeo Drive, with directions, parking and tips. On your own, plan on rideshares between stops ($20 to $40 each) and parking.</p><a href="/guides/la-tourist">Open the free LA Tourist guide &rarr;</a></div>
   <p class="tq-back tq-back-end"><a href="/los-angeles-tours">&larr; All tours</a></p>
  </div></div>
 </section>
-<script src="https://cdn.jsdelivr.net/gh/marlonwalksla/marlonwalksla-website@80fc13f9c6a0c1026b103ca8d459746c953899e9/page-embeds/tour-page.js" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/marlonwalksla/marlonwalksla-website@4c80784e822fecd8e9369b6c069fd85bcf29a4bf/page-embeds/tour-page.js" defer></script>

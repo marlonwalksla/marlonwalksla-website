@@ -1,6 +1,6 @@
-<!-- Tour page: walk (es). Words live here; look and booking script: page-embeds/tour-page.css/.js @ 80fc13f. Built by tools/build_tour_pages.py (Dec 9, 2026; Sunlit green Dec 14). -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/marlonwalksla/marlonwalksla-website@80fc13f9c6a0c1026b103ca8d459746c953899e9/page-embeds/tour-page.css">
-<section class="tq" id="tour" data-tone="blue" data-cal-tour="marlonwalksla/santa-monica-venice-walking-tour" data-en="/santa-monica-venice-beach-walking-tour" data-es="/tour-a-pie-santa-monica-venice-beach" lang="es">
+<!-- Tour page: walk (es). Words live here; look and form script: page-embeds/tour-page.css/.js @ 4c80784. Built by tools/build_tour_pages.py (Dec 9, 2026; Sunlit green Dec 14). -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/marlonwalksla/marlonwalksla-website@4c80784e822fecd8e9369b6c069fd85bcf29a4bf/page-embeds/tour-page.css">
+<section class="tq" id="tour" data-tone="blue" data-en="/santa-monica-venice-beach-walking-tour" data-es="/tour-a-pie-santa-monica-venice-beach" lang="es">
  <div class="tq-env"><div class="tq-in">
   <p class="tq-back"><a href="/excursiones-los-angeles">&larr; Todos los tours</a></p>
   <div class="tq-hero">
@@ -20,15 +20,28 @@
   <h2 class="tq-h2">Lo que dicen los invitados</h2>
   <div class="tq-qs"><figure class="tq-q"><blockquote>Fuimos con nuestros hijos de 8 y 10 años y fue muy divertido.</blockquote><figcaption><span aria-label="5 estrellas">&#9733;&#9733;&#9733;&#9733;&#9733;</span> Valeria B., Google</figcaption></figure><figure class="tq-q"><blockquote>También organizó juegos divertidos que mantuvieron a todos animados y compitiendo.</blockquote><figcaption><span aria-label="5 estrellas">&#9733;&#9733;&#9733;&#9733;&#9733;</span> Addison R., Google (traducido del inglés)</figcaption></figure></div>
   <div class="tq-book" id="tq-book">
-   <h2 class="tq-h2">Elige tu fecha</h2>
-   <p class="tq-pay" data-for="tour">No pagas nada ahora. Pagas el día del tour: efectivo, tarjeta, Venmo, PayPal o Revolut. Cancelación gratis hasta 48 horas antes.</p>
-   <div class="tq-cal" id="tq-cal"></div>
+   <h2 class="tq-h2">Caminatas por la playa a pedido</h2>
+   <p class="tq-sub">Dile a Marlon qu&eacute; d&iacute;a quieres ir y te escribe para confirmar.</p>
+   <form class="tq-form" id="tq-form" novalidate data-tour="Beach Walk ($69 per person)" data-need="Pon tu nombre, tu correo y el d&iacute;a que quieres ir." aria-label="Caminatas por la playa a pedido">
+    <label>Tu d&iacute;a<input type="date" name="Preferred date" required></label>
+    <label>&iquest;Cu&aacute;ntas personas?<select name="Guests"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+    <label>Tu nombre<input type="text" name="Name" autocomplete="name" required></label>
+    <label>Correo<input type="email" name="Email" autocomplete="email" required></label>
+    <label><span>WhatsApp o tel&eacute;fono <small>(opcional)</small></span><input type="tel" name="WhatsApp" autocomplete="tel"></label>
+    <label>Idioma del tour<select name="Language"><option value="English">English</option><option value="Spanish" selected>Espa&ntilde;ol</option></select></label>
+    <label class="is-wide"><span>&iquest;Algo que Marlon deba saber? <small>(opcional)</small></span><textarea name="Notes" rows="3"></textarea></label>
+    <p class="tq-err is-wide" role="alert"></p>
+    <button type="submit" class="tq-btn is-wide" data-wait="Enviando...">Enviar mi solicitud</button>
+    <p class="tq-pay is-wide">No pagas nada ahora. Pagas el día del tour: efectivo, tarjeta, Venmo, PayPal o Revolut. Cancelación gratis hasta 48 horas antes.</p>
+   </form>
+   <div class="tq-done" tabindex="-1" hidden><img width="208" height="400" src="https://cdn.prod.website-files.com/6a050f29c558b4d909196aad/6ae4300bb3475c17e0bb3730_Hiking.avif" alt="Ernesto, el burrito pi&ntilde;ata, listo para la caminata" loading="lazy" decoding="async"><h3>&iexcl;Gracias!</h3><p>Marlon recibi&oacute; tu solicitud y te va a escribir para confirmar tu tour.</p></div>
+   <p class="tq-fail" tabindex="-1" hidden>No se pudo enviar. Intenta otra vez o escr&iacute;bele a Marlon por WhatsApp.</p>
    <p class="tq-wa">¿Quieres algo distinto, o son un grupo más grande? <a href="https://wa.me/12692670410" target="_blank" rel="noopener">Escríbele a Marlon &rarr;</a></p>
   </div>
   <h2 class="tq-h2">Bueno saberlo</h2>
-  <div class="tq-faq"><details><summary>¿A qué hora empieza?</summary><p>A la 1 PM en invierno, para llegar a Venice Beach con el atardecer. Más tarde en primavera y verano, cuando el sol se pone más tarde. Ves los horarios en el calendario.</p></details><details><summary>¿Dónde nos vemos?</summary><p>En la Third Street Promenade de Santa Monica, junto a la estación de Metro Downtown Santa Monica (línea E). El punto exacto llega en tu correo de reserva.</p></details><details><summary>¿Qué incluye?</summary><p>Tu guía y fotos instantáneas en el camino. La comida, los juegos de Pacific Park y tu regreso no están incluidos.</p></details><details><summary>¿Cuánto se camina?</summary><p>Unas 4.5 millas en 4 horas, todo plano, a paso tranquilo y con muchas paradas. Se puede ir con carriola. Trae zapatos cómodos, agua y algo para el viento del mar.</p></details><details><summary>¿Es en español?</summary><p>Sí. Cada tour es todo en español o todo en inglés. Elige el idioma al reservar.</p></details><details><summary>¿Cómo regresamos?</summary><p>La línea 1 del Big Blue Bus va de Venice al centro de Santa Monica cada 10 minutos aprox. ($1.25 pagando con tarjeta o celular), o pide un viaje en app. Marlon te muestra la parada.</p></details><details><summary>¿Cuántos pueden venir?</summary><p>Aquí reservas para hasta 4 personas. ¿Son más? Escríbele a Marlon.</p></details></div>
+  <div class="tq-faq"><details><summary>¿A qué hora empieza?</summary><p>A la 1 PM en invierno, para llegar a Venice Beach con el atardecer. Más tarde en primavera y verano, cuando el sol se pone más tarde. Marlon te confirma la hora.</p></details><details><summary>¿Dónde nos vemos?</summary><p>En la Third Street Promenade de Santa Monica, junto a la estación de Metro Downtown Santa Monica (línea E). Marlon te manda el punto exacto.</p></details><details><summary>¿Qué incluye?</summary><p>Tu guía y fotos instantáneas en el camino. La comida, los juegos de Pacific Park y tu regreso no están incluidos.</p></details><details><summary>¿Cuánto se camina?</summary><p>Unas 4.5 millas en 4 horas, todo plano, a paso tranquilo y con muchas paradas. Se puede ir con carriola. Trae zapatos cómodos, agua y algo para el viento del mar.</p></details><details><summary>¿Es en español?</summary><p>Sí. Cada tour es todo en español o todo en inglés. Elige el idioma en el formulario.</p></details><details><summary>¿Cómo regresamos?</summary><p>La línea 1 del Big Blue Bus va de Venice al centro de Santa Monica cada 10 minutos aprox. ($1.25 pagando con tarjeta o celular), o pide un viaje en app. Marlon te muestra la parada.</p></details><details><summary>¿Cuántos pueden venir?</summary><p>El formulario es para hasta 4 personas. ¿Son más? Escríbele a Marlon.</p></details></div>
   <div class="tq-diy"><h2>¿Prefieres ir por tu cuenta?</h2><p>Nuestra guía gratis Turista en LA tiene el muelle de Santa Monica y Venice Beach, con cómo llegar y consejos, para que lo camines a tu ritmo.</p><a href="/guias/turista-en-la">Abre la guía gratis Turista en LA &rarr;</a></div>
   <p class="tq-back tq-back-end"><a href="/excursiones-los-angeles">&larr; Todos los tours</a></p>
  </div></div>
 </section>
-<script src="https://cdn.jsdelivr.net/gh/marlonwalksla/marlonwalksla-website@80fc13f9c6a0c1026b103ca8d459746c953899e9/page-embeds/tour-page.js" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/marlonwalksla/marlonwalksla-website@4c80784e822fecd8e9369b6c069fd85bcf29a4bf/page-embeds/tour-page.js" defer></script>
