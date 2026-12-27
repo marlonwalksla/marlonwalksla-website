@@ -68,7 +68,7 @@ T = {
    (P + "group-640", "Seis invitados frente a un vagón de Angels Flight en una foto instantánea", "hill", "Todos con el vagón", "Espera a que baje un vagón y acomódense."),
    (P + "skyline-640", "Marlon con un globo en Angels Flight y las torres del centro de LA detrás", "hill", "El viejo LA y el nuevo", "Apunta hacia arriba para que salgan las torres."),
    (P + "inside-640", "Marlon e invitados en una selfie dentro de un vagón de Angels Flight", "inside", "La selfie del grupo", "Tienes como un minuto. Prepárate."),
-   (P + "lamps-640", "Una pareja de pie dentro de un vagón de Angels Flight bajo los focos", "inside", "Bajo los focos", "Párense al fondo y toma la foto por el pasillo."),
+   (P + "lamps-640", "Una pareja de pie dentro de un vagón de Angels Flight bajo los focos", "inside", "Bajo los focos", "Que posen al fondo. Toma la foto desde la otra punta del vagón."),
    (P + "side-640", "Un vagón de Angels Flight subiendo por la vía en Bunker Hill, visto de lado", "track", "El vagón en la colina", "Tómalo de lado mientras sube.")],
   need="Marlon: no tenemos foto de Angels Flight iluminado de noche. Aquí quedaría muy bien.",
   do="Qué hacer", acts=[
