@@ -73,7 +73,7 @@ WA = "https://wa.me/12692670410"
 
 T = {
  "en": {
-  "hero_h1": "Los Angeles Walking Tours", "hero_hand": "with Marlon and Ernesto",
+  "hero_h1": "Los Angeles Walking\u00a0Tours", "hero_hand": "with Marlon and Ernesto",
   "trust": ["4.9 stars", "525+ reviews", "7,000+ travelers"],
   "hero_body": "Explore Downtown LA on my [b|free walking tour] in English or Spanish, plan a [g|private day in LA], or partner with me for your [a|travel agency group].",
   "hero_b1": "Explore all tours", "hero_b2": "Book free tour",
@@ -138,7 +138,7 @@ T = {
   ],
  },
  "es": {
-  "hero_h1": "Free Tours en Los Ángeles", "hero_hand": "con Marlon y Ernesto",
+  "hero_h1": "Free Tours en Los\u00a0Ángeles", "hero_hand": "con Marlon y Ernesto",
   "trust": ["4.9 estrellas", "525+ reseñas", "7,000+ viajeros"],
   "hero_body": "Descubre Downtown LA en mi [b|Free Tour] en español o inglés, arma un [g|día privado en LA] o trabaja conmigo para tu [a|grupo de agencia].",
   "hero_b1": "Explorar todos los tours", "hero_b2": "Reservar Free Tour",
