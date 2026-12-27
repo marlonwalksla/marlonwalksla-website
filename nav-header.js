@@ -3,6 +3,18 @@
  * CATEGORY: MarlonWalksLA Website - Mobile Navigation Menu Toggle
  * ============================================================================== */
 
+// Dec 27, 2026: the tour start QR code opens the First Time in LA guide in the phone's language. The code points to
+// /guides/la-tourist?utm_source=qr&utm_medium=start; Spanish phones move on to the Spanish guide. Only scans of that code
+// (utm_source=qr and utm_medium=start) are moved, so other visitors, Google and the EN | ES switch are never redirected.
+(function () {
+  try {
+    var q = new URLSearchParams(location.search);
+    if (q.get('utm_source') !== 'qr' || q.get('utm_medium') !== 'start') return;
+    if (location.pathname.replace(/\/+$/, '') !== '/guides/la-tourist') return;
+    if (/^es\b/i.test(navigator.language || '')) location.replace('/guias/turista-en-la' + location.search + location.hash);
+  } catch (e) {}
+})();
+
 // Oct 26, 2026: mark the live domain so tour-pages.css can hide draft marks there (test site keeps them).
 try { if (/^(www\.)?marlonwalksla\.com$/i.test(location.hostname)) document.documentElement.classList.add('mw-live'); } catch (e) {}
 
