@@ -1222,9 +1222,10 @@ html.mws-page .mws-places .mwp-av a{color:var(--pt)!important;font-weight:600;te
   .mws-vt button[aria-pressed="true"]{background:var(--pt);color:#fff}
   #mwg.mws .mwg-env.has-card .mws-vt{display:none}
   #mwg.mws .mwg-env.is-home.v-map .mws-panel{display:none}
-  #mwg.mws .mwg-env.is-home.v-map .mwg-mapwrap{height:clamp(360px,64vh,560px)!important}
+  /* Dec 27, 2026 (Marlon): one finger moves the map, so the map always leaves at least 130px of the screen free to scroll the page (matters on phones held sideways) */
+  #mwg.mws .mwg-env.is-home.v-map .mwg-mapwrap{height:min(clamp(360px,64vh,560px),calc(100svh - 130px))!important}
   #mwg.mws .mwg-env.is-home.v-list .mwg-mapwrap{display:none}
-  #mwg.mws .mwg-env.has-card .mwg-mapwrap{height:240px!important}
+  #mwg.mws .mwg-env.has-card .mwg-mapwrap{height:min(clamp(300px,44vh,400px),calc(100svh - 130px))!important}
   .mws-listv{padding-top:2px}
 }
 @media (min-width:1024px){
@@ -2359,7 +2360,7 @@ html.mws-page .mws-places .mwp-av a{color:var(--pt)!important;font-weight:600;te
     m.innerHTML = '<div class="mwg-mb5" id="mwg-mb"></div>'; var gb = document.getElementById('mwg-mapgo'); if (gb) gb.remove();
     try {
       mapboxgl.accessToken = TOKEN;
-      mbMap = new mapboxgl.Map(mapOpts({ container: 'mwg-mb', style: 'mapbox://styles/mapbox/streets-v12', center: [-118.35, 34.07], zoom: 9.6, cooperativeGestures: window.innerWidth < 1024 }));
+      mbMap = new mapboxgl.Map(mapOpts({ container: 'mwg-mb', style: 'mapbox://styles/mapbox/streets-v12', center: [-118.35, 34.07], zoom: 9.6 }));
       mapDecor(mbMap, document.getElementById('mwg-mapwrap'));
       /* Dec 27, 2026: the map is redrawn whenever its box changes size (full screen, a place opening or closing), so it never stays at an old height with blank space around it. */
       if (window.ResizeObserver) new ResizeObserver(function () { if (mbMap) mbMap.resize(); }).observe(document.getElementById('mwg-mapwrap'));
