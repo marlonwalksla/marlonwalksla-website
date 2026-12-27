@@ -138,7 +138,7 @@ T = {
   ],
  },
  "es": {
-  "hero_h1": "Free Tours en Los\u00a0Ángeles", "hero_hand": "con Marlon y Ernesto",
+  "hero_h1": "Excursiones y Free\u00a0Tours en Los\u00a0Ángeles", "hero_hand": "con Marlon y Ernesto",
   "trust": ["4.9 estrellas", "525+ reseñas", "7,000+ viajeros"],
   "hero_body": "Descubre Downtown LA en mi [b|Free Tour] en español o inglés, arma un [g|día privado en LA] o trabaja conmigo para tu [a|grupo de agencia].",
   "hero_b1": "Explorar todos los tours", "hero_b2": "Reservar Free Tour",
