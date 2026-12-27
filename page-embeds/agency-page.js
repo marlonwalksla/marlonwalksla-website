@@ -85,7 +85,6 @@
     function finish(okSend) {
       sending = false; send.disabled = false;
       if (send.hasAttribute('data-label')) send.value = send.getAttribute('data-label');
-      if (okSend) { try { if (window.gtag) gtag('event', 'generate_lead', { page_path: location.pathname }); } catch (e) {} }
       if (!wrap) return;
       wrap.classList.toggle('is-done', okSend); wrap.classList.toggle('is-fail', !okSend);
       var box = okSend ? doneBox : failBox;
