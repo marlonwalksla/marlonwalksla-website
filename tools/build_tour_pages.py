@@ -64,13 +64,13 @@ def money(x):
 UI = {
  "en": dict(menu="/los-angeles-tours", back="All tours", pick="Pick your tour", just="Just this tour",
    wa_q="Want something different, or a bigger group?", wa_a="Message Marlon",
-   pay_day="No payment now. Pay on the day: cash, card, Venmo, PayPal or Revolut. Free cancellation up to 48 hours before.",
+   pay_day="No payment now. Marlon will contact you with the payment details. Free cancellation up to 48 hours before.",
    group="for your group", stops_h="What you'll do", say_h="What guests say", faq_h="Good to know",
    diy_h="Rather explore on your own?", diy_a="Open the free LA Tourist guide", guide="/guides/la-tourist",
    stars="5 stars", lang="en"),
  "es": dict(menu="/excursiones-los-angeles", back="Todos los tours", pick="Elige tu tour", just="Solo este tour",
    wa_q="¿Quieres algo distinto, o son un grupo más grande?", wa_a="Escríbele a Marlon",
-   pay_day="No pagas nada ahora. Pagas el día del tour: efectivo, tarjeta, Venmo, PayPal o Revolut. Cancelación gratis hasta 48 horas antes.",
+   pay_day="No pagas nada ahora. Marlon te contacta con los detalles del pago. Cancelación gratis hasta 48 horas antes.",
    group="por grupo", stops_h="Qué vas a hacer", say_h="Lo que dicen los invitados", faq_h="Bueno saberlo",
    diy_h="¿Prefieres ir por tu cuenta?", diy_a="Abre la guía gratis Turista en LA", guide="/guias/turista-en-la",
    stars="5 estrellas", lang="es"),
@@ -78,18 +78,18 @@ UI = {
 
 # Request form, the same on every page. The heading is each tour's "ask".
 FORM = {
- "en": dict(sub="Tell Marlon the day you have in mind. He writes back to plan it with you.",
+ "en": dict(sub="Let's plan your day in LA! Tell Marlon when you're coming, and he'll write back to plan it with you.",
    date="Your day", guests="How many guests?", lang="Tour language", name="Your name", email="Email", wa="WhatsApp or phone", opt="optional",
    notes="Anything Marlon should know?", send="Send my request", wait="Sending...",
-   pay="No payment now. Free cancellation up to 48 hours before.",
-   done_h="Thank you!", done="Marlon got your request and will write back to plan the day with you.",
+   pay="No payment now. Marlon will contact you with the payment details. Free cancellation up to 48 hours before.",
+   done_h="Thank you!", done="Marlon got your request and can't wait to show you LA. He'll write back to plan the day with you.",
    fail="That didn't go through. Try again, or message Marlon on WhatsApp.",
    need="Add your name, your email and the day you want.", ern="Ernesto the pi&ntilde;ata donkey ready for a hike"),
- "es": dict(sub="Dile a Marlon qu&eacute; d&iacute;a tienes en mente. Te escribe para planearlo contigo.",
+ "es": dict(sub="&iexcl;Planeemos tu d&iacute;a en LA! Dile a Marlon cu&aacute;ndo vienes y te escribe para planearlo contigo.",
    date="Tu d&iacute;a", guests="&iquest;Cu&aacute;ntas personas?", lang="Idioma del tour", name="Tu nombre", email="Correo", wa="WhatsApp o tel&eacute;fono", opt="opcional",
    notes="&iquest;Algo que Marlon deba saber?", send="Enviar mi solicitud", wait="Enviando...",
-   pay="No pagas nada ahora. Cancelaci&oacute;n gratis hasta 48 horas antes.",
-   done_h="&iexcl;Gracias!", done="Marlon recibi&oacute; tu solicitud y te va a escribir para planear el d&iacute;a contigo.",
+   pay="No pagas nada ahora. Marlon te contacta con los detalles del pago. Cancelaci&oacute;n gratis hasta 48 horas antes.",
+   done_h="&iexcl;Gracias!", done="Marlon recibi&oacute; tu solicitud y tiene muchas ganas de mostrarte LA. Te va a escribir para planear el d&iacute;a contigo.",
    fail="No se pudo enviar. Intenta otra vez o escr&iacute;bele a Marlon por WhatsApp.",
    need="Pon tu nombre, tu correo y el d&iacute;a que quieres ir.", ern="Ernesto, el burrito pi&ntilde;ata, listo para la caminata"),
 }
@@ -228,7 +228,7 @@ TOURS = {
      diy="Our free LA Tourist guide has the Santa Monica Pier and Venice Beach, with directions and tips, so you can walk it at your own pace.",
      seo=("Santa Monica and Venice Beach Walking Tour | MarlonWalksLA",
           "Walk from the Santa Monica Pier to Venice Beach with a local guide, with instant photos along the way. About 4 hours, $69 per person, English or Spanish.")),
-   es=dict(ask="Caminatas por la playa a pedido", name="Tour a pie por Santa Monica y Venice Beach", price="$69", per="por persona",
+   es=dict(ask="Caminatas por la playa a pedido", name="Walking tour por Santa Monica y Venice Beach", price="$69", per="por persona",
      facts="Unas 4 horas &middot; unas 4.5 millas planas &middot; empieza en la Third Street Promenade &middot; termina al atardecer en Venice",
      btn="Únete al tour",
      lead="Camina de Santa Monica a Venice Beach con un guía local que también es tu fotógrafo. El muelle, el camino junto a la playa y el malecón de Venice, con fotos instantáneas en el camino y el atardecer en Venice Beach para cerrar.",
@@ -255,7 +255,7 @@ TOURS = {
           ("¿Cómo regresamos?", "La línea 1 del Big Blue Bus va de Venice al centro de Santa Monica cada 10 minutos aprox. ($1.25 pagando con tarjeta o celular), o pide un viaje en app. Marlon te muestra la parada."),
           ("¿Cuántos pueden venir?", "El formulario es para hasta 4 personas. ¿Son más? Escríbele a Marlon.")],
      diy="Nuestra guía gratis Turista en LA tiene el muelle de Santa Monica y Venice Beach, con cómo llegar y consejos, para que lo camines a tu ritmo.",
-     seo=("Tour a Pie por Santa Monica y Venice Beach | MarlonWalksLA",
+     seo=("Walking Tour por Santa Monica y Venice Beach | MarlonWalksLA",
           "Camina del muelle de Santa Monica a Venice Beach con un guía local y fotos instantáneas en el camino. Unas 4 horas, $69 por persona, en español."))),
 }
 
