@@ -75,11 +75,11 @@ T = {
  "en": {
   "hero_h1": "Los Angeles Walking\u00a0Tours", "hero_hand": "with Marlon and Ernesto",
   "trust": ["4.9 stars", "525+ reviews", "7,000+ travelers"],
-  "hero_body": "[b|Free walking tour] of Downtown Los Angeles, and [g|private tours] of Hollywood, Beverly Hills and Santa Monica.",
+  "hero_body": "Free walking tour of [b|Downtown Los Angeles], and private tours of [g|Hollywood], [g|Beverly Hills] and [g|Santa Monica].",
   "hero_b1": "Explore all tours", "hero_b2": "Book free tour",
   "hero_alt": "Free tour guests together in the Avila Adobe garden on Olvera Street", "hero_cap": "Welcome to my city!",
   "cam_label": "Ernesto with his camera. Tap for a photo flash.",
-  "hub_h2": "Los Angeles City Tours", "hub_hand": "Visiting LA made easy: no traffic, stress, or guesswork", "hub_intro": "LA is huge. Pick a tour, and I will help you see what you came for.",
+  "hub_h2": "Los Angeles City Tours", "hub_intro": "LA is huge. Pick a tour and see what you came for.",
   "doors": [
     {"cls": "is-pacific", "title": "Free Walking Tour of Downtown LA", "pills": ["Solo", "Couples", "Families"],
      "body": "A lively 2.5-hour tip-based walk through Historic Downtown LA. Pay what feels right at the end.",
@@ -88,7 +88,7 @@ T = {
      "img": "free", "frame": "is-blue", "rot": "-1deg", "alt": "Marlon taking a selfie with a free tour group on Olvera Street", "cap": "Visit Olvera Street"},
     {"cls": "is-gold", "title": "Private Tours: Hollywood, Beverly Hills, Santa Monica", "pills": ["Couples", "Families", "Friends"],
      "body": "Date nights, family outings, or special celebrations. Tell me what you want to see and I'll handle the rest.",
-     "checks": ["Hollywood Sign and Sunset Hike", "Date Night in Beverly Hills", "Santa Monica and Venice Walk"],
+     "checks": ["Hollywood Sign and Walk of Fame", "Beverly Hills and Rodeo Drive", "Santa Monica and Venice Beach"],
      "btn": "Explore private tours", "href": "/los-angeles-tours",
      "img": "private", "frame": "is-green", "rot": "1.2deg", "alt": "Marlon and two guests smiling on the trail below Griffith Observatory", "cap": "Hike to Griffith Observatory"},
     {"cls": "", "title": "Group Tours for Travel Agencies", "pills": ["Travel Agencies", "Tour Operators"],
@@ -106,27 +106,25 @@ T = {
   ],
   "stars_label": "5 out of 5 stars",
   "book_h2": "Free Walking Tour of Downtown Los Angeles",
-  "book_line": "Explore the history of Los Angeles on foot in 2.5 hours. Includes Angels Flight, The Broad, City Hall, Walt Disney Concert Hall, Olvera Street, Grand Central Market and the Bradbury Building. Tip what feels right.",
+  "book_line": "Explore the history of Los Angeles on a 2.5-hour historic walking tour, great for first-time visitors. Includes Angels Flight, The Broad, City Hall, Walt Disney Concert Hall, Olvera Street, Grand Central Market and the Bradbury Building.",
   "book_alt": "Marlon taking a selfie with a large group in the Avila Adobe courtyard", "book_cap": "Walk Historic Downtown LA",
   "stops": [("pin", "<b>Meet:</b> <span>Walt Disney Concert Hall, 111&nbsp;S&nbsp;Grand&nbsp;Ave</span>"), ("clock", "<b>2.5 hours</b> <span>on foot, easy pace</span>"),
             ("heart", "<b>Tip-based:</b> <span>pay what feels right at the end</span>")],
   "cardh": "Pick your date", "lang_label": "Tour language / Idioma del tour",
   "book_meet": "Book in 60 seconds. Free cancellation.", "cal_alt": "Calendar not loading? Book here",
-  "g_h2": "Explore Los Angeles with Ernesto", "g_hand": "Take Ernesto and he will guide you",
+  "g_h2": "Ernesto's Guides to Los Angeles", "g_hand": "Take Ernesto and he will guide you",
   "g_body": "Where to go, how to get there and where to eat.",
   "g_btn": "Explore all guides", "g_href": "/guides", "g_ern_label": "Ernesto with his backpack. Tap for a local LA tip.", "g_cue": "Read guide", "g_tap": "Tap Ernesto for a local tip",
   "gcards": [
     ("Start Here", "#DDF0F9", "#2A6C8A", "First Time in LA (12 Places to See)", "The iconic LA landmarks and must-see attractions worth visiting on your first trip.", "/guides/la-tourist", "tourist", "Marlon smiling on the Santa Monica Pier"),
     ("Food", "#FCEADE", "#9E442C", "Alex Canter's Top 100 LA Restaurants", "Classic delis, neighborhood tacos, and local favorites across Los Angeles.", "/guides/alex-canters-top-100-la-restaurants", "food", "Marlon and guests with plates of tacos"),
   ],
-  "m_h2": "Meet Marlon, Your LA Tour Guide", "m_hand": "Hi, I'm Marlon",
+  "m_h2": "Meet Marlon|Your LA Tour Guide", "m_hand": "Hi, I'm Marlon",
   "m_body": ["I was born 5 minutes from Downtown LA, and I grew up speaking Spanish at home. I studied in China for a year (<span lang=\"zh\">大家好，我叫马龙！</span> D\u00e0ji\u0101 h\u01ceo, w\u01d2 ji\u00e0o M\u01ce L\u00f3ng!), and just like you, I love to travel and explore new places.",
              "Welcome to my city. I want you to see the best of LA."],
   "m_link": "Read my story", "m_href": "/about", "m_alt": "Marlon with open arms above the Hollywood Sign, with Los Angeles spread out behind him", "m_cap": "Above the Hollywood Sign",
   "ig_h2": "Capturing moments in LA", "ig_intro": "Photos from our tours and from my own adventures around the city.", "ig_btn": "Follow on Instagram",
-  "f_fact": ("Tap for an LA fun fact", "Ernesto with a photo frame. Tap for an LA fun fact."), "f_h2": "Los Angeles Walking Tour Questions", "f_intro": "Quick answers before you book.",
-  "f_b1": ("Explore my tours", "/los-angeles-tours"), "f_b2": ("Explore Ernesto's guides", "/guides"),
-  "f_link": ("For travel agencies", "/travel-agency-group-tours"),
+  "f_h2": "Los Angeles Walking Tour Questions", "f_intro": "Quick answers before you book.",
   "faq": [
     ("What is the best walking tour of Los Angeles for first-time visitors?", "Start with the free walking tour of Downtown LA. In 2.5 hours you see where the city began and how it grew. Guests rate my tours 4.9 stars across 525+ reviews."),
     ("What is the best neighborhood for a walking tour in Los Angeles?", "Downtown. The Broad, Angels Flight, Grand Central Market, City Hall and Olvera Street are all on one walk, and you can get there by Metro."),
@@ -141,11 +139,11 @@ T = {
  "es": {
   "hero_h1": "Excursiones y Free\u00a0Tours en Los\u00a0Ángeles", "hero_hand": "en español, con Marlon y Ernesto",
   "trust": ["4.9 estrellas", "525+ reseñas", "7,000+ viajeros"],
-  "hero_body": "[b|Free tour en español] por el centro de Los Ángeles y [g|excursiones privadas] a Hollywood, Beverly Hills y Santa Monica.",
+  "hero_body": "Free tour en español por el [b|centro de Los Ángeles] y excursiones privadas a [g|Hollywood], [g|Beverly Hills] y [g|Santa Monica].",
   "hero_b1": "Explorar todos los tours", "hero_b2": "Reservar Free Tour",
   "hero_alt": "Invitados del free tour juntos en el jardín del Avila Adobe en la Placita Olvera", "hero_cap": "¡Bienvenidos a mi ciudad!",
   "cam_label": "Ernesto con su cámara. Tócalo para un flash.",
-  "hub_h2": "Excursiones en Los Ángeles, California", "hub_hand": "Visitar LA sin complicaciones: sin tráfico ni estrés", "hub_intro": "LA es enorme. Elige un tour y te ayudo a ver lo que viniste a ver.",
+  "hub_h2": "Excursiones en Los Ángeles, California", "hub_intro": "LA es enorme. Elige un tour y ve lo que viniste a ver.",
   "doors": [
     {"cls": "is-pacific", "title": "Free Tour en Español por Downtown LA", "pills": ["Solos", "Parejas", "Familias"],
      "body": "Un recorrido de 2,5 horas en español por el Centro Histórico de LA. Al final decides tu aporte.",
@@ -154,7 +152,7 @@ T = {
      "img": "free", "frame": "is-blue", "rot": "-1deg", "alt": "Marlon tomándose una selfie con un grupo del free tour en la Placita Olvera", "cap": "Visita la Placita Olvera"},
     {"cls": "is-gold", "title": "Excursiones Privadas: Hollywood, Beverly Hills, Santa Monica", "pills": ["Parejas", "Familias", "Amigos"],
      "body": "Para citas en pareja, salidas en familia o celebraciones especiales, en español. Dime qué quieres conocer y yo me encargo del resto.",
-     "checks": ["Letrero de Hollywood al atardecer", "Noche en Beverly Hills", "Santa Monica y Venice Beach"],
+     "checks": ["Letrero de Hollywood y Paseo de la Fama", "Beverly Hills y Rodeo Drive", "Santa Monica y Venice Beach"],
      "btn": "Explorar tours privados", "href": "/excursiones-los-angeles",
      "img": "private", "frame": "is-green", "rot": "1.2deg", "alt": "Marlon y dos invitados sonriendo en el sendero bajo el Observatorio Griffith", "cap": "Caminata al Griffith"},
     {"cls": "", "title": "Tours de Grupo para Agencias de Viaje", "pills": ["Agencias", "Operadores"],
@@ -172,27 +170,25 @@ T = {
   ],
   "stars_label": "5 de 5 estrellas",
   "book_h2": "Free Tour en Los Ángeles en Español",
-  "book_line": "Explora la historia de Los Ángeles a pie en 2,5 horas, todo en español. Incluye Angels Flight, The Broad, City Hall, Walt Disney Concert Hall, la Placita Olvera, Grand Central Market y el Bradbury Building. Al final dejas la propina que quieras.",
+  "book_line": "Explora la historia de Los Ángeles en un walking tour de 2,5 horas en español, ideal para tu primera visita. Incluye Angels Flight, The Broad, City Hall, Walt Disney Concert Hall, la Placita Olvera, Grand Central Market y el Bradbury Building.",
   "book_alt": "Marlon tomándose una selfie con un grupo grande en el patio del Avila Adobe", "book_cap": "Camina el centro histórico de LA",
   "stops": [("pin", "<b>Punto de encuentro:</b> <span>Walt Disney Concert Hall, 111&nbsp;S&nbsp;Grand&nbsp;Ave</span>"), ("clock", "<b>2,5 horas</b> <span>a pie, paso tranquilo</span>"),
             ("heart", "<b>Con propina:</b> <span>al final decides tu aporte</span>")],
   "cardh": "Elige tu fecha", "lang_label": "Tour language / Idioma del tour",
   "book_meet": "Reserva en 60 segundos. Cancelación gratis.", "cal_alt": "¿No carga el calendario? Reserva aquí",
-  "g_h2": "Qué Hacer en Los Ángeles", "g_hand": "Lleva a Ernesto y él te guía",
-  "g_body": "A dónde ir, cómo llegar y dónde comer.",
+  "g_h2": "Las Guías de Ernesto para Los Ángeles", "g_hand": "Lleva a Ernesto y él te guía",
+  "g_body": "Qué hacer en Los Ángeles, cómo llegar y dónde comer.",
   "g_btn": "Explorar todas las guías", "g_href": "/guias", "g_ern_label": "Ernesto con su mochila. Tócalo para un consejo local.", "g_tap": "Toca a Ernesto para un consejo local", "g_cue": "Leer guía",
   "gcards": [
     ("Empieza aquí", "#DDF0F9", "#2A6C8A", "Tu primera vez en LA (12 lugares para ver)", "Los lugares icónicos y atracciones imperdibles de LA que vale la pena visitar en tu primer viaje.", "/guias/turista-en-la", "tourist", "Marlon sonriendo en el muelle de Santa Mónica"),
     ("Comida", "#FCEADE", "#9E442C", "Los 100 mejores restaurantes de LA de Alex Canter (en inglés)", "Clásicos locales, tacos de barrio y favoritos en todo Los Ángeles.", "/guides/alex-canters-top-100-la-restaurants", "food", "Marlon e invitados con platos de tacos"),
   ],
-  "m_h2": "Marlon, Tu Guía Turístico de LA", "m_hand": "Hola, soy Marlon",
+  "m_h2": "Conoce a Marlon|Tu Guía Turístico de LA", "m_hand": "Hola, soy Marlon",
   "m_body": ["Nací a 5 minutos del centro de LA y crecí hablando español en casa. Estudié un año en China (<span lang=\"zh\">大家好，我叫马龙！</span> D\u00e0ji\u0101 h\u01ceo, w\u01d2 ji\u00e0o M\u01ce L\u00f3ng!) y, como tú, me encanta viajar y explorar lugares nuevos.",
              "Bienvenidos a mi ciudad. Quiero que vean lo mejor de LA."],
   "m_link": "Conoce mi historia", "m_href": "/sobre-mi", "m_alt": "Marlon con los brazos abiertos sobre el letrero de Hollywood, con Los Ángeles detrás", "m_cap": "Sobre el letrero de Hollywood",
   "ig_h2": "Capturando momentos en LA", "ig_intro": "Fotos de nuestros tours y de mis aventuras por la ciudad.", "ig_btn": "Seguir en Instagram",
-  "f_fact": ("Toca para un dato de LA", "Ernesto con un marco de foto. Toca para un dato de LA."), "f_h2": "Preguntas sobre las Excursiones", "f_intro": "Respuestas rápidas antes de reservar.",
-  "f_b1": ("Explorar mis tours", "/excursiones-los-angeles"), "f_b2": ("Explorar las guías de Ernesto", "/guias"),
-  "f_link": ("Para agencias de viaje", "/tours-para-agencias-de-viaje"),
+  "f_h2": "Preguntas sobre las Excursiones", "f_intro": "Respuestas rápidas antes de reservar.",
   "faq": [
     ("¿Cuáles son las mejores excursiones en Los Ángeles?", "Para tu primera visita, empieza con el free tour por el centro histórico. Para ver el letrero de Hollywood o Beverly Hills, elige un tour privado, $189 por grupo de hasta 4. Para un día de playa, el walking tour por Santa Monica y Venice Beach, $69 por persona."),
     ("¿Hay un free tour en Los Ángeles en español?", "Sí. Sale del Walt Disney Concert Hall y dura 2,5 horas. Reservar es gratis y al final dejas la propina que quieras."),
@@ -267,7 +263,6 @@ def hub(t, lang):
     return f'''<section class="hm hm-hub" id="packages" lang="{lang}" aria-labelledby="hm-hub-h">
  <div class="hm-surf hm-pc is-sun">
   <h2 class="hm-h2" id="hm-hub-h">{e(t["hub_h2"])}</h2>
-  <p class="hm-hand">{e(t["hub_hand"])}</p>
   <p class="hm-intro">{e(t["hub_intro"])}</p>
   <div class="hm-doors">
 {chr(10).join(cards)}
@@ -383,7 +378,7 @@ def meet(t, lang):
   <div class="hm-meet">
    <figure class="hm-frame is-cream" style="--rot:1.5deg;--zoom:1.15;--origin:62% 80%;--pos:50% 85%"><span class="hm-crop"><img src="{P["meet"]}" alt="{e(t["m_alt"])}" loading="lazy" decoding="async"></span><figcaption>{e(t["m_cap"])}</figcaption></figure>
    <div class="hm-meet-r">
-    <h2 class="hm-h2" id="hm-m-h">{e(t["m_h2"])}</h2>
+    <h2 class="hm-h2" id="hm-m-h">{e(t["m_h2"]).replace("|", "<br>")}</h2>
     <p class="hm-hand">{e(t["m_hand"])}</p>
     {"".join('<p class="hm-body">%s</p>' % x for x in t["m_body"])}
     <a class="hm-btn" href="{t["m_href"]}">{e(t["m_link"])}</a>
@@ -417,18 +412,10 @@ def igfaq(t, lang):
         items.append(f'''    <div class="hm-faq-item"><h3><button type="button" class="hm-faq-trigger" id="hm-fq{k}" aria-controls="hm-fa{k}" aria-expanded="false"><span>{e(q)}</span><span class="hm-faq-ico" aria-hidden="true"></span></button></h3><div class="hm-faq-panel" id="hm-fa{k}" role="region" aria-labelledby="hm-fq{k}"><div class="hm-faq-panel-inner"><p>{e(a)}</p></div></div></div>''')
     return f'''<section class="hm hm-faq-sec hm-last" id="faq" lang="{lang}" aria-labelledby="hm-f-h">
  <div class="hm-surf hm-bookend"><span class="hm-banner" aria-hidden="true"></span>
-  <div class="hm-faq">
-   <div class="hm-faq-l">
+  <div class="hm-faq" style="grid-template-columns:minmax(0,1fr);gap:24px;max-width:820px;margin-inline:auto">
+   <div class="hm-faq-l" style="text-align:center">
     <h2 class="hm-h2" id="hm-f-h">{e(t["f_h2"])}</h2>
     <p class="hm-body">{e(t["f_intro"])}</p>
-    <span class="hm-ernesto-fact-wrap">
-     <span class="hm-fact-bubble" role="status" aria-live="polite"></span>
-     <button type="button" class="hm-ernesto-fact-btn" aria-label="{e(t["f_fact"][1])}" aria-expanded="false"><img class="hm-ernesto-fact-img" src="{P["frame"]}" alt="" width="104" loading="lazy" decoding="async"><span class="hm-ernesto-fact-pill">{e(t["f_fact"][0])}</span></button>
-    </span>
-    <div class="hm-faq-ctas">
-     <a class="hm-btn" href="{t["f_b1"][1]}">{e(t["f_b1"][0])}</a>
-     <a class="hm-btn is-agency" href="{t["f_link"][1]}">{e(t["f_link"][0])}</a>
-    </div>
    </div>
    <div class="hm-faq-list">
 {chr(10).join(items)}
