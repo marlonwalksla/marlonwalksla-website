@@ -81,7 +81,27 @@
 .pg-floor figure img { display: block; width: 100%; height: 100%; aspect-ratio: 5 / 4; object-fit: cover; object-position: 50% 25%; }
 .pg-floor figcaption { position: absolute; left: 12px; bottom: 12px; padding: 7px 14px; border-radius: 999px; background: #FFFDF8; color: #1D242B; font: 600 1rem/1 "Fredoka", sans-serif; }
 
+/* Angels Flight: the ride from the top station down to Hill Street */
+.pg-dome.is-track { width: min(400px, 96%); }
+.pg-dome.is-track + .pg-floor.is-roof { border-radius: 18px 18px 0 0; }
+.pg-floor.is-ride { background: #FFD0A6; } .pg-floor.is-street { border-radius: 0 0 18px 18px; background: #A3467F; }
+.pg-floor.is-street > h3 { color: #FFFDF8; }
+.pg-light.is-hill::before, .pg-light.is-inside::before, .pg-light.is-track::before { display: none; }
+
+/* ---------- the story: an old photo and the years ---------- */
+.pg.sl .pg-story { border-radius: 24px; background: #FFFDF8; box-shadow: var(--soft); margin: 0 0 28px; padding: 30px 20px; }
+.pg-past { display: grid; gap: 22px; margin-top: 16px; }
+.pg-past figure { margin: 0; }
+.pg-past img { display: block; width: 100%; height: auto; border-radius: 14px; }
+.pg-past figcaption { margin-top: 8px; color: var(--text); font: 500 1rem/1.35 "Fredoka", sans-serif; }
+.pg-past ol { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
+.pg-past li { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 12px; align-items: baseline; margin: 0; }
+.pg-past h3 { margin: 0; color: var(--sig-ink); font: 400 1.35rem/1.2 "Lilita One", sans-serif; }
+.pg-past p { margin: 0; color: var(--text); line-height: 1.5; }
+
 /* ---------- worth it, before you go, end ---------- */
+.pg-facts a { color: var(--sig-ink); font-weight: 700; text-underline-offset: 3px; }
+.pg.sl .pg-body.is-first { margin-top: 28px; }
 .pg.sl .pg-body { border-radius: 24px; background: #FFFDF8; box-shadow: var(--soft); margin: 0 0 28px; padding: 30px 20px; display: grid; gap: 30px; }
 .pg-body .sl-lead { margin: 6px 0 0; }
 .pg .tp-todo { display: table; margin: 12px auto 0; color: #B42318; background: #FDECEC; border-radius: 6px; padding: 4px 8px; font-weight: 700; }
@@ -101,6 +121,10 @@
   .pg-top .sl-h1 { font-size: 2.9rem; white-space: nowrap; }
   .pg-top p { font-size: 1.3rem; max-width: none; }
   .pg.sl .pg-body { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; padding: 40px 44px 44px; }
+  .pg.sl .pg-body.is-first { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+  .pg.sl .pg-story { padding: 40px 44px 44px; }
+  .pg-past { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+  .pg-floor.is-ride ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pg-floor { padding: 22px 26px 26px; }
   .pg-floor.is-main .pg-in { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 16px; }
   .pg-floor.is-main figure { margin: 0; }

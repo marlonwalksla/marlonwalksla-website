@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Place guides: one page per place (Dec 23, 2026). First one: Griffith Observatory.
+"""Place guides: one page per place. Griffith Observatory (Dec 23, 2026), Angels Flight (Dec 26, 2026, words in place_words_angels.py).
 
 Words live in Webflow (one embed per page, every word in the page HTML on load); look and taps live here:
-page-embeds/place-guide.css and place-guide.js, plus sunlit-core.css, pinned to the commits in tools/place-assets-sha.txt
+page-embeds/place-guide.css and place-guide.js, plus sunlit-core.css, pinned to the commits in tools/place-assets-sha-<place>.txt
 and tools/sunlit-core-sha.txt. The drawing (no words in it) comes from tools/place_scenes/<place>.py and is written to
 page-embeds/place-scenes/<place>.js, shared by both languages; its space and sky color are held by the CSS, so nothing jumps.
 
@@ -25,14 +25,14 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
-from place_scenes import griffith  # noqa: E402
+import place_words_angels as angels_words  # noqa: E402
+from place_scenes import angels, griffith  # noqa: E402
 
 LIVE = False
 OUT = ROOT / "tools" / "place-embeds"
 SITE = "https://www.marlonwalksla.com"
 GH = "https://cdn.jsdelivr.net/gh/marlonwalksla/marlonwalksla-website@"
 CORE = (ROOT / "tools" / "sunlit-core-sha.txt").read_text().strip()
-SHA = (ROOT / "tools" / "place-assets-sha.txt").read_text().strip()
 IMG = json.loads((ROOT / "tools" / "place-img.json").read_text())  # name -> [url, width, height]
 
 EN, ES = "griffith-observatory-guide", "guia-observatorio-griffith"
@@ -136,42 +136,57 @@ def img(name, alt):
     return f'<img src="{u}" alt="{escape(alt)}" width="{w}" height="{h}" loading="lazy" decoding="async">'
 
 
-def embed(t):
-    o = [f'<!-- Place guide: Griffith Observatory ({t["lang"]}). Words live here; look: page-embeds/place-guide.css/.js @ {SHA[:7]}. Built by tools/build_place_guides.py. -->',
+def embed(t, c):
+    key, sha = c["key"], c["sha"]
+    o = [f'<!-- Place guide: {c["name"]} ({t["lang"]}). Words live here; look: page-embeds/place-guide.css/.js @ {sha[:7]}. Built by tools/build_place_guides.py. -->',
          f'<link rel="stylesheet" href="{GH}{CORE}/sunlit-core.css">',
-         f'<link rel="stylesheet" href="{GH}{SHA}/page-embeds/place-guide.css">',
+         f'<link rel="stylesheet" href="{GH}{sha}/page-embeds/place-guide.css">',
          f'<div class="sl pg" data-sig="pink" lang="{t["lang"]}">',
          '<section class="sl-surf sl-bookend pg-hero"><div class="sl-banner" aria-hidden="true"></div>',
          f'<div class="pg-scene"><div class="pg-top"><h1 class="sl-h1">{t["h1"]}</h1><p>{t["sub"]}</p></div>',
-         f'<div class="pg-stage"><div class="pg-draw" data-scene="griffith" role="img" aria-label="{t["scene"]}"></div>',
-         f'<nav aria-label="{t["nav"]}">' + "".join(f'<a class="pg-jump" href="#{k}" style="--x:{x};--y:{y}">{v}</a>' for (x, y), (k, v) in zip(PINS, t["jumps"])) + '</nav>']
-    u, w, h = IMG["ernesto-hiking"]
+         f'<div class="pg-stage"><div class="pg-draw" data-scene="{key}" role="img" aria-label="{t["scene"]}"></div>',
+         f'<nav aria-label="{t["nav"]}">' + "".join(f'<a class="pg-jump" href="#{k}" style="--x:{x};--y:{y}">{v}</a>' for (x, y), (k, v) in zip(c["pins"], t["jumps"])) + '</nav>']
+    u, w, h = IMG[c["ern"]]
     o.append(f'<img class="pg-ern" src="{u}" alt="{t["ern"]}" width="{w}" height="{h}" loading="eager" decoding="async" fetchpriority="high">')
     o.append('</div></div></section>')
-    o.append(f'<section class="sl-open" id="photos"><h2 class="sl-h2 sl-center">{t["photos"]}</h2><div class="pg-shots">'
-             + "".join(f'<figure class="sl-frame">{img(n, a)}<span class="pg-light is-{k}">{t["light"][k]}</span><figcaption>{c}</figcaption><p>{w}</p></figure>' for n, a, k, c, w in t["shots"]) + '</div></section>')
-    o.append(f'<section class="sl-open" id="do"><h2 class="sl-h2 sl-center">{t["do"]}</h2><div class="pg-acts">'
-             + "".join(f'<article>{img(n, a)}<div><h3 class="sl-h3">{c}</h3><p>{w}</p></div></article>' for n, a, c, w in t["acts"]) + '</div></section>')
-    o.append(f'<section class="sl-open" id="see"><h2 class="sl-h2 sl-center">{t["see"]}</h2><p class="sl-lead sl-center">{t["see_p"]}</p><div class="pg-cut">{DOME}')
-    for key, name, things in t["floors"]:
-        tiles = "".join(f'<li><svg viewBox="0 0 72 72" width="72" height="72" aria-hidden="true" focusable="false">{ICON[i]}</svg><div><h4>{c}</h4><p>{w}</p></div></li>' for i, c, w in things)
-        n, a, c = t["rotunda"]
-        pic = f'<figure>{img(n, a)}<figcaption>{c}</figcaption></figure>' if key == "main" else ""
-        o.append(f'<div class="pg-floor is-{key}"><h3>{name}</h3><div class="pg-in">{pic}<ul role="list">{tiles}</ul></div></div>')
-    o.append(f'</div><p class="tp-todo">{t["need"]}</p></section>')
-    o.append(f'<section class="sl-surf pg-body" id="go"><div><h2 class="sl-h2">{t["worth"]}</h2><p class="sl-lead">{t["one"]}</p><p class="tp-todo">{t["todo"]}</p></div>'
-             f'<div><h2 class="sl-h2">{t["go"]}</h2><dl class="pg-facts">' + "".join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in t["facts"]) + '</dl></div></section>')
+    need = f'<p class="tp-todo">{t["need"]}</p>'
+    part = {}
+    part["photos"] = (f'<section class="sl-open" id="photos"><h2 class="sl-h2 sl-center">{t["photos"]}</h2><div class="pg-shots">'
+             + "".join(f'<figure class="sl-frame">{img(n, a)}<span class="pg-light is-{k}">{t["light"][k]}</span><figcaption>{cap}</figcaption><p>{w}</p></figure>' for n, a, k, cap, w in t["shots"])
+             + '</div>' + (need if c["need_in"] == "photos" else "") + '</section>')
+    part["do"] = (f'<section class="sl-open" id="do"><h2 class="sl-h2 sl-center">{t["do"]}</h2><div class="pg-acts">'
+             + "".join(f'<article>{img(n, a)}<div><h3 class="sl-h3">{cap}</h3><p>{w}</p></div></article>' for n, a, cap, w in t["acts"]) + '</div></section>')
+    see = [f'<section class="sl-open" id="see"><h2 class="sl-h2 sl-center">{t["see"]}</h2><p class="sl-lead sl-center">{t["see_p"]}</p><div class="pg-cut">{c["cap"]}']
+    for fkey, name, things in t["floors"]:
+        tiles = "".join(f'<li><svg viewBox="0 0 72 72" width="72" height="72" aria-hidden="true" focusable="false">{c["icon"][i]}</svg><div><h4>{cap}</h4><p>{w}</p></div></li>' for i, cap, w in things)
+        pic = ""
+        if fkey == "main":
+            n, a, cap = t["rotunda"]
+            pic = f'<figure>{img(n, a)}<figcaption>{cap}</figcaption></figure>'
+        see.append(f'<div class="pg-floor is-{fkey}"><h3>{name}</h3><div class="pg-in">{pic}<ul role="list">{tiles}</ul></div></div>')
+    see.append('</div>' + (need if c["need_in"] == "see" else "") + '</section>')
+    part["see"] = "\n".join(see)
+    worth = f'<div><h2 class="sl-h2">{t["worth"]}</h2><p class="sl-lead">{t["one"]}</p><p class="tp-todo">{t["todo"]}</p></div>'
+    facts = f'<div><h2 class="sl-h2">{t["go"]}</h2><dl class="pg-facts">' + "".join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in t["facts"]) + '</dl></div>'
+    first = c["order"][0] == "go"  # places people search by price and hours open with the facts
+    part["go"] = f'<section class="sl-surf pg-body{" is-first" if first else ""}" id="go">' + (facts + worth if first else worth + facts) + '</section>'
+    if "story" in t:
+        n, a, cap = t["old"]
+        part["story"] = (f'<section class="sl-surf pg-story" id="story"><h2 class="sl-h2">{t["story"]}</h2><div class="pg-past"><figure>{img(n, a)}<figcaption>{cap}</figcaption></figure><ol role="list">'
+                         + "".join(f'<li><h3>{y}</h3><p>{w}</p></li>' for y, w in t["years"]) + '</ol></div></section>')
+    o += [part[k] for k in c["order"]]
     o.append(f'<section class="sl-surf sl-bookend pg-end"><div class="sl-banner" aria-hidden="true"></div><h2 class="sl-h2">{t["end"]}</h2><p class="sl-lead">{t["end_p"]}</p>'
              f'<div class="sl-btns"><a class="sl-btn is-go" href="{t["btn"][1]}">{t["btn"][0]}</a><a class="sl-btn is-soft is-go to-guides" href="{t["soft"][1]}">{t["soft"][0]}</a></div></section>')
     o.append('</div>')
-    o.append(f'<script src="{GH}{SHA}/page-embeds/place-scenes/griffith.js" defer></script>')
-    o.append(f'<script src="{GH}{SHA}/page-embeds/place-guide.js" defer></script>')
+    o.append(f'<script src="{GH}{sha}/page-embeds/place-scenes/{key}.js" defer></script>')
+    o.append(f'<script src="{GH}{sha}/page-embeds/place-guide.js" defer></script>')
     # The red lines are for Marlon on the test site only.
     o.append("<script>if(/(^|\\.)marlonwalksla\\.com$/.test(location.hostname))document.querySelectorAll('.pg .tp-todo').forEach(function(e){e.remove()});</script>")
     return "\n".join(o) + "\n"
 
 
-def head(t):
+def head(t, c):
+    EN, ES = c["words"]["en"]["slug"], c["words"]["es"]["slug"]
     o = ["<!-- Place guide head (tools/build_place_guides.py): hreflang pair" + (" and Spanish page language" if t["lang"] == "es" else "") + ". -->"]
     if not LIVE:
         o.append('<!-- TEST ONLY: remove the next line when Marlon says "publish live". -->\n<meta name="robots" content="noindex">')
@@ -179,33 +194,46 @@ def head(t):
         o.append(f'<link rel="alternate" hreflang="{l}" href="{SITE}/{s}" />')
     if t["lang"] == "es":
         o.append("<script>document.documentElement.lang='es';</script>")
-    o.append('<script type="application/ld+json">' + json.dumps(schema(t), ensure_ascii=False, separators=(",", ":")) + "</script>")
+    o.append('<script type="application/ld+json">' + json.dumps(schema(t, c), ensure_ascii=False, separators=(",", ":")) + "</script>")
     return "\n".join(o) + "\n"
 
 
-def schema(t):
-    url = f'{SITE}/{t["slug"]}'
+def griffith_place(url, t):
     h = lambda d, o: {"@type": "OpeningHoursSpecification", "dayOfWeek": d, "opens": o, "closes": "22:00"}
+    return {"@type": "TouristAttraction", "@id": url + "#place", "name": t["h1"], "description": t["one"], "isAccessibleForFree": True, "sameAs": "https://griffithobservatory.lacity.gov/",
+         "address": {"@type": "PostalAddress", "streetAddress": "2800 E Observatory Rd", "addressLocality": "Los Angeles", "addressRegion": "CA", "postalCode": "90027", "addressCountry": "US"},
+         "geo": {"@type": "GeoCoordinates", "latitude": 34.1184, "longitude": -118.3004},
+         "openingHoursSpecification": [h(["Tuesday", "Wednesday", "Thursday", "Friday"], "12:00"), h(["Saturday", "Sunday"], "10:00")]}
+
+
+def schema(t, c):
+    url = f'{SITE}/{t["slug"]}'
     return {"@context": "https://schema.org", "@graph": [
         {"@type": "WebPage", "@id": url, "url": url, "name": t["h1"], "description": t["desc"], "inLanguage": t["lang"], "about": {"@id": url + "#place"},
          "publisher": {"@type": "Organization", "name": "MarlonWalksLA", "url": SITE + "/"}},
-        {"@type": "TouristAttraction", "@id": url + "#place", "name": t["h1"], "description": t["one"], "isAccessibleForFree": True, "sameAs": "https://griffithobservatory.lacity.gov/",
-         "address": {"@type": "PostalAddress", "streetAddress": "2800 E Observatory Rd", "addressLocality": "Los Angeles", "addressRegion": "CA", "postalCode": "90027", "addressCountry": "US"},
-         "geo": {"@type": "GeoCoordinates", "latitude": 34.1184, "longitude": -118.3004},
-         "openingHoursSpecification": [h(["Tuesday", "Wednesday", "Thursday", "Friday"], "12:00"), h(["Saturday", "Sunday"], "10:00")]},
+        c["place"](url, t),
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": t["crumb"], "item": SITE + t["crumb_u"]}, {"@type": "ListItem", "position": 2, "name": t["h1"], "item": url}]}]}
 
+
+sha_of = lambda key: (ROOT / "tools" / f"place-assets-sha-{key}.txt").read_text().strip()
+PLACES = [
+    dict(key="griffith", name="Griffith Observatory", words=T, pins=PINS, icon=ICON, cap=DOME, ern="ernesto-hiking", need_in="see", order=["photos", "do", "see", "go"], place=griffith_place, draw=griffith.build),
+    dict(key="angels", name="Angels Flight", words=angels_words.T, pins=angels_words.PINS, icon=angels_words.ICON, cap=angels_words.CAP, ern="ernesto-photographer", need_in="photos",
+         order=["go", "photos", "do", "see", "story"], place=angels_words.place, draw=angels.build),
+]
 
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
     scenes = ROOT / "page-embeds" / "place-scenes"
     scenes.mkdir(exist_ok=True)
-    (scenes / "griffith.js").write_text("/* Built by tools/build_place_guides.py from tools/place_scenes/griffith.py. Drawing only, no words. */\n"
-        "(function(){var s=" + json.dumps(griffith.build()) + ";document.querySelectorAll('[data-scene=\"griffith\"]').forEach(function(e){e.innerHTML=s})})();\n")
-    for t in T.values():
-        e = embed(t)
-        assert "\u2014" not in e, "em dash"
-        (OUT / f'{t["slug"]}.html').write_text(e)
-        (OUT / f'{t["slug"]}.head.html').write_text(head(t))
-        print(t["slug"], len(e), "characters (Webflow embed limit is 50,000)")
+    for c in PLACES:
+        c["sha"] = sha_of(c["key"])
+        (scenes / f'{c["key"]}.js').write_text(f'/* Built by tools/build_place_guides.py from tools/place_scenes/{c["key"]}.py. Drawing only, no words. */\n'
+            "(function(){var s=" + json.dumps(c["draw"]()) + f";document.querySelectorAll('[data-scene=\"{c['key']}\"]').forEach(function(e){{e.innerHTML=s}})}})();\n")
+        for t in c["words"].values():
+            e = embed(t, c)
+            assert "\u2014" not in e, "em dash"
+            (OUT / f'{t["slug"]}.html').write_text(e)
+            (OUT / f'{t["slug"]}.head.html').write_text(head(t, c))
+            print(t["slug"], len(e), "characters (Webflow embed limit is 50,000)")
