@@ -79,7 +79,7 @@ T = {
   "hero_b1": "Explore all tours", "hero_b2": "Book free tour",
   "hero_alt": "Free tour guests together in the Avila Adobe garden on Olvera Street", "hero_cap": "Welcome to my city!",
   "cam_label": "Ernesto with his camera. Tap for a photo flash.",
-  "hub_h2": "Los Angeles City Tours", "hub_intro": "LA is huge. Pick a tour and see what you came for.",
+  "hub_h2": "Los Angeles City Tours", "hub_intro": "History, food, photos, shopping or a hike? Pick the LA tour that fits you.",
   "doors": [
     {"cls": "is-pacific", "title": "Free Walking Tour of Downtown LA", "pills": ["Solo", "Couples", "Families"],
      "body": "A lively 2.5-hour tip-based walk through Historic Downtown LA. Pay what feels right at the end.",
@@ -143,7 +143,7 @@ T = {
   "hero_b1": "Explorar todos los tours", "hero_b2": "Reservar Free Tour",
   "hero_alt": "Invitados del free tour juntos en el jardín del Avila Adobe en la Placita Olvera", "hero_cap": "¡Bienvenidos a mi ciudad!",
   "cam_label": "Ernesto con su cámara. Tócalo para un flash.",
-  "hub_h2": "Excursiones en Los Ángeles, California", "hub_intro": "LA es enorme. Elige un tour y ve lo que viniste a ver.",
+  "hub_h2": "Excursiones en Los Ángeles, California", "hub_intro": "¿Historia, comida, fotos, compras o una caminata? Elige tu tour en Los Ángeles.",
   "doors": [
     {"cls": "is-pacific", "title": "Free Tour en Español por Downtown LA", "pills": ["Solos", "Parejas", "Familias"],
      "body": "Un recorrido de 2,5 horas en español por el Centro Histórico de LA. Al final decides tu aporte.",
