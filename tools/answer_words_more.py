@@ -7,7 +7,7 @@ Facts read Dec 28, 2026 (UTC). Places, hours and prices already checked for the 
 - Natural History Museum prices: nhm.org/plan-your-visit. LACMA prices: lacma.org tickets page. Academy Museum free at 17 and under. La Brea Tar Pits museum closed July 2026 to 2028, park open: nhmlac.org.
 - Griffith Observatory elevators, free wheelchairs, strollers: its accessibility page. Car seat law: chp.ca.gov (Vehicle Code 27360, 27363).
 - Downtown to Santa Monica, 20 to 45 minutes on the 10: santamonica.com/transportation. Hotel tax 14% in the City of LA (Measure TT, 16%, was rejected in June 2026: cityclerk.lacity.org file 26-1100-S3).
-- Layover: hours by length and miles from discoverlosangeles.com/travel/lax-layover-go-have-some-fun; 2 and 3 hours before a flight from its LAX guide; no lockers and LAX-it from flylax.com; In-N-Out address from in-n-out.com;
+- Layover: miles and the order of places from discoverlosangeles.com/travel/lax-layover-go-have-some-fun; its layover lengths (2 to 3, 4 to 6, 8 or more hours) are turned into free hours here, after the 2 or 3 hours before a flight from its LAX guide; no lockers and LAX-it from flylax.com; In-N-Out address from in-n-out.com;
   Big Blue Bus 3 from transit.wiki and bigbluebus.com ($1.25); immigration at the first US airport from onemileatatime.com. The bus's running time was not checked, so the page doesn't give one.
 - Tipping amounts: nerdwallet.com and pewresearch.org (Nov 2023). Tips and wages: dir.ca.gov. Service charges: laist.com. Sales tax 9.75% LA and 10.75% Santa Monica: cdtfa.ca.gov (table through Sept 30, 2026).
   No tip amount for Marlon's own tours: Marlon says that in person (Dec 2026).
@@ -292,10 +292,10 @@ LAX = {
   hero=("venice-beach-01", "A lifeguard tower on the beach at sunset", "Venice Beach, about 10 miles from LAX"),
   jumps=[("fits", "What fits"), ("out", "Getting out"), ("bags", "Bags and immigration")],
   secs=[
-   ("facts", "fits", "What fits in your layover", None, [
-     ("2 to 3 hours", "Stay close. The In-N-Out at 9149 S Sepulveda Blvd is just north of the airport, and planes land right over the little park across the street."),
-     ("4 to 6 hours", "The beach, by car. Manhattan Beach is about 5 miles away and Venice about 10."),
-     ("8 hours or more", "Downtown. The FlyAway bus goes straight to Union Station, and Olvera Street is across the street."),
+   ("facts", "fits", "What fits in your free time", None, [
+     ("1 to 2 hours", "Stay close. The In-N-Out at 9149 S Sepulveda Blvd is just north of the airport, and planes land right over the little park across the street."),
+     ("3 to 4 hours", "The beach, by car. Manhattan Beach is about 5 miles away and Venice about 10."),
+     ("5 hours or more", "Downtown. The FlyAway bus goes straight to Union Station, and Olvera Street is across the street."),
      ("Overnight", "A hotel near LAX. Many are within a mile of the airport.")], None),
    ("facts", "out", "Getting out of LAX", None, [
      ("Uber, Lyft, taxi", "From the LAX-it lot, next to Terminal 1. Walk, or take the free shuttle from arrivals, day or night."),
@@ -324,10 +324,10 @@ LAX = {
   hero=("venice-beach-01", "Una torre de salvavidas en la playa al atardecer", "Venice Beach, a 16 km de LAX"),
   jumps=[("fits", "Qué te da tiempo"), ("out", "Cómo salir"), ("bags", "Maletas y migración")],
   secs=[
-   ("facts", "fits", "Qué te da tiempo de hacer", None, [
-     ("2 a 3 horas", "Quédate cerca. El In-N-Out de 9149 S Sepulveda Blvd está al norte del aeropuerto, y los aviones pasan justo encima del parquecito de enfrente."),
-     ("4 a 6 horas", "La playa, en auto. Manhattan Beach está a unos 8 km y Venice a unos 16."),
-     ("8 horas o más", "El centro. El autobús FlyAway va directo a Union Station, y la Placita Olvera está enfrente."),
+   ("facts", "fits", "Qué cabe en tu tiempo libre", None, [
+     ("1 a 2 horas", "Quédate cerca. El In-N-Out de 9149 S Sepulveda Blvd está al norte del aeropuerto, y los aviones pasan justo encima del parquecito de enfrente."),
+     ("3 a 4 horas", "La playa, en auto. Manhattan Beach está a unos 8 km y Venice a unos 16."),
+     ("5 horas o más", "El centro. El autobús FlyAway va directo a Union Station, y la Placita Olvera está enfrente."),
      ("Toda la noche", "Un hotel cerca de LAX. Hay muchos a menos de 2 km.")], None),
    ("facts", "out", "Cómo salir de LAX", None, [
      ("Uber, Lyft o taxi", "Desde el lote LAX-it, junto a la Terminal 1. Camina o toma el autobús gratis afuera de llegadas, a cualquier hora."),

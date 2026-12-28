@@ -50,7 +50,7 @@ CSS = """<style>
 .an-days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:24px 0 0;padding:0;list-style:none}
 .an-days li{margin:0;padding:22px;border:2px solid var(--c);border-radius:20px;background:#fff;box-shadow:var(--soft)}
 .an-days span{display:inline-block;margin:0 0 10px;padding:6px 14px;border-radius:999px;background:var(--t);color:#1D242B;font:600 1rem/1 "Fredoka",sans-serif}
-.an .sl-faq .tp-todo{margin:0 18px 18px}
+.an.sl .sl-faq details p.tp-todo{margin:0 18px 18px}
 .an-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(max-width:860px){.an .an-hero{padding:68px 20px 30px;grid-template-columns:minmax(0,1fr);gap:28px}.an-lines,.an-days{grid-template-columns:minmax(0,1fr)}.an-days{gap:14px}}
 @media(max-width:640px){.an .pg-facts div{grid-template-columns:minmax(0,1fr);gap:0}.an-lines li{padding:14px;gap:10px}}
