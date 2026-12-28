@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Los Angeles Tours page v4 (Dec 4, 2026): small private tours for couples, families and friends.
-- Dec 9 (round 2): driving tours are one price per group: Sunset Hike $189 (about 3 h), Date Night $189 (about 3 h), both in one day $289 (on the tour pages). Santa Monica and Venice Beach Walking Tour $69 pp.
+- Dec 9 (round 2): driving tours are one price per group: Sunset Hike $189 (about 4 h), Date Night $189 (about 3 h), both in one day $289 (on the tour pages). Santa Monica and Venice Beach Walking Tour $69 pp.
 - Booking happens inside each card: the native Webflow form ("Private Tour Inquiry") moves into the
   card you tap, with that tour filled in. No standalone booking section, no food walk calendar
   (the food walk becomes a B2B group tour later).
@@ -37,7 +37,7 @@ T = {
   per="per person", book="Learn more", build_btn="Message Marlon", buildmsg="Hi Marlon, I want to build my own LA day", close="Close", perfect="Perfect for",
   cards=[
    dict(k="sunset", tone="orange", area="Hollywood", name="Hollywood Sign and Sunset Hike", place="Hollywood Sign + Walk of Fame + Griffith Observatory",
-        facts="About 3 hours &middot; timed for the sunset &middot; hotel pickup", price="$189", per="for your group", fit="friends and families who like a walk",
+        facts="About 4 hours &middot; timed for the sunset &middot; hotel pickup", price="$189", per="for your group", fit="friends and families who like a walk",
         text="See the Hollywood Sign up close, hike the Boy Scout trail up to Griffith Observatory and watch the sun go down over the city. Want the Walk of Fame too? We park at Ovation Hollywood, where you can eat and take a break.",
         q="Marlon is a fun guide. As a lifetime resident of LA, he is very knowledgeable about the city's history and geography.", qby="Phil G., Google",
         alt="Guests at Griffith Observatory with the city behind them"),
@@ -90,7 +90,7 @@ T = {
   per="por persona", book="Conoce el tour", build_btn="Escr&iacute;bele a Marlon", buildmsg="Hola Marlon, quiero armar mi propio d&iacute;a en LA", close="Cerrar", perfect="Ideal para",
   cards=[
    dict(k="sunset", tone="orange", area="Hollywood", name="Letrero de Hollywood y caminata al atardecer", place="Letrero de Hollywood + Paseo de la Fama + Observatorio Griffith",
-        facts="Unas 3 horas &middot; a la hora del atardecer &middot; te recogemos", price="$189", per="por grupo", fit="amigos y familias a quienes les gusta caminar",
+        facts="Unas 4 horas &middot; a la hora del atardecer &middot; te recogemos", price="$189", per="por grupo", fit="amigos y familias a quienes les gusta caminar",
         text="Ve el letrero de Hollywood de cerca, sube por el sendero Boy Scout hasta el Observatorio Griffith y mira c&oacute;mo se pone el sol sobre la ciudad. &iquest;Quieres ver tambi&eacute;n el Paseo de la Fama? Estacionamos en Ovation Hollywood, donde puedes comer y descansar.",
         q="Marlon es un gu&iacute;a divertido. Como vive en LA de toda la vida, sabe mucho de la historia y la geograf&iacute;a de la ciudad.", qby="Phil G., Google (traducido del ingl&eacute;s)",
         alt="Invitados en el Observatorio Griffith con la ciudad detr&aacute;s"),

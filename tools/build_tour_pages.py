@@ -14,7 +14,7 @@ If tour-page.css or .js change: commit, put the new hash in tools/tour-assets-sh
 Copy edits can be made straight in Webflow (then copy them back here) or here and re-pasted.
 
 Dec 9 round 2 (Marlon): driving tours are a flat price for the group (he drives): Hollywood Sign and Sunset Hike $189
-(about 3 hours), Date Night in Beverly Hills $189 (about 3 hours), both in one day $289 (about 6 hours). Each driving
+(about 4 hours), Date Night in Beverly Hills $189 (about 3 hours), both in one day $289 (about 6 hours). Each driving
 page sells its own tour first; the other one is the add-on ("Add ..."). Booking box: one card per choice, laid out as
 title / tour / time / price. Every page links to the free LA Tourist guide for people who
 would rather go on their own.
@@ -130,8 +130,8 @@ TOURS = {
  "sunset": dict(tone="orange", label="Sunset Hike", add="full", quotes=["phil", "juan"],
    img="6ad92a2e8aa41f8f19ce753e_guest-griffith-park-and-observatory-04.webp",
    slug={"en": "hollywood-sign-sunset-hike", "es": "caminata-letrero-hollywood-atardecer"},
-   en=dict(ask="Sunset hikes by request", name="Hollywood Sign and Sunset Hike", time="About 3 hours",
-     facts="About 3 hours &middot; timed for the sunset &middot; hotel pickup &middot; up to 4 guests",
+   en=dict(ask="Sunset hikes by request", name="Hollywood Sign and Sunset Hike", time="About 4 hours",
+     facts="About 4 hours &middot; timed for the sunset &middot; hotel pickup &middot; up to 4 guests",
      btn="Join the Sunset Hike",
      lead="See the Hollywood Sign up close, hike up to Griffith Observatory and watch the sun go down over Los Angeles. Marlon picks you up, drives, parks and leads the way.",
      alt="Two guests watching the sunset over Los Angeles from Griffith Park",
@@ -144,9 +144,9 @@ TOURS = {
      add_t="Add Date Night in Beverly Hills", add_line="After the sunset, Rodeo Drive and Urban Light or The Grove at night.", add_time="About 6 hours in all",
      faq=DRIVE_FAQ["en"],
      seo=("Hollywood Sign and Sunset Hike Tour | MarlonWalksLA",
-          "Private Hollywood Sign and Griffith Observatory sunset hike with hotel pickup. About 3 hours, $189 for your group of up to 4, in English or Spanish.")),
-   es=dict(ask="Caminatas al atardecer a pedido", name="Letrero de Hollywood y caminata al atardecer", time="Unas 3 horas",
-     facts="Unas 3 horas &middot; a la hora del atardecer &middot; te recogemos &middot; hasta 4 personas",
+          "Private Hollywood Sign and Griffith Observatory sunset hike with hotel pickup. About 4 hours, $189 for your group of up to 4, in English or Spanish.")),
+   es=dict(ask="Caminatas al atardecer a pedido", name="Letrero de Hollywood y caminata al atardecer", time="Unas 4 horas",
+     facts="Unas 4 horas &middot; a la hora del atardecer &middot; te recogemos &middot; hasta 4 personas",
      btn="Únete a la caminata",
      lead="Ve el letrero de Hollywood de cerca, sube al Observatorio Griffith y mira cómo se pone el sol sobre Los Ángeles. Marlon te recoge, maneja, estaciona y te guía.",
      alt="Dos invitados viendo el atardecer sobre Los Ángeles desde Griffith Park",
@@ -159,7 +159,7 @@ TOURS = {
      add_t="Agrega la Noche en Beverly Hills", add_line="Después del atardecer, Rodeo Drive y Urban Light o The Grove de noche.", add_time="Unas 6 horas en total",
      faq=DRIVE_FAQ["es"],
      seo=("Letrero de Hollywood y Caminata al Atardecer | MarlonWalksLA",
-          "Tour privado al letrero de Hollywood y al Observatorio Griffith al atardecer, te recogemos en tu hotel. Unas 3 horas, $189 por grupo de hasta 4, en español."))),
+          "Tour privado al letrero de Hollywood y al Observatorio Griffith al atardecer, te recogemos en tu hotel. Unas 4 horas, $189 por grupo de hasta 4, en español."))),
 
  "date": dict(tone="pink", label="Date Night", add="full", quotes=["dilek", "juan"],
    img="6ae45115ea1a111698dba65e_private%20urban%20lights.avif",
