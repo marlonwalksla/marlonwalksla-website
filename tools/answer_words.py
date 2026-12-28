@@ -52,7 +52,7 @@ SAFE = {
      ("Emergency", T("911", "911")),
      ("Police", T("+18772755273", "877-275-5273") + ", when it's not an emergency."),
      ("Purple shirts", "The safety team in the center of Downtown, 24 hours a day. " + T("+12136242425", "213-624-2425")),
-     ("On the Metro", "Text security at " + '<a href="sms:+12137882777">213-788-2777</a>' + " or call " + T("+18889507233", "888-950-7233") + ".")], None),
+     ("On the Metro", "Text security at " + '<a href="sms:+12137882777">213-788-2777</a>' + " or call " + T("+18889507233", "888-950-7233"))], None),
    ("faq", "faq", "Good to know", [
      ("Is Grand Central Market in Skid Row?", "No. The market is on Broadway. Skid Row starts at Main Street, two blocks east.", ""),
      ("Can I walk from Walt Disney Concert Hall to Olvera Street?", "Yes, it's about a mile. The free tour does it in 2.5 hours, with 9 stops. By train, take the B or D Line from Pershing Square to Union Station, two stops.", ""),
@@ -91,7 +91,7 @@ SAFE = {
      ("Emergencia", T("911", "911")),
      ("Policía", T("+18772755273", "877-275-5273") + ", si no es una emergencia. Marca 2 para español."),
      ("Camisas moradas", "El equipo de seguridad de la zona central, las 24 horas. " + T("+12136242425", "213-624-2425")),
-     ("En el Metro", "Manda un mensaje a seguridad al " + '<a href="sms:+12137882777">213-788-2777</a>' + " o llama al " + T("+18889507233", "888-950-7233") + ".")], None),
+     ("En el Metro", "Manda un mensaje a seguridad al " + '<a href="sms:+12137882777">213-788-2777</a>' + " o llama al " + T("+18889507233", "888-950-7233"))], None),
    ("faq", "faq", "Bueno saberlo", [
      ("¿Grand Central Market está en Skid Row?", "No. El mercado está en Broadway. Skid Row empieza en Main Street, dos cuadras al este.", ""),
      ("¿Puedo caminar del Walt Disney Concert Hall a la Placita Olvera?", "Sí, es como una milla (1.6 km). El Free Tour lo hace en 2.5 horas, con 9 paradas. En tren, toma la línea B o D de Pershing Square a Union Station, dos paradas.", ""),
