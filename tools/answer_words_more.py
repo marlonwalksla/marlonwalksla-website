@@ -1,4 +1,5 @@
 """Words for six more traveler answer pages, English and Spanish (Dec 28, 2026): how many days, where to stay, overrated, with family, LAX layover, tipping.
+The English "how many days" and "where to stay" pages link to four attraction guide drafts (universal-studios-hollywood-guide, disneyland-guide, academy-museum-guide, los-angeles-museums-guide): those must go live first or together.
 First drafts for Marlon to edit. Built by tools/build_answer_pages.py. A "todo" line is a red box: only Marlon can answer it.
 Marlon does not want day itineraries (Dec 23): the "how many days" page only shows which places go together.
 Facts read Dec 28, 2026 (UTC). Places, hours and prices already checked for the place guides: see tools/place_words_drafts.py. Trains and FlyAway: see tools/answer_words.py. New here:
@@ -33,15 +34,15 @@ DAYS = {
      ("1 day", "One area. Two if you have a ride and start early."),
      ("2 days", "Downtown and Hollywood, or Hollywood and the beach."),
      ("3 days", "Downtown, Hollywood and the beach."),
-     ("4 or 5 days", "Add Beverly Hills and the museums, or a theme park."),
-     ("Theme parks", "Universal Studios takes a full day. So does Disneyland, and it's in Anaheim, not in LA.")], "Marlon: would you change any of these?"),
+     ("4 or 5 days", 'Add Beverly Hills and the <a href="/los-angeles-museums-guide">museums</a>, or a theme park.'),
+     ("Theme parks", '<a href="/universal-studios-hollywood-guide">Universal Studios</a> takes a full day. So does <a href="/disneyland-guide">Disneyland</a>, and it\'s in Anaheim, not in LA.')], "Marlon: would you change any of these?"),
    ("facts", "apart", "What doesn't fit in one day", None, [
      ("Downtown and the beach", "The E Line takes 47 minutes each way. By car it's 20 to 45 minutes, depending on traffic."),
      ("Universal and Hollywood", "They're one train stop apart, but the park takes the whole day."),
      ("The Getty and Downtown", "The Getty Center is on the Westside. Put it with Santa Monica or Beverly Hills.")], None),
    ("facts", "closed", "Check the closed days", None, [
      ("Monday", "Griffith Observatory, The Broad and the Getty Center."),
-     ("Tuesday", "The Academy Museum."),
+     ("Tuesday", 'The <a href="/academy-museum-guide">Academy Museum</a>.'),
      ("Wednesday", "LACMA."),
      ("Until 2028", "The museum at La Brea Tar Pits. The park and the pits are open."),
      ("From March 15, 2027", "The Getty Center closes for a year. It plans to reopen in spring 2028.")], None),
@@ -107,8 +108,8 @@ STAY = {
    ("facts", "trip", "By type of trip", None, [
      ("No car", "Downtown, Hollywood, Koreatown or Santa Monica. All four are on a train line."),
      ("Beach", "Santa Monica or Venice."),
-     ("Universal Studios", "Universal City, or Hollywood, one train stop away."),
-     ("Disneyland", "Anaheim, for those nights only. It's far from everything else on your list."),
+     ("Universal Studios", 'Universal City, or Hollywood, one train stop away. See the <a href="/universal-studios-hollywood-guide">Universal Studios guide</a>.'),
+     ("Disneyland", 'Anaheim, for those nights only. It\'s far from everything else on your list. See the <a href="/disneyland-guide">Disneyland guide</a>.'),
      ("Early flight", "The hotels around LAX, for the last night.")], "Marlon: where would you send a couple, a family and a group of friends?"),
    ("facts", "book", "Before you book", None, [
      ("Tax", "The City of Los Angeles adds 14% to the room. Santa Monica and Beverly Hills are their own cities and set their own."),
