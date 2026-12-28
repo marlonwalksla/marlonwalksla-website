@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """First drafts of place guides, for Marlon to edit. English only, test site only, noindex and unlinked (Dec 27, 2026).
 
-Words: tools/place_words_drafts.py (11 places) and tools/place_words_attractions.py (6 big attractions). Writes page-embeds/place-<slug>.html, loaded by a one-line embed (mw.js), so an edit shows on the test
+Words: tools/place_words_drafts.py (11 places) tools/place_words_attractions.py (12 attractions and museums) and tools/place_words_more.py (12 more places). Writes page-embeds/place-<slug>.html, loaded by a one-line embed (mw.js), so an edit shows on the test
 site a minute after a push to test. Same shell and sections as Griffith and Angels Flight (page-embeds/place-guide.css), with a photo on top
 until each place gets its own drawing. A missing photo shows as a red box. Photos: page-embeds/place-img/.
 When a guide is approved it moves to build_place_guides.py (real HTML in Webflow, Spanish twin, schema).
@@ -16,8 +16,13 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 from place_words_attractions import A  # noqa: E402
 from place_words_drafts import D  # noqa: E402
+from place_words_more import M  # noqa: E402
 
-ALL = D + A
+# Words from other threads: tools/place_words_area_<area>.py, each with one list called M
+AREAS = [m for f in sorted((ROOT / "tools").glob("place_words_area_*.py")) for m in __import__(f.stem).M]
+assert len({d["slug"] for d in D + A + M + AREAS}) == len(D + A + M + AREAS), "two guides share an address"
+
+ALL = D + A + M + AREAS
 
 PICS = ROOT / "page-embeds" / "place-img"
 GH = "https://cdn.jsdelivr.net/gh/marlonwalksla/marlonwalksla-website@"
@@ -78,9 +83,9 @@ def rows(items):
 
 
 def page(d):
-    new = d in A
+    new = d not in D
     jumps = [("photos", "Photos to take"), ("pick", d["pick"][1]) if d.get("pick") else ("do", "Things to do"), ("see", "What to see"), ("go", "Before you go")]
-    o = [f'<!-- First draft for Marlon to edit: {d["h1"]}. Built by tools/build_place_drafts.py; words in tools/place_words_{"attractions" if new else "drafts"}.py. -->',
+    o = [f'<!-- First draft for Marlon to edit: {d["h1"]}. Built by tools/build_place_drafts.py; words in tools/place_words_{"drafts" if d in D else "attractions" if d in A else "more" if d in M else "area_*"}.py. -->',
          f'<link rel="stylesheet" href="{GH}{CORE}/sunlit-core.css"><link rel="stylesheet" href="{GH}{LOOK}/page-embeds/place-guide.css">', CSS,
          '<div class="sl pg is-draft" data-sig="pink" lang="en"><section class="sl-surf sl-bookend pg-hero"><div class="sl-banner" aria-hidden="true"></div><div class="pg-scene">']
     if d["hero"]:
@@ -90,7 +95,7 @@ def page(d):
              + "".join(f'<a class="pg-jump" href="#{k}">{v}</a>' for k, v in jumps)
              + f'</nav><img class="pg-ern" src="{ERN[0]}" alt="Ernesto the piñata donkey taking a photo" width="{ERN[1]}" height="{ERN[2]}" decoding="async"></div></div></section>')
     o.append(f'<section class="sl-surf pg-body is-first" id="go"><div><h2 class="sl-h2">{d["go"]}</h2><dl class="pg-facts">' + "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in d["facts"])
-             + f'</dl></div><div><h2 class="sl-h2">Is it worth it?</h2><p class="sl-lead">{d["one"]}</p><p class="tp-todo">Marlon: {"been there? Your honest answer goes here. If not, we leave this part out" if new else "your honest answer goes here, in one or two lines"}.</p><p class="tp-todo">Marlon: {d["ask"]}</p></div></section>')
+             + f'</dl></div><div><h2 class="sl-h2">Is it worth it?</h2><p class="sl-lead">{d["one"]}</p><p class="tp-todo">Marlon: {"been there? Your honest answer goes here. If not, we leave this part out" if new and not d.get("knows") else "your honest answer goes here, in one or two lines"}.</p><p class="tp-todo">Marlon: {d["ask"]}</p></div></section>')
     if d.get("pick"):
         o.append(f'<section class="sl-open" id="pick"><h2 class="sl-h2 sl-center">{d["pick"][0]}</h2><ul class="pg-list" role="list">'
                  + "".join(f'<li><h3>{c}</h3><p class="pg-small">{s}</p><p>{w}</p></li>' for c, s, w in d["pick"][2]) + "</ul></section>")
@@ -111,4 +116,4 @@ for d in ALL:
     h = page(d)
     assert "\u2014" not in h and "Polaroid" not in h
     (ROOT / "page-embeds" / f'place-{d["slug"]}.html').write_text(h)
-    print(d["slug"], len(h), "| photos needed:", sum(not x[0] for x in d["shots"] + ([] if d in A else d["acts"])), "| description", len(d["desc"]))
+    print(d["slug"], len(h), "| photos needed:", sum(not x[0] for x in d["shots"] + ([] if d not in D else d["acts"])), "| description", len(d["desc"]))
