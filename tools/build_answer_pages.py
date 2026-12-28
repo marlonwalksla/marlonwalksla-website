@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Two traveler answer pages, English and Spanish (Dec 28, 2026): "Is Downtown LA safe?" and "Los Angeles without a car". Test site only, noindex, unlinked.
+"""Eight traveler answer pages, English and Spanish (Dec 28, 2026): Downtown safety, no car, how many days, where to stay, overrated, with family, LAX layover, tipping. Test site only, noindex, unlinked.
 
-Words and sources: tools/answer_words.py. Writes page-embeds/answer-<slug>.html (loaded by a one-line mw.js embed, so an edit shows on the test site
+Words and sources: tools/answer_words.py and tools/answer_words_more.py. Writes page-embeds/answer-<slug>.html (loaded by a one-line mw.js embed, so an edit shows on the test site
 a minute after a push to test) and tools/answer-embeds/<slug>.head.html (page head code: noindex, hreflang pair, page language).
 When Marlon approves: put the page HTML itself in the Webflow embed, add schema, and only then take out the noindex line.
 Run from the repo root:  python3 tools/build_answer_pages.py
@@ -14,6 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 from answer_words import PAGES  # noqa: E402
+from answer_words_more import MORE  # noqa: E402
 
 GH = "https://cdn.jsdelivr.net/gh/marlonwalksla/marlonwalksla-website@"
 SITE = "https://www.marlonwalksla.com"
@@ -36,6 +37,8 @@ CSS = """<style>
 .an .pg-facts dd a{display:inline-block;padding:2px 0}
 .an .an-sub{margin:0 auto;max-width:640px;text-align:center;color:var(--text)}
 .an .pg-acts img{object-position:50% 40%}
+.an .sl-faq p a{color:var(--sig-ink);font-weight:700;text-underline-offset:3px}
+@media(min-width:861px){.an .pg-acts.is-4{grid-template-columns:repeat(2,minmax(0,1fr));max-width:820px;margin-left:auto;margin-right:auto}}
 .an-text p{color:var(--text)}.an-text p:last-child{margin:0}.an-text a{color:var(--sig-ink);font-weight:700;text-underline-offset:3px}
 .an-lines{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:24px 0 0;padding:0;list-style:none}
 .an-lines li{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;align-items:center;margin:0;padding:16px 18px;border-radius:18px;background:#fff;box-shadow:var(--soft)}
@@ -85,7 +88,7 @@ def section(s, lang):
                 + "".join(f'<details name="an-faq"{" open" if i == 0 else ""}><summary>{q}</summary><p>{a}</p>{todo(t)}</details>' for i, (q, a, t) in enumerate(s[3])) + "</div></section>")
     top = f'<section class="sl-open" id="{key}"><h2 class="sl-h2 sl-center">{h}</h2><p class="an-sub">{s[3]}</p>'
     if kind == "cards":
-        return top + '<div class="pg-acts">' + "".join(f'<article>{pic(n, a)}<div><h3 class="sl-h3">{c}</h3><p>{w}</p></div></article>' for n, a, c, w in s[4]) + "</div></section>"
+        return top + f'<div class="pg-acts{" is-4" if len(s[4]) == 4 else ""}">' + "".join(f'<article>{pic(n, a)}<div><h3 class="sl-h3">{c}</h3><p>{w}</p></div></article>' for n, a, c, w in s[4]) + "</div></section>"
     if kind == "lines":
         return top + '<ul class="an-lines" role="list">' + "".join(f"<li>{badge(b, lang)}<div><h3>{c}</h3><p>{w}</p></div></li>" for b, c, w in s[4]) + "</ul></section>"
     if kind == "days":
@@ -96,7 +99,7 @@ def section(s, lang):
 def page(d):
     es = d["lang"] == "es"
     n, alt, cap = d["hero"]
-    o = [f'<!-- First draft for Marlon to edit. Built by tools/build_answer_pages.py; words and sources in tools/answer_words.py. -->',
+    o = [f'<!-- First draft for Marlon to edit. Built by tools/build_answer_pages.py; words and sources in tools/answer_words.py and answer_words_more.py. -->',
          f'<link rel="stylesheet" href="{GH}{CORE}/sunlit-core.css"><link rel="stylesheet" href="{GH}{LOOK}/page-embeds/place-guide.css">', CSS,
          f'<div class="sl pg an" data-sig="pink" lang="{d["lang"]}"><section class="sl-surf sl-bookend an-hero"><div class="sl-banner" aria-hidden="true"></div>'
          f'<div><h1 class="sl-h1">{d["h1"]}</h1><p class="sl-lead">{d["lead"]}</p>{todo(d["todo"])}<nav class="an-nav" aria-label="{"En esta página" if es else "On this page"}">'
@@ -116,7 +119,10 @@ def head(d):
             + ("<script>document.documentElement.lang='es';</script>\n" if d["lang"] == "es" else ""))
 
 
-for d in PAGES:
+ALL = PAGES + MORE
+SLUGS = {d["slug"]: d["twin"] for d in ALL}
+for d in ALL:
+    assert SLUGS[d["twin"]] == d["slug"] and d["soft"][1][1:] in SLUGS
     h = page(d)
     assert "\u2014" not in h and "Polaroid" not in h
     (ROOT / "page-embeds" / f'answer-{d["slug"]}.html').write_text(h)
