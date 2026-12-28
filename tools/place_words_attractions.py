@@ -156,7 +156,7 @@ A = [
   desc="The Lucas Museum in Los Angeles: $25 tickets, hours, parking, the free gardens, where to find Star Wars and what else to see inside."),
 
  dict(slug="natural-history-museum-guide", h1="Natural History Museum", sub="Dinosaurs, gems and gardens: tickets, parking and what to see.", hero=None,
-  go="Tickets, hours and parking", facts=[("Cost", "$18. Students and ages 62 and up $14. Ages 3 to 12 $7. 2 and under free."), ("LA County?", "If you live here, it's free Monday to Friday from 3 to 5 PM."), ("Save", "$2 off with a TAP card."),
+  go="Tickets, hours and parking", facts=[("Cost", "$18. Ages 13 to 17, students, and 62 and up $14. Ages 3 to 12 $7. 2 and under free."), ("LA County?", "If you live here, it's free Monday to Friday from 3 to 5 PM."), ("Save", "$2 off with a TAP card."),
    ("Open", "9:30 AM to 5 PM."), ("Closed", "The first Tuesday of most months, and big holidays."), ("Where", "900 Exposition Blvd."), ("Metro", "Expo Park/USC station (E Line)."), ("Parking", "$20 at 3724 Bill Robertson Ln. Cards only."), ("Tickets", "At " + L("https://nhm.org/plan-your-visit", "nhm.org") + ".")],
   one="The dinosaur museum. Bring the kids, or just your inner one.",
   shots=[(None, "", "The three T. rex", "A baby, a teenager and an almost grown one, side by side."), (None, "", "The green dinosaur", "By the south entrance. You don't need a ticket."), (None, "", "The whale", "Stand under it. It's 63 feet long.")],
