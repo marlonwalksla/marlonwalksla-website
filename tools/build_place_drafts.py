@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """First drafts of place guides, for Marlon to edit. English only, test site only, noindex and unlinked (Dec 27, 2026).
 
-Words: tools/place_words_drafts.py (11 places) tools/place_words_attractions.py (12 attractions and museums) and tools/place_words_more.py (12 more places). Writes page-embeds/place-<slug>.html, loaded by a one-line embed (mw.js), so an edit shows on the test
+Words: tools/place_words_drafts.py (11 places) tools/place_words_attractions.py (12 attractions and museums) and tools/place_words_more.py (12 more places), plus tools/place_words_area_*.py (one list M per part of the city). Writes page-embeds/place-<slug>.html, loaded by a one-line embed (mw.js), so an edit shows on the test
 site a minute after a push to test. Same shell and sections as Griffith and Angels Flight (page-embeds/place-guide.css), with a photo on top
 until each place gets its own drawing. A missing photo shows as a red box. Photos: page-embeds/place-img/.
 When a guide is approved it moves to build_place_guides.py (real HTML in Webflow, Spanish twin, schema).
