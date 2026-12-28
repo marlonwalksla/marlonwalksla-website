@@ -1,4 +1,4 @@
-"""First drafts (English) of six guides to big attractions Marlon doesn't know as a tourist (asked for Dec 27, 2026).
+"""First drafts (English) of 12 guides to big attractions Marlon doesn't know as a tourist (asked for Dec 27, 2026).
 
 Marlon edits the words in the same document as the 11 place drafts; edits come back here. Built by tools/build_place_drafts.py.
 Nothing here claims to be Marlon's visit or opinion. Disney and Universal by name in text only: no characters, no logos.
@@ -8,10 +8,13 @@ lucasmuseum.org, getty.edu (Villa), beverlyhills.org (Greystone), lovebeverlyhil
 Universal's own pages don't show their text to our tools: its prices come from two guides that read them in Nov and Dec 2026
 (classicexperiences.com, themeparknetwork.com) and the Studio Tour from blog.discoveruniversal.com. CHECK AGAIN before go-live.
 Endeavour: laist.com. "Hidden behind gates and hedges": Tripadvisor reviews of an open-air van tour. Slippers, shark and Oscar gallery: carlyforniadreaming.com (updated Dec 16, 2026).
+Six more museums (Marlon, Dec 28, "Make those guides too"), read Dec 28 on lacma.org (hours, tickets, directions) and unframed.lacma.org, nhm.org, petersen.org,
+getty.edu (Villa), lucasmuseum.org, plus pbs.org and mommypoppins.com (Lucas), funwithkidsinla.com and aviationpros.com (Endeavour's building), wikipedia.org (dates).
+LACMA closes Wednesdays only: its second hours table, with Friday closed, is Christmas week.
 Optional keys: pick = (heading, jump label, [(name, small line, text)]), shows a comparison and takes the "Things to do" jump button;
 end_h = heading of the last section. A photo with file None and a tip shows a red box and keeps the tip.
 """
-from place_words_drafts import DATE, FREE, L
+from place_words_drafts import BEACH, DATE, FREE, L
 
 PARK_END = "Doing the park one day? Spend another one on foot, exploring Downtown LA with Marlon."
 
@@ -112,12 +115,12 @@ A = [
   one="Pick one part of town and see two museums there.",
   pick=("Pick your museum", "Pick your museum", [
    ("For movies: Academy Museum", "$25 · 17 and under free · closed Tuesdays", '<a href="/academy-museum-guide">See the Academy Museum guide</a>'),
-   ("For space: California Science Center", "Free · 10 AM to 5 PM", "Space shuttle Endeavour stands up like it's about to launch. Book a time for $4 at " + L("https://californiasciencecenter.org/visit/get-reservations-tickets", "californiasciencecenter.org") + "."),
-   ("For Star Wars and comics: Lucas Museum", "$25 · 17 and under free · closed Tuesdays", "New since September 2026. Paintings, comics and the Star Wars vehicles. Book a time at " + L("https://lucasmuseum.org/plan-your-visit", "lucasmuseum.org") + ". Parking $20."),
-   ("For dinosaurs: Natural History Museum", "$18 · ages 3 to 12 $7 · 9:30 AM to 5 PM", "A T. rex at three ages, and a green dinosaur over 75 feet long. " + L("https://nhm.org/plan-your-visit", "nhm.org")),
-   ("For art: LACMA", "$30 · ages 3 to 17 $15 · closed Wednesdays", "The biggest art museum in town, in a new building since 2026. Free for everyone the second Tuesday of the month. " + L("https://www.lacma.org/visit/plan-your-visit/tickets", "lacma.org")),
-   ("For cars: Petersen", "$21 · ages 4 to 11 $12 · 10 AM to 6 PM", "Movie cars, race cars and a vault with 250 more downstairs. With the vault it's $49. " + L("https://petersen.org/pages/get-tickets", "petersen.org")),
-   ("For the ocean and ancient Rome: Getty Villa", "Free with a reservation · parking $25 · closed Tuesdays", "A Roman house and gardens above the beach, on PCH. " + L("https://www.getty.edu/visit/villa/", "getty.edu")),
+   ("For space: California Science Center", "Free · 10 AM to 5 PM", "Space shuttle Endeavour stands up like it's about to launch. Book a time for $4 at " + L("https://californiasciencecenter.org/visit/get-reservations-tickets", "californiasciencecenter.org") + '. <a href="/california-science-center-guide">See the Science Center guide</a>'),
+   ("For Star Wars and comics: Lucas Museum", "$25 · 17 and under free · closed Tuesdays", "New since September 2026. Paintings, comics and the Star Wars vehicles. Book a time at " + L("https://lucasmuseum.org/plan-your-visit", "lucasmuseum.org") + '. Parking $20. <a href="/lucas-museum-guide">See the Lucas Museum guide</a>'),
+   ("For dinosaurs: Natural History Museum", "$18 · ages 3 to 12 $7 · 9:30 AM to 5 PM", "A T. rex at three ages, and a green dinosaur over 75 feet long. " + '<a href="/natural-history-museum-guide">See the Natural History Museum guide</a>'),
+   ("For art: LACMA", "$30 · ages 3 to 17 $15 · closed Wednesdays", "The biggest art museum in town, in a new building since 2026. Free for everyone the second Tuesday of the month. " + '<a href="/lacma-guide">See the LACMA guide</a>'),
+   ("For cars: Petersen", "$21 · ages 4 to 11 $12 · 10 AM to 6 PM", "Movie cars, race cars and a vault with 250 more downstairs. With the vault it's $49. " + '<a href="/petersen-automotive-museum-guide">See the Petersen guide</a>'),
+   ("For the ocean and ancient Rome: Getty Villa", "Free with a reservation · parking $25 · closed Tuesdays", "A Roman house and gardens above the beach, on PCH. " + '<a href="/getty-villa-guide">See the Getty Villa guide</a>'),
    ("For the view: Getty Center", "Free with a reservation · closed Mondays", 'It closes March 15, 2027 until spring 2028. <a href="/getty-center-guide">See the Getty Center guide</a>'),
    ("For modern art: The Broad", "Free with a ticket · closed Mondays", 'Downtown, with the mirror room. <a href="/the-broad-guide">See The Broad guide</a>')]),
   shots=[("lacma-urban-light-04", "A guest between the lamp posts of Urban Light at night", "Urban Light", "At LACMA. Stand in the middle of a row. It's outside, so it's free."), (None, "", "Endeavour", "At the Science Center. Stand at the bottom and shoot up."),
@@ -128,4 +131,72 @@ A = [
   end_h="Explore Downtown with Marlon", end_p="The free walking tour of Downtown LA goes by The Broad and Walt Disney Concert Hall.", btn=FREE,
   ask="which of these have you been to? Those get your own line first.",
   desc="Los Angeles museums compared: prices, free museums, which day each one is closed, how to get there by Metro and which one to pick."),
+
+ dict(slug="california-science-center-guide", h1="California Science Center", sub="See space shuttle Endeavour, and most of the museum is free.", hero=None,
+  go="Tickets, hours and parking", facts=[("Cost", "Free. Booking a time for the space shuttle costs $4 a person."), ("Book", "At " + L("https://californiasciencecenter.org/visit/get-reservations-tickets", "californiasciencecenter.org") + ". IMAX movies cost extra."),
+   ("Open", "Every day, 10 AM to 5 PM."), ("Closed", "Thanksgiving, Christmas and New Year's Day."), ("Where", "700 Exposition Park Dr."), ("Metro", "Expo Park/USC station (E Line), across the street."), ("Parking", "$20 a day in Exposition Park. $24 after 5 PM or for big events."), ("Time", "2 to 3 hours.")],
+  one="A real space shuttle, standing up like it's about to launch. For $4.",
+  shots=[(None, "", "Look up", "Stand at the bottom of the shuttle. It's about 20 stories tall."), (None, "", "From the top", "Take the elevator up the tower and look down at the whole thing."), (None, "", "The engines", "Get close. That's what pushed it into space.")],
+  acts=[(None, "", "Ride up the tower", "The elevator goes 140 feet up the side of the shuttle."), (None, "", "Take the slide down", "115 feet long. Made for kids."), (None, "", "Sit in the cockpit", "A copy of the shuttle's flight deck."), (None, "", "Do two in one day", "The Lucas Museum and Natural History are in the same park.")],
+  see=[("Endeavour", "It went to space 25 times."), ("Ham's capsule", "A chimpanzee named Ham flew to space in it in 1961."), ("The space toilet", "It came out of Endeavour. Kids love this one."), ("The launch desks", "The real ones from the Kennedy Space Center.")],
+  years=[("1912", "It starts as the State Exposition Building."), ("1998", "It reopens as the California Science Center."), ("2012", "Endeavour rolls through the streets of LA to get here."), ("2026", "Its new home opens on November 13.")],
+  end_h="Explore LA with Marlon", end_p="The E Line takes you from here to Downtown. Explore it on foot with Marlon.", btn=FREE, ask="were you in LA when the shuttle rolled through the streets in 2012? That story goes here.",
+  desc="California Science Center: free entry, $4 to book space shuttle Endeavour, hours, $20 parking, how to get there by Metro and what to see."),
+
+ dict(slug="lucas-museum-guide", h1="Lucas Museum", sub="Star Wars, comics and paintings: tickets, parking and what to see.", hero=None,
+  go="Tickets, hours and parking", facts=[("Cost", "$25. Ages 65 and up $21. 17 and under free."), ("Book", "Everyone needs a ticket with a time, kids too. Get it at " + L("https://lucasmuseum.org/plan-your-visit", "lucasmuseum.org") + "."),
+   ("Open", "Monday, Wednesday and Thursday, 10 AM to 5 PM. Friday to 9 PM. Saturday, 9 AM to 9 PM. Sunday, 9 AM to 5 PM."), ("Closed", "Tuesdays."), ("Where", "Exposition Park, on Vermont Ave."), ("Metro", "Expo/Vermont station (E Line)."),
+   ("Parking", "$20 under the museum. $24 after 5 PM."), ("Bags", "Small ones only, up to 11 by 16 inches."), ("Time", "3 hours or more.")],
+  one="It's not a Star Wars museum. It's a museum about pictures that tell stories, and Star Wars is one floor of it.",
+  shots=[(None, "", "The big opening", "Stand in the plaza and look straight up through the building."), (None, "", "The glass elevators", "Three of them, in the main hall."), (None, "", "From the gardens", "The whole building, from the far end of the park. Go before sunset."), (None, "", "The statues outside", "Along the garden paths. You don't need a ticket.")],
+  acts=[(None, "", "Start on the fourth floor", "That's where Star Wars is, and the art from children's books."), (None, "", "Walk the gardens", "11 acres, free, from 8 AM to sunset."), (None, "", "Eat on the roof", "Skywalker Grill. You don't need a museum ticket, but book early."), (None, "", "Go on a Friday night", "It's open until 9 PM.")],
+  see=[("Star Wars in Motion", "The vehicles, costumes and drawings from the first six movies."), ("Frida Kahlo", "A self-portrait from 1940, on the fourth floor."), ("Banksy", "The girl with the balloon, on the fifth floor."), ("Dogs playing poker", "The first one ever painted, from 1894.")],
+  years=[("2014", "George Lucas picks Chicago for his museum, after San Francisco falls through."), ("2017", "He picks LA instead."), ("2018", "Work starts on an old parking lot in Exposition Park."), ("2026", "It opens on September 22.")],
+  end_h="Explore LA with Marlon", end_p="The E Line takes you from here to Downtown. Explore it on foot with Marlon.", btn=FREE, ask="have any guests told you about it yet? What did they say?",
+  desc="The Lucas Museum in Los Angeles: $25 tickets, hours, parking, the free gardens, where to find Star Wars and what else to see inside."),
+
+ dict(slug="natural-history-museum-guide", h1="Natural History Museum", sub="Dinosaurs, gems and gardens: tickets, parking and what to see.", hero=None,
+  go="Tickets, hours and parking", facts=[("Cost", "$18. Students and ages 62 and up $14. Ages 3 to 12 $7. 2 and under free."), ("LA County?", "If you live here, it's free Monday to Friday from 3 to 5 PM."), ("Save", "$2 off with a TAP card."),
+   ("Open", "9:30 AM to 5 PM."), ("Closed", "The first Tuesday of most months, and big holidays."), ("Where", "900 Exposition Blvd."), ("Metro", "Expo Park/USC station (E Line)."), ("Parking", "$20 at 3724 Bill Robertson Ln. Cards only."), ("Tickets", "At " + L("https://nhm.org/plan-your-visit", "nhm.org") + ".")],
+  one="The dinosaur museum. Bring the kids, or just your inner one.",
+  shots=[(None, "", "The three T. rex", "A baby, a teenager and an almost grown one, side by side."), (None, "", "The green dinosaur", "By the south entrance. You don't need a ticket."), (None, "", "The whale", "Stand under it. It's 63 feet long.")],
+  acts=[(None, "", "Meet Gnatalie for free", "The green dinosaur, over 75 feet long. Minerals in the ground turned the bones green."), (None, "", "Watch them clean fossils", "In the Dino Lab, behind the glass."), (None, "", "Walk the gardens", "3.5 acres, with a view of the old building."), (None, "", "Smell the roses", "The Rose Garden is next door, and it's free.")],
+  see=[("Dinosaur Hall", "20 full skeletons and more than 300 fossils."), ("The pregnant plesiosaur", "A sea reptile with her baby inside. The museum says it's the only one ever found."), ("The gems", "Gold, crystals and stones from all over the world."), ("P-22", "The story of the mountain lion who lived in Griffith Park."), ("Becoming Los Angeles", "How the city got here, in one long hall.")],
+  years=[("1913", "It opens in Exposition Park."), ("2011", "The new Dinosaur Hall opens."), ("2024", "Gnatalie moves in, in a new wing you can visit for free.")],
+  end_h="Explore LA with Marlon", end_p="Like the LA history hall? Explore the real thing Downtown, on foot with Marlon.", btn=FREE, ask="did you come here on a school trip? That story goes here.",
+  desc="Natural History Museum of Los Angeles: ticket prices, free hours for locals, $20 parking, the T. rex trio, the green dinosaur and what to see."),
+
+ dict(slug="lacma-guide", h1="LACMA", sub="Urban Light, the new building, tickets and parking.", hero=("lacma-urban-light-05", "The lamp posts of Urban Light glowing at night, with palm trees", "50% 50%"),
+  go="Tickets, hours and parking", facts=[("Cost", "$30, or $25 if you live in LA County. Ages 3 to 17 $15, free for LA County kids."), ("Free", "Urban Light and the art outside, always. The museum too, the second Tuesday of the month."), ("LA County?", "Free on weekdays after 3 PM, with your ID."),
+   ("Open", "11 AM to 6 PM. Fridays to 8 PM. Weekends, 10 AM to 7 PM."), ("Closed", "Wednesdays."), ("Where", "5905 Wilshire Blvd."), ("Metro", "Wilshire/Fairfax station (D Line)."), ("Parking", "$24 on 6th St. $16 after 8 PM."), ("Tickets", "At " + L("https://www.lacma.org/visit/plan-your-visit/tickets", "lacma.org") + ".")],
+  one="Most people come for the lamp posts. The new building is the reason to go in.",
+  shots=[("lacma-urban-light-04", "A guest between the lamp posts of Urban Light at night", "Between the lamps", "Stand in the middle of a row, with the lights going back behind you."), ("lacma-urban-light-06", "Urban Light seen from the corner at night", "The whole thing", "From the corner on Wilshire. Step back."),
+   ("lacma-urban-light-07", "Looking straight up at the lamps of Urban Light", "Straight up", "Put your phone on the ground, facing up."), (None, "", "Under the rock", "Walk down the ramp and look up at it. Hold it up with your hands.")],
+  acts=[(None, "", "Come at dusk", "The lamps turn on when it gets dark and go off at 10 PM."), (None, "", "Walk under the boulder", "340 tons. Open from sunrise to sunset, closed when it rains."), (None, "", "Go upstairs", "The new building is one long floor, up in the air over Wilshire."), (None, "", "See the tar", "The La Brea Tar Pits are right behind it. The park is free.")],
+  see=[("Urban Light", "202 street lamps from the 1920s and 30s. They really lit up streets."), ("The new galleries", "Thousands of works, from 6,000 years ago to today."), ("Split-Rocker", "Half pony, half dinosaur, by Jeff Koons."), ("The floor outside", "Look down for animal footprints."), ("The Rodins", "Bronze statues, outside.")],
+  years=[("1965", "LACMA opens on Wilshire."), ("2008", "Urban Light turns on. It becomes the photo everybody takes."), ("2012", "The boulder comes in from Riverside. It takes 11 days."), ("2026", "The new building by Peter Zumthor opens in April.")],
+  end_h="Explore LA at night with Marlon", end_p="Urban Light is a stop on Date Night, with Beverly Hills. Marlon picks you up.", btn=DATE, ask="where exactly do you stand guests at Urban Light?",
+  desc="LACMA in Los Angeles: ticket prices, free days, parking, when Urban Light turns on, the best photo spots and what to see in the new building."),
+
+ dict(slug="petersen-automotive-museum-guide", h1="Petersen Automotive Museum", sub="Movie cars, the Vault, tickets and parking.", hero=None,
+  go="Tickets, hours and parking", facts=[("Cost", "$21. Ages 62 and up $19, 12 to 17 $13, 4 to 11 $12."), ("With the Vault", "$49 for adults, $24 for ages 4 to 11. Under 4 can't go in the Vault."), ("Open", "Every day, 10 AM to 6 PM. Last entry 5:30."), ("Closed", "Christmas Day."),
+   ("Where", "6060 Wilshire Blvd, at Fairfax."), ("Metro", "Wilshire/Fairfax station (D Line)."), ("Parking", "$18 for 2 hours, up to $24 with your museum ticket."), ("Tickets", "At " + L("https://petersen.org/pages/get-tickets", "petersen.org") + ".")],
+  one="Three floors of cars, plus a basement with 250 more. You don't have to be a car person.",
+  shots=[(None, "", "The red building", "From across Fairfax. The steel ribbons wrap the whole thing."), (None, "", "Your movie car", "Third floor. Pick the one you grew up with."), (None, "", "Down in the Vault", "Photos are fine now. No tripods.")],
+  acts=[(None, "", "Start on the third floor", "That's where the movie cars are. Then walk down."), (None, "", "Add the Vault if you love cars", "Skip it if you're here for an hour. Last call is 5 PM."), (None, "", "Take the kids to the second floor", "The Discovery Center is made for them."), (None, "", "Cross the street", "The Academy Museum and LACMA are right there.")],
+  see=[("Cars of film and TV", "Always on, third floor. The cars change."), ("Fast & Furious", "25 years of the cars. Until April 4, 2027."), ("World's Fastest", "Second floor. Until August 22, 2027."), ("100 years of Mercedes-Benz", "First floor. Until April 25, 2027.")],
+  years=[("1962", "The building opens as a department store. Almost no windows, which is great for old cars."), ("1994", "Robert and Margie Petersen open the museum."), ("2015", "It reopens wrapped in red and steel.")],
+  end_h="Explore LA with Marlon", end_p="Seen the cars? Now explore Downtown on foot with Marlon.", btn=FREE, ask="which car would you want your photo with?",
+  desc="Petersen Automotive Museum: ticket prices, whether to add the Vault, parking, hours, the movie cars and what is on right now."),
+
+ dict(slug="getty-villa-guide", h1="Getty Villa", sub="A Roman house by the ocean: free tickets, parking and photos.", hero=None,
+  go="Tickets, hours and parking", facts=[("Cost", "Free, but you need a ticket with a time. Book at " + L("https://www.getty.edu/visit/villa/", "getty.edu") + "."), ("Open", "10 AM to 5 PM."), ("Closed", "Tuesdays, and big holidays."), ("Where", "17985 Pacific Coast Hwy, Pacific Palisades."),
+   ("Parking", "$25, or $15 after 3 PM. Cards only. You can't park on the street."), ("Bus", "Metro 134 stops across from the entrance. If you come by bus, you don't need a ticket."), ("Food", "You can bring your own and eat outside. No glass."), ("Time", "About 2 hours.")],
+  one="It's not the Getty Center. This one is smaller, older in style, and by the beach.",
+  shots=[(None, "", "The long pool", "The big garden. Stand at one end, with the house behind you."), (None, "", "The painted walkway", "The columns along the garden. Shoot down the line."), (None, "", "The shell fountain", "In the east garden. It's a copy of one in Pompeii."), (None, "", "The ocean", "From the far end of the big garden.")],
+  acts=[(None, "", "Walk the gardens first", "There are four. Give them half an hour."), (None, "", "Smell the herb garden", "The plants Romans cooked with."), (None, "", "Let the kids draw", "The Family Forum has hands-on games."), (None, "", "Take the free audio tour", "It's on the GettyGuide app. Bring headphones.")],
+  see=[("The Getty Bronze", "A winning athlete, and one of the few Greek bronzes left."), ("The Lansdowne Hercules", "He has a room to himself."), ("The mummy", "From Roman Egypt, with a painted face."), ("The floors and ceilings", "Copied from real Roman houses. Look down, then up.")],
+  years=[("79", "Mount Vesuvius buries a big house near Pompeii, the Villa dei Papiri."), ("1974", "J. Paul Getty opens a copy of it above the beach. He never gets to see it."), ("2006", "It reopens after a long remodel."), ("2025", "It reopens in June, after the Palisades fire.")],
+  end_h="Explore the beach with Marlon", end_p="Santa Monica is down the road. Explore it and Venice with Marlon.", btn=BEACH, ask="have you been since the fire? What does the drive look like now?",
+  desc="The Getty Villa: free tickets, $25 parking, how to get there by bus, the Roman gardens by the ocean, photo spots and what to see."),
 ]
