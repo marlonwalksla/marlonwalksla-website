@@ -8,6 +8,7 @@
     <h1 class="tq-h1">Santa Monica and Venice Beach Walking Tour</h1>
     <p class="tq-facts">About 4 hours &middot; about 4.5 flat miles &middot; starts at the Third Street Promenade &middot; ends at sunset in Venice</p>
     <p class="tq-lead">Walk from Santa Monica to Venice Beach with a local guide who is also your photographer. The Pier, the beach path and the Venice boardwalk, with instant photos along the way, ending with the sunset on Venice Beach.</p>
+    <p class="tq-price">$79<small>per person</small></p><p class="tq-min">Minimum 2 people</p><p class="tq-todo">Suggested price. Marlon to confirm.</p>
     <a class="tq-btn" href="#tq-book">Join the walk</a>
    </div>
    <figure class="tq-ph"><img width="1200" height="900" src="https://cdn.prod.website-files.com/6a050f29c558b4d909196aad/6b19185d81f4fa6a55e01ee0_guest-santa-monica-venice-sunset-group.webp" alt="Marlon taking a selfie with a big group on Venice Beach at sunset" loading="eager" decoding="async" fetchpriority="high"></figure>
@@ -21,9 +22,10 @@
   <div class="tq-book" id="tq-book">
    <h2 class="tq-h2">Beach walks by request</h2>
    <p class="tq-sub">Let's plan your day in LA! Tell Marlon when you're coming, and he'll write back to plan it with you.</p>
-   <form class="tq-form" id="tq-form" novalidate data-tour="Beach Walk" data-need="Add your name, your email and the day you want." aria-label="Beach walks by request">
+   <form class="tq-form" id="tq-form" novalidate data-tour="Beach Walk" data-price="79" data-min="2" data-t-many="{g} guests x ${p} = ${t}" data-t-few="1 guest. The minimum is {m} people, so the total is ${t}." data-t-frm="{g} guests: from ${t}. Marlon confirms the price with your plan." data-t-frm1="1 guest. The minimum is {m} people, so from ${t}. Marlon confirms the price with your plan." data-need="Add your name, your email and the day you want." aria-label="Beach walks by request">
     <label>Your day<input type="date" name="Preferred date" required></label>
-    <label>How many guests?<select name="Guests"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+    <label>How many guests?<select name="Guests"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+    <p class="tq-total is-wide" aria-live="polite"></p>
     <label>Your name<input type="text" name="Name" autocomplete="name" required></label>
     <label>Email<input type="email" name="Email" autocomplete="email" required></label>
     <label><span>WhatsApp or phone <small>(optional)</small></span><input type="tel" name="WhatsApp" autocomplete="tel"></label>
@@ -31,14 +33,14 @@
     <label class="is-wide"><span>Anything Marlon should know? <small>(optional)</small></span><textarea name="Notes" rows="3"></textarea></label>
     <p class="tq-err is-wide" role="alert"></p>
     <button type="submit" class="tq-btn is-wide" data-wait="Sending...">Send my request</button>
-    <p class="tq-pay is-wide">No payment now. Marlon will contact you with the price and payment details. Free cancellation up to 48 hours before.</p>
+    <p class="tq-pay is-wide">No payment now. Marlon confirms your day and sends you the payment details. Free cancellation up to 48 hours before.</p>
    </form>
    <div class="tq-done" tabindex="-1" hidden><img width="208" height="400" src="https://cdn.prod.website-files.com/6a050f29c558b4d909196aad/6ae4300bb3475c17e0bb3730_Hiking.avif" alt="Ernesto the pi&ntilde;ata donkey ready for a hike" loading="lazy" decoding="async"><h3>Thank you!</h3><p>Marlon got your request and can't wait to show you LA. He'll write back to plan the day with you.</p></div>
    <p class="tq-fail" tabindex="-1" hidden>That didn't go through. Try again, or message Marlon on WhatsApp.</p>
    <p class="tq-wa">Want something different, or a bigger group? <a href="https://wa.me/12692670410" target="_blank" rel="noopener">Message Marlon &rarr;</a></p>
   </div>
   <h2 class="tq-h2">Good to know</h2>
-  <div class="tq-faq"><details><summary>When does it start?</summary><p>At 1 PM in winter, so we reach Venice Beach for the sunset. Later in spring and summer, when the sun sets later. Marlon confirms the time with you.</p></details><details><summary>Where do we meet?</summary><p>At the Third Street Promenade in Santa Monica, by the Downtown Santa Monica Metro stop (E Line). Marlon sends you the exact spot.</p></details><details><summary>What is included?</summary><p>Your guide and instant photos along the way. Food, Pacific Park rides and your ride back are not included.</p></details><details><summary>How long is the walk?</summary><p>About 4.5 miles in 4 hours, all flat, at an easy pace with plenty of stops. Strollers are fine. Bring comfy shoes, water and a layer for the ocean breeze.</p></details><details><summary>Is it in Spanish?</summary><p>Yes. Every tour runs fully in English or fully in Spanish. Pick the language in the form.</p></details><details><summary>How do we get back?</summary><p>Big Blue Bus line 1 goes from Venice to Downtown Santa Monica about every 10 minutes ($1.25 with a tapped card or phone), or take a rideshare. Marlon shows you the stop.</p></details><details><summary>How many people can come?</summary><p>The form is for up to 4 guests. Coming with more? Message Marlon.</p></details></div>
+  <div class="tq-faq"><details><summary>How much does it cost?</summary><p>$79 per person, with a minimum of 2 people ($158). It's a private tour, just your group. Coming alone? You can still book it for $158.</p></details><details><summary>When does it start?</summary><p>At 1 PM in winter, so we reach Venice Beach for the sunset. Later in spring and summer, when the sun sets later. Marlon confirms the time with you.</p></details><details><summary>Where do we meet?</summary><p>At the Third Street Promenade in Santa Monica, by the Downtown Santa Monica Metro stop (E Line). Marlon sends you the exact spot.</p></details><details><summary>What is included?</summary><p>Your guide and instant photos along the way. Food, Pacific Park rides and your ride back are not included.</p></details><details><summary>How long is the walk?</summary><p>About 4.5 miles in 4 hours, all flat, at an easy pace with plenty of stops. Strollers are fine. Bring comfy shoes, water and a layer for the ocean breeze.</p></details><details><summary>Is it in Spanish?</summary><p>Yes. Every tour runs fully in English or fully in Spanish. Pick the language in the form.</p></details><details><summary>How do we get back?</summary><p>Big Blue Bus line 1 goes from Venice to Downtown Santa Monica about every 10 minutes ($1.25 with a tapped card or phone), or take a rideshare. Marlon shows you the stop.</p></details><details><summary>How many people can come?</summary><p>The form is for up to 4 guests. Coming with more? Message Marlon.</p></details></div>
   <div class="tq-diy"><h2>Rather explore on your own?</h2><p>Our free LA Tourist guide has the Santa Monica Pier and Venice Beach, with directions and tips, so you can walk it at your own pace.</p><a href="/guides/la-tourist">Open the free LA Tourist guide &rarr;</a></div>
   <p class="tq-back tq-back-end"><a href="/los-angeles-tours">&larr; All tours</a></p>
  </div></div>

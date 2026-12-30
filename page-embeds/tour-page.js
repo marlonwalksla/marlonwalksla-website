@@ -1,6 +1,7 @@
 /* Individual tour pages (Dec 9, 2026; calendars replaced by a request form Dec 26): tour cards, request form, FAQ and the EN | ES header switch.
    Words live in each page's Webflow embed; this file is loaded from jsDelivr pinned to a commit (tools/tour-assets-sha.txt).
-   Reads from <section id="tour">: data-en / data-es (twin pages); from #tq-form: data-tour / data-tour-full (what Marlon sees in the request).
+   Reads from <section id="tour">: data-en / data-es (twin pages); from #tq-form: data-tour (what Marlon sees in the request), data-price, data-min.
+   The private tours page uses the same form with a "Which tour?" list (Dec 30).
    The visible form lives in an embed, so Webflow does not handle it: on send we copy the answers into the hidden native Webflow form
    (#tour-native), let Webflow submit that one, then show the thank-you here. */
 (function () {
@@ -15,7 +16,27 @@
 
     /* No past days: today in Los Angeles, as YYYY-MM-DD */
     date.min = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Los_Angeles' });
-    if (location.hash === '#full') { var full = root.querySelector('.tq-opt[data-pick="full"]'); if (full) { full.click(); document.getElementById('tq-book').scrollIntoView({ block: 'start' }); } }
+
+    /* Which tour: the "Which tour?" list on the private tours page, or the one tour of a tour page. Price x guests = total. */
+    var list = form.elements['Which tour'], total = form.querySelector('.tq-total');
+    function chosen() {
+      var o = list ? list.options[list.selectedIndex] : form;
+      return { name: list ? o.value : form.getAttribute('data-tour'), price: +o.getAttribute('data-price'), min: +o.getAttribute('data-min') || 1, from: o.hasAttribute('data-from') };
+    }
+    function sumUp() {
+      var c = chosen(); if (!total || !c.price) return;
+      var g = +form.elements.Guests.value, few = g < c.min, key = c.from ? (few ? 'frm1' : 'frm') : (few ? 'few' : 'many');
+      var v = { g: g, p: c.price, m: c.min, t: c.price * Math.max(g, c.min) };
+      total.textContent = form.getAttribute('data-t-' + key).replace(/\{(\w)\}/g, function (_, k) { return v[k]; });
+    }
+    form.elements.Guests.addEventListener('change', sumUp);
+    if (list) {
+      list.addEventListener('change', function () { sumUp(); ga('tour_page_option', { option: list.value }); });
+      document.querySelectorAll('[data-pick-tour]').forEach(function (b) {
+        b.addEventListener('click', function () { list.value = b.getAttribute('data-pick-tour'); sumUp(); ga('tour_page_option', { option: list.value }); });
+      });
+    }
+    sumUp();
 
     function valid() {
       var bad = [date, form.elements.Name, form.elements.Email].filter(function (f) {
@@ -38,8 +59,8 @@
       fail.hidden = true;
       if (!native) { finish(false); return; }
       sending = true; btn.disabled = true; btn.textContent = btn.getAttribute('data-wait');
-      var picked = root.querySelector('.tq-opt.is-on');
-      var extra = { Tour: form.getAttribute(picked && picked.getAttribute('data-pick') === 'full' ? 'data-tour-full' : 'data-tour'), Page: location.pathname };
+      var c = chosen(), sum = total && total.textContent;
+      var extra = { Tour: c.name + (sum ? ' (price shown: ' + sum + ')' : ''), Page: location.pathname };
       [].forEach.call(native.elements, function (f) {
         if (!f.name || f.type === 'submit') return;
         if (extra[f.name]) f.value = extra[f.name]; else if (form.elements[f.name]) f.value = form.elements[f.name].value;
@@ -58,12 +79,6 @@
   function start() {
     var root = document.getElementById('tour'); if (!root || root.dataset.on) return; root.dataset.on = '1';
     function ga(ev, p) { try { if (window.gtag) gtag('event', ev, Object.assign({ page_path: location.pathname }, p || {})); } catch (e) {} }
-    root.querySelectorAll('.tq-opt').forEach(function (b) {
-      b.addEventListener('click', function () {
-        root.querySelectorAll('.tq-opt').forEach(function (o) { var on = o === b; o.classList.toggle('is-on', on); o.setAttribute('aria-checked', on); });
-        ga('tour_page_option', { option: b.getAttribute('data-pick') });
-      });
-    });
     root.querySelectorAll('a[href="#tq-book"]').forEach(function (a) { a.addEventListener('click', function () { ga('tour_page_book_click'); }); });
     requestForm(root, ga);
     /* Good to know: first answer open on load, one open at a time */

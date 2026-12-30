@@ -56,9 +56,17 @@ body:has(#tours) .mw-bg-private, body:has(#tours) .mw-bg-team { display: none !i
 .tv-body { display: flex; flex-direction: column; flex: 1; padding: 8px 22px 22px; }
 .tv-name { font-family: "Lilita One", sans-serif; font-weight: 400; font-size: 1.55rem; line-height: 1.1; margin: 4px 0 2px; }
 .tv-place { font-family: "Fredoka", sans-serif; font-weight: 500; font-size: .98rem; color: var(--text); margin: 0 0 10px; }
-.tv-price { font-family: "Lilita One", sans-serif; font-size: 2.3rem; line-height: 1; margin: 0; color: var(--gink); }
+.tv-price { font-family: "Lilita One", sans-serif; font-size: 2rem; line-height: 1; margin: 0; color: var(--gink); }
 .tv-price small { font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 1rem; margin-left: 6px; color: var(--text); }
-.tv-price.is-ask { font-size: 1.45rem; line-height: 1.2; }
+.tv-min { font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 1rem; margin: 6px 0 14px; color: var(--ink); }
+.tv-todo { display: table; margin: -6px auto 14px; padding: 4px 8px; border-radius: 6px; background: #FDECEC; color: #B42318; font-weight: 700; font-size: .95rem; }
+/* The same four facts on every card, so tours are easy to compare (Dec 30) */
+.tv-cmp { margin: 6px 0 18px; text-align: left; }
+.tv-cmp div { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 10px; padding: 9px 0; border-top: 1px solid var(--line); }
+.tv-cmp div:first-child { border-top: 0; }
+.tv-cmp dt { font-family: "Fredoka", sans-serif; font-weight: 600; color: var(--gink); }
+.tv-cmp dd { margin: 0; line-height: 1.45; color: var(--text); }
+.tv-plan { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; margin-top: 6px; padding: 8px 14px; font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 1.05rem; color: var(--gink); }
 .tv-facts { font-family: "Fredoka", sans-serif; font-weight: 600; font-size: .98rem; margin: 10px auto 0; padding: 4px 12px; border-radius: 12px; background: var(--palm); color: var(--gink); }
 .tv-fit { font-size: 1rem; margin: 8px 0 0; color: var(--text); }
 .tv-text { font-size: 1rem; line-height: 1.55; margin: 12px 0 14px; color: var(--text); }
@@ -74,6 +82,10 @@ body:has(#tours) .mw-bg-private, body:has(#tours) .mw-bg-team { display: none !i
 .tv-btn:hover { background: var(--sun-h); transform: translateY(-1px); }
 .tv-btn.is-wa { background: var(--wa); color: #FFFFFF !important; box-shadow: 0 4px 12px rgba(21, 122, 59, .22); }
 .tv-btn.is-wa:hover { background: var(--wa-h); }
+
+/* request form between the cards and the free tour strip (form look: tour-page.css) */
+.tq.tq-only { padding: 0 20px; } .tq-only .tq-book { margin-top: 34px; }
+.tv.tv-after { padding-top: 0; }
 
 /* free tour: Sky Blue postcard, white exit pill */
 .tv-free { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; margin: 28px 0 0; padding: 26px 32px; background: var(--sky); }
@@ -127,7 +139,7 @@ body:has(#tours) .mw-bg-private, body:has(#tours) .mw-bg-team { display: none !i
   .tvq-why, .tvq-pols { grid-template-columns: 1fr; } .tvq-pols { max-width: 340px; margin: 26px auto 0; }
 }
 @media (max-width: 560px) {
-  .tv { padding: 16px 12px 0; } .tvq { padding: 22px 12px 36px; }
+  .tv { padding: 16px 12px 0; } .tq.tq-only { padding: 0 12px; } .tvq { padding: 22px 12px 36px; }
   .tv-hero { padding: 70px 16px 30px; border-radius: 18px; } .tvq-end { padding: 70px 14px 24px; border-radius: 18px; }
   .tv-hero::before, .tvq-end::before { height: 46px; border-radius: 16px 16px 0 0; clip-path: inset(0 round 16px 16px 0 0); }
   .tv-ag, .tv-free { flex-direction: column; text-align: center; padding: 24px 18px; } .tvq-whybox { padding: 30px 16px 24px; }

@@ -28,6 +28,10 @@ body:has(#tour) { background: #F6EFE4; }
 .tq-h1 { font-family: "Lilita One", sans-serif; font-weight: 400; font-size: clamp(2.1rem, 5vw, 3.2rem); line-height: 1.04; margin: 0 0 10px; }
 .tq-price { font-family: "Lilita One", sans-serif; font-size: 2.5rem; line-height: 1; margin: 6px 0 8px; color: var(--gink); }
 .tq-price small { font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 1.05rem; margin-left: 4px; color: var(--text); }
+.tq-min { font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 1.05rem; margin: 0 0 16px; color: var(--ink); }
+.tq-todo { display: table; margin: -8px 0 16px; padding: 4px 8px; border-radius: 6px; background: #FDECEC; color: #B42318; font-weight: 700; font-size: .95rem; }
+.tq-total { margin: 0; padding: 12px 16px; border-radius: 12px; background: var(--fill); color: var(--gink); text-align: center; font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 1.1rem; }
+.tq-total:empty { display: none; }
 .tq-facts { display: inline-block; font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 1rem; margin: 0; padding: 6px 14px; border-radius: 14px; background: var(--fill); color: var(--gink); }
 .tq-lead { font-size: 1.1rem; line-height: 1.6; margin: 16px 0 20px; color: var(--text); }
 .tq-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 12px 28px; border: 0; border-radius: 999px;
@@ -66,17 +70,6 @@ body:has(#tour) { background: #F6EFE4; }
 /* request box: white card with a green top bar */
 .tq-book { margin: 46px auto 0; max-width: 900px; padding: 6px 24px 24px; background: #FFFFFF; border-top: 4px solid var(--bar); border-radius: 20px; box-shadow: 0 14px 34px rgba(84, 62, 40, .12); scroll-margin-top: 80px; }
 .tq-book .tq-h2 { margin-top: 24px; }
-.tq-choice { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 0 0 14px; }
-.tq-opt { position: relative; display: flex; flex-direction: column; gap: 3px; text-align: left; padding: 16px 16px 16px 52px; min-height: 44px; background: #F6EFE4;
-  border: 2px solid transparent; border-radius: 14px; font: inherit; color: var(--text); cursor: pointer; transition: background .18s ease-out, border-color .18s ease-out; }
-.tq-opt::before { content: ""; position: absolute; left: 16px; top: 18px; width: 22px; height: 22px; border-radius: 50%; border: 2px solid #8C9491; background: #FFFFFF; }
-.tq-opt b { font-family: "Lilita One", sans-serif; font-weight: 400; font-size: 1.2rem; line-height: 1.2; color: var(--ink); }
-.tq-opt span { font-size: .98rem; line-height: 1.4; }
-.tq-opt i { font-style: normal; font-family: "Fredoka", sans-serif; font-weight: 600; font-size: .95rem; }
-.tq-opt em { font-style: normal; font-family: "Lilita One", sans-serif; font-size: 1.35rem; margin-top: 2px; color: var(--gink); }
-.tq-opt:hover { background: #F1E8DA; }
-.tq-opt.is-on { background: var(--fill); border-color: var(--bar); color: var(--ink); }
-.tq-opt.is-on::before { border-color: var(--bar); background: radial-gradient(circle, var(--gink) 0 5px, #FFFFFF 6px); }
 .tq-pay { text-align: center; font-size: .98rem; margin: 0 0 12px; color: var(--text); }
 /* request form (Dec 26; the calendars are gone) */
 .tq-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 18px 0 0; }
@@ -136,9 +129,9 @@ body:has(#tour) { background: #F6EFE4; }
 
 @media (max-width: 860px) {
   .tq-hero, .tq-cam { grid-template-columns: 1fr; gap: 22px; text-align: center; }
-  .tq-hero { padding: 76px 24px 36px; }
+  .tq-hero { padding: 76px 24px 36px; } .tq-todo { margin-left: auto; margin-right: auto; }
   .tq-ph { order: -1; } .tq-ph img { max-height: 320px; }
-  .tq-qs, .tq-choice { grid-template-columns: 1fr; }
+  .tq-qs { grid-template-columns: 1fr; }
 }
 @media (max-width: 560px) {
   .tq { padding: 16px 12px 32px; }
