@@ -318,7 +318,7 @@ def embed(key, lang):
         cam = (f'\n  <div class="tq-cam"><figure class="tq-ph"><img {wh(CDN + t["cam_img"])}src="{CDN + t["cam_img"]}" alt="{a(d["cam_alt"])}" loading="lazy" decoding="async"></figure>'
                f'<div><h2>{d["cam_h"]}</h2>' + "".join(f"<p>{p}</p>" for p in d["cam_p"])
                + f'<div class="tq-prints">{prints}</div></div></div>')
-    full = "" if t["car"] else f'\n  <p class="tq-note"><b>{FULL_DAY[lang][0]}</b> {FULL_DAY[lang][1]} <a href="{L["menu"]}#day-full">{FULL_DAY[lang][2]} &rarr;</a></p>'
+    full = "" if t["car"] else f'\n  <p class="tq-note"><b>{FULL_DAY[lang][0]}</b> {FULL_DAY[lang][1]} <a style="color:#2E6B3E;font-weight:700" href="{L["menu"]}#day-full">{FULL_DAY[lang][2]} &rarr;</a></p>'
     diy = d.get("diy") or DRIVE_DIY[lang]
     extra = f'\n  <p class="tq-note">{EXTRA_NOTE[(key, lang)]}</p>' if (key, lang) in EXTRA_NOTE else ""
     return f"""<!-- Tour page: {key} ({lang}). Words live here; look and form script: page-embeds/tour-page.css/.js @ {SHA[:7]}. Built by tools/build_tour_pages.py (Dec 9, 2026; Sunlit green Dec 14). -->
