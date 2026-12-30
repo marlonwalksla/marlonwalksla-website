@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Los Angeles Tours page v4 (Dec 4, 2026): small private tours for couples, families and friends.
-- Dec 30 (Marlon): price per person with a minimum (tools/tour_prices.py). Cancellation is 48 hours everywhere.
+- Dec 30 (Marlon): half day and full day, one price per group (tools/tour_prices.py). Cancellation is 48 hours everywhere.
 - Booking happens inside each card: the native Webflow form ("Private Tour Inquiry") moves into the
   card you tap, with that tour filled in. No standalone booking section, no food walk calendar
   (the food walk becomes a B2B group tour later).
@@ -71,10 +71,10 @@ T = {
         ("pol2", "Team Ernesto on Olvera Street", "Four friends posing with their photo on Olvera Street", "He also set up fun games that kept everyone engaged and frenzied in competition.", "Addison R., Google"),
         ("pol3", "Ernesto at City Hall", "An Ernesto sticker on the railing in front of Los Angeles City Hall", "Marlon is a fun guide. He also plays fun games.", "Phil G., Google")],
   faq_h="Good to know", faq=[
-   ("How much does it cost?", "Each tour shows its price per person and the minimum number of people. Pick your tour and your group size in the form and you see the total. You pay nothing now. For your own day, Marlon confirms the price with your plan."),
-   ("What is included?", "On the driving tours: your guide, hotel pickup, drop-off, all the driving and parking. The walking tour meets at the Third Street Promenade in Santa Monica. Tickets and food are not included."),
-   ("When do the tours start?", "The Sunset Hike is timed so you reach the Observatory for the sunset. Date Night starts around 6 PM. The walking tour starts at 1 PM in winter and ends at sunset in Venice. Need another time? Ask Marlon."),
-   ("Can we change the stops?", "Yes. Every tour is a starting point. Tell Marlon what matters to you and he plans around it."),
+   ("How much does it cost?", "One price for your whole group, up to 4 people: ${half} for a half day, ${full} for a full day. You pay nothing now."),
+   ("What is included?", "Your guide, hotel pickup, drop-off, all the driving and parking. Tickets and food are not included."),
+   ("When do the tours start?", "A half day is usually the end of the day: the hike is timed for the sunset, and date nights start around 6 PM. A full day starts in the morning. Need another time? Ask Marlon."),
+   ("Can we change the stops?", "Yes. Tell Marlon what you want to see and he plans the day around it."),
    ("Is it in Spanish?", "Yes. Every tour runs fully in English or fully in Spanish."),
    ("Is it good for kids and grandparents?", "Yes. Your group sets the pace, and Marlon plans breaks whenever the kids need them. We don't provide car seats."),
    ("How do we pay, and can we cancel?", "Cash, card, Venmo, PayPal or Revolut. Free cancellation up to 48 hours before. Later than that, we charge 50% of the price Marlon confirmed with you. The one exception: if a storm, a wildfire or a road closure makes the tour unsafe or impossible, there is no charge."),
@@ -123,10 +123,10 @@ T = {
         ("pol2", "Equipo Ernesto en la calle Olvera", "Cuatro amigos posando con su foto en la calle Olvera", "Tambi&eacute;n organiz&oacute; juegos divertidos que mantuvieron a todos animados y compitiendo.", "Addison R., Google (traducido del ingl&eacute;s)"),
         ("pol3", "Ernesto en el City Hall", "Un sticker de Ernesto en el barandal frente al City Hall de Los &Aacute;ngeles", "Marlon es un gu&iacute;a divertido. Tambi&eacute;n pone juegos divertidos.", "Phil G., Google (traducido del ingl&eacute;s)")],
   faq_h="Bueno saber", faq=[
-   ("&iquest;Cu&aacute;nto cuesta?", "Cada tour muestra su precio por persona y el m&iacute;nimo de personas. Elige tu tour y cu&aacute;ntos son en el formulario y ves el total. No pagas nada ahora. Si armas tu propio d&iacute;a, Marlon te confirma el precio con tu plan."),
-   ("&iquest;Qu&eacute; incluye?", "En los tours en auto: tu gu&iacute;a, la recogida, el regreso al hotel, todo el manejo y el estacionamiento. El walking tour empieza en la Third Street Promenade de Santa Monica. Las entradas y la comida no est&aacute;n incluidas."),
-   ("&iquest;A qu&eacute; hora empiezan?", "La caminata al atardecer est&aacute; pensada para llegar al Observatorio con la puesta de sol. La Noche en Beverly Hills empieza como a las 6 PM. El walking tour empieza a la 1 PM en invierno y termina al atardecer en Venice. &iquest;Otra hora? Preg&uacute;ntale a Marlon."),
-   ("&iquest;Podemos cambiar las paradas?", "S&iacute;. Cada tour es un punto de partida. Dile a Marlon qu&eacute; es importante para ti y &eacute;l lo planea."),
+   ("&iquest;Cu&aacute;nto cuesta?", "Un solo precio para todo tu grupo, hasta 4 personas: ${half} por medio d&iacute;a y ${full} por el d&iacute;a completo. No pagas nada ahora."),
+   ("&iquest;Qu&eacute; incluye?", "Tu gu&iacute;a, la recogida, el regreso al hotel, todo el manejo y el estacionamiento. Las entradas y la comida no est&aacute;n incluidas."),
+   ("&iquest;A qu&eacute; hora empiezan?", "El medio d&iacute;a casi siempre es al final del d&iacute;a: la caminata llega con el atardecer y las noches en Beverly Hills empiezan como a las 6 PM. El d&iacute;a completo empieza en la ma&ntilde;ana. &iquest;Otra hora? Preg&uacute;ntale a Marlon."),
+   ("&iquest;Podemos cambiar las paradas?", "S&iacute;. Dile a Marlon qu&eacute; quieres ver y &eacute;l planea el d&iacute;a para ti."),
    ("&iquest;Es en espa&ntilde;ol?", "S&iacute;. Cada tour es todo en espa&ntilde;ol o todo en ingl&eacute;s."),
    ("&iquest;Es bueno para ni&ntilde;os y abuelos?", "S&iacute;. El ritmo lo marca tu grupo, y Marlon hace pausas cuando los ni&ntilde;os las necesiten. No tenemos sillas para el auto."),
    ("&iquest;C&oacute;mo se paga y se puede cancelar?", "En efectivo, con tarjeta, Venmo, PayPal o Revolut. Cancelaci&oacute;n gratis hasta 48 horas antes. Despu&eacute;s de eso se cobra el 50 % del precio que Marlon te confirm&oacute;. La &uacute;nica excepci&oacute;n: si una tormenta, un incendio o un cierre de calles hace que el tour sea peligroso o imposible, no se cobra nada."),

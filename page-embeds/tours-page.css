@@ -66,7 +66,11 @@ body:has(#tours) .mw-bg-private, body:has(#tours) .mw-bg-team { display: none !i
 .tv-cmp div:first-child { border-top: 0; }
 .tv-cmp dt { font-family: "Fredoka", sans-serif; font-weight: 600; color: var(--gink); }
 .tv-cmp dd { margin: 0; line-height: 1.45; color: var(--text); }
-.tv-plan { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; margin-top: 6px; padding: 8px 14px; font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 1.05rem; color: var(--gink); }
+.tv-more-h { font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 1rem; margin: 0 0 10px; color: var(--ink); }
+.tv-more { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 0 22px; padding: 0; }
+.tv-more span, .tv-more a { display: inline-flex; align-items: center; justify-content: center; padding: 6px 14px; border-radius: 999px; background: var(--palm); color: var(--gink) !important; font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 1rem; }
+.tv-more.is-links { flex-direction: column; } .tv-more a { width: 100%; min-height: 48px; border-radius: 14px; text-decoration: none; }
+.tv-more a:hover { filter: brightness(.97); }
 .tv-facts { font-family: "Fredoka", sans-serif; font-weight: 600; font-size: .98rem; margin: 10px auto 0; padding: 4px 12px; border-radius: 12px; background: var(--palm); color: var(--gink); }
 .tv-fit { font-size: 1rem; margin: 8px 0 0; color: var(--text); }
 .tv-text { font-size: 1rem; line-height: 1.55; margin: 12px 0 14px; color: var(--text); }

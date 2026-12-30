@@ -53,7 +53,7 @@ def wh(url):
 # Dec 14, 2026: notes added in Webflow after Dec 9, kept here so a rebuild does not drop them.
 EXTRA_NOTE = {("sunset", "en"): "Bring comfortable shoes and water. If extreme heat or rain is expected, Marlon messages your group before the tour and you decide together."}
 
-# Dec 30, 2026 (Marlon): one tour per page (no "add the other tour" choice), and a price per person with a minimum.
+# Dec 30, 2026 (Marlon): one tour per page (no "add the other tour" choice), and one price for the whole group: both driving pages are half days.
 # Prices live in tools/tour_prices.py.
 import sys as _sys
 _sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -130,11 +130,11 @@ DRIVE_DIY = {"en": "Our free LA Tourist guide has the Hollywood Sign, Griffith O
              "es": "Nuestra guía gratis Turista en LA tiene el letrero de Hollywood, el Observatorio Griffith y Rodeo Drive, con cómo llegar, estacionamiento y consejos. Por tu cuenta, calcula viajes en app entre paradas ($20 a $40 cada uno) y estacionamiento."}
 
 TOURS = {
- "sunset": dict(tone="orange", label="Sunset Hike", car=True, quotes=["phil", "juan"],
+ "sunset": dict(tone="orange", label="Half day: Sunset Hike", car=True, quotes=["phil", "juan"],
    img="6ad92a2e8aa41f8f19ce753e_guest-griffith-park-and-observatory-04.webp",
    slug={"en": "hollywood-sign-sunset-hike", "es": "caminata-letrero-hollywood-atardecer"},
    en=dict(ask="Sunset hikes by request", name="Hollywood Sign and Sunset Hike", time="About 4 hours",
-     facts="About 4 hours &middot; timed for the sunset &middot; hotel pickup &middot; up to 4 guests",
+     facts="Half day &middot; about 4 hours &middot; timed for the sunset &middot; hotel pickup &middot; up to 4 guests",
      btn="Join the Sunset Hike",
      lead="See the Hollywood Sign up close, hike up to Griffith Observatory and watch the sun go down over Los Angeles. Marlon picks you up, drives, parks and leads the way.",
      alt="Two guests watching the sunset over Los Angeles from Griffith Park",
@@ -148,7 +148,7 @@ TOURS = {
      seo=("Hollywood Sign and Sunset Hike Tour | MarlonWalksLA",
           "Private Hollywood Sign and Griffith Observatory sunset hike with hotel pickup. About 4 hours, for groups of up to 4, in English or Spanish.")),
    es=dict(ask="Caminatas al atardecer a pedido", name="Letrero de Hollywood y caminata al atardecer", time="Unas 4 horas",
-     facts="Unas 4 horas &middot; a la hora del atardecer &middot; te recogemos &middot; hasta 4 personas",
+     facts="Medio d&iacute;a &middot; unas 4 horas &middot; a la hora del atardecer &middot; te recogemos &middot; hasta 4 personas",
      btn="Únete a la caminata",
      lead="Ve el letrero de Hollywood de cerca, sube al Observatorio Griffith y mira cómo se pone el sol sobre Los Ángeles. Marlon te recoge, maneja, estaciona y te guía.",
      alt="Dos invitados viendo el atardecer sobre Los Ángeles desde Griffith Park",
@@ -162,11 +162,11 @@ TOURS = {
      seo=("Letrero de Hollywood y Caminata al Atardecer | MarlonWalksLA",
           "Tour privado al letrero de Hollywood y al Observatorio Griffith al atardecer, te recogemos en tu hotel. Unas 4 horas, para grupos de hasta 4, en español."))),
 
- "date": dict(tone="pink", label="Date Night", car=True, quotes=["dilek", "juan"],
+ "date": dict(tone="pink", label="Half day: Date Night", car=True, quotes=["dilek", "juan"],
    img="6ae45115ea1a111698dba65e_private%20urban%20lights.avif",
    slug={"en": "date-night-beverly-hills", "es": "noche-en-beverly-hills"},
    en=dict(ask="Date nights by request", name="Date Night in Beverly Hills", time="About 3 hours",
-     facts="From 6 PM &middot; about 3 hours &middot; hotel pickup &middot; up to 4 guests",
+     facts="Half day &middot; from 6 PM &middot; about 3 hours &middot; hotel pickup &middot; up to 4 guests",
      btn="Plan your Date Night",
      lead="The Beverly Hills sign, Rodeo Drive and its lights, then Urban Light or The Grove to end the night. Marlon drives, parks and takes the pictures, so you just enjoy the date.",
      alt="A couple hugging under the lamps of Urban Light at night, on an instant photo",
@@ -179,7 +179,7 @@ TOURS = {
      seo=("Date Night in Beverly Hills Tour | MarlonWalksLA",
           "Private date night: the Beverly Hills sign, Rodeo Drive and Urban Light or The Grove at night, with hotel pickup. About 3 hours, for groups of up to 4.")),
    es=dict(ask="Noches en Beverly Hills a pedido", name="Noche en Beverly Hills", time="Unas 3 horas",
-     facts="Desde las 6 PM &middot; unas 3 horas &middot; te recogemos &middot; hasta 4 personas",
+     facts="Medio d&iacute;a &middot; desde las 6 PM &middot; unas 3 horas &middot; te recogemos &middot; hasta 4 personas",
      btn="Planea tu noche",
      lead="El letrero de Beverly Hills, Rodeo Drive y sus luces, y luego Urban Light o The Grove para cerrar la noche. Marlon maneja, estaciona y les toma las fotos, así que solo disfrutan la cita.",
      alt="Una pareja abrazada bajo las lámparas de Urban Light de noche, en una foto instantánea",
@@ -267,9 +267,14 @@ def a(s):
 
 
 PRICE_FAQ = {
- "en": ("How much does it cost?", "${pp} per person, with a minimum of {n} people (${t}). It's a private tour, just your group. Coming alone? You can still book it for ${t}."),
- "es": ("¿Cuánto cuesta?", "${pp} por persona, con un mínimo de {n} personas (${t}). Es un tour privado, solo para tu grupo. ¿Vienes por tu cuenta? También puedes reservarlo por ${t}."),
+ "half": {"en": ("How much does it cost?", "${p} for your whole group, up to 4 people. One person or four, it's the same price. It's a private half day: just your group, and Marlon drives."),
+          "es": ("¿Cuánto cuesta?", "${p} para todo tu grupo, hasta 4 personas. Una persona o cuatro, el precio es el mismo. Es medio día privado: solo tu grupo, y Marlon maneja.")},
+ None: {"en": ("How much does it cost?", "It depends on your group and the day you want. Tell Marlon and he sends you a price. Asking is free, and you pay nothing now."),
+        "es": ("¿Cuánto cuesta?", "Depende de tu grupo y del día que quieras. Dile a Marlon y él te manda un precio. Preguntar es gratis y no pagas nada ahora.")},
 }
+# The beach walk is on foot. Guests who want Marlon to drive get a link to the full day (Dec 30).
+FULL_DAY = {"en": ("Want Marlon to drive you?", "The full day takes you to Hollywood, Beverly Hills and Santa Monica in one day, with hotel pickup.", "See the full day"),
+            "es": ("¿Quieres que Marlon te lleve en auto?", "El día completo te lleva a Hollywood, Beverly Hills y Santa Monica en un solo día, y te recogemos en tu hotel.", "Ver el día completo")}
 
 
 def request_form(key, lang):
@@ -279,7 +284,7 @@ def request_form(key, lang):
     langs = "".join(f'<option value="{v}"{" selected" if c == lang else ""}>{t}</option>' for c, v, t in (("en", "English", "English"), ("es", "Spanish", "Espa&ntilde;ol")))
     return f"""<h2 class="tq-h2">{d['ask']}</h2>
    <p class="tq-sub">{F['sub']}</p>
-   <form class="tq-form" id="tq-form" novalidate data-tour="{t['label']}"{tp.data(key)}{tp.total_attrs(lang)} data-need="{F['need']}" aria-label="{d['ask']}">
+   <form class="tq-form" id="tq-form" novalidate data-tour="{t['label']}"{tp.data(tp.DAY[key])}{tp.total_attrs(lang)} data-need="{F['need']}" aria-label="{d['ask']}">
     <label>{F['date']}<input type="date" name="Preferred date" required></label>
     <label>{F['guests']}<select name="Guests">{opts}</select></label>
     <p class="tq-total is-wide" aria-live="polite"></p>
@@ -304,15 +309,16 @@ def embed(key, lang):
         f'<figure class="tq-q"><blockquote>{Q[q][lang][0]}</blockquote><figcaption><span aria-label="{L["stars"]}">&#9733;&#9733;&#9733;&#9733;&#9733;</span> {Q[q][lang][1]}</figcaption></figure>'
         for q in t["quotes"])
     faq = "".join(f"<details><summary>{q}</summary><p>{ans}</p></details>" for q, ans in d["faq"])
-    P = tp.PRICES[key]
-    ask = PRICE_FAQ[lang]
-    faq = f"<details><summary>{ask[0]}</summary><p>{ask[1].format(pp=P['pp'], n=P['min'], t=P['pp'] * P['min'])}</p></details>" + faq
+    day = tp.DAY[key]
+    ask = PRICE_FAQ[day][lang]
+    faq = f"<details><summary>{ask[0]}</summary><p>{ask[1].replace('{p}', str(tp.PRICES.get(day)))}</p></details>" + faq
     cam = ""
     if d.get("cam_h"):
         prints = "".join(f'<img {wh(CDN + p)}src="{CDN + p}" alt="{a(al)}" loading="lazy" decoding="async">' for p, al in zip(t["prints"], d["prints_alt"]))
         cam = (f'\n  <div class="tq-cam"><figure class="tq-ph"><img {wh(CDN + t["cam_img"])}src="{CDN + t["cam_img"]}" alt="{a(d["cam_alt"])}" loading="lazy" decoding="async"></figure>'
                f'<div><h2>{d["cam_h"]}</h2>' + "".join(f"<p>{p}</p>" for p in d["cam_p"])
                + f'<div class="tq-prints">{prints}</div></div></div>')
+    full = "" if t["car"] else f'\n  <p class="tq-note"><b>{FULL_DAY[lang][0]}</b> {FULL_DAY[lang][1]} <a href="{L["menu"]}#day-full">{FULL_DAY[lang][2]} &rarr;</a></p>'
     diy = d.get("diy") or DRIVE_DIY[lang]
     extra = f'\n  <p class="tq-note">{EXTRA_NOTE[(key, lang)]}</p>' if (key, lang) in EXTRA_NOTE else ""
     return f"""<!-- Tour page: {key} ({lang}). Words live here; look and form script: page-embeds/tour-page.css/.js @ {SHA[:7]}. Built by tools/build_tour_pages.py (Dec 9, 2026; Sunlit green Dec 14). -->
@@ -325,14 +331,14 @@ def embed(key, lang):
     <h1 class="tq-h1">{d['name']}</h1>
     <p class="tq-facts">{d['facts']}</p>
     <p class="tq-lead">{d['lead']}</p>
-    {tp.block(key, lang, "tq")}
+    {tp.block(day, lang, "tq")}
     <a class="tq-btn" href="#tq-book">{d['btn']}</a>
    </div>
    <figure class="tq-ph"><img {wh(CDN + t['img'])}src="{CDN + t['img']}" alt="{a(d['alt'])}" loading="eager" decoding="async" fetchpriority="high"></figure>
   </div>{cam}
   <h2 class="tq-h2">{L['stops_h']}</h2>
   <ol class="tq-stops">{stops}</ol>
-  <p class="tq-note">{note}</p>{extra}
+  <p class="tq-note">{note}</p>{extra}{full}
   <h2 class="tq-h2">{L['say_h']}</h2>
   <div class="tq-qs">{quotes}</div>
   <div class="tq-book" id="tq-book">

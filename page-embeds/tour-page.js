@@ -1,6 +1,6 @@
 /* Individual tour pages (Dec 9, 2026; calendars replaced by a request form Dec 26): tour cards, request form, FAQ and the EN | ES header switch.
    Words live in each page's Webflow embed; this file is loaded from jsDelivr pinned to a commit (tools/tour-assets-sha.txt).
-   Reads from <section id="tour">: data-en / data-es (twin pages); from #tq-form: data-tour (what Marlon sees in the request), data-price, data-min.
+   Reads from <section id="tour">: data-en / data-es (twin pages); from #tq-form: data-tour (what Marlon sees in the request), data-price (whole group), data-total (text).
    The private tours page uses the same form with a "Which tour?" list (Dec 30).
    The visible form lives in an embed, so Webflow does not handle it: on send we copy the answers into the hidden native Webflow form
    (#tour-native), let Webflow submit that one, then show the thank-you here. */
@@ -17,19 +17,15 @@
     /* No past days: today in Los Angeles, as YYYY-MM-DD */
     date.min = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Los_Angeles' });
 
-    /* Which tour: the "Which tour?" list on the private tours page, or the one tour of a tour page. Price x guests = total. */
+    /* Which tour: the "Which tour?" list on the private tours page, or the one tour of a tour page. One price for the whole group. */
     var list = form.elements['Which tour'], total = form.querySelector('.tq-total');
     function chosen() {
       var o = list ? list.options[list.selectedIndex] : form;
-      return { name: list ? o.value : form.getAttribute('data-tour'), price: +o.getAttribute('data-price'), min: +o.getAttribute('data-min') || 1, from: o.hasAttribute('data-from') };
+      return { name: list ? o.value : form.getAttribute('data-tour'), price: o.getAttribute('data-price') };
     }
     function sumUp() {
-      var c = chosen(); if (!total || !c.price) return;
-      var g = +form.elements.Guests.value, few = g < c.min, key = c.from ? (few ? 'frm1' : 'frm') : (few ? 'few' : 'many');
-      var v = { g: g, p: c.price, m: c.min, t: c.price * Math.max(g, c.min) };
-      total.textContent = form.getAttribute('data-t-' + key).replace(/\{(\w)\}/g, function (_, k) { return v[k]; });
+      var c = chosen(); if (total) total.textContent = c.price ? form.getAttribute('data-total').replace('{t}', c.price) : '';
     }
-    form.elements.Guests.addEventListener('change', sumUp);
     if (list) {
       list.addEventListener('change', function () { sumUp(); ga('tour_page_option', { option: list.value }); });
       document.querySelectorAll('[data-pick-tour]').forEach(function (b) {
@@ -60,7 +56,7 @@
       if (!native) { finish(false); return; }
       sending = true; btn.disabled = true; btn.textContent = btn.getAttribute('data-wait');
       var c = chosen(), sum = total && total.textContent;
-      var extra = { Tour: c.name + (sum ? ' (price shown: ' + sum + ')' : ''), Page: location.pathname };
+      var extra = { Tour: c.name + (sum ? ' (price shown: $' + c.price + ' for the group)' : ''), Page: location.pathname };
       [].forEach.call(native.elements, function (f) {
         if (!f.name || f.type === 'submit') return;
         if (extra[f.name]) f.value = extra[f.name]; else if (form.elements[f.name]) f.value = form.elements[f.name].value;

@@ -1,33 +1,29 @@
 """Private tour prices, in ONE place (Dec 30, 2026). Used by build_tour_pages.py and build_tours_sunlit.py.
-Marlon (Dec 30): prices come back as a price per person with a minimum number of people.
-SUGGESTED = True prints a red "suggested price" note next to every price. The numbers are Claude's suggestions
-until Marlon sets them; then put his numbers here, set SUGGESTED = False and run both builders."""
+Marlon (Dec 30, evening): two private tours, a half day and a full day, ONE price each for the whole group; he drives.
+SUGGESTED = True prints a red "suggested" note next to every price. The numbers are Claude's suggestions
+until Marlon sets them; then put his numbers here, set SUGGESTED = False and run both builders.
+(The per-person version from earlier that day is in git: commit 6384b41.)"""
 SUGGESTED = True
-PRICES = {"sunset": dict(pp=99, min=2), "date": dict(pp=99, min=2), "walk": dict(pp=79, min=2), "build": dict(pp=99, min=2, frm=True)}
-W = {"en": dict(per="per person", frm="From ", min="Minimum {n} people", todo="Suggested price. Marlon to confirm."),
-     "es": dict(per="por persona", frm="Desde ", min="M&iacute;nimo {n} personas", todo="Precio sugerido. Falta que Marlon lo confirme.")}
+PRICES = {"half": 399, "full": 699}
+# Tour pages: which price each one uses. The beach walk is on foot, so it has no set price.
+DAY = {"sunset": "half", "date": "half", "walk": None}
+W = {"en": dict(per="for your group", max="Up to 4 people, same price", todo="Suggested price. Marlon to confirm.", total="Total for your group: ${t}"),
+     "es": dict(per="para tu grupo", max="Hasta 4 personas, mismo precio", todo="Precio sugerido. Falta que Marlon lo confirme.", total="Total para tu grupo: ${t}")}
 
 
-def block(key, lang, cls):
+def block(day, lang, cls):
     """Price lines for a card or a page hero."""
-    p, w = PRICES[key], W[lang]
+    if not day:
+        return ""
+    w = W[lang]
     todo = f'<p class="{cls}-todo">{w["todo"]}</p>' if SUGGESTED else ""
-    return (f'<p class="{cls}-price">{w["frm"] if p.get("frm") else ""}${p["pp"]}<small>{w["per"]}</small></p>'
-            f'<p class="{cls}-min">{w["min"].format(n=p["min"])}</p>{todo}')
+    return f'<p class="{cls}-price">${PRICES[day]}<small>{w["per"]}</small></p><p class="{cls}-min">{w["max"]}</p>{todo}'
 
 
-def data(key):
-    p = PRICES[key]
-    return f' data-price="{p["pp"]}" data-min="{p["min"]}"' + (' data-from="1"' if p.get("frm") else "")
-
-
-# Total line under the guests field (filled by tour-page.js). {g} guests, {p} price, {m} minimum, {t} total.
-TOTAL = {"en": dict(many="{g} guests x ${p} = ${t}", few="1 guest. The minimum is {m} people, so the total is ${t}.", frm="{g} guests: from ${t}. Marlon confirms the price with your plan.",
-                    frm1="1 guest. The minimum is {m} people, so from ${t}. Marlon confirms the price with your plan."),
-         "es": dict(many="{g} personas x ${p} = ${t}", few="1 persona. El m&iacute;nimo es de {m} personas, as&iacute; que el total es ${t}.", frm="{g} personas: desde ${t}. Marlon confirma el precio con tu plan.",
-                    frm1="1 persona. El m&iacute;nimo es de {m} personas, as&iacute; que es desde ${t}. Marlon confirma el precio con tu plan.")}
+def data(day):
+    return f' data-price="{PRICES[day]}"' if day else ""
 
 
 def total_attrs(lang):
-    t = TOTAL[lang]
-    return "".join(f' data-t-{k}="{v}"' for k, v in t.items())
+    """Total line under the guests field (filled by tour-page.js)."""
+    return f' data-total="{W[lang]["total"]}"'
