@@ -45,8 +45,6 @@ X = {
 
 def card(c, L, rot):
     lang = L["lang"]
-    price = (f'<p class="tv-price">{c["price"]} <small>{c.get("per", L["per"])}</small></p>' if c["price"]
-             else f'<p class="tv-price is-ask">{L["build_price"]}</p>')
     fit = f'<p class="tv-fit"><b>{L["perfect"]}</b> {c["fit"]}</p>' if c.get("fit") else ""
     if c["k"] in v4.HREF[lang]:
         btn = f'<a class="tv-btn" href="{v4.HREF[lang][c["k"]]}">{L["book"]} &rarr;</a>'
@@ -60,7 +58,6 @@ def card(c, L, rot):
   <div class="tv-body">
    <h3 class="tv-name">{c['name']}</h3>
    <p class="tv-place">{c['place']}</p>
-   {price}
    <p class="tv-facts">{c['facts']}</p>
    {fit}
    <p class="tv-text">{c['text']}</p>

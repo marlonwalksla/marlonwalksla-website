@@ -104,9 +104,9 @@ T = {
   size_h="Group sizes and transport",
   size_intro="Walking, Metro, rideshare, a private van or a charter bus: I plan the transport around your itinerary.",
   modes=dict(car="Car or van", pin="Hotel pickup and drop-off", couple="Couples", family="Families", ride="Rideshare", metro="Metro", bus="Bus or vans"),
-  sizes=[("Small", "1 to 6", ["car", "pin"], ("Private tour rate", "<b>$89</b> per person", ""), '<a href="/los-angeles-tours">See private tours</a>'),
-         ("Medium", "7 to 12", ["ride", "metro"], ("From", "<b>$299</b> half day", "<b>$499</b> full day"), '<a href="#quote" data-pick="7 to 12">Quote a medium group</a>'),
-         ("Large", "13+", ["ride", "metro", "bus"], ("From", "<b>$399</b> half day", "<b>$699</b> full day"), '<a href="#quote" data-pick="13+">Quote a large group</a>')],
+  sizes=[("Small", "1 to 6", ["car", "pin"], '<a href="/los-angeles-tours">See private tours</a>'),
+         ("Medium", "7 to 12", ["ride", "metro"], '<a href="#quote" data-pick="7 to 12">Quote a medium group</a>'),
+         ("Large", "13+", ["ride", "metro", "bus"], '<a href="#quote" data-pick="13+">Quote a large group</a>')],
   rates="Transport, parking and tickets are billed at cost. Ask for agency rates on multi-day trips.",
   q_h="Tell me about your group", q_intro="I'll confirm the details within 24 hours and send a proposal and itinerary your guests will love.",
   f=dict(step="Step", back="Back", next="Next", send="Send request", wait="Sending...",
@@ -189,9 +189,9 @@ T = {
   size_h="Tamaño del grupo y transporte",
   size_intro="A pie, en Metro, en Uber, en van privada o en autobús chárter: planeo el transporte según su itinerario.",
   modes=dict(car="Carro o van", pin="Recogida y regreso al hotel", couple="Parejas", family="Familias", ride="Uber", metro="Metro", bus="Autobús o vans"),
-  sizes=[("Pequeño", "1 a 6", ["car", "pin"], ("Tarifa de tour privado", "<b>$89</b> por persona", ""), '<a href="/excursiones-los-angeles">Ver tours privados</a>'),
-         ("Mediano", "7 a 12", ["ride", "metro"], ("Desde", "<b>$299</b> medio día", "<b>$499</b> día completo"), '<a href="#quote" data-pick="7 a 12">Cotice un grupo mediano</a>'),
-         ("Grande", "13+", ["ride", "metro", "bus"], ("Desde", "<b>$399</b> medio día", "<b>$699</b> día completo"), '<a href="#quote" data-pick="13+">Cotice un grupo grande</a>')],
+  sizes=[("Pequeño", "1 a 6", ["car", "pin"], '<a href="/excursiones-los-angeles">Ver tours privados</a>'),
+         ("Mediano", "7 a 12", ["ride", "metro"], '<a href="#quote" data-pick="7 a 12">Cotice un grupo mediano</a>'),
+         ("Grande", "13+", ["ride", "metro", "bus"], '<a href="#quote" data-pick="13+">Cotice un grupo grande</a>')],
   rates="Transporte, estacionamiento y entradas se cobran al costo. Pida tarifas de agencia para viajes de varios días.",
   q_h="Cuénteme de su grupo", q_intro="Confirmo los detalles en 24 horas y le mando una propuesta y un itinerario que a sus viajeros les van a encantar.",
   f=dict(step="Paso", back="Atrás", next="Siguiente", send="Enviar", wait="Enviando...",
@@ -307,9 +307,9 @@ def build(lang):
         + "".join(f"<li>{icon(i)}<span><b>{b}</b>{x}</span></li>" for i, b, x in items) + "</ul></li>"
         for k, (h, items) in enumerate(t["steps"]))
     sizes = "".join(
-        f'<div class="ag-size {"sml"[k]}">' + (f'<span class="ag-badge">{t["pop_label"]}</span>' if k == 2 else '') + f'<div class="ag-size-top"><h3>{h}</h3><span class="ag-count">{icon("users")}{p}</span></div><ul class="ag-modes">'
-        + "".join(f'<li>{icon(m)}{t["modes"][m]}</li>' for m in ms) + f'</ul><p class="ag-price"><small>{note[0]}</small><span>{note[1]}</span><span>{note[2]}</span></p><p class="ag-go">{go}</p></div>'
-        for k, (h, p, ms, note, go) in enumerate(t["sizes"]))
+        f'<div class="ag-size {"sml"[k]}">' + (f'<span class="ag-badge">{t["pop_label"]}</span>' if k == 2 else '') + f'<div class="ag-size-top"><h3>{h}</h3><span class="ag-count">{icon("users")}{p}</span></div><ul class="ag-modes" style="margin-bottom:auto">'
+        + "".join(f'<li>{icon(m)}{t["modes"][m]}</li>' for m in ms) + f'</ul><p class="ag-go">{go}</p></div>'
+        for k, (h, p, ms, go) in enumerate(t["sizes"]))
     imgs = {"holly": (IMG_HOLLY, t["alt_holly"], t["holly_cap"], "-1.5deg;--frame:#F8CE9A;--cap:#1D242B;--tape:rgba(244,206,100,.78)"), "pier": (IMG_PIER, t["alt_pier"], t["pier_cap"], "1.2deg;--frame:#F8CE9A;--cap:#1D242B;--tape:rgba(244,206,100,.78);--lift:brightness(1.22) contrast(.94)")}
     cases = ""
     for k, c in enumerate(t["cases"]):

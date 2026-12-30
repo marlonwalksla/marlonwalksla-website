@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Los Angeles Tours page v4 (Dec 4, 2026): small private tours for couples, families and friends.
-- Dec 9 (round 2): driving tours are one price per group: Sunset Hike $189 (about 4 h), Date Night $189 (about 3 h), both in one day $289 (on the tour pages). Santa Monica and Venice Beach Walking Tour $69 pp.
+- Dec 30 (Marlon): no prices on the site. Guests ask, Marlon answers with a price. Cancellation is 48 hours everywhere.
 - Booking happens inside each card: the native Webflow form ("Private Tour Inquiry") moves into the
   card you tap, with that tour filled in. No standalone booking section, no food walk calendar
   (the food walk becomes a B2B group tour later).
@@ -37,27 +37,26 @@ T = {
   per="per person", book="Learn more", build_btn="Message Marlon", buildmsg="Hi Marlon, I want to build my own LA day", close="Close", perfect="Perfect for",
   cards=[
    dict(k="sunset", tone="orange", area="Hollywood", name="Hollywood Sign and Sunset Hike", place="Hollywood Sign + Walk of Fame + Griffith Observatory",
-        facts="About 4 hours &middot; timed for the sunset &middot; hotel pickup", price="$189", per="for your group", fit="friends and families who like a walk",
+        facts="About 4 hours &middot; timed for the sunset &middot; hotel pickup", fit="friends and families who like a walk",
         text="See the Hollywood Sign up close, hike the Boy Scout trail up to Griffith Observatory and watch the sun go down over the city. Want the Walk of Fame too? We park at Ovation Hollywood, where you can eat and take a break.",
         q="Marlon is a fun guide. As a lifetime resident of LA, he is very knowledgeable about the city's history and geography.", qby="Phil G., Google",
         alt="Guests at Griffith Observatory with the city behind them"),
    dict(k="date", tone="pink", area="Beverly Hills", name="Date Night in Beverly Hills", place="Rodeo Drive + Urban Light or The Grove",
-        facts="From 6 PM &middot; about 3 hours &middot; hotel pickup", price="$189", per="for your group", fit="couples",
+        facts="From 6 PM &middot; about 3 hours &middot; hotel pickup", fit="couples",
         text="Stroll Rodeo Drive and the lights of Beverly Hills, then finish at Urban Light or The Grove, your pick. Marlon drives, parks and takes the pictures.",
         q="He was so friendly and patient, my husband loved the little game.", qby="Dilek K., FreeTour.com",
         alt="A couple hugging under the lamps of Urban Light at night, on an instant photo"),
    dict(k="beach", tone="blue", area="Santa Monica + Venice", name="Santa Monica and Venice Beach Walking Tour", place="Santa Monica Pier to Venice Beach",
-        facts="1 to 5 PM &middot; walking &middot; ends at sunset in Venice", price="$69", fit="friends, couples and families who like to walk",
+        facts="1 to 5 PM &middot; walking &middot; ends at sunset in Venice", fit="friends, couples and families who like to walk",
         text="Walk from the Pier to Venice Beach with a local guide who is also your photographer, with instant photos along the way.",
         q="We went with our 8 and 10-year-old children, and it was a lot of fun.", qby="Valeria B., Google (translated from Spanish)",
         alt="Guests smiling on the pier at Santa Monica"),
    dict(k="build", tone="green", area="Anywhere in LA", name="Build your own day", place="Your stops, your pace",
-        facts="Any day &middot; you pick the hours &middot; hotel pickup", price=None, fit="birthdays and big plans",
+        facts="Any day &middot; you pick the hours &middot; hotel pickup", fit="birthdays and big plans",
         text="The Getty with the family, tacos, a birthday: tell Marlon what you want to see and he plans the day around you.",
         q="I booked him to lead a birthday tour for me and my friends and he went above and beyond.", qby="Kara F., Google",
         alt="Guests exploring Los Angeles with Marlon"),
   ],
-  build_price="Marlon sends you a price",
   form_h="Book", form_p="He replies within one business day. No payment now.",
   free_b="Free walking tour of Downtown LA", free_s="Every day &middot; 9:30 AM in Spanish, 12:30 PM in English &middot; tip-based", free_btn="Book the free tour",
   big="Coming with 10 or more, or planning a company outing?", big_a="Message Marlon", bigmsg="Hi Marlon, I'm planning a tour for a bigger group",
@@ -72,7 +71,7 @@ T = {
         ("pol2", "Team Ernesto on Olvera Street", "Four friends posing with their photo on Olvera Street", "He also set up fun games that kept everyone engaged and frenzied in competition.", "Addison R., Google"),
         ("pol3", "Ernesto at City Hall", "An Ernesto sticker on the railing in front of Los Angeles City Hall", "Marlon is a fun guide. He also plays fun games.", "Phil G., Google")],
   faq_h="Good to know", faq=[
-   ("How much does it cost?", "The Sunset Hike and Date Night in Beverly Hills are $189 each for your group (up to 4 guests in the car), or $289 for both in one day. The Santa Monica and Venice Beach Walking Tour is $69 per person. For a build-your-own day, Marlon sends you a price."),
+   ("How much does it cost?", "It depends on your group and the day you want. Tell Marlon what you want to see and he sends you a price. Asking is free, and you pay nothing now."),
    ("What is included?", "On the driving tours: your guide, hotel pickup, drop-off, all the driving and parking. The walking tour meets at the Third Street Promenade in Santa Monica. Tickets and food are not included."),
    ("When do the tours start?", "The Sunset Hike is timed so you reach the Observatory for the sunset. Date Night starts around 6 PM. The walking tour starts at 1 PM in winter and ends at sunset in Venice. Need another time? Ask Marlon."),
    ("Can we change the stops?", "Yes. Every tour is a starting point. Tell Marlon what matters to you and he plans around it."),
@@ -90,27 +89,26 @@ T = {
   per="por persona", book="Conoce el tour", build_btn="Escr&iacute;bele a Marlon", buildmsg="Hola Marlon, quiero armar mi propio d&iacute;a en LA", close="Cerrar", perfect="Ideal para",
   cards=[
    dict(k="sunset", tone="orange", area="Hollywood", name="Letrero de Hollywood y caminata al atardecer", place="Letrero de Hollywood + Paseo de la Fama + Observatorio Griffith",
-        facts="Unas 4 horas &middot; a la hora del atardecer &middot; te recogemos", price="$189", per="por grupo", fit="amigos y familias a quienes les gusta caminar",
+        facts="Unas 4 horas &middot; a la hora del atardecer &middot; te recogemos", fit="amigos y familias a quienes les gusta caminar",
         text="Ve el letrero de Hollywood de cerca, sube por el sendero Boy Scout hasta el Observatorio Griffith y mira c&oacute;mo se pone el sol sobre la ciudad. &iquest;Quieres ver tambi&eacute;n el Paseo de la Fama? Estacionamos en Ovation Hollywood, donde puedes comer y descansar.",
         q="Marlon es un gu&iacute;a divertido. Como vive en LA de toda la vida, sabe mucho de la historia y la geograf&iacute;a de la ciudad.", qby="Phil G., Google (traducido del ingl&eacute;s)",
         alt="Invitados en el Observatorio Griffith con la ciudad detr&aacute;s"),
    dict(k="date", tone="pink", area="Beverly Hills", name="Noche en Beverly Hills", place="Rodeo Drive + Urban Light o The Grove",
-        facts="Desde las 6 PM &middot; unas 3 horas &middot; te recogemos", price="$189", per="por grupo", fit="parejas",
+        facts="Desde las 6 PM &middot; unas 3 horas &middot; te recogemos", fit="parejas",
         text="Pasea por Rodeo Drive y las luces de Beverly Hills, y termina en Urban Light o The Grove, tú eliges. Marlon maneja, estaciona y les toma las fotos.",
         q="Fue muy amable y paciente, a mi esposo le encant&oacute; el juego.", qby="Dilek K., FreeTour.com (traducido del ingl&eacute;s)",
         alt="Una pareja abrazada bajo las l&aacute;mparas de Urban Light de noche, en una foto instant&aacute;nea"),
    dict(k="beach", tone="blue", area="Santa Monica + Venice", name="Walking tour por Santa Monica y Venice Beach", place="Del muelle de Santa Monica a Venice Beach",
-        facts="De 1 a 5 PM &middot; a pie &middot; termina al atardecer en Venice", price="$69", fit="amigos, parejas y familias a quienes les gusta caminar",
+        facts="De 1 a 5 PM &middot; a pie &middot; termina al atardecer en Venice", fit="amigos, parejas y familias a quienes les gusta caminar",
         text="Camina del muelle a Venice Beach con un gu&iacute;a local que tambi&eacute;n es tu fot&oacute;grafo, con fotos instant&aacute;neas en el camino.",
         q="Fuimos con nuestros hijos de 8 y 10 a&ntilde;os y fue muy divertido.", qby="Valeria B., Google",
         alt="Invitados sonriendo en el muelle de Santa Monica"),
    dict(k="build", tone="green", area="Cualquier lugar de LA", name="Arma tu d&iacute;a", place="Tus paradas, a tu ritmo",
-        facts="Cualquier d&iacute;a &middot; t&uacute; eliges las horas &middot; te recogemos", price=None, fit="cumplea&ntilde;os y planes grandes",
+        facts="Cualquier d&iacute;a &middot; t&uacute; eliges las horas &middot; te recogemos", fit="cumplea&ntilde;os y planes grandes",
         text="El Getty en familia, tacos, un cumplea&ntilde;os: dile a Marlon qu&eacute; quieres ver y &eacute;l planea el d&iacute;a para ti.",
         q="Lo contrat&eacute; para un tour de cumplea&ntilde;os para m&iacute; y mis amigos y dio mucho m&aacute;s de lo esperado.", qby="Kara F., Google (traducido del ingl&eacute;s)",
         alt="Invitados explorando Los &Aacute;ngeles con Marlon"),
   ],
-  build_price="Marlon te manda un precio",
   form_h="Reserva", form_p="Responde en un d&iacute;a h&aacute;bil. No pagas nada ahora.",
   free_b="Free tour por el centro de LA", free_s="Todos los d&iacute;as &middot; 9:30 AM en espa&ntilde;ol, 12:30 PM en ingl&eacute;s &middot; a propinas", free_btn="Reserva el free tour",
   big="&iquest;Vienen 10 o m&aacute;s, o es un paseo de empresa?", big_a="Escr&iacute;bele a Marlon", bigmsg="Hola Marlon, estoy planeando un tour para un grupo grande",
@@ -125,7 +123,7 @@ T = {
         ("pol2", "Equipo Ernesto en la calle Olvera", "Cuatro amigos posando con su foto en la calle Olvera", "Tambi&eacute;n organiz&oacute; juegos divertidos que mantuvieron a todos animados y compitiendo.", "Addison R., Google (traducido del ingl&eacute;s)"),
         ("pol3", "Ernesto en el City Hall", "Un sticker de Ernesto en el barandal frente al City Hall de Los &Aacute;ngeles", "Marlon es un gu&iacute;a divertido. Tambi&eacute;n pone juegos divertidos.", "Phil G., Google (traducido del ingl&eacute;s)")],
   faq_h="Bueno saber", faq=[
-   ("&iquest;Cu&aacute;nto cuesta?", "La caminata al atardecer y la Noche en Beverly Hills cuestan $189 cada una por grupo (hasta 4 personas en el auto), o $289 las dos en un día. El walking tour por Santa Monica y Venice Beach cuesta $69 por persona. Si armas tu d&iacute;a, Marlon te manda un precio."),
+   ("&iquest;Cu&aacute;nto cuesta?", "Depende de tu grupo y del d&iacute;a que quieras. Dile a Marlon qu&eacute; quieres ver y &eacute;l te manda un precio. Preguntar es gratis y no pagas nada ahora."),
    ("&iquest;Qu&eacute; incluye?", "En los tours en auto: tu gu&iacute;a, la recogida, el regreso al hotel, todo el manejo y el estacionamiento. El walking tour empieza en la Third Street Promenade de Santa Monica. Las entradas y la comida no est&aacute;n incluidas."),
    ("&iquest;A qu&eacute; hora empiezan?", "La caminata al atardecer est&aacute; pensada para llegar al Observatorio con la puesta de sol. La Noche en Beverly Hills empieza como a las 6 PM. El walking tour empieza a la 1 PM en invierno y termina al atardecer en Venice. &iquest;Otra hora? Preg&uacute;ntale a Marlon."),
    ("&iquest;Podemos cambiar las paradas?", "S&iacute;. Cada tour es un punto de partida. Dile a Marlon qu&eacute; es importante para ti y &eacute;l lo planea."),
@@ -214,7 +212,7 @@ def plain(v):
 
 def js_cards(L):
     names = {c["k"]: plain(c["name"]) for c in L["cards"]}
-    price = {c["k"]: (c["price"] + " " + plain(c.get("per", L["per"]))) if c["price"] else "Marlon quotes" for c in L["cards"]}
+    price = {c["k"]: (c["price"] + " " + plain(c.get("per", L["per"]))) if c.get("price") else "Marlon quotes" for c in L["cards"]}
     lbl = {"send": plain(L["send"]), "close": plain(L["close"])}
     return """<script>
 /* Tours v4b: "Book this tour" opens a pop-up with the native Webflow form (#private-tour-form, inside .mw-form-card)
@@ -269,10 +267,6 @@ def js_cards(L):
 
 
 def card(c, L, rot):
-    if c["price"]:
-        price = '<p class="tv-price">%s <small>%s</small></p>' % (c["price"], c.get("per", L["per"]))
-    else:
-        price = '<p class="tv-price is-ask">%s</p>' % L["build_price"]
     fit = f'<p class="tv-fit"><b>{L["perfect"]}</b> {c["fit"]}</p>' if c.get("fit") else ""
     if c["k"] in HREF[L["lang"]]:
         btn = f'<a class="tv-btn" href="{HREF[L["lang"]][c["k"]]}">{L["book"]} &rarr;</a>'
@@ -285,7 +279,6 @@ def card(c, L, rot):
   <div class="tv-body">
    <h2 class="tv-name">{c['name']}</h2>
    <p class="tv-place">{c['place']}</p>
-   {price}
    <p class="tv-facts">{c['facts']}</p>
    {fit}
    <p class="tv-text">{c['text']}</p>

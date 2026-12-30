@@ -53,8 +53,7 @@ def wh(url):
 # Dec 14, 2026: notes added in Webflow after Dec 9, kept here so a rebuild does not drop them.
 EXTRA_NOTE = {("sunset", "en"): "Bring comfortable shoes and water. If extreme heat or rain is expected, Marlon messages your group before the tour and you decide together."}
 
-# What each tour costs the group (None = priced per person on the page).
-PRICE = {"sunset": 189, "date": 189, "full": 289, "walk": None}
+# No prices on the site (Marlon, Dec 30, 2026): guests ask, Marlon answers with the price.
 
 
 def money(x):
@@ -64,13 +63,13 @@ def money(x):
 UI = {
  "en": dict(menu="/los-angeles-tours", back="All tours", pick="Pick your tour", just="Just this tour",
    wa_q="Want something different, or a bigger group?", wa_a="Message Marlon",
-   pay_day="No payment now. Marlon will contact you with the payment details. Free cancellation up to 48 hours before.",
+   pay_day="No payment now. Marlon will contact you with the price and payment details. Free cancellation up to 48 hours before.",
    group="for your group", stops_h="What you'll do", say_h="What guests say", faq_h="Good to know",
    diy_h="Rather explore on your own?", diy_a="Open the free LA Tourist guide", guide="/guides/la-tourist",
    stars="5 stars", lang="en"),
  "es": dict(menu="/excursiones-los-angeles", back="Todos los tours", pick="Elige tu tour", just="Solo este tour",
    wa_q="¿Quieres algo distinto, o son un grupo más grande?", wa_a="Escríbele a Marlon",
-   pay_day="No pagas nada ahora. Marlon te contacta con los detalles del pago. Cancelación gratis hasta 48 horas antes.",
+   pay_day="No pagas nada ahora. Marlon te contacta con el precio y los detalles del pago. Cancelación gratis hasta 48 horas antes.",
    group="por grupo", stops_h="Qué vas a hacer", say_h="Lo que dicen los invitados", faq_h="Bueno saberlo",
    diy_h="¿Prefieres ir por tu cuenta?", diy_a="Abre la guía gratis Turista en LA", guide="/guias/turista-en-la",
    stars="5 estrellas", lang="es"),
@@ -81,14 +80,14 @@ FORM = {
  "en": dict(sub="Let's plan your day in LA! Tell Marlon when you're coming, and he'll write back to plan it with you.",
    date="Your day", guests="How many guests?", lang="Tour language", name="Your name", email="Email", wa="WhatsApp or phone", opt="optional",
    notes="Anything Marlon should know?", send="Send my request", wait="Sending...",
-   pay="No payment now. Marlon will contact you with the payment details. Free cancellation up to 48 hours before.",
+   pay="No payment now. Marlon will contact you with the price and payment details. Free cancellation up to 48 hours before.",
    done_h="Thank you!", done="Marlon got your request and can't wait to show you LA. He'll write back to plan the day with you.",
    fail="That didn't go through. Try again, or message Marlon on WhatsApp.",
    need="Add your name, your email and the day you want.", ern="Ernesto the pi&ntilde;ata donkey ready for a hike"),
  "es": dict(sub="&iexcl;Planeemos tu d&iacute;a en LA! Dile a Marlon cu&aacute;ndo vienes y te escribe para planearlo contigo.",
    date="Tu d&iacute;a", guests="&iquest;Cu&aacute;ntas personas?", lang="Idioma del tour", name="Tu nombre", email="Correo", wa="WhatsApp o tel&eacute;fono", opt="opcional",
    notes="&iquest;Algo que Marlon deba saber?", send="Enviar mi solicitud", wait="Enviando...",
-   pay="No pagas nada ahora. Marlon te contacta con los detalles del pago. Cancelaci&oacute;n gratis hasta 48 horas antes.",
+   pay="No pagas nada ahora. Marlon te contacta con el precio y los detalles del pago. Cancelaci&oacute;n gratis hasta 48 horas antes.",
    done_h="&iexcl;Gracias!", done="Marlon recibi&oacute; tu solicitud y tiene muchas ganas de mostrarte LA. Te va a escribir para planear el d&iacute;a contigo.",
    fail="No se pudo enviar. Intenta otra vez o escr&iacute;bele a Marlon por WhatsApp.",
    need="Pon tu nombre, tu correo y el d&iacute;a que quieres ir.", ern="Ernesto, el burrito pi&ntilde;ata, listo para la caminata"),
@@ -144,7 +143,7 @@ TOURS = {
      add_t="Add Date Night in Beverly Hills", add_line="After the sunset, Rodeo Drive and Urban Light or The Grove at night.", add_time="About 6 hours in all",
      faq=DRIVE_FAQ["en"],
      seo=("Hollywood Sign and Sunset Hike Tour | MarlonWalksLA",
-          "Private Hollywood Sign and Griffith Observatory sunset hike with hotel pickup. About 4 hours, $189 for your group of up to 4, in English or Spanish.")),
+          "Private Hollywood Sign and Griffith Observatory sunset hike with hotel pickup. About 4 hours, for groups of up to 4, in English or Spanish.")),
    es=dict(ask="Caminatas al atardecer a pedido", name="Letrero de Hollywood y caminata al atardecer", time="Unas 4 horas",
      facts="Unas 4 horas &middot; a la hora del atardecer &middot; te recogemos &middot; hasta 4 personas",
      btn="Únete a la caminata",
@@ -159,7 +158,7 @@ TOURS = {
      add_t="Agrega la Noche en Beverly Hills", add_line="Después del atardecer, Rodeo Drive y Urban Light o The Grove de noche.", add_time="Unas 6 horas en total",
      faq=DRIVE_FAQ["es"],
      seo=("Letrero de Hollywood y Caminata al Atardecer | MarlonWalksLA",
-          "Tour privado al letrero de Hollywood y al Observatorio Griffith al atardecer, te recogemos en tu hotel. Unas 4 horas, $189 por grupo de hasta 4, en español."))),
+          "Tour privado al letrero de Hollywood y al Observatorio Griffith al atardecer, te recogemos en tu hotel. Unas 4 horas, para grupos de hasta 4, en español."))),
 
  "date": dict(tone="pink", label="Date Night", add="full", quotes=["dilek", "juan"],
    img="6ae45115ea1a111698dba65e_private%20urban%20lights.avif",
@@ -177,7 +176,7 @@ TOURS = {
      faq=DRIVE_FAQ["en"][:3] + [("What about dinner?", "Dinner is not included. Marlon can suggest a spot near Rodeo Drive, Urban Light or The Grove."),
                                 ("Can we bring friends?", "Yes. Up to 4 guests in the car, one price for the group. A double date works too.")],
      seo=("Date Night in Beverly Hills Tour | MarlonWalksLA",
-          "Private date night: the Beverly Hills sign, Rodeo Drive and Urban Light or The Grove at night, with hotel pickup. About 3 hours, $189 for your group of up to 4.")),
+          "Private date night: the Beverly Hills sign, Rodeo Drive and Urban Light or The Grove at night, with hotel pickup. About 3 hours, for groups of up to 4.")),
    es=dict(ask="Noches en Beverly Hills a pedido", name="Noche en Beverly Hills", time="Unas 3 horas",
      facts="Desde las 6 PM &middot; unas 3 horas &middot; te recogemos &middot; hasta 4 personas",
      btn="Planea tu noche",
@@ -191,7 +190,7 @@ TOURS = {
      faq=DRIVE_FAQ["es"][:3] + [("¿Y la cena?", "La cena no está incluida. Marlon te puede recomendar un lugar cerca de Rodeo Drive, Urban Light o The Grove."),
                                 ("¿Podemos invitar a amigos?", "Sí. Hasta 4 personas en el auto, un solo precio por grupo. También sirve para una cita doble.")],
      seo=("Noche en Beverly Hills: Tour Privado | MarlonWalksLA",
-          "Tour privado de noche: el letrero de Beverly Hills, Rodeo Drive y Urban Light o The Grove, te recogemos en tu hotel. Unas 3 horas, $189 por grupo de hasta 4."))),
+          "Tour privado de noche: el letrero de Beverly Hills, Rodeo Drive y Urban Light o The Grove, te recogemos en tu hotel. Unas 3 horas, para grupos de hasta 4."))),
 
  # Was "Beach Day" (driving). Dec 8: a walking tour, no hotel pickup. Dec 9 (Marlon): 1 to 5 PM in winter, ending at sunset
  # in Venice; itinerary from his Dec 5 Strava walk; photos from the Dec 5 group (permission standing for his uploads).
@@ -201,7 +200,7 @@ TOURS = {
    prints=["6b19185d0ce585a3032b74e9_print-santa-monica-route-66-family.webp", "6b19185d1d645c57e28cedfd_print-santa-monica-pier-railing.webp",
            "6b19185d5ece6462a34a21de_print-venice-beach-family-sunset.webp"],
    slug={"en": "santa-monica-venice-beach-walking-tour", "es": "tour-a-pie-santa-monica-venice-beach"},
-   en=dict(ask="Beach walks by request", name="Santa Monica and Venice Beach Walking Tour", price="$69", per="per person",
+   en=dict(ask="Beach walks by request", name="Santa Monica and Venice Beach Walking Tour",
      facts="About 4 hours &middot; about 4.5 flat miles &middot; starts at the Third Street Promenade &middot; ends at sunset in Venice",
      btn="Join the walk",
      lead="Walk from Santa Monica to Venice Beach with a local guide who is also your photographer. The Pier, the beach path and the Venice boardwalk, with instant photos along the way, ending with the sunset on Venice Beach.",
@@ -229,8 +228,8 @@ TOURS = {
           ("How many people can come?", "The form is for up to 4 guests. Coming with more? Message Marlon.")],
      diy="Our free LA Tourist guide has the Santa Monica Pier and Venice Beach, with directions and tips, so you can walk it at your own pace.",
      seo=("Santa Monica and Venice Beach Walking Tour | MarlonWalksLA",
-          "Walk from the Santa Monica Pier to Venice Beach with a local guide, with instant photos along the way. About 4 hours, $69 per person, English or Spanish.")),
-   es=dict(ask="Caminatas por la playa a pedido", name="Walking tour por Santa Monica y Venice Beach", price="$69", per="por persona",
+          "Walk from the Santa Monica Pier to Venice Beach with a local guide, with instant photos along the way. About 4 hours, in English or Spanish.")),
+   es=dict(ask="Caminatas por la playa a pedido", name="Walking tour por Santa Monica y Venice Beach",
      facts="Unas 4 horas &middot; unas 4.5 millas planas &middot; empieza en la Third Street Promenade &middot; termina al atardecer en Venice",
      btn="Únete al tour",
      lead="Camina de Santa Monica a Venice Beach con un guía local que también es tu fotógrafo. El muelle, el camino junto a la playa y el malecón de Venice, con fotos instantáneas en el camino y el atardecer en Venice Beach para cerrar.",
@@ -258,7 +257,7 @@ TOURS = {
           ("¿Cuántos pueden venir?", "El formulario es para hasta 4 personas. ¿Son más? Escríbele a Marlon.")],
      diy="Nuestra guía gratis Turista en LA tiene el muelle de Santa Monica y Venice Beach, con cómo llegar y consejos, para que lo camines a tu ritmo.",
      seo=("Walking Tour por Santa Monica y Venice Beach | MarlonWalksLA",
-          "Camina del muelle de Santa Monica a Venice Beach con un guía local y fotos instantáneas en el camino. Unas 4 horas, $69 por persona, en español."))),
+          "Camina del muelle de Santa Monica a Venice Beach con un guía local y fotos instantáneas en el camino. Unas 4 horas, en español."))),
 }
 
 
@@ -267,21 +266,20 @@ def a(s):
     return html.escape(html.unescape(s), quote=True)
 
 
-def option(L, key, title, name, time, price, on):
+def option(L, key, title, name, time, on):
     return (f'<button type="button" class="tq-opt{" is-on" if on else ""}" role="radio" aria-checked="{"true" if on else "false"}" data-pick="{key}">'
-            f'<b>{title}</b><span>{name}</span><i>{time}</i><em>{price}</em></button>')
+            f'<b>{title}</b><span>{name}</span><i>{time}</i></button>')
 
 
 def request_form(key, lang, choice):
     t, d, F = TOURS[key], TOURS[key][lang], FORM[lang]
-    price = f"${PRICE[key]}" if PRICE[key] else d["price"] + " per person"
-    both = f' data-tour-full="Full Day: Sunset Hike + Date Night (${PRICE["full"]})"' if t["add"] else ""
+    both = f' data-tour-full="Full Day: Sunset Hike + Date Night"' if t["add"] else ""
     pay = F["pay"] if t["add"] else UI[lang]["pay_day"]
     opts = "".join(f"<option>{n}</option>" for n in (1, 2, 3, 4))
     langs = "".join(f'<option value="{v}"{" selected" if c == lang else ""}>{t}</option>' for c, v, t in (("en", "English", "English"), ("es", "Spanish", "Espa&ntilde;ol")))
     return f"""<h2 class="tq-h2">{d['ask']}</h2>
    <p class="tq-sub">{F['sub']}</p>{choice}
-   <form class="tq-form" id="tq-form" novalidate data-tour="{t['label']} ({price})"{both} data-need="{F['need']}" aria-label="{d['ask']}">
+   <form class="tq-form" id="tq-form" novalidate data-tour="{t['label']}"{both} data-need="{F['need']}" aria-label="{d['ask']}">
     <label>{F['date']}<input type="date" name="Preferred date" required></label>
     <label>{F['guests']}<select name="Guests">{opts}</select></label>
     <label>{F['name']}<input type="text" name="Name" autocomplete="name" required></label>
@@ -299,8 +297,6 @@ def request_form(key, lang, choice):
 
 def embed(key, lang):
     t, L, d = TOURS[key], UI[lang], TOURS[key][lang]
-    price = d.get("price") or money(PRICE[key])
-    per = d.get("per") or L["group"]
     stops = "".join(f"<li><b>{s[0]}</b><em>{s[2]}</em><span>{s[1]}</span></li>" for s in d["stops"])
     note = d.get("note") or (DRIVE_NOTE[lang] if t["add"] else "")
     quotes = "".join(
@@ -310,8 +306,8 @@ def embed(key, lang):
     choice = ""
     if t["add"]:
         choice = ('\n   <div class="tq-choice" role="radiogroup" aria-label="' + L["pick"] + '">'
-                  + option(L, "tour", L["just"], d["name"], d["time"], f'{money(PRICE[key])} {L["group"]}', True)
-                  + option(L, "full", d["add_t"], d["add_line"], d["add_time"], f'{money(PRICE[t["add"]])} {L["group"]}', False)
+                  + option(L, "tour", L["just"], d["name"], d["time"], True)
+                  + option(L, "full", d["add_t"], d["add_line"], d["add_time"], False)
                   + '</div>')
     cam = ""
     if d.get("cam_h"):
@@ -329,7 +325,6 @@ def embed(key, lang):
   <div class="tq-hero">
    <div class="tq-txt">
     <h1 class="tq-h1">{d['name']}</h1>
-    <p class="tq-price">{price} <small>{per}</small></p>
     <p class="tq-facts">{d['facts']}</p>
     <p class="tq-lead">{d['lead']}</p>
     <a class="tq-btn" href="#tq-book">{d['btn']}</a>
