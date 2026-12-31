@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 from answer_words import PAGES  # noqa: E402
 from answer_words_more import MORE  # noqa: E402
+from answer_words_rain import RAINY  # noqa: E402
 
 GH = "https://cdn.jsdelivr.net/gh/marlonwalksla/marlonwalksla-website@"
 SITE = "https://www.marlonwalksla.com"
@@ -119,7 +120,7 @@ def head(d):
             + ("<script>document.documentElement.lang='es';</script>\n" if d["lang"] == "es" else ""))
 
 
-ALL = PAGES + MORE
+ALL = PAGES + MORE + RAINY
 SLUGS = {d["slug"]: d["twin"] for d in ALL}
 for d in ALL:
     assert SLUGS[d["twin"]] == d["slug"] and d["soft"][1][1:] in SLUGS
