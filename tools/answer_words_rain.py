@@ -32,7 +32,7 @@ RAIN = {
    ("faq", "faq", "Good to know", [
      ("What should I skip in the rain?", "The Hollywood Sign hike and the beach. Save them for a clear day.", "Marlon: anything else you would skip?"),
      ("Is it a good plan if I'm alone?", "Yes. A museum, a movie and a comedy show all work with one ticket.", ""),
-     ("How do I get around?", 'Leave extra time, because traffic slows down in the rain. See <a href="/los-angeles-without-a-car">LA without a car</a>. If there is a flood warning, stay close to where you\'re staying.', "")])],
+     ("How do I get around?", 'Avoid driving if possible, and take the Metro. If you do drive, slow down and turn on your headlights. See <a href="/los-angeles-without-a-car">LA without a car</a>. If there is a flood warning, stay close to where you\'re staying.', "")])],
   end="Back when the sun is out?", end_p="Historic Downtown LA with Marlon. 2.5 hours, 9 stops. Tip-based.",
   btn=FREE["en"], soft=("LA without a car", "/los-angeles-without-a-car"),
   seo="What to Do in Los Angeles When It Rains | MarlonWalksLA",
@@ -58,7 +58,7 @@ RAIN = {
    ("faq", "faq", "Bueno saberlo", [
      ("¿Qué dejo para otro día?", "La caminata al letrero de Hollywood y la playa. Guárdalas para un día despejado.", "Marlon: ¿qué más dejarías para otro día?"),
      ("¿Funciona si viajo por mi cuenta?", "Sí. Un museo, una película y un show de comedia funcionan con un solo boleto.", ""),
-     ("¿Cómo me muevo?", 'Sal con más tiempo, porque el tráfico es más lento con lluvia. Mira <a href="/los-angeles-sin-auto">Los Ángeles sin auto</a>. Si hay alerta de inundación, quédate cerca de donde te hospedas.', "")])],
+     ("¿Cómo me muevo?", 'Si puedes, evita manejar y usa el Metro. Si manejas, baja la velocidad y prende las luces. Mira <a href="/los-angeles-sin-auto">Los Ángeles sin auto</a>. Si hay alerta de inundación, quédate cerca de donde te hospedas.', "")])],
   end="¿Vuelves cuando salga el sol?", end_p="El centro histórico de Los Ángeles con Marlon, en español. 2.5 horas, 9 paradas, basado en propinas.",
   btn=FREE["es"], soft=("Los Ángeles sin auto", "/los-angeles-sin-auto"),
   seo="Qué Hacer en Los Ángeles Cuando Llueve | MarlonWalksLA",
