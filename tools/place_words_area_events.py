@@ -11,7 +11,7 @@ RECHECK before go-live:
 - Cruise terminal: Vincent Thomas Bridge closure, West Harbor openings and the J Line stop were not checked.
 - Olympic dates and venues (July 14 to 30, Paralympics August 15 to 27, 2028) are from memory, not from a page read today. So is Anime Expo's usual week and the Auto Show's month.
 NOT source-checked: all history lines, photo angles, statues, public art at Intuit Dome, the marathon route by neighborhood and the finish in Century City.
-ROSE PARADE STORM (checked Dec 30, 2026, about 11:45 AM LA): no decision yet; tournamentofroses.com/weather-updates/, cbsnews.com/losangeles. Trains: thesource.metro.net. After Jan 3, 2027 remove the 'Storm update' fact and recheck the trains, prices and Floatfest for 2028.
+ROSE PARADE STORM (checked Dec 30, 2026, about 6:25 PM LA): postponed, Saturday Jan 2 is the goal but not confirmed, next update Thu Dec 31 noon (espn.com, coloradoboulevard.net); tournamentofroses.com/weather-updates/, cbsnews.com/losangeles. Trains: thesource.metro.net. After Jan 3, 2027 remove the 'Storm update' fact and recheck the trains, prices and Floatfest for 2028.
 NAMES: Super Bowl, Olympics, LA28, Rose Parade and all team names are protected. Used in plain text only. No logos, no team art, nothing that looks like an official partner. Ask a lawyer before ads use them.
 Photos: none.
 """
@@ -174,7 +174,7 @@ M = [
   desc="LA cruise port guide: the San Pedro terminal address, $24 a day parking, how far it is from LAX, where bags can go and what to do before or after a cruise."),
 
  dict(slug="rose-parade-guide", title="Rose Parade Guide: Where to Watch, Metro and Rules", h1="Rose Parade", sub="Pasadena, every New Year's morning. How to see it for free.", hero=None,
-  go="Before you go", facts=[("Storm update", "A big storm is coming for January 1, 2027: heavy rain, strong wind and maybe lightning. On December 30 at 10:30 AM, the parade was still set for Friday at 8 AM, but the organizers were deciding if they should move it. " + L("https://tournamentofroses.com/weather-updates/", "Read their latest update") + " before you go."),
+  go="Before you go", facts=[("Storm update", "There's no parade on Friday, January 1, 2027. The storm is too strong. The organizers are trying for Saturday, January 2, but it's not confirmed yet. They'll say more on Thursday, December 31, at noon. " + L("https://tournamentofroses.com/weather-updates/", "Check here") + " before you go. The times below are for a normal year."),
    ("If it rains", "No umbrellas on the route or in the seats. Bring a poncho, a hat and dry socks. You don't get your money back for rain."), ("When", "January 1, 8 AM. If it's a Sunday, it moves to Monday."), ("Cost", "Free from the sidewalk. Seats are $82 to $133."), ("Where", "Colorado Blvd, Pasadena. The whole route is 5.5 miles."), ("Metro", "The A Line runs all night on December 31. Get off at Memorial Park, Del Mar, Lake or Allen."),
    ("Saving a spot", "From noon on December 31. Someone has to stay with your things. No tents."), ("Roads", "Colorado Blvd closes at 10 PM on December 31. Cars left there get towed."), ("Dogs", "Not on the route."), ("Bring", "Warm clothes, a blanket and breakfast. It's cold at 5 AM."), ("Time", "The parade takes about 2 hours.")],
   one="Everything on the floats has to be covered with flowers, seeds or something else from nature. You have to see it up close.",
@@ -182,7 +182,7 @@ M = [
   shots=[N("A float up close", "Look for the seeds and petals. Best at Floatfest."), N("The mountains", "Look east down Colorado Blvd in the morning."), N("The bands", "Get low and wait for the front row."), N("The bomber", "A plane usually flies over at the start. Have your camera ready.")],
   acts=[N("Watch them build it", "In the last days of December you can see people glue the flowers on."), N("Stay for lunch", "Old Pasadena is right there. " + L("/old-pasadena-guide", "See the guide") + "."), N("Go to the game", "The " + L("/rose-bowl-guide", "Rose Bowl") + " is the same day, with its own ticket.")],
   see=[("The horses", "Riders in costume, between the floats."), ("The marching bands", "They come from all over the world."), ("The Rose Queen", "And her court, on their own float.")],
-  years=[("1890", "A hunting club has the first one, to show off the flowers in January."), ("1902", "The first football game. Michigan beats Stanford so badly that it doesn't come back until 1916."), ("1923", "The game moves to the new Rose Bowl.")],
+  years=[("1890", "A hunting club has the first one, to show off the flowers in January."), ("1902", "The first football game. Michigan beats Stanford so badly that it doesn't come back until 1916."), ("1923", "The game moves to the new Rose Bowl."), ("2027", "A storm moves the parade for the first time ever.")],
   end_h="Explore LA with Marlon", end_p="In town for New Year's? " + DTLA, btn=FREE, ask="have you been to the parade? Where did you stand?",
   desc="Rose Parade guide: where to watch for free, seat prices, the Metro stops, rules for saving a spot, and how to see the floats up close after."),
 ]
