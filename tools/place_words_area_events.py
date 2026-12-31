@@ -11,7 +11,7 @@ RECHECK before go-live:
 - Cruise terminal: Vincent Thomas Bridge closure, West Harbor openings and the J Line stop were not checked.
 - Olympic dates and venues (July 14 to 30, Paralympics August 15 to 27, 2028) are from memory, not from a page read today. So is Anime Expo's usual week and the Auto Show's month.
 NOT source-checked: all history lines, photo angles, statues, public art at Intuit Dome, the marathon route by neighborhood and the finish in Century City.
-ROSE PARADE STORM (checked Dec 30, 2026, about 6:25 PM LA): postponed, Saturday Jan 2 is the goal but not confirmed, next update Thu Dec 31 noon (espn.com, coloradoboulevard.net); tournamentofroses.com/weather-updates/, cbsnews.com/losangeles. Trains: thesource.metro.net. After Jan 3, 2027 remove the 'Storm update' fact and recheck the trains, prices and Floatfest for 2028.
+ROSE PARADE STORM (checked Dec 31, 2026, about 12:50 PM LA): postponed; Saturday Jan 2 at 8 AM per the mayor (pasadenanow.com, Dec 31). The organizers' noon Dec 31 statement could not be read yet; tournamentofroses.com/weather-updates/, cbsnews.com/losangeles. Trains: thesource.metro.net. After Jan 3, 2027 remove the 'Storm update' fact and recheck the trains, prices and Floatfest for 2028.
 NAMES: Super Bowl, Olympics, LA28, Rose Parade and all team names are protected. Used in plain text only. No logos, no team art, nothing that looks like an official partner. Ask a lawyer before ads use them.
 Photos: none.
 """
@@ -174,7 +174,7 @@ M = [
   desc="LA cruise port guide: the San Pedro terminal address, $24 a day parking, how far it is from LAX, where bags can go and what to do before or after a cruise."),
 
  dict(slug="rose-parade-guide", title="Rose Parade Guide: Where to Watch, Metro and Rules", h1="Rose Parade", sub="Pasadena, every New Year's morning. How to see it for free.", hero=None,
-  go="Before you go", facts=[("Storm update", "There's no parade on Friday, January 1, 2027. The storm is too strong. The organizers are trying for Saturday, January 2, but it's not confirmed yet. They'll say more on Thursday, December 31, at noon. " + L("https://tournamentofroses.com/weather-updates/", "Check here") + " before you go. The times below are for a normal year."),
+  go="Before you go", facts=[("Storm update", "There's no parade on Friday, January 1, 2027. The storm is too strong. The plan is Saturday, January 2, at 8 AM, the mayor of Pasadena says. Colorado Blvd stays open on December 31. " + L("https://tournamentofroses.com/weather-updates/", "Check with the organizers") + " before you go. The times below are for a normal year."),
    ("If it rains", "No umbrellas on the route or in the seats. Bring a poncho, a hat and dry socks. You don't get your money back for rain."), ("When", "January 1, 8 AM. If it's a Sunday, it moves to Monday."), ("Cost", "Free from the sidewalk. Seats are $82 to $133."), ("Where", "Colorado Blvd, Pasadena. The whole route is 5.5 miles."), ("Metro", "The A Line runs all night on December 31. Get off at Memorial Park, Del Mar, Lake or Allen."),
    ("Saving a spot", "From noon on December 31. Someone has to stay with your things. No tents."), ("Roads", "Colorado Blvd closes at 10 PM on December 31. Cars left there get towed."), ("Dogs", "Not on the route."), ("Bring", "Warm clothes, a blanket and breakfast. It's cold at 5 AM."), ("Time", "The parade takes about 2 hours.")],
   one="Everything on the floats has to be covered with flowers, seeds or something else from nature. You have to see it up close.",
