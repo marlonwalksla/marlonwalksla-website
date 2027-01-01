@@ -1,20 +1,42 @@
 #!/usr/bin/env python3
-"""Santa Monica and Venice Beach map (Jan 1, 2027): page-embeds/maps/santa-monica-venice-map.webp, used by the beach tour pages.
+"""Santa Monica and Venice Beach map, park-map style (Dec 31, 2026 LA; Marlon asked for the clarity of the Zion park map):
+page-embeds/maps/santa-monica-venice-map-en.webp and -es.webp, used by the beach tour pages and the picture Marlon texts.
+The map is turned so the coast runs top to bottom (see the north arrow); distances stay true.
 Streets: Overture Maps tiles (OpenStreetMap data), read from a pickle made by the itinerary tool
 (/mnt/project-files/itineraries/2026-12-31-pareja-ecuador/source/get-map-tiles.py, zoom 14, this area).
-Route: Google walking directions, one polyline per leg. Run: build_beach_map.py <tiles.pkl> <out.html>, then screenshot .map."""
+Route: Google walking directions, one polyline per leg. Lot addresses: City of Santa Monica beach lot map, LA County Beaches and Harbors.
+Run: build_beach_map.py <tiles.pkl> <outdir> [fonts dir], then screenshot .map in map-en.html and map-es.html."""
 import math, pickle, sys
-W, H = 900, 790
-L0, L1 = -118.5127, -118.4605
-k = W / (L1 - L0)
-my = lambda la: math.degrees(math.asinh(math.tan(math.radians(la))))
-top = my(34.0192)
-P = lambda la, lo: ((lo - L0) * k, (top - my(la)) * k)
-# number, lat, lon, label, label side
-PINS = [(1, 34.01545, -118.49590, "Third Street Promenade", "r"), (2, 34.01390, -118.49850, "Palisades Park", "l"),
-        (3, 34.00883, -118.49791, "Santa Monica Pier", "b"), (4, 33.99249, -118.47858, "Venice Boardwalk", "l"),
-        (5, 33.98707, -118.47555, "Venice Skate Park", "l"), (6, 33.98769, -118.47228, "Venice Sign", "r"),
-        (7, 33.98517, -118.47262, "Muscle Beach", "l"), (8, 33.98460, -118.46760, "Venice Canals", "b")]
+from PIL import ImageFont
+W, H, STRIP = 960, 1640, 92
+SC, ROT, C0, OX, OY = .318, math.radians(40.5), (34.0155, -118.4959), 575, 205  # px per metre, turn, anchor place and where it sits
+FONTS = "/tmp/bm/fonts"
+LIL = "i7dPIFZ9Zz-WBtRtedDbUEY.ttf"
+GREEN, DARK, INK = "#1F7A3D", "#155C2C", "#1D242B"
+
+
+def P(la, lo):
+    x, y = (lo - C0[1]) * 92020 * SC, -(la - C0[0]) * 110920 * SC
+    return OX + x * math.cos(ROT) - y * math.sin(ROT), OY + x * math.sin(ROT) + y * math.cos(ROT)
+
+
+# number: lat, lon, flag x, flag y, {lang: lines}, icons
+STOPS = [(34.01545, -118.49590, 616, 24, {"en": ["Third Street", "Promenade"], "es": ["Third Street", "Promenade"]}, "sf"),
+         (34.01390, -118.49850, 112, 30, {"en": ["Palisades", "Park"], "es": ["Palisades", "Park"]}, "r"),
+         (34.00883, -118.49791, 520, 430, {"en": ["Santa Monica", "Pier"], "es": ["Muelle de", "Santa Monica"]}, "fr"),
+         (33.99249, -118.47858, 590, 930, {"en": ["Venice Beach", "Boardwalk"], "es": ["Malec\u00f3n de", "Venice Beach"]}, "sf"),
+         (33.98707, -118.47555, 590, 1112, {"en": ["Venice", "Skate Park"], "es": ["Venice", "Skate Park"]}, ""),
+         (33.98769, -118.47228, 590, 1244, {"en": ["Venice", "Sign"], "es": ["Letrero", "de Venice"]}, ""),
+         (33.98517, -118.47262, 590, 1376, {"en": ["Muscle", "Beach"], "es": ["Muscle", "Beach"]}, ""),
+         (33.98460, -118.46760, 590, 1508, {"en": ["Venice", "Canals"], "es": ["Canales", "de Venice"]}, "")]
+# parking: lat, lon, side of the text, address lines
+LOTS = [(34.01531, -118.49431, "r", ["1440 4th St"]), (34.01126, -118.49758, "l", ["1550 Pacific", "Coast Hwy"]), (34.00088, -118.48658, "l", ["2600", "Barnard Way"]),
+        (33.99433, -118.48062, "l", ["300 Ocean", "Front Walk"]), (33.98386, -118.47172, "l", ["2100 Ocean", "Front Walk"])]
+METRO = (34.01401, -118.49138)
+NORTH_Y, KEY = 660, (112, 480, 300)  # north arrow height; key box x, y, width
+WC = [(33.98338, -118.47150)]
+T = {"en": dict(metro=["Metro E Line", "Downtown", "Santa Monica"], mi="Miles walked", ocean="Pacific Ocean", key=["The walk", "Parking", "Metro station", "Restrooms", "Food", "Shops"]),
+     "es": dict(metro=["Metro l\u00ednea E", "Downtown", "Santa Monica"], mi="Millas a pie", ocean="Oc\u00e9ano Pac\u00edfico", key=["El camino", "Estacionamiento", "Metro", "Ba\u00f1os", "Comida", "Tiendas"])}
 LEGS = [r'''msrnEnvfrU[^bArABJZZ`@j@@?X^CBz@hANNpAdBUZT^BELP@?''',
  r'''yirnEbfgrULATMFQJYHKR?PQBQPML}@JOP?LF\Wd@s@lAqAbAgBRW|A}ATm@?CDE|FxHX\FGnAdBvAjB''',
  r'''ujqnEpcgrU{BwCQRENMFS?c@IXsAlC{Cj@a@P_@Lm@HOt@{@n@gBnB_GZa@j@a@~@kAd@YdAa@hAiAh@}@r@_@vDwDd@]jJkJhBgAtDiDHSBWj@q@DWG[GU?[JQbAaATWVIN??m@JQd@i@S_@n@m@JUhAgAX_@vEiENKZB^KV@DYFMtAmATEj@Ff@GTQNYLw@\g@bB{A`OeMtCeC''',
@@ -36,13 +58,58 @@ def decode(s):
     return out
 
 
-def svg(tiles):
+
+def width(t, size, font=LIL):
+    return ImageFont.truetype(f"{FONTS}/{font}", size).getlength(t)
+
+
+ICON = {  # drawn in a 40 x 40 box
+    "r": '<circle cx="12" cy="9" r="3.6"/><path d="M8 14h8v10h-2v9h-4v-9H8z"/><circle cx="28" cy="9" r="3.6"/><path d="M25.5 14h5l3.5 11h-3.5v8h-5v-8H22z"/><path d="M19.4 7h1.4v27h-1.4z"/>',
+    "f": '<path d="M10 7h2v8h1.6V7h2v8h1.6V7h2v10q0 3-2.8 3.6V34h-3.4V20.600q-3-.6-3-3.600z"/><path d="M25 34V7q6 2 6 15h-2.600v12z"/>',
+    "s": '<path d="M9 15h22l2 19H7z"/><path d="M14 18v-5a6 6 0 0 1 12 0v5" fill="none" stroke="{s}" stroke-width="2.600"/>'}
+
+
+def icon(k, x, y, size, bg, fg, line):
+    return f'<g transform="translate({x:.0f} {y:.0f}) scale({size/40})"><rect width="40" height="40" rx="8" fill="{bg}" stroke="{line}" stroke-width="2"/><g fill="{fg}">{ICON[k].replace("{s}", fg)}</g></g>'
+
+
+def text(x, y, t, size, fill=INK, font="Fredoka", weight=600, an="start", halo=0):
+    h = f";stroke:#FFF;stroke-width:{halo}px;stroke-linejoin:round;paint-order:stroke" if halo else ""
+    return f'<text x="{x:.0f}" y="{y:.0f}" text-anchor="{an}" style="font:{weight} {size}px {font};fill:{fill}{h}">{t}</text>'
+
+
+def flag(n, la, lo, x, y, lines, icons):
+    w = 84 + max([width(l, 43) for l in lines] + [len(icons) * 50]) + 20
+    h = 22 + 44 * len(lines) + (50 if icons else 0)
+    px, py = P(la, lo)
+    right = x > px
+    ex = x if right else x + w
+    my = min(max(py, y + 24), y + h - 24)
+    s = f'<path d="M{px:.0f} {py:.0f}L{ex + (3 if right else -3):.0f} {my-20:.0f}V{my+20:.0f}Z" fill="{DARK if right else GREEN}" stroke="#FFF" stroke-width="5" stroke-linejoin="round" paint-order="stroke"/>'
+    s += f'<rect x="{x}" y="{y}" width="{w:.0f}" height="{h}" rx="8" fill="{GREEN}" stroke="#FFF" stroke-width="5" paint-order="stroke"/><path d="M{x+8} {y}h60v{h}h-60a8 8 0 0 1-8-8v-{h-16}a8 8 0 0 1 8-8z" fill="{DARK}"/>'
+    s += f'<path d="M{px:.0f} {py:.0f}L{ex + (3 if right else -3):.0f} {my-20:.0f}V{my+20:.0f}Z" fill="{DARK if right else GREEN}"/>'
+    s += text(x + 34, y + h / 2 + 19, n, 54, "#FFF", "Lilita One", 400, "middle")
+    for i, l in enumerate(lines): s += text(x + 82, y + 47 + i * 44, l, 43, "#FFF", "Lilita One", 400)
+    for i, k in enumerate(icons): s += icon(k, x + 82 + i * 50, y + h - 52, 41, "none", "#FFF", "#FFF")
+    return s + f'<circle cx="{px:.0f}" cy="{py:.0f}" r="12" fill="{INK}" stroke="#FFF" stroke-width="4"/>'
+
+
+def park(x, y, s=46):
+    return f'<rect x="{x-s/2:.0f}" y="{y-s/2:.0f}" width="{s}" height="{s}" rx="8" fill="#1F4FA3" stroke="#FFF" stroke-width="4"/>' + text(x, y + s * .3, "P", s * .82, "#FFF", "Fredoka", 600, "middle")
+
+
+def train(x, y, s=46):
+    return f'<g transform="translate({x-s/2:.0f} {y-s/2:.0f}) scale({s/40})"><rect width="40" height="40" rx="8" fill="{INK}" stroke="#FFF" stroke-width="3"/><path d="M13 6h14q4 0 4 4v15q0 4-4 4H13q-4 0-4-4V10q0-4 4-4z" fill="#FFF"/><path d="M12 11h16v8H12z" fill="{INK}"/><circle cx="14.500" cy="24" r="2" fill="{INK}"/><circle cx="25.500" cy="24" r="2" fill="{INK}"/><path d="M14 30l-4 5M26 30l4 5" stroke="#FFF" stroke-width="2.600"/></g>'
+
+
+def base(tiles):
+    """Streets, sand, water, route: the same for both languages."""
     o = pickle.load(open(tiles, "rb"))
     def paths(key, test, poly):
         out = []
         for z, x, y, e, fs in o[key]:
             n = 2 ** z
-            def c(p): return (((x + p[0] / e) / n * 360 - 180 - L0) * k, (top - (180 - (y + p[1] / e) / n * 360)) * k)
+            def c(p): return P(math.degrees(math.atan(math.sinh(math.pi * (1 - 2 * (y + p[1] / e) / n)))), (x + p[0] / e) / n * 360 - 180)
             for f in fs:
                 if not test(f["properties"]): continue
                 t, C = f["geometry"]["type"], f["geometry"]["coordinates"]
@@ -66,19 +133,55 @@ def svg(tiles):
     canal = paths(("base", "water"), cl("canal"), 0)
     s += f'<g fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="{small}" stroke="#FFF" stroke-width="2.6"/><path d="{canal}" stroke="#7FBBD8" stroke-width="5"/><path d="{mid}" stroke="#DAD5C9" stroke-width="7"/><path d="{mid}" stroke="#FFF" stroke-width="5"/><path d="{big}" stroke="#D9A441" stroke-width="9"/><path d="{big}" stroke="#FBD27A" stroke-width="6.5"/></g>'
     s += f'<path d="{paths(("base", "infrastructure"), cl("pier"), 1)}" fill="#C9A77A"/>'
+    rail = paths(seg, cl("light_rail"), 0)
+    s += f'<path d="{rail}" fill="none" stroke="{INK}" stroke-width="5"/><path d="{rail}" fill="none" stroke="#FFF" stroke-width="2.600" stroke-dasharray="9 9"/>'
     line = "M" + "L".join("{:.1f} {:.1f}".format(*P(*q)) for l in LEGS for q in decode(l))
-    s += f'<g fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="{line}" stroke="#FFF" stroke-width="13"/><path d="{line}" stroke="#2E6B3E" stroke-width="7"/></g>'
-    for t, la, lo in (("Santa Monica", 34.0108, -118.4760), ("Venice", 33.9935, -118.4668)):
-        x, y = P(la, lo); s += f'<text x="{x:.0f}" y="{y:.0f}" text-anchor="middle" style="font:400 40px Lilita One;fill:#9A9384">{t}</text>'
-    x, y = P(33.9985, -118.4985); s += f'<text x="{x:.0f}" y="{y:.0f}" text-anchor="middle" style="font:italic 400 32px Nunito;fill:#3F7F9E">Pacific Ocean</text>'
-    for n, la, lo, t, side in PINS:
-        x, y = P(la, lo); dx, dy, an = {"r": (29, 10, "start"), "l": (-29, 10, "end"), "b": (-6, 58, "middle")}[side]
-        s += f'<text x="{x+dx:.0f}" y="{y+dy:.0f}" text-anchor="{an}" style="font:600 30px Fredoka;fill:#1D242B;stroke:#FFF;stroke-width:8px;stroke-linejoin:round;paint-order:stroke">{t}</text>'
-    for n, la, lo, t, side in PINS:
-        x, y = P(la, lo); s += f'<circle cx="{x:.0f}" cy="{y:.0f}" r="21" fill="#2E6B3E" stroke="#FFF" stroke-width="4"/><text x="{x:.0f}" y="{y+10:.0f}" text-anchor="middle" style="font:400 28px Lilita One;fill:#FFF">{n}</text>'
-    s += f'<text x="10" y="{H-10}" style="font:400 17px Nunito;fill:#444">© OpenStreetMap, Overture Maps</text>'
+    s += f'<g fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="{line}" stroke="#FFF" stroke-width="17"/><path d="{line}" stroke="{GREEN}" stroke-width="10"/></g>'
+    return s
+
+
+def miles():
+    """(mile, y on the map) for each whole mile along the walk, and the total."""
+    pts = [q for l in LEGS for q in decode(l)]
+    out, d, last = [(0, P(*pts[0])[1])], 0, pts[0]
+    for q in pts[1:]:
+        d += math.hypot((q[0] - last[0]) * 110920, (q[1] - last[1]) * 92020) / 1609.34
+        if d >= len(out): out.append((len(out), P(*q)[1]))
+        last = q
+    return out, d
+
+
+def svg(base_svg, lang):
+    t, s = T[lang], base_svg
+    for n, la, lo in (("Santa Monica", 34.0052, -118.4810), ("Venice", 33.9965, -118.4722)):
+        x, y = P(la, lo); s += text(x, y, n, 44, "#8D8778", "Lilita One", 400, "middle")
+    s += f'<g transform="translate(235 905) rotate(0)">' + text(0, 0, t["ocean"], 38, "#2F6E8F", "Nunito", 700, "middle") + "</g>"
+    # miles along the left edge, like the park map
+    s += f'<rect width="{STRIP}" height="{H}" fill="#FFF"/><path d="M{STRIP} 0V{H}" stroke="{GREEN}" stroke-width="4"/>'
+    ms, total = miles()
+    for m, y in ms:
+        s += f'<path d="M0 {y:.0f}H{STRIP}" stroke="{GREEN}" stroke-width="7"/>' + text(STRIP / 2, y + 40, f"{m} mi", 30, INK, an="middle") + text(STRIP / 2, y + 70, f"{m*1.609:.1f} km" if m else "0 km", 24, "#4A5158", an="middle", weight=500)
+    for la, lo, side, addr in LOTS:
+        x, y = P(la, lo)
+        s += park(x, y, 52) + "".join(text(x + (36 if side == "r" else -36), y + 12 + (i - (len(addr) - 1) / 2) * 36, l, 34, INK, an="start" if side == "r" else "end", halo=8) for i, l in enumerate(addr))
+    x, y = P(*METRO)
+    s += train(x, y, 54) + "".join(text(x + 36, y + 4 + i * 34, l, 34 if i == 0 else 30, INK, halo=8) for i, l in enumerate(t["metro"]))
+    for la, lo in WC:
+        x, y = P(la, lo); s += icon("r", x - 14, y + 20, 40, INK, "#FFF", "#FFF")
+    for i, (la, lo, fx, fy, lines, icons) in enumerate(STOPS, 1): s += flag(i, la, lo, fx, fy, lines[lang], icons)
+    # north arrow and key
+    s += f'<g transform="translate(900 {NORTH_Y}) rotate({math.degrees(ROT):.1f})"><path d="M0 -40L17 26L0 13L-17 26Z" fill="{INK}" stroke="#FFF" stroke-width="5" paint-order="stroke"/></g>' + text(900, NORTH_Y + 66, "N", 32, INK, an="middle", halo=8)
+    kx, ky, kw = KEY
+    s += f'<rect x="{kx}" y="{ky}" width="{kw}" height="246" rx="14" fill="#FFF" stroke="{GREEN}" stroke-width="4"/>'
+    for i, l in enumerate(t["key"]):
+        y = ky + 30 + i * 37
+        s += [f'<path d="M{kx+18} {y}h40" stroke="{GREEN}" stroke-width="10" stroke-linecap="round"/>', park(kx + 38, y, 33), train(kx + 38, y, 33)][i] if i < 3 else icon("rfs"[i - 3], kx + 22, y - 16, 32, INK, "#FFF", "#FFF")
+        s += text(kx + 72, y + 9, l, 27, INK, weight=500)
+    s += text(STRIP + 12, H - 12, "\u00a9 OpenStreetMap, Overture Maps", 17, "#444", "Nunito", 400, "start", 5)
     return f'<svg class="map" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">{s}</svg>'
 
 
 if __name__ == "__main__":
-    open(sys.argv[2], "w").write('<meta charset="utf-8"><link rel="stylesheet" href="fonts/local.css"><style>body{margin:0}svg{display:block}</style>' + svg(sys.argv[1]))
+    b = base(sys.argv[1])
+    for l in T: open(f"{sys.argv[2]}/map-{l}.html", "w").write('<meta charset="utf-8"><link rel="stylesheet" href="fonts/local.css"><style>body{margin:0}svg{display:block}</style>' + svg(b, l))
+    print("walk, miles:", round(miles()[1], 2))

@@ -214,7 +214,9 @@ TOURS = {
      cam_h="A guide and a photographer",
      cam_p=["Marlon brings an instant camera. At the best spots on the Pier and the beach he takes your photo, and the print develops in your hand while you walk.",
             "Everyone leaves with an instant photo. You enjoy the day, Marlon gets the shot."],
-     map_h="Santa Monica and Venice Beach map", map_alt="Map of the walk from the Third Street Promenade and the Santa Monica Pier to Venice Beach and the Venice Canals, with 8 numbered places",
+     map_h="Santa Monica and Venice Beach map", map_alt="Map of the walk from the Third Street Promenade and the Santa Monica Pier to Venice Beach and the Venice Canals, with 8 numbered places, 5 parking lots, the Metro station and miles",
+     map_zoom="Open the map full size", park_h="Where to park", metro_h="By Metro", metro_p="Take the E Line to Downtown Santa Monica, the last stop. Venice has no Metro station. To get back, take Big Blue Bus line 1 or a rideshare.",
+     park=[("Third Street Promenade", "1440 4th St", "90401"), ("Santa Monica Pier", "1550 Pacific Coast Hwy", "90401"), ("Halfway, Ocean Park", "2600 Barnard Way", "90405"), ("Venice Boardwalk", "300 Ocean Front Walk", "90291"), ("Muscle Beach and canals", "2100 Ocean Front Walk", "90291")],
      stops=[("Third Street Promenade", "Shops and street performers"), ("Palisades Park", "Ocean views from the bluff"),
             ("Santa Monica Pier", "Route 66 sign and Pacific Park"), ("Venice Beach Boardwalk", "Art, music and people watching"),
             ("Venice Skate Park", "Skaters right by the sand"), ("Venice Sign", "The photo everyone wants"),
@@ -243,7 +245,9 @@ TOURS = {
      cam_h="Un guía y un fotógrafo",
      cam_p=["Marlon lleva una cámara instantánea. En los mejores lugares del muelle y la playa te toma la foto, y la foto se revela en tu mano mientras caminas.",
             "Todos se llevan una foto instantánea. Tú disfrutas el día, Marlon toma la foto."],
-     map_h="Mapa de Santa Monica y Venice Beach", map_alt="Mapa del camino de la Third Street Promenade y el muelle de Santa Monica a Venice Beach y los canales de Venice, con 8 lugares numerados",
+     map_h="Mapa de Santa Monica y Venice Beach", map_alt="Mapa del camino de la Third Street Promenade y el muelle de Santa Monica a Venice Beach y los canales de Venice, con 8 lugares numerados, 5 estacionamientos, la estación de Metro y las millas",
+     map_zoom="Abre el mapa en grande", park_h="Dónde estacionar", metro_h="En Metro", metro_p="Toma la línea E hasta Downtown Santa Monica, la última parada. Venice no tiene estación de Metro. Para regresar, toma la línea 1 del Big Blue Bus o un viaje en app.",
+     park=[("Third Street Promenade", "1440 4th St", "90401"), ("Muelle de Santa Monica", "1550 Pacific Coast Hwy", "90401"), ("A medio camino, Ocean Park", "2600 Barnard Way", "90405"), ("Malecón de Venice", "300 Ocean Front Walk", "90291"), ("Muscle Beach y canales", "2100 Ocean Front Walk", "90291")],
      stops=[("Third Street Promenade", "Tiendas y artistas en la calle"), ("Palisades Park", "Vista al mar desde el acantilado"),
             ("Muelle de Santa Monica", "Letrero de la Ruta 66 y Pacific Park"), ("Malecón de Venice Beach", "Arte, música y mucha gente"),
             ("Venice Skate Park", "Patinetas junto a la arena"), ("Letrero de Venice", "La foto que todos quieren"),
@@ -297,18 +301,22 @@ def ai_row(key, lang, slug, head=True):
     return f'<div class="tq-ai" data-prompt="{text}">{"<h3>" + c["h"] + "</h3>" if head else ""}<div class="tq-ai-b">{links}</div>{"<p>" + c["p"] + "</p>" if head else ""}</div>'
 
 
-MAP = dict(img=GH + "maps/santa-monica-venice-map.webp", w=1440, h=1264)
+MAP = dict(img=GH + "maps/santa-monica-venice-map-{l}.webp", w=1440, h=2460)
 
 
 def guide(key, lang):
     """The place guide: real map with numbered pins, short list, and the map by WhatsApp from Marlon (he sends the picture himself)."""
     t, d = TOURS[key], TOURS[key][lang]
     places = "".join(f"<li><b>{n}</b><span>{x}</span></li>" for n, x in d["stops"])
+    img = MAP["img"].format(l=lang)
+    park = "".join(f'<li><b>{n}</b><a href="https://www.google.com/maps/search/?api=1&amp;query={_quote(f"{s}, {z}", safe="")}" target="_blank" rel="noopener">{s}</a></li>' for n, s, z in d["park"])
     return f"""<div class="tq-guide" id="map">
    <h2 class="tq-h2">{d['map_h']}</h2>
    <div class="tq-guide-g">
-    <img class="tq-map" width="{MAP['w']}" height="{MAP['h']}" src="{MAP['img']}" alt="{a(d['map_alt'])}" loading="lazy" decoding="async">
-    <ol class="tq-places">{places}</ol>
+    <a class="tq-mapl" href="{img}" target="_blank" rel="noopener"><img class="tq-map" width="{MAP['w']}" height="{MAP['h']}" src="{img}" alt="{a(d['map_alt'])}" loading="lazy" decoding="async"><span>{d['map_zoom']}</span></a>
+    <div><ol class="tq-places">{places}</ol>
+    <h3 class="tq-gh"><i>P</i>{d['park_h']}</h3><ul class="tq-park">{park}</ul>
+    <h3 class="tq-gh is-m"><i>M</i>{d['metro_h']}</h3><p class="tq-metro">{d['metro_p']}</p></div>
    </div>
    <div class="tq-get"><p>{d['get_p']}</p><a class="tq-wabtn" href="{WA}?text={_quote(d['get_msg'], safe='')}" target="_blank" rel="noopener" data-map="1">{d['get_a']}</a></div>
    {ai_row(key, lang, t['slug'][lang])}
