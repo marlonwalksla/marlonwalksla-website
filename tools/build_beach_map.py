@@ -33,6 +33,7 @@ STOPS = [(34.01545, -118.49590, 616, 24, {"en": ["Third Street", "Promenade"], "
 LOTS = [(34.01531, -118.49431, "r", ["1440 4th St"]), (34.01126, -118.49758, "l", ["1550 Pacific", "Coast Hwy"]), (34.00088, -118.48658, "l", ["2600", "Barnard Way"]),
         (33.99433, -118.48062, "l", ["300 Ocean", "Front Walk"]), (33.98386, -118.47172, "l", ["2100 Ocean", "Front Walk"])]
 METRO = (34.01401, -118.49138)
+PICK = (33.993058, -118.4789696, 384, 1150, {"en": ["Peruvian Bowl", "Local pick"], "es": ["Peruvian Bowl", "Favorito local"]})  # lat, lon, badge x, y, lines. 517 Ocean Front Walk
 NORTH_Y, KEY = 660, (112, 480, 300)  # north arrow height; key box x, y, width
 WC = [(33.98338, -118.47150)]
 T = {"en": dict(metro=["Metro E Line", "Downtown", "Santa Monica"], mi="Miles walked", ocean="Pacific Ocean", key=["The walk", "Parking", "Metro station", "Restrooms", "Food", "Shops"]),
@@ -166,6 +167,10 @@ def svg(base_svg, lang):
         s += park(x, y, 52) + "".join(text(x + (36 if side == "r" else -36), y + 12 + (i - (len(addr) - 1) / 2) * 36, l, 34, INK, an="start" if side == "r" else "end", halo=8) for i, l in enumerate(addr))
     x, y = P(*METRO)
     s += train(x, y, 54) + "".join(text(x + 36, y + 4 + i * 34, l, 34 if i == 0 else 30, INK, halo=8) for i, l in enumerate(t["metro"]))
+    la, lo, bx, by, lines = PICK
+    x, y = P(la, lo)
+    s += f'<path d="M{x:.0f} {y:.0f}L{bx} {by}" stroke="{INK}" stroke-width="4"/><circle cx="{x:.0f}" cy="{y:.0f}" r="8" fill="#F5B82E" stroke="{INK}" stroke-width="3"/>' + icon("f", bx - 25, by - 25, 50, "#F5B82E", INK, INK)
+    s += text(bx - 36, by - 2, lines[lang][0], 34, INK, an="end", halo=8) + text(bx - 36, by + 30, lines[lang][1], 28, "#7A4A00", an="end", halo=8)
     for la, lo in WC:
         x, y = P(la, lo); s += icon("r", x - 14, y + 20, 40, INK, "#FFF", "#FFF")
     for i, (la, lo, fx, fy, lines, icons) in enumerate(STOPS, 1): s += flag(i, la, lo, fx, fy, lines[lang], icons)

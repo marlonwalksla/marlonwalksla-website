@@ -221,12 +221,13 @@ TOURS = {
             ("Santa Monica Pier", "Route 66 sign and Pacific Park"), ("Venice Beach Boardwalk", "Art, music and people watching"),
             ("Venice Skate Park", "Skaters right by the sand"), ("Venice Sign", "The photo everyone wants"),
             ("Muscle Beach", "The famous outdoor gym"), ("Venice Canals", "Quiet canals and little bridges")],
+     pick=("Local pick", "Peruvian food right on the boardwalk. Marlon likes this place and has met the owners.", "Check today's hours and menu"),
      get_p="Want this map on your phone? Ask Marlon and he'll text it to you.", get_a="Text me the map",
      get_msg="Hi Marlon! Please text me the Santa Monica and Venice Beach map.\nThe day I'm going:\nHow many people:",
      faq=[("When does it start?", "You choose. The best ending is the sunset on Venice Beach, so Marlon can plan the start around it."),
           ("Where do we meet?", "At the Third Street Promenade in Santa Monica, by the Downtown Santa Monica Metro stop (E Line). Marlon sends you the exact spot."),
           ("What is included?", "Your guide and instant photos along the way. Food, Pacific Park rides and your ride back are not included."),
-          ("How long is the walk?", "About 4 miles if you see it all, flat, at an easy pace with plenty of stops. Want less? Skip some places. Strollers are fine. Bring comfy shoes, water and a layer for the ocean breeze."),
+          ("How long is the walk?", "About 3 miles from the Pier to the canals, or almost 4 if you see it all. It's flat, at an easy pace with plenty of stops. Want less? Skip some places. Strollers are fine. Bring comfy shoes, water and a layer for the ocean breeze."),
           ("Is it in Spanish?", "Yes. Every tour runs fully in English or fully in Spanish. Pick the language in the form."),
           ("How do we get back?", "Big Blue Bus line 1 goes from Venice to Downtown Santa Monica about every 10 minutes ($1.25 with a tapped card or phone), or take a rideshare. Marlon shows you the stop."),
           ("How many people can come?", "The form is for up to 4 guests. Coming with more? Message Marlon.")],
@@ -252,12 +253,13 @@ TOURS = {
             ("Muelle de Santa Monica", "Letrero de la Ruta 66 y Pacific Park"), ("Malecón de Venice Beach", "Arte, música y mucha gente"),
             ("Venice Skate Park", "Patinetas junto a la arena"), ("Letrero de Venice", "La foto que todos quieren"),
             ("Muscle Beach", "El famoso gimnasio al aire libre"), ("Canales de Venice", "Canales tranquilos y puentecitos")],
+     pick=("Favorito local", "Comida peruana en el malecón. A Marlon le gusta este lugar y conoce a los dueños.", "Revisa el horario y el menú de hoy"),
      get_p="¿Quieres este mapa en tu celular? Pídeselo a Marlon y te lo manda.", get_a="Mándame el mapa",
      get_msg="¡Hola Marlon! Mándame el mapa de Santa Monica y Venice Beach, por favor.\nEl día que voy:\nCuántas personas:",
      faq=[("¿A qué hora empieza?", "Tú eliges. El mejor final es el atardecer en Venice Beach, así que Marlon puede planear la hora con eso en mente."),
           ("¿Dónde nos vemos?", "En la Third Street Promenade de Santa Monica, junto a la estación de Metro Downtown Santa Monica (línea E). Marlon te manda el punto exacto."),
           ("¿Qué incluye?", "Tu guía y fotos instantáneas en el camino. La comida, los juegos de Pacific Park y tu regreso no están incluidos."),
-          ("¿Cuánto se camina?", "Unas 4 millas si lo ves todo, plano, a paso tranquilo y con muchas paradas. ¿Quieres menos? Sáltate algunos lugares. Se puede ir con carriola. Trae zapatos cómodos, agua y algo para el viento del mar."),
+          ("¿Cuánto se camina?", "Unas 3 millas del muelle a los canales, o casi 4 si lo ves todo. Es plano, a paso tranquilo y con muchas paradas. ¿Quieres menos? Sáltate algunos lugares. Se puede ir con carriola. Trae zapatos cómodos, agua y algo para el viento del mar."),
           ("¿Es en español?", "Sí. Cada tour es todo en español o todo en inglés. Elige el idioma en el formulario."),
           ("¿Cómo regresamos?", "La línea 1 del Big Blue Bus va de Venice al centro de Santa Monica cada 10 minutos aprox. ($1.25 pagando con tarjeta o celular), o pide un viaje en app. Marlon te muestra la parada."),
           ("¿Cuántos pueden venir?", "El formulario es para hasta 4 personas. ¿Son más? Escríbele a Marlon.")],
@@ -301,6 +303,20 @@ def ai_row(key, lang, slug, head=True):
     return f'<div class="tq-ai" data-prompt="{text}">{"<h3>" + c["h"] + "</h3>" if head else ""}<div class="tq-ai-b">{links}</div>{"<p>" + c["p"] + "</p>" if head else ""}</div>'
 
 
+# Peruvian Bowl (Marlon, Jan 1, 2027): a place he likes, he has met the owners, no business deal. Label stays "Local pick"; no menu prices, no hours.
+PICK = dict(name="Peruvian Bowl", street="517 Ocean Front Walk", zip="90291", phone="(424) 229-5120", order="https://food.orders.co/peruvianbowl")
+STOP_GEO = [(34.01545, -118.4959), (34.0139, -118.4985), (34.00883, -118.49791), (33.99249, -118.47858), (33.98707, -118.47555), (33.98769, -118.47228), (33.98517, -118.47262), (33.9846, -118.4676)]
+
+
+def trip_schema(key, lang):
+    """The walk as structured data: same places, order and words as the visible list."""
+    t, d = TOURS[key], TOURS[key][lang]
+    items = [{"@type": "ListItem", "position": i, "item": {"@type": "TouristAttraction", "name": n, "description": x, "geo": {"@type": "GeoCoordinates", "latitude": g[0], "longitude": g[1]}}} for i, ((n, x), g) in enumerate(zip(d["stops"], STOP_GEO), 1)]
+    o = {"@context": "https://schema.org", "@type": "TouristTrip", "name": d["name"], "description": d["seo"][1], "url": f"{SITE}/{t['slug'][lang]}", "inLanguage": lang,
+         "provider": {"@type": "LocalBusiness", "name": "MarlonWalksLA", "url": SITE, "telephone": "+1-269-267-0410"}, "itinerary": {"@type": "ItemList", "numberOfItems": len(items), "itemListElement": items}}
+    return '<script type="application/ld+json">' + _json.dumps(o, ensure_ascii=False, separators=(",", ":")) + "</script>"
+
+
 MAP = dict(img=GH + "maps/santa-monica-venice-map-{l}.webp", w=1440, h=2460)
 
 
@@ -316,10 +332,12 @@ def guide(key, lang):
     <a class="tq-mapl" href="{img}" target="_blank" rel="noopener"><img class="tq-map" width="{MAP['w']}" height="{MAP['h']}" src="{img}" alt="{a(d['map_alt'])}" loading="lazy" decoding="async"><span>{d['map_zoom']}</span></a>
     <div><ol class="tq-places">{places}</ol>
     <h3 class="tq-gh"><i>P</i>{d['park_h']}</h3><ul class="tq-park">{park}</ul>
-    <h3 class="tq-gh is-m"><i>M</i>{d['metro_h']}</h3><p class="tq-metro">{d['metro_p']}</p></div>
+    <h3 class="tq-gh is-m"><i>M</i>{d['metro_h']}</h3><p class="tq-metro">{d['metro_p']}</p>
+    <div class="tq-pick"><small>{d['pick'][0]}</small><h3>{PICK['name']}</h3><p>{d['pick'][1]}</p><p><a href="https://www.google.com/maps/search/?api=1&amp;query={_quote(PICK['name'] + ', ' + PICK['street'] + ', ' + PICK['zip'], safe='')}" target="_blank" rel="noopener">{PICK['street']}</a> <a href="tel:+14242295120">{PICK['phone']}</a> <a href="{PICK['order']}" target="_blank" rel="noopener">{d['pick'][2]}</a></p></div></div>
    </div>
    <div class="tq-get"><p>{d['get_p']}</p><a class="tq-wabtn" href="{WA}?text={_quote(d['get_msg'], safe='')}" target="_blank" rel="noopener" data-map="1">{d['get_a']}</a></div>
    {ai_row(key, lang, t['slug'][lang])}
+   {trip_schema(key, lang)}
   </div>"""
 
 
