@@ -274,8 +274,8 @@ PRICE_FAQ = {
           "es": ("¿Cuánto cuesta?", "Desde ${rate} por hora para todo tu grupo, hasta 4 personas. Una persona o cuatro, el precio es el mismo. Tres horas cuestan desde ${t3} y cuatro horas desde ${t4}. Marlon te confirma el precio antes de que pagues.")},
 }
 # The beach walk is on foot. Guests who want Marlon to drive get a link to the full day (Dec 30).
-FULL_DAY = {"en": ("Want Marlon to drive you?", "Best of LA in One Day takes you to Hollywood, Beverly Hills and Santa Monica, with hotel pickup.", "See the one-day tour"),
-            "es": ("¿Quieres que Marlon te lleve en auto?", "Lo mejor de LA en un día te lleva a Hollywood, Beverly Hills y Santa Monica, y te recogemos en tu hotel.", "Ver el tour de un día")}
+FULL_DAY = {"en": ("Want Marlon to drive you?", "LA in a Day takes you to Hollywood, Beverly Hills and Santa Monica, with hotel pickup.", "See the one-day tour"),
+            "es": ("¿Quieres que Marlon te lleve en auto?", "Los Ángeles en un día te lleva a Hollywood, Beverly Hills y Santa Monica, y te recogemos en tu hotel.", "Ver el tour de un día")}
 
 
 # "Plan it with AI" buttons (Marlon, Jan 1, 2027): they open the guest's own AI tool with a plain prompt the guest can read and edit.

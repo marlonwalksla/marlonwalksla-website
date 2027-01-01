@@ -69,8 +69,8 @@ TOURS = [
   en=("Santa Monica and Venice Beach", "Pier + boardwalk + canals, on foot", "Stay as long as you like", "Marlon taking a selfie with a big group on Venice Beach at sunset"),
   es=("Santa Monica y Venice Beach", "Muelle + malec&oacute;n + canales, a pie", "Qu&eacute;date lo que quieras", "Marlon tom&aacute;ndose una selfie con un grupo grande en Venice Beach al atardecer")),
  dict(id="full", label="Full day", hours=8, img=v4.IMG["beach"], rot="-1.5deg", href=None,
-  en=("Best of LA in One Day", "Hollywood + Beverly Hills + Santa Monica", "Starts in the morning &middot; hotel pickup", "Guests smiling on the pier at Santa Monica"),
-  es=("Lo mejor de LA en un d&iacute;a", "Hollywood + Beverly Hills + Santa Monica", "Empieza en la ma&ntilde;ana &middot; te recogemos", "Invitados sonriendo en el muelle de Santa Monica")),
+  en=("LA in a Day", "Hollywood + Beverly Hills + Santa Monica", "Starts in the morning &middot; hotel pickup", "Guests smiling on the pier at Santa Monica"),
+  es=("Los &Aacute;ngeles en un d&iacute;a", "Hollywood + Beverly Hills + Santa Monica", "Empieza en la ma&ntilde;ana &middot; te recogemos", "Invitados sonriendo en el muelle de Santa Monica")),
 ]
 
 
