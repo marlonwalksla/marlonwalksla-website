@@ -76,6 +76,8 @@
     var root = document.getElementById('tour'); if (!root || root.dataset.on) return; root.dataset.on = '1';
     function ga(ev, p) { try { if (window.gtag) gtag('event', ev, Object.assign({ page_path: location.pathname }, p || {})); } catch (e) {} }
     root.querySelectorAll('a[href="#tq-book"]').forEach(function (a) { a.addEventListener('click', function () { ga('tour_page_book_click'); }); });
+    document.querySelectorAll('[data-ai]').forEach(function (a) { a.addEventListener('click', function () { ga('ask_ai', { tool: a.getAttribute('data-ai') }); }); });
+    root.querySelectorAll('[data-map]').forEach(function (a) { a.addEventListener('click', function () { ga('map_request'); }); });
     requestForm(root, ga);
     /* Good to know: first answer open on load, one open at a time */
     var dl = root.querySelectorAll('.tq-faq details'); if (dl.length && !root.querySelector('.tq-faq details[open]')) dl[0].open = true;

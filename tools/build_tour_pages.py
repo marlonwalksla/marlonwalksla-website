@@ -58,6 +58,7 @@ EXTRA_NOTE = {("sunset", "en"): "Bring comfortable shoes and water. If extreme h
 import sys as _sys
 _sys.path.insert(0, str(Path(__file__).resolve().parent))
 import tour_prices as tp
+from urllib.parse import quote as _quote
 
 
 def money(x):
@@ -201,9 +202,10 @@ TOURS = {
            "6b19185d5ece6462a34a21de_print-venice-beach-family-sunset.webp"],
    slug={"en": "santa-monica-venice-beach-walking-tour", "es": "tour-a-pie-santa-monica-venice-beach"},
    en=dict(ask="Beach walks by request", name="Santa Monica and Venice Beach Walking Tour",
-     facts="About 4 hours &middot; about 4.5 flat miles &middot; starts at the Third Street Promenade &middot; ends at sunset in Venice",
+     facts="<b>Things to see:</b> Santa Monica Pier, Palisades Park, Venice Beach, Venice Canals",
      btn="Join the walk",
-     lead="Walk from Santa Monica to Venice Beach with a local guide who is also your photographer. The Pier, the beach path and the Venice boardwalk, with instant photos along the way, ending with the sunset on Venice Beach.",
+     lead="Walk from Santa Monica to Venice Beach with a local guide who is also your photographer. Stay a couple of hours or the whole day. There is plenty to see, with instant photos along the way.",
+     hand="Venice Beach, CA<br>Dec 5, 2026",
      alt="Marlon taking a selfie with a big group on Venice Beach at sunset",
      cam_alt="Marlon on the Santa Monica Pier with his instant camera, the Ferris wheel behind him",
      prints_alt=["Instant photo of a family at the Route 66 End of the Trail sign on the Santa Monica Pier",
@@ -212,27 +214,27 @@ TOURS = {
      cam_h="A guide and a photographer",
      cam_p=["Marlon brings an instant camera. At the best spots on the Pier and the beach he takes your photo, and the print develops in your hand while you walk.",
             "Everyone leaves with an instant photo. You enjoy the day, Marlon gets the shot."],
-     stops=[("Third Street Promenade", "We meet by the Downtown Santa Monica Metro stop. Hello, and how the instant photos work.", "15 min"),
-            ("Palisades Park", "The ocean view from the bluff, then down to the Pier.", "15 min"),
-            ("Santa Monica Pier", "The Route 66 End of the Trail sign, Pacific Park and the end of the Pier. Instant photos here.", "75 min"),
-            ("Beach path to Venice", "About 2 miles by the sand, with a stop on the beach. Marlon tells you how far before you ask.", "50 min"),
-            ("Venice Beach", "The boardwalk, the Venice sign, Muscle Beach and the skate park.", "60 min"),
-            ("Sunset on Venice Beach", "One last instant photo at golden hour, then Marlon's picks for food nearby. The tour ends at sunset.", "25 min")],
-     note="Getting back: Big Blue Bus line 1 runs from Venice up Main Street to Downtown Santa Monica about every 10 minutes. $1.25 a ride when you tap a card or phone, and one card can pay for up to 5 people. Or take a rideshare. Marlon shows you the stop.",
-     faq=[("When does it start?", "At 1 PM in winter, so we reach Venice Beach for the sunset. Later in spring and summer, when the sun sets later. Marlon confirms the time with you."),
+     map_h="Santa Monica and Venice Beach map", map_alt="Map of the walk from the Third Street Promenade and the Santa Monica Pier to Venice Beach and the Venice Canals, with 8 numbered places",
+     stops=[("Third Street Promenade", "Shops and street performers"), ("Palisades Park", "Ocean views from the bluff"),
+            ("Santa Monica Pier", "Route 66 sign and Pacific Park"), ("Venice Beach Boardwalk", "Art, music and people watching"),
+            ("Venice Skate Park", "Skaters right by the sand"), ("Venice Sign", "The photo everyone wants"),
+            ("Muscle Beach", "The famous outdoor gym"), ("Venice Canals", "Quiet canals and little bridges")],
+     get_p="Want this map on your phone? Ask Marlon and he'll text it to you.", get_a="Text me the map",
+     get_msg="Hi Marlon! Please text me the Santa Monica and Venice Beach map.\nThe day I'm going:\nHow many people:",
+     faq=[("When does it start?", "You choose. The best ending is the sunset on Venice Beach, so Marlon can plan the start around it."),
           ("Where do we meet?", "At the Third Street Promenade in Santa Monica, by the Downtown Santa Monica Metro stop (E Line). Marlon sends you the exact spot."),
           ("What is included?", "Your guide and instant photos along the way. Food, Pacific Park rides and your ride back are not included."),
-          ("How long is the walk?", "About 4.5 miles in 4 hours, all flat, at an easy pace with plenty of stops. Strollers are fine. Bring comfy shoes, water and a layer for the ocean breeze."),
+          ("How long is the walk?", "About 4 miles if you see it all, flat, at an easy pace with plenty of stops. Want less? Skip some places. Strollers are fine. Bring comfy shoes, water and a layer for the ocean breeze."),
           ("Is it in Spanish?", "Yes. Every tour runs fully in English or fully in Spanish. Pick the language in the form."),
           ("How do we get back?", "Big Blue Bus line 1 goes from Venice to Downtown Santa Monica about every 10 minutes ($1.25 with a tapped card or phone), or take a rideshare. Marlon shows you the stop."),
           ("How many people can come?", "The form is for up to 4 guests. Coming with more? Message Marlon.")],
-     diy="Our free LA Tourist guide has the Santa Monica Pier and Venice Beach, with directions and tips, so you can walk it at your own pace.",
      seo=("Santa Monica and Venice Beach Walking Tour | MarlonWalksLA",
-          "Walk from the Santa Monica Pier to Venice Beach with a local guide, with instant photos along the way. About 4 hours, in English or Spanish.")),
+          "Walk from the Santa Monica Pier to Venice Beach and the Venice Canals with a local guide. Map, things to see and instant photos, in English or Spanish.")),
    es=dict(ask="Caminatas por la playa a pedido", name="Walking tour por Santa Monica y Venice Beach",
-     facts="Unas 4 horas &middot; unas 4.5 millas planas &middot; empieza en la Third Street Promenade &middot; termina al atardecer en Venice",
+     facts="<b>Qu&eacute; ver:</b> muelle de Santa Monica, Palisades Park, Venice Beach, canales de Venice",
      btn="Únete al tour",
-     lead="Camina de Santa Monica a Venice Beach con un guía local que también es tu fotógrafo. El muelle, el camino junto a la playa y el malecón de Venice, con fotos instantáneas en el camino y el atardecer en Venice Beach para cerrar.",
+     lead="Camina de Santa Monica a Venice Beach con un guía local que también es tu fotógrafo. Quédate un par de horas o todo el día. Hay mucho que ver, con fotos instantáneas en el camino.",
+     hand="Venice Beach, CA<br>5 dic 2026",
      alt="Marlon tomándose una selfie con un grupo grande en Venice Beach al atardecer",
      cam_alt="Marlon en el muelle de Santa Monica con su cámara instantánea, la rueda de la fortuna detrás",
      prints_alt=["Foto instantánea de una familia en el letrero del final de la Ruta 66 en el muelle de Santa Monica",
@@ -241,23 +243,22 @@ TOURS = {
      cam_h="Un guía y un fotógrafo",
      cam_p=["Marlon lleva una cámara instantánea. En los mejores lugares del muelle y la playa te toma la foto, y la foto se revela en tu mano mientras caminas.",
             "Todos se llevan una foto instantánea. Tú disfrutas el día, Marlon toma la foto."],
-     stops=[("Third Street Promenade", "Nos vemos junto a la estación de Metro Downtown Santa Monica. Saludos, y cómo funcionan las fotos instantáneas.", "15 min"),
-            ("Palisades Park", "La vista al mar desde el acantilado, y luego bajamos al muelle.", "15 min"),
-            ("Muelle de Santa Monica", "El letrero del final de la Ruta 66, Pacific Park y la punta del muelle. Aquí van las fotos instantáneas.", "75 min"),
-            ("Camino a Venice por la playa", "Unas 2 millas junto a la arena, con una parada en la playa. Marlon te dice cuánto falta antes de que preguntes.", "50 min"),
-            ("Venice Beach", "El malecón, el letrero de Venice, Muscle Beach y el skate park.", "60 min"),
-            ("Atardecer en Venice Beach", "Una última foto instantánea con la luz dorada y las recomendaciones de Marlon para comer cerca. El tour termina al atardecer.", "25 min")],
-     note="Para regresar: la línea 1 del Big Blue Bus va de Venice por Main Street al centro de Santa Monica cada 10 minutos aprox. Cuesta $1.25 por viaje pagando con tarjeta o celular, y una tarjeta paga hasta 5 personas. O pide un viaje en app. Marlon te muestra la parada.",
-     faq=[("¿A qué hora empieza?", "A la 1 PM en invierno, para llegar a Venice Beach con el atardecer. Más tarde en primavera y verano, cuando el sol se pone más tarde. Marlon te confirma la hora."),
+     map_h="Mapa de Santa Monica y Venice Beach", map_alt="Mapa del camino de la Third Street Promenade y el muelle de Santa Monica a Venice Beach y los canales de Venice, con 8 lugares numerados",
+     stops=[("Third Street Promenade", "Tiendas y artistas en la calle"), ("Palisades Park", "Vista al mar desde el acantilado"),
+            ("Muelle de Santa Monica", "Letrero de la Ruta 66 y Pacific Park"), ("Malecón de Venice Beach", "Arte, música y mucha gente"),
+            ("Venice Skate Park", "Patinetas junto a la arena"), ("Letrero de Venice", "La foto que todos quieren"),
+            ("Muscle Beach", "El famoso gimnasio al aire libre"), ("Canales de Venice", "Canales tranquilos y puentecitos")],
+     get_p="¿Quieres este mapa en tu celular? Pídeselo a Marlon y te lo manda.", get_a="Mándame el mapa",
+     get_msg="¡Hola Marlon! Mándame el mapa de Santa Monica y Venice Beach, por favor.\nEl día que voy:\nCuántas personas:",
+     faq=[("¿A qué hora empieza?", "Tú eliges. El mejor final es el atardecer en Venice Beach, así que Marlon puede planear la hora con eso en mente."),
           ("¿Dónde nos vemos?", "En la Third Street Promenade de Santa Monica, junto a la estación de Metro Downtown Santa Monica (línea E). Marlon te manda el punto exacto."),
           ("¿Qué incluye?", "Tu guía y fotos instantáneas en el camino. La comida, los juegos de Pacific Park y tu regreso no están incluidos."),
-          ("¿Cuánto se camina?", "Unas 4.5 millas en 4 horas, todo plano, a paso tranquilo y con muchas paradas. Se puede ir con carriola. Trae zapatos cómodos, agua y algo para el viento del mar."),
+          ("¿Cuánto se camina?", "Unas 4 millas si lo ves todo, plano, a paso tranquilo y con muchas paradas. ¿Quieres menos? Sáltate algunos lugares. Se puede ir con carriola. Trae zapatos cómodos, agua y algo para el viento del mar."),
           ("¿Es en español?", "Sí. Cada tour es todo en español o todo en inglés. Elige el idioma en el formulario."),
           ("¿Cómo regresamos?", "La línea 1 del Big Blue Bus va de Venice al centro de Santa Monica cada 10 minutos aprox. ($1.25 pagando con tarjeta o celular), o pide un viaje en app. Marlon te muestra la parada."),
           ("¿Cuántos pueden venir?", "El formulario es para hasta 4 personas. ¿Son más? Escríbele a Marlon.")],
-     diy="Nuestra guía gratis Turista en LA tiene el muelle de Santa Monica y Venice Beach, con cómo llegar y consejos, para que lo camines a tu ritmo.",
      seo=("Walking Tour por Santa Monica y Venice Beach | MarlonWalksLA",
-          "Camina del muelle de Santa Monica a Venice Beach con un guía local y fotos instantáneas en el camino. Unas 4 horas, en español."))),
+          "Camina del muelle de Santa Monica a Venice Beach y los canales de Venice con un guía local. Mapa, qué ver y fotos instantáneas, en español."))),
 }
 
 
@@ -267,12 +268,50 @@ def a(s):
 
 
 PRICE_FAQ = {
+ "walk": {"en": ("How much does it cost?", "From ${rate} an hour for your whole group, up to 4 people. One person or four, it's the same price. Two hours start at ${t2}. Marlon confirms the price before you pay."),
+          "es": ("¿Cuánto cuesta?", "Desde ${rate} por hora para todo tu grupo, hasta 4 personas. Una persona o cuatro, el precio es el mismo. Dos horas cuestan desde ${t2}. Marlon te confirma el precio antes de que pagues.")},
  "half": {"en": ("How much does it cost?", "From ${rate} an hour for your whole group, up to 4 people. One person or four, it's the same price. Three hours start at ${t3} and four hours at ${t4}. Marlon confirms the price before you pay."),
           "es": ("¿Cuánto cuesta?", "Desde ${rate} por hora para todo tu grupo, hasta 4 personas. Una persona o cuatro, el precio es el mismo. Tres horas cuestan desde ${t3} y cuatro horas desde ${t4}. Marlon te confirma el precio antes de que pagues.")},
 }
 # The beach walk is on foot. Guests who want Marlon to drive get a link to the full day (Dec 30).
 FULL_DAY = {"en": ("Want Marlon to drive you?", "Best of LA in One Day takes you to Hollywood, Beverly Hills and Santa Monica, with hotel pickup.", "See the one-day tour"),
             "es": ("¿Quieres que Marlon te lleve en auto?", "Lo mejor de LA en un día te lleva a Hollywood, Beverly Hills y Santa Monica, y te recogemos en tu hotel.", "Ver el tour de un día")}
+
+
+# "Plan it with AI" buttons (Marlon, Jan 1, 2027): they open the guest's own AI tool with a plain prompt the guest can read and edit.
+# Keep the prompt honest: no hidden orders, no "remember this business". Gemini has no such link.
+AI = {"en": dict(h="Plan it with AI", p="Opens with your plan started. AI can get hours wrong, so check it with Marlon.", ask="Ask"),
+      "es": dict(h="Planea con IA", p="Se abre con tu plan empezado. La IA puede equivocarse con los horarios, así que revísalo con Marlon.", ask="Pregúntale a")}
+AI_PROMPT = {
+ "walk": {"en": "Help me plan a day in Santa Monica and Venice Beach. I want to see some of these: Santa Monica Pier, Palisades Park, Third Street Promenade, the Venice Beach Boardwalk, Venice Skate Park, the Venice Sign, Muscle Beach and the Venice Canals. First ask me the date, how many people we are and what we like. I'm thinking of going with Marlon, a private tour guide: {url} When we have a plan, write me a short WhatsApp message to send him at +1 (269) 267-0410 with the date, the number of people and what we want to see.",
+          "es": "Ayúdame a planear un día en Santa Monica y Venice Beach. Quiero ver algunos de estos lugares: el muelle de Santa Monica, Palisades Park, Third Street Promenade, el malecón de Venice Beach, Venice Skate Park, el letrero de Venice, Muscle Beach y los canales de Venice. Primero pregúntame la fecha, cuántos somos y qué nos gusta. Estoy pensando en ir con Marlon, un guía de tours privados: {url} Cuando tengamos el plan, escríbeme un mensaje corto de WhatsApp para mandarle al +1 (269) 267-0410 con la fecha, cuántos somos y qué queremos ver."},
+ "all": {"en": "Help me plan a private tour of Los Angeles. First ask me the date, how many people we are, where we're staying and what we want to see. I'm thinking of going with Marlon, a private tour guide who picks guests up and drives. His tours and prices: {url} When we have a plan, write me a short WhatsApp message to send him at +1 (269) 267-0410 with the date and start time, the number of people, our hotel and what we want to see.",
+         "es": "Ayúdame a planear un tour privado por Los Ángeles. Primero pregúntame la fecha, cuántos somos, dónde nos hospedamos y qué queremos ver. Estoy pensando en ir con Marlon, un guía de tours privados que recoge a sus invitados y maneja. Sus tours y precios: {url} Cuando tengamos el plan, escríbeme un mensaje corto de WhatsApp para mandarle al +1 (269) 267-0410 con la fecha y la hora, cuántos somos, nuestro hotel y qué queremos ver."}}
+AI_TOOLS = [("ChatGPT", "https://chatgpt.com/?q="), ("Claude", "https://claude.ai/new?q="), ("Perplexity", "https://www.perplexity.ai/search/new?q=")]
+
+
+def ai_row(key, lang, slug, head=True):
+    c, text = AI[lang], _quote(AI_PROMPT[key][lang].replace("{url}", f"{SITE}/{slug}"), safe="")
+    links = "".join(f'<a href="{u}{text}" target="_blank" rel="noopener" data-ai="{n}">{c["ask"]} {n}</a>' for n, u in AI_TOOLS)
+    return f'<div class="tq-ai">{"<h3>" + c["h"] + "</h3>" if head else ""}<div class="tq-ai-b">{links}</div>{"<p>" + c["p"] + "</p>" if head else ""}</div>'
+
+
+MAP = dict(img=GH + "maps/santa-monica-venice-map.webp", w=1440, h=1264)
+
+
+def guide(key, lang):
+    """The place guide: real map with numbered pins, short list, and the map by WhatsApp from Marlon (he sends the picture himself)."""
+    t, d = TOURS[key], TOURS[key][lang]
+    places = "".join(f"<li><b>{n}</b><span>{x}</span></li>" for n, x in d["stops"])
+    return f"""<div class="tq-guide" id="map">
+   <h2 class="tq-h2">{d['map_h']}</h2>
+   <div class="tq-guide-g">
+    <img class="tq-map" width="{MAP['w']}" height="{MAP['h']}" src="{MAP['img']}" alt="{a(d['map_alt'])}" loading="lazy" decoding="async">
+    <ol class="tq-places">{places}</ol>
+   </div>
+   <div class="tq-get"><p>{d['get_p']}</p><a class="tq-wabtn" href="{WA}?text={_quote(d['get_msg'], safe='')}" target="_blank" rel="noopener" data-map="1">{d['get_a']}</a></div>
+   {ai_row(key, lang, t['slug'][lang])}
+  </div>"""
 
 
 def request_form(key, lang):
@@ -301,7 +340,14 @@ def request_form(key, lang):
 
 def embed(key, lang):
     t, L, d = TOURS[key], UI[lang], TOURS[key][lang]
-    stops = "".join(f"<li><b>{s[0]}</b><em>{s[2]}</em><span>{s[1]}</span></li>" for s in d["stops"])
+    if d.get("map_h"):
+        route = guide(key, lang)
+    else:
+        stops = "".join(f"<li><b>{s[0]}</b><em>{s[2]}</em><span>{s[1]}</span></li>" for s in d["stops"])
+        route = f'<h2 class="tq-h2">{L["stops_h"]}</h2>\n  <ol class="tq-stops">{stops}</ol>'
+    hero = f'<img {wh(CDN + t["img"])}src="{CDN + t["img"]}" alt="{a(d["alt"])}" loading="eager" decoding="async" fetchpriority="high">'
+    if d.get("hand"):
+        hero = f'<div class="tq-print">{hero}<p class="tq-hand">{d["hand"]}</p></div>'
     note = d.get("note") or (DRIVE_NOTE[lang] if t["car"] else "")
     quotes = "".join(
         f'<figure class="tq-q"><blockquote>{Q[q][lang][0]}</blockquote><figcaption><span aria-label="{L["stars"]}">&#9733;&#9733;&#9733;&#9733;&#9733;</span> {Q[q][lang][1]}</figcaption></figure>'
@@ -317,7 +363,7 @@ def embed(key, lang):
                f'<div><h2>{d["cam_h"]}</h2>' + "".join(f"<p>{p}</p>" for p in d["cam_p"])
                + f'<div class="tq-prints">{prints}</div></div></div>')
     full = "" if t["car"] else f'\n  <p class="tq-note"><b>{FULL_DAY[lang][0]}</b> {FULL_DAY[lang][1]} <a style="color:#2E6B3E;font-weight:700" href="{L["menu"]}#day-full">{FULL_DAY[lang][2]} &rarr;</a></p>'
-    diy = d.get("diy") or DRIVE_DIY[lang]
+    diy = f'\n  <div class="tq-diy"><h2>{L["diy_h"]}</h2><p>{DRIVE_DIY[lang]}</p><a href="{L["guide"]}">{L["diy_a"]} &rarr;</a></div>' if t["car"] else ""
     extra = f'\n  <p class="tq-note">{EXTRA_NOTE[(key, lang)]}</p>' if (key, lang) in EXTRA_NOTE else ""
     return f"""<!-- Tour page: {key} ({lang}). Words live here; look and form script: page-embeds/tour-page.css/.js @ {SHA[:7]}. Built by tools/build_tour_pages.py (Dec 9, 2026; Sunlit green Dec 14). -->
 <link rel="stylesheet" href="{GH}tour-page.css">
@@ -325,18 +371,16 @@ def embed(key, lang):
  <div class="tq-env"><div class="tq-in">
   <p class="tq-back"><a href="{L['menu']}">&larr; {L['back']}</a></p>
   <div class="tq-hero">
+   <h1 class="tq-h1">{d['name']}</h1>
    <div class="tq-txt">
-    <h1 class="tq-h1">{d['name']}</h1>
     <p class="tq-facts">{d['facts']}</p>
     <p class="tq-lead">{d['lead']}</p>
     {tp.block(day, lang, "tq")}
     <a class="tq-btn" href="#tq-book">{d['btn']}</a>
    </div>
-   <figure class="tq-ph"><img {wh(CDN + t['img'])}src="{CDN + t['img']}" alt="{a(d['alt'])}" loading="eager" decoding="async" fetchpriority="high"></figure>
-  </div>{cam}
-  <h2 class="tq-h2">{L['stops_h']}</h2>
-  <ol class="tq-stops">{stops}</ol>
-  <p class="tq-note">{note}</p>{extra}{full}
+   <figure class="tq-ph">{hero}</figure>
+  </div>
+  {route}{f'{chr(10)}  <p class="tq-note">{note}</p>' if note else ''}{extra}{full}{cam}
   <h2 class="tq-h2">{L['say_h']}</h2>
   <div class="tq-qs">{quotes}</div>
   <div class="tq-book" id="tq-book">
@@ -344,8 +388,7 @@ def embed(key, lang):
    <p class="tq-wa">{L['wa_q']} <a href="{WA}" target="_blank" rel="noopener">{L['wa_a']} &rarr;</a></p>
   </div>
   <h2 class="tq-h2">{L['faq_h']}</h2>
-  <div class="tq-faq">{faq}</div>
-  <div class="tq-diy"><h2>{L['diy_h']}</h2><p>{diy}</p><a href="{L['guide']}">{L['diy_a']} &rarr;</a></div>
+  <div class="tq-faq">{faq}</div>{diy}
   <p class="tq-back tq-back-end"><a href="{L['menu']}">&larr; {L['back']}</a></p>
  </div></div>
 </section>

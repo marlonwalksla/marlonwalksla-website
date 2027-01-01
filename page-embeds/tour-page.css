@@ -21,17 +21,19 @@ body:has(#tour) { background: #F6EFE4; }
 .tq-back-end { text-align: center; margin: 26px 0 0; }
 
 /* hero = cream bookend with the papel picado banner */
-.tq-hero { position: relative; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 40px; align-items: center;
+.tq-hero { position: relative; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 22px 40px; align-items: center;
   background: var(--cream); border: 1px solid rgba(29, 36, 43, .08); border-radius: 22px; box-shadow: var(--soft); padding: 88px 44px 46px; }
 .tq-hero::before, .tq-diy::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 54px; border-radius: 20px 20px 0 0; clip-path: inset(0 round 20px 20px 0 0);
   background: var(--banner) left top / auto 100%; background-repeat: round no-repeat; filter: drop-shadow(0 3px 2px rgba(39, 48, 46, .12)); pointer-events: none; }
-.tq-h1 { font-family: "Lilita One", sans-serif; font-weight: 400; font-size: clamp(2.1rem, 5vw, 3.2rem); line-height: 1.04; margin: 0 0 10px; }
+.tq-h1 { font-family: "Lilita One", sans-serif; font-weight: 400; font-size: clamp(2.1rem, 5vw, 3.2rem); line-height: 1.04; margin: 0; }
+.tq-hero .tq-h1 { grid-column: 1 / -1; text-align: center; text-wrap: balance; } /* Jan 1, 2027: the title is always on top, above the photo */
 .tq-price { font-family: "Lilita One", sans-serif; font-size: 2.5rem; line-height: 1; margin: 6px 0 8px; color: var(--gink); }
 .tq-price small { font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 1.05rem; margin-left: 4px; color: var(--text); }
 .tq-min { font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 1.05rem; margin: 0 0 16px; color: var(--ink); }
 .tq-todo { display: table; margin: -8px 0 16px; padding: 4px 8px; border-radius: 6px; background: #FDECEC; color: #B42318; font-weight: 700; font-size: .95rem; }
 .tq-total { margin: 0; padding: 12px 16px; border-radius: 12px; background: var(--fill); color: var(--gink); text-align: center; font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 1.1rem; }
 .tq-total:empty { display: none; }
+.tq-facts b { font-weight: 700; }
 .tq-facts { display: inline-block; font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 1rem; margin: 0; padding: 6px 14px; border-radius: 14px; background: var(--fill); color: var(--gink); }
 .tq-lead { font-size: 1.1rem; line-height: 1.6; margin: 16px 0 20px; color: var(--text); }
 .tq-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 12px 28px; border: 0; border-radius: 999px;
@@ -41,9 +43,38 @@ body:has(#tour) { background: #F6EFE4; }
 
 /* photos: green frame on cream or white, one yellow tape */
 .tq-ph { position: relative; margin: 0; display: flex; justify-content: center; }
-.tq-ph img { display: block; max-width: 100%; max-height: 440px; width: auto; height: auto; padding: 12px 12px 30px; background: var(--fr); border-radius: 4px;
+.tq-ph img { display: block; max-width: 100%; max-height: 300px; width: auto; height: auto; padding: 12px 12px 30px; background: var(--fr); border-radius: 4px;
   box-shadow: 0 1px 2px rgba(38, 29, 18, .2), 0 10px 22px rgba(38, 29, 18, .13); transform: rotate(1.4deg); }
 .tq-ph::before { content: ""; position: absolute; z-index: 1; top: -11px; left: 50%; width: 78px; height: 22px; transform: translateX(-50%) rotate(-3deg); background: var(--tape); }
+
+/* one print with handwriting on its bottom edge (beach page) */
+.tq-print { max-width: 100%; padding: 12px 12px 8px; background: var(--fr); border-radius: 4px; box-shadow: 0 1px 2px rgba(38, 29, 18, .2), 0 10px 22px rgba(38, 29, 18, .13); transform: rotate(1.4deg); }
+.tq-print img { padding: 0; border-radius: 2px; box-shadow: none; transform: none; margin: 0 auto; }
+.tq-hand { margin: 6px 0 0; text-align: center; font-family: "Caveat", "Segoe Script", cursive; font-weight: 700; font-size: 1.6rem; line-height: 1.05; color: var(--ink); }
+
+/* place guide: map with numbered pins + short list, then the map by WhatsApp and the AI buttons */
+.tq-guide { margin: 32px 0 0; padding: 26px 28px 28px; background: #FFFFFF; border-top: 4px solid var(--bar); border-radius: 20px; box-shadow: var(--soft); scroll-margin-top: 80px; }
+.tq-guide .tq-h2 { margin: 0 0 18px; }
+.tq-guide-g { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px; align-items: center; }
+.tq-map { display: block; width: 100%; height: auto; border-radius: 14px; }
+.tq-places { list-style: none; counter-reset: p; margin: 0; padding: 0; }
+.tq-places li { counter-increment: p; position: relative; min-height: 32px; margin: 0; padding: 7px 0 7px 46px; line-height: 1.3; color: var(--text); }
+.tq-places li + li { border-top: 1px solid rgba(29, 36, 43, .08); }
+.tq-places li::before { content: counter(p); position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 32px; height: 32px; border-radius: 50%; background: var(--gink); color: #FFFFFF;
+  display: grid; place-items: center; font-family: "Lilita One", sans-serif; font-size: 1rem; }
+.tq-places b { display: block; font-family: "Lilita One", sans-serif; font-weight: 400; font-size: 1.1rem; color: var(--ink); }
+.tq-get { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 18px; margin: 22px 0 0; text-align: center; }
+.tq-get p { margin: 0; font-size: 1.05rem; color: var(--text); }
+.tq-wabtn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 10px 26px; border-radius: 999px; background: #157A3B; color: #FFFFFF !important;
+  font-family: "Lilita One", sans-serif; font-size: 1.1rem; text-decoration: none !important; box-shadow: 0 4px 12px rgba(21, 122, 59, .22); }
+.tq-wabtn:hover { background: #116530; }
+/* AI buttons: also used in the WhatsApp section of the private tours page, so no variables here */
+.tq-ai { margin: 18px 0 0; text-align: center; }
+.tq-ai h3 { margin: 0 0 8px; font-family: "Lilita One", sans-serif; font-weight: 400; font-size: 1.3rem; color: #1D242B; }
+.tq-ai-b { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.tq-ai a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 18px; border-radius: 999px; background: #FFFDF8; border: 1.5px solid #5A9367; font-family: "Fredoka", sans-serif; font-weight: 600; font-size: 1rem; color: #1D242B !important; text-decoration: none !important; }
+.tq-ai a:hover { background: #DFF0E3; }
+.tq-ai p { margin: 8px 0 0; font-size: .98rem; line-height: 1.5; color: #3A4148; }
 
 /* section titles */
 .tq-h2 { font-family: "Lilita One", sans-serif; font-weight: 400; font-size: clamp(1.75rem, 4vw, 2.3rem); text-align: center; margin: 46px 0 18px; }
@@ -130,7 +161,7 @@ body:has(#tour) { background: #F6EFE4; }
 @media (max-width: 860px) {
   .tq-hero, .tq-cam { grid-template-columns: 1fr; gap: 22px; text-align: center; }
   .tq-hero { padding: 76px 24px 36px; } .tq-todo { margin-left: auto; margin-right: auto; }
-  .tq-ph { order: -1; } .tq-ph img { max-height: 320px; }
+  .tq-hero, .tq-guide-g { grid-template-columns: minmax(0, 1fr); } .tq-ph { order: -1; } .tq-hero .tq-h1 { order: -2; } .tq-ph img { max-height: 230px; }
   .tq-qs { grid-template-columns: 1fr; }
 }
 @media (max-width: 560px) {
@@ -138,7 +169,7 @@ body:has(#tour) { background: #F6EFE4; }
   .tq-hero { padding: 66px 16px 28px; border-radius: 18px; }
   .tq-hero::before, .tq-diy::before { height: 46px; border-radius: 16px 16px 0 0; clip-path: inset(0 round 16px 16px 0 0); }
   .tq-btn { display: flex; width: 100%; }
-  .tq-book { padding: 4px 14px 18px; } .tq-stops li { padding-left: 64px; } .tq-cam { padding: 22px 16px; } .tq-diy { padding: 70px 16px 26px; }
+  .tq-book { padding: 4px 14px 18px; } .tq-stops li { padding-left: 64px; } .tq-cam { padding: 22px 16px; } .tq-guide { padding: 22px 14px 24px; } .tq-wabtn { width: 100%; } .tq-diy { padding: 70px 16px 26px; }
 }
 @media (max-width: 560px) { .tq-form { grid-template-columns: minmax(0, 1fr); } .tq-form .tq-btn { min-width: 0; } }
 @media (prefers-reduced-motion: reduce) { .tq-btn { transition: none; } .tq-btn:hover { transform: none; } }

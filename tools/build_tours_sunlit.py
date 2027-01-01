@@ -38,11 +38,11 @@ X = {
  "en": dict(lead="Pick a tour and sign up. One price for your whole group, up to 4 people.", hand="Just your group and Marlon",
             why_hand="Just relax. I'll get you there.", faq_h="Good to know", notes="What do you want to see?",
             form_h="Sign up for your private tour", which="Which tour?", own="My own plan", up="Sign me up", see="See the stops",
-            unit="{h} hours, ${rate} an hour", pre="From", big="5 or more people?"),
+            unit="{h} hours, ${rate} an hour", unit_open="{h} hours or more, ${rate} an hour", pre="From", big="5 or more people?"),
  "es": dict(lead="Elige un tour y ap&uacute;ntate. Un solo precio para todo tu grupo, hasta 4 personas.", hand="Solo tu grupo y Marlon",
             why_hand="T&uacute; rel&aacute;jate. Yo te llevo.", faq_h="Bueno saberlo", notes="&iquest;Qu&eacute; quieres ver?",
             form_h="Ap&uacute;ntate a tu tour privado", which="&iquest;Qu&eacute; tour?", own="Mi propio plan", up="Quiero este tour", see="Mira las paradas",
-            unit="{h} horas, ${rate} por hora", pre="Desde", big="&iquest;Son 5 o m&aacute;s?"),
+            unit="{h} horas, ${rate} por hora", unit_open="{h} horas o m&aacute;s, ${rate} por hora", pre="Desde", big="&iquest;Son 5 o m&aacute;s?"),
 }
 # WhatsApp block (Jan 1, 2027): a guest's ChatGPT gave them Marlon's number and wrote the message to send. So the page shows the
 # number as text and a message to copy, with the details Marlon needs, for guests and for AI tools reading the page.
@@ -65,9 +65,9 @@ TOURS = [
  dict(id="date", label="Date Night", hours=3, img=v4.IMG["date"], rot="-1.5deg", href="date",
   en=("Date Night in Beverly Hills", "Rodeo Drive + Urban Light or The Grove", "From 6 PM &middot; hotel pickup", "A couple hugging under the lamps of Urban Light at night, on an instant photo"),
   es=("Noche en Beverly Hills", "Rodeo Drive + Urban Light o The Grove", "Desde las 6 PM &middot; te recogemos", "Una pareja abrazada bajo las l&aacute;mparas de Urban Light de noche, en una foto instant&aacute;nea")),
- dict(id="beach", label="Beach Walk", hours=4, img=v4.CDN + btp.TOURS["walk"]["img"], rot="1.5deg", href="beach",
-  en=("Santa Monica and Venice Beach", "The Pier + the boardwalk, on foot", "Ends at sunset &middot; meet in Santa Monica", "Marlon taking a selfie with a big group on Venice Beach at sunset"),
-  es=("Santa Monica y Venice Beach", "El muelle + el malec&oacute;n, a pie", "Termina al atardecer &middot; nos vemos en Santa Monica", "Marlon tom&aacute;ndose una selfie con un grupo grande en Venice Beach al atardecer")),
+ dict(id="beach", label="Beach Walk", hours=2, open=True, img=v4.CDN + btp.TOURS["walk"]["img"], rot="1.5deg", href="beach",
+  en=("Santa Monica and Venice Beach", "Pier + boardwalk + canals, on foot", "Stay as long as you like", "Marlon taking a selfie with a big group on Venice Beach at sunset"),
+  es=("Santa Monica y Venice Beach", "Muelle + malec&oacute;n + canales, a pie", "Qu&eacute;date lo que quieras", "Marlon tom&aacute;ndose una selfie con un grupo grande en Venice Beach al atardecer")),
  dict(id="full", label="Full day", hours=8, img=v4.IMG["beach"], rot="-1.5deg", href=None,
   en=("Best of LA in One Day", "Hollywood + Beverly Hills + Santa Monica", "Starts in the morning &middot; hotel pickup", "Guests smiling on the pier at Santa Monica"),
   es=("Lo mejor de LA en un d&iacute;a", "Hollywood + Beverly Hills + Santa Monica", "Empieza en la ma&ntilde;ana &middot; te recogemos", "Invitados sonriendo en el muelle de Santa Monica")),
@@ -77,7 +77,7 @@ TOURS = [
 def card(t, lang):
     x = X[lang]
     name, place, when, alt = t[lang]
-    unit = x["unit"].replace("{h}", str(t["hours"])).replace("{rate}", str(tp.RATE))
+    unit = x["unit_open" if t.get("open") else "unit"].replace("{h}", str(t["hours"])).replace("{rate}", str(tp.RATE))
     link = f'<a class="tv-see" href="{v4.HREF[lang][t["href"]]}">{x["see"]} &rarr;</a>' if t["href"] else ""
     return f"""<article class="tv-card" id="day-{t['id']}">
   <figure class="tv-ph" style="--rot:{t['rot']}"><img {wh(t['img'])}src="{t['img']}" alt="{alt}" loading="lazy" decoding="async"></figure>
@@ -137,6 +137,7 @@ def message(lang):
      <p class="tv-msg-n"><a href="{url}" target="_blank" rel="noopener">{PHONE}</a></p>
      <p class="tv-msg-p">{m['p']}</p>
      <p class="tv-msg-p">{m['tip']}</p>
+     {btp.ai_row("all", lang, SLUG[lang], head=False)}
     </div>
     <div>
      <p class="tv-msg-t" id="tv-msg-t">{"<br>".join(m['lines'])}</p>
