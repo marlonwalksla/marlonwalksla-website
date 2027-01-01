@@ -55,7 +55,7 @@ body:has(#tour) { background: #F6EFE4; }
 /* place guide: map with numbered pins + short list, then the map by WhatsApp and the AI buttons */
 .tq-guide { margin: 32px 0 0; padding: 26px 28px 28px; background: #FFFFFF; border-top: 4px solid var(--bar); border-radius: 20px; box-shadow: var(--soft); scroll-margin-top: 80px; }
 .tq-guide .tq-h2 { margin: 0 0 18px; }
-.tq-guide-g { display: grid; grid-template-columns: minmax(0, 440px) minmax(0, 1fr); gap: 32px; align-items: center; }
+.tq-guide-g { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: 14px 36px; align-items: start; } /* text beside the map, like the Zion park sheet */
 .tq-mapl { display: block; text-align: center; } .tq-mapl span { display: inline-block; padding: 8px 4px 0; color: #2E6B3E; font-weight: 700; text-decoration: underline; }
 .tq-gh { display: flex; align-items: center; gap: 12px; margin: 18px 0 4px; font-family: "Lilita One", sans-serif; font-weight: 400; font-size: 1.25rem; color: var(--ink); }
 .tq-gh i { flex: none; width: 32px; height: 32px; border-radius: 7px; background: #1F4FA3; color: #FFFFFF; font-style: normal; line-height: 32px; text-align: center; } .tq-gh.is-m i { background: #1D242B; }
@@ -64,11 +64,11 @@ body:has(#tour) { background: #F6EFE4; }
 .tq-metro { margin: 0; padding-left: 44px; color: var(--text); }
 .tq-map { display: block; width: 100%; height: auto; border-radius: 14px; }
 .tq-places { list-style: none; counter-reset: p; margin: 0; padding: 0; }
-.tq-places li { counter-increment: p; position: relative; min-height: 32px; margin: 0; padding: 5px 0 5px 46px; line-height: 1.25; color: var(--text); }
+.tq-places li { counter-increment: p; position: relative; min-height: 32px; margin: 0; padding: 9px 0 10px 46px; line-height: 1.25; color: var(--text); }
 .tq-places li + li { border-top: 1px solid rgba(29, 36, 43, .08); }
 .tq-places li::before { content: counter(p); position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 32px; height: 32px; border-radius: 50%; background: var(--gink); color: #FFFFFF;
   display: grid; place-items: center; font-family: "Lilita One", sans-serif; font-size: 1rem; }
-.tq-places b { display: block; font-family: "Lilita One", sans-serif; font-weight: 400; font-size: 1.1rem; color: var(--ink); }
+.tq-places small { position: absolute; right: 0; top: 9px; font-size: .95rem; font-weight: 700; color: #2E6B3E; } .tq-places b { display: block; padding-right: 64px; font-family: "Lilita One", sans-serif; font-weight: 400; font-size: 1.1rem; color: var(--ink); }
 .tq-pick { margin: 20px 0 0; padding: 14px 18px 12px; background: #FFF6DA; border-top: 4px solid #F5B82E; border-radius: 16px; color: var(--text); } .tq-pick small { display: inline-block; padding: 2px 12px; border-radius: 99px; background: #FFE7A8; color: #5B3800; font-size: .9rem; font-weight: 700; }
 .tq-pick h3 { margin: 4px 0 2px; font-family: "Lilita One", sans-serif; font-weight: 400; font-size: 1.25rem; color: var(--ink); } .tq-pick p { margin: 0; } .tq-pick a { display: inline-block; padding: 6px 14px 6px 0; color: #2E6B3E; font-weight: 700; text-decoration: underline; }
 .tq-guide + .tq-note { margin-top: 20px; }
@@ -170,7 +170,7 @@ body:has(#tour) { background: #F6EFE4; }
 @media (max-width: 860px) {
   .tq-hero, .tq-cam { grid-template-columns: 1fr; gap: 22px; text-align: center; }
   .tq-hero { padding: 76px 24px 36px; } .tq-todo { margin-left: auto; margin-right: auto; }
-  .tq-hero, .tq-guide-g { grid-template-columns: minmax(0, 1fr); } .tq-mapl { max-width: 520px; margin: 0 auto; } .tq-park a { padding: 8px 0; } .tq-ph { order: -1; } .tq-hero .tq-h1 { order: -2; } .tq-ph img { max-height: 190px; } .tq-cam .tq-ph img { max-height: 260px; }
+  .tq-hero, .tq-guide-g { grid-template-columns: minmax(0, 1fr); } .tq-mapl { order: -1; max-width: 520px; margin: 0 auto; } .tq-park a { padding: 8px 0; } .tq-ph { order: -1; } .tq-hero .tq-h1 { order: -2; } .tq-ph img { max-height: 190px; } .tq-cam .tq-ph img { max-height: 260px; }
   .tq-qs { grid-template-columns: 1fr; }
 }
 @media (max-width: 560px) {

@@ -152,7 +152,8 @@ def miles():
     return out, d
 
 
-def svg(base_svg, lang):
+def svg(base_svg, lang, letters=False):
+    """letters: parking signs show A to E and no address, for pages that list the addresses next to the map."""
     t, s = T[lang], base_svg
     for n, la, lo in (("Santa Monica", 34.0052, -118.4810), ("Venice", 33.9965, -118.4722)):
         x, y = P(la, lo); s += text(x, y, n, 44, "#8D8778", "Lilita One", 400, "middle")
@@ -162,8 +163,12 @@ def svg(base_svg, lang):
     ms, total = miles()
     for m, y in ms:
         s += f'<path d="M0 {y:.0f}H{STRIP}" stroke="{GREEN}" stroke-width="7"/>' + text(STRIP / 2, y + 40, f"{m} mi", 30, INK, an="middle") + text(STRIP / 2, y + 70, f"{m*1.609:.1f} km" if m else "0 km", 24, "#4A5158", an="middle", weight=500)
-    for la, lo, side, addr in LOTS:
+    for n, (la, lo, side, addr) in enumerate(LOTS):
         x, y = P(la, lo)
+        if letters:
+            dx = 30 if side == "r" else -30
+            s += f'<rect x="{x + min(0, dx * 2) - 30:.0f}" y="{y - 30:.0f}" width="120" height="60" rx="12" fill="#1F4FA3" stroke="#FFF" stroke-width="4"/>' + text(x + dx, y + 17, "P " + "ABCDE"[n], 48, "#FFF", an="middle")
+            continue
         s += park(x, y, 52) + "".join(text(x + (36 if side == "r" else -36), y + 12 + (i - (len(addr) - 1) / 2) * 36, l, 34, INK, an="start" if side == "r" else "end", halo=8) for i, l in enumerate(addr))
     x, y = P(*METRO)
     s += train(x, y, 54) + "".join(text(x + 36, y + 4 + i * 34, l, 34 if i == 0 else 30, INK, halo=8) for i, l in enumerate(t["metro"]))

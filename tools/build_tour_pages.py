@@ -217,10 +217,14 @@ TOURS = {
      map_h="Santa Monica and Venice Beach map", map_alt="Map of the walk from the Third Street Promenade and the Santa Monica Pier to Venice Beach and the Venice Canals, with 8 numbered places, 5 parking lots, the Metro station and miles",
      map_zoom="Open the map full size", park_h="Where to park", metro_h="By Metro", metro_p="Take the E Line to Downtown Santa Monica, the last stop. Venice has no Metro station. To get back, take Big Blue Bus line 1 or a rideshare.",
      park=[("Third Street Promenade", "1440 4th St", "90401"), ("Santa Monica Pier", "1550 Pacific Coast Hwy", "90401"), ("Halfway, Ocean Park", "2600 Barnard Way", "90405"), ("Venice Boardwalk", "300 Ocean Front Walk", "90291"), ("Muscle Beach and canals", "2100 Ocean Front Walk", "90291")],
-     stops=[("Third Street Promenade", "Shops and street performers"), ("Palisades Park", "Ocean views from the bluff"),
-            ("Santa Monica Pier", "Route 66 sign and Pacific Park"), ("Venice Beach Boardwalk", "Art, music and people watching"),
-            ("Venice Skate Park", "Skaters right by the sand"), ("Venice Sign", "The photo everyone wants"),
-            ("Muscle Beach", "The famous outdoor gym"), ("Venice Canals", "Quiet canals and little bridges")],
+     stops=[("Third Street Promenade", "A street with no cars. Shops, street performers and dinosaurs made of plants."),
+            ("Palisades Park", "Palm trees on a bluff, with the beach right below. Beautiful at sunset."),
+            ("Santa Monica Pier", "The Route 66 sign, the Ferris wheel and the neon arch. Free to walk in."),
+            ("Venice Beach Boardwalk", "Murals, street artists and little shops facing the sand."),
+            ("Venice Skate Park", "Concrete bowls on the sand, with the ocean behind. Free to watch."),
+            ("Venice Sign", "Big VENICE letters over Windward Ave. Take your photo from the sidewalk."),
+            ("Muscle Beach", "The famous outdoor gym. You can see it from the boardwalk."),
+            ("Venice Canals", "White bridges, small boats and gardens. People live here, so keep it quiet.")],
      pick=("Local pick", "Peruvian food right on the boardwalk. Marlon likes this place and has met the owners.", "Check today's hours and menu"),
      get_p="Want this map on your phone? Ask Marlon and he'll text it to you.", get_a="Text me the map",
      get_msg="Hi Marlon! Please text me the Santa Monica and Venice Beach map.\nThe day I'm going:\nHow many people:",
@@ -249,10 +253,14 @@ TOURS = {
      map_h="Mapa de Santa Monica y Venice Beach", map_alt="Mapa del camino de la Third Street Promenade y el muelle de Santa Monica a Venice Beach y los canales de Venice, con 8 lugares numerados, 5 estacionamientos, la estación de Metro y las millas",
      map_zoom="Abre el mapa en grande", park_h="Dónde estacionar", metro_h="En Metro", metro_p="Toma la línea E hasta Downtown Santa Monica, la última parada. Venice no tiene estación de Metro. Para regresar, toma la línea 1 del Big Blue Bus o un viaje en app.",
      park=[("Third Street Promenade", "1440 4th St", "90401"), ("Muelle de Santa Monica", "1550 Pacific Coast Hwy", "90401"), ("A medio camino, Ocean Park", "2600 Barnard Way", "90405"), ("Malecón de Venice", "300 Ocean Front Walk", "90291"), ("Muscle Beach y canales", "2100 Ocean Front Walk", "90291")],
-     stops=[("Third Street Promenade", "Tiendas y artistas en la calle"), ("Palisades Park", "Vista al mar desde el acantilado"),
-            ("Muelle de Santa Monica", "Letrero de la Ruta 66 y Pacific Park"), ("Malecón de Venice Beach", "Arte, música y mucha gente"),
-            ("Venice Skate Park", "Patinetas junto a la arena"), ("Letrero de Venice", "La foto que todos quieren"),
-            ("Muscle Beach", "El famoso gimnasio al aire libre"), ("Canales de Venice", "Canales tranquilos y puentecitos")],
+     stops=[("Third Street Promenade", "Una calle sin autos. Tiendas, artistas y dinosaurios hechos de plantas."),
+            ("Palisades Park", "Palmeras en el acantilado, con la playa justo abajo. Hermoso al atardecer."),
+            ("Muelle de Santa Monica", "El letrero de la Ruta 66, la rueda de la fortuna y el arco de neón. Entrar es gratis."),
+            ("Malecón de Venice Beach", "Murales, artistas y tienditas frente a la arena."),
+            ("Venice Skate Park", "Rampas de concreto en la arena, con el mar atrás. Mirar es gratis."),
+            ("Letrero de Venice", "Las letras grandes de VENICE sobre Windward Ave. Toma tu foto desde la banqueta."),
+            ("Muscle Beach", "El famoso gimnasio al aire libre. Se ve desde el malecón."),
+            ("Canales de Venice", "Puentes blancos, lanchitas y jardines. Aquí vive gente, así que habla bajito.")],
      pick=("Favorito local", "Comida peruana en el malecón. A Marlon le gusta este lugar y conoce a los dueños.", "Revisa el horario y el menú de hoy"),
      get_p="¿Quieres este mapa en tu celular? Pídeselo a Marlon y te lo manda.", get_a="Mándame el mapa",
      get_msg="¡Hola Marlon! Mándame el mapa de Santa Monica y Venice Beach, por favor.\nEl día que voy:\nCuántas personas:",
@@ -305,6 +313,8 @@ def ai_row(key, lang, slug, head=True):
 
 # Peruvian Bowl (Marlon, Jan 1, 2027): a place he likes, he has met the owners, no business deal. Label stays "Local pick"; no menu prices, no hours.
 PICK = dict(name="Peruvian Bowl", street="517 Ocean Front Walk", zip="90291", phone="(424) 229-5120", order="https://food.orders.co/peruvianbowl")
+MILES = [0, .21, .70, 2.49, 2.96, 3.15, 3.38, 3.79]  # walked at each stop, Google walking route, Dec 31, 2026
+START = {"en": "Start", "es": "Inicio"}
 STOP_GEO = [(34.01545, -118.4959), (34.0139, -118.4985), (34.00883, -118.49791), (33.99249, -118.47858), (33.98707, -118.47555), (33.98769, -118.47228), (33.98517, -118.47262), (33.9846, -118.4676)]
 
 
@@ -323,16 +333,16 @@ MAP = dict(img=GH + "maps/santa-monica-venice-map-{l}.webp", w=1440, h=2460)
 def guide(key, lang):
     """The place guide: real map with numbered pins, short list, and the map by WhatsApp from Marlon (he sends the picture himself)."""
     t, d = TOURS[key], TOURS[key][lang]
-    places = "".join(f"<li><b>{n}</b><span>{x}</span></li>" for n, x in d["stops"])
+    places = "".join(f"<li><b>{n}</b><small>{f'{mi:.1f} mi' if mi else START[lang]}</small><span>{x}</span></li>" for (n, x), mi in zip(d["stops"], MILES))
     img = MAP["img"].format(l=lang)
     park = "".join(f'<li><b>{n}</b><a href="https://www.google.com/maps/search/?api=1&amp;query={_quote(f"{s}, {z}", safe="")}" target="_blank" rel="noopener">{s}</a></li>' for n, s, z in d["park"])
     return f"""<div class="tq-guide" id="map">
    <h2 class="tq-h2">{d['map_h']}</h2>
    <div class="tq-guide-g">
+    <ol class="tq-places">{places}</ol>
     <a class="tq-mapl" href="{img}" target="_blank" rel="noopener"><img class="tq-map" width="{MAP['w']}" height="{MAP['h']}" src="{img}" alt="{a(d['map_alt'])}" loading="lazy" decoding="async"><span>{d['map_zoom']}</span></a>
-    <div><ol class="tq-places">{places}</ol>
-    <h3 class="tq-gh"><i>P</i>{d['park_h']}</h3><ul class="tq-park">{park}</ul>
-    <h3 class="tq-gh is-m"><i>M</i>{d['metro_h']}</h3><p class="tq-metro">{d['metro_p']}</p>
+    <div><h3 class="tq-gh"><i>P</i>{d['park_h']}</h3><ul class="tq-park">{park}</ul></div>
+    <div><h3 class="tq-gh is-m"><i>M</i>{d['metro_h']}</h3><p class="tq-metro">{d['metro_p']}</p>
     <div class="tq-pick"><small>{d['pick'][0]}</small><h3>{PICK['name']}</h3><p>{d['pick'][1]}</p><p><a href="https://www.google.com/maps/search/?api=1&amp;query={_quote(PICK['name'] + ', ' + PICK['street'] + ', ' + PICK['zip'], safe='')}" target="_blank" rel="noopener">{PICK['street']}</a> <a href="tel:+14242295120">{PICK['phone']}</a> <a href="{PICK['order']}" target="_blank" rel="noopener">{d['pick'][2]}</a></p></div></div>
    </div>
    <div class="tq-get"><p>{d['get_p']}</p><a class="tq-wabtn" href="{WA}?text={_quote(d['get_msg'], safe='')}" target="_blank" rel="noopener" data-map="1">{d['get_a']}</a></div>
