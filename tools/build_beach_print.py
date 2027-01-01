@@ -41,11 +41,22 @@ T = {"en": dict(title="Santa Monica and Venice Beach", sub="Distances from Santa
                 [("b", "Malecón", "Murales y artistas"), ("k", "Skate Park", "Rampas frente al mar"), ("v", "Letrero de Venice", "Letras gigantes"), ("w", "Muscle Beach", "Gimnasio al aire libre")], [("g", "Puentes", "Sobre los canales")], [("f", "Comida", "Restaurantes y cafés"), ("s", "Tiendas", "Tiendas pequeñas")]])}
 ADDR = ["1440 4th St", "1550 Pacific Coast Hwy", "2600 Barnard Way", "300 Ocean Front Walk", "2100 Ocean Front Walk"]
 # where each sign sits (x, y) and the point of its area it points to
-SIGN = {1: (652, -48, (592, 62)), 2: (40, -48, (448, 24)), 3: (40, 420, (326, 372)), 4: (40, 1090, (440, 1160)), 5: (668, 1558, (601, 1606)), 6: (740, 1262, (634, 1346))}
+SIGN = {1: (652, -48, (592, 62)), 2: (40, -48, (456, 70)), 3: (40, 420, (326, 372)), 4: (40, 1090, (440, 1160)), 5: (668, 1558, (601, 1606)), 6: (740, 1262, (634, 1346))}
 # exact spots: lat, lon, where the symbol sits, symbol
-STAMPS = [(34.00855, -118.49760, 318, 262, "p"), (34.00955, -118.49717, 446, 446, "t"), (33.98707, -118.47555, 300, 1340, "k"), (33.98769, -118.47228, 556, 1386, "v"), (33.98517, -118.47262, 300, 1448, "w")]
+STAMPS = [(34.00855, -118.49760, 318, 262, "p"), (34.00955, -118.49717, 400, 468, "t"), (33.98707, -118.47555, 300, 1340, "k"), (33.98769, -118.47228, 556, 1386, "v"), (33.98517, -118.47262, 300, 1448, "w")]
 CARD = {1: "sm", 2: "c", 3: "m", 4: "b", 5: "g", 6: "fs"}  # general things go inside the name card, like the Zion signs; only exact spots get a symbol on the map (Marlon, Jan 1, 2027)
-WC = [(528, 430), (486, 694), (418, 1596), (534, 306), (236, 352), (374, 1266)]
+# public restrooms: lat, lon (the dot), where the symbol sits
+WC = [(34.01699, -118.50416, 376, -40), (34.01535, -118.50123, 384, 140),  # 1100 and 1200 Palisades Beach Rd
+      (34.01755, -118.50241, 524, -34), (34.01266, -118.49686, 534, 306),  # Palisades Park: California Incline, Camera Obscura (downtownsm.com list, OpenStreetMap)
+      (34.00759, -118.49949, 236, 352), (34.00834, -118.49817, 336, 430),  # on the Pier: the end and the middle (OpenStreetMap)
+      (34.00881, -118.49461, 500, 446), (34.01081, -118.49333, 574, 404),  # base of the Pier, 1642 Ocean Front Walk; Tongva Park, 1615 Ocean Ave
+      (34.0046, -118.49096, 364, 591), (34.00228, -118.48833, 364, 703), (33.99934, -118.48613, 358, 830), (33.9977, -118.48459, 354, 905),  # 2000, 2400, 2600, 2800 Ocean Front Walk, Santa Monica
+      (33.99464, -118.48146, 354, 1044), (33.99048, -118.47709, 350, 1244),  # Venice: Rose Ave, Brooks Ave
+      (33.98729, -118.47327, 488, 1312), (33.98338, -118.4715, 326, 1560)]  # Windward Ave (business listing only, check), Venice Blvd
+# Santa Monica list: Coastal Commission report F5a, June 2010; the exact spot is the matching building on the sand (Overture Maps). Brooks: CEQA 2025030473
+LOT_AT = {1: (682, 262), 4: (446, 1082), 5: (446, 1500)}  # moved off the restroom dots
+# Route 1 after 4th and Colorado: up 4th St, then Santa Monica Blvd (Big Blue Bus schedule data, Dec 13, 2026 to Apr 3, 2027)
+BUS_EXT = [(34.01402, -118.49238), (34.01428, -118.49268), (34.01457, -118.49301), (34.01477, -118.49325), (34.01509, -118.49363), (34.01575, -118.4944), (34.01614, -118.49485), (34.01643, -118.49519), (34.01719, -118.49422), (34.01796, -118.49331), (34.01833, -118.49285), (34.01874, -118.49235), (34.0191, -118.49192), (34.01954, -118.49141), (34.01985, -118.49101), (34.02025, -118.49049), (34.02044, -118.49024), (34.02064, -118.48999), (34.02101, -118.48951), (34.02179, -118.48854), (34.02256, -118.48759), (34.02332, -118.48665), (34.02387, -118.48595), (34.02407, -118.4857), (34.0243, -118.48543), (34.02485, -118.48476), (34.02539, -118.4841), (34.02562, -118.48381), (34.02637, -118.48287), (34.02716, -118.48191)]
 BUS_AT = (548, 1462)
 
 
@@ -55,6 +66,11 @@ def food(x, y, s=1):
 
 
 def sym(k, x, y, size, line="#FFF"): return icon(k, x, y, size, BERRY, "#FFF", line).replace("#F3B6C6", BERRY)
+
+
+def train(x, y, s):
+    """The Metro symbol in the E Line yellow, black train (Marlon, Jan 1, 2027)."""
+    return m.train(x, y, s).replace(INK, "@").replace("#FFF", INK).replace("@", GOLD).replace(f'stroke="{INK}" stroke-width="3"/><path d="M13', 'stroke="#FFF" stroke-width="3"/><path d="M13')
 
 
 def badge(x, y, t, fill, r=24, fg="#FFF"): return f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{r}" fill="{fill}" stroke="#FFF" stroke-width="4"/>' + text(x, y + r * .46, t, r * 1.35, fg, an="middle")
@@ -100,19 +116,23 @@ def scalebar(x, y, lang):
 
 def svg(base, l):
     t = T[l]
-    s = f'<rect x="{-SHIFT}" y="{TOP}" width="{SHIFT + 2}" height="{H-TOP}" fill="#A9D3E8"/>' + base + f'<g transform="translate(205 900)">' + text(0, 0, t["ocean"], 38, "#1F5F80", "Nunito", 800, "middle") + "</g>" + f'<g transform="translate({-SHIFT} 0)">{rail(t)}</g>'
+    d = "M" + "L".join("{:.1f} {:.1f}".format(*P(*q)) for q in BUS_EXT)
+    base += f'<g fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="{d}" stroke="#FFF" stroke-width="13"/><path d="{d}" stroke="{m.BUS}" stroke-width="7"/></g>'
+    s = f'<rect x="{-SHIFT}" y="{TOP}" width="{SHIFT + 2}" height="{H-TOP}" fill="#A9D3E8"/>' + base + f'<g transform="translate(190 900)">' + text(0, 0, t["ocean"], 38, "#1F5F80", "Nunito", 800, "middle") + "</g>" + f'<g transform="translate({-SHIFT} 0)">{rail(t)}</g>'
     y = P(*m.CITY)[1]
     s += f'<path d="M{RAIL-SHIFT+8} {y:.0f}H{W}" stroke="{INK}" stroke-width="4" stroke-dasharray="14 10"/>'
     for x, an in ((RAIL - SHIFT + 20, "start"), (W - 16, "end")): s += text(x, y - 14, "Santa Monica", 32, INK, halo=8, an=an) + text(x, y + 38, "Venice", 32, INK, halo=8, an=an)
     for i, (la, lo, sx, sy, *_r) in enumerate(m.LOTS, 1):
-        x, yy = P(la, lo)
+        x, yy = P(la, lo); sx, sy = LOT_AT.get(i, (sx, sy))
         if math.hypot(sx - x, sy - yy) > 12: s += f'<path d="M{x:.0f} {yy:.0f}L{sx} {sy}" stroke="#1F4FA3" stroke-width="5"/><circle cx="{x:.0f}" cy="{yy:.0f}" r="7" fill="#1F4FA3" stroke="#FFF" stroke-width="3"/>'
         s += m.lot(sx, sy, i)
-    s += badge(860, 322, "E", GOLD, fg=INK) + badge(549, 640, "1", m.BUS) + badge(545, 920, "1", m.BUS) + m.train(*P(*m.METRO), 62) + m.bus(*BUS_AT, 54)
+    s += badge(860, 322, "E", GOLD, fg=INK) + badge(900, 175, "1", m.BUS) + badge(549, 640, "1", m.BUS) + badge(545, 920, "1", m.BUS) + train(*P(*m.METRO), 62) + m.bus(*BUS_AT, 54)
     for la, lo, bx, by, k in STAMPS:
         x, yy = P(la, lo)
         s += f'<path d="M{x:.0f} {yy:.0f}L{bx} {by}" stroke="{INK}" stroke-width="4"/><circle cx="{x:.0f}" cy="{yy:.0f}" r="8" fill="{BERRY}" stroke="#FFF" stroke-width="3"/>' + sym(k, bx - 28, by - 28, 56)
-    for x, yy in WC: s += icon("r", x - 21, yy - 21, 42, INK, "#FFF", "#FFF")
+    for la, lo, x, yy in WC:
+        a, b = P(la, lo)
+        s += f'<path d="M{a:.0f} {b:.0f}L{x} {yy}" stroke="{INK}" stroke-width="4"/><circle cx="{a:.0f}" cy="{b:.0f}" r="8" fill="{INK}" stroke="#FFF" stroke-width="3"/>' + icon("r", x - 21, yy - 21, 42, INK, "#FFF", "#FFF")
     x, yy = P(*m.PICK[:2])
     s += f'<path d="M{x:.0f} {yy:.0f}L608 1124" stroke="{FOOD}" stroke-width="5"/><circle cx="{x:.0f}" cy="{yy:.0f}" r="8" fill="{FOOD}" stroke="#FFF" stroke-width="3"/>' + food(608, 1128) + text(652, 1086, "Peruvian Bowl", 36, FOOD, halo=9)
     for n in SIGN: s += sign(n, t["names"][n - 1])
@@ -141,7 +161,7 @@ def page(base, l):
     pk = "".join(f'<li><i>P{i+1}</i><span><b>{a}</b>{g}</span></li>' for i, (a, g) in enumerate(zip(ADDR, t["ptag"])))
     lo = "".join(f'<div class="a"><div class="no">{n}</div><div><h3>{" ".join(t["names"][n-1])}<span class="di">{dist(n)}</span></h3><ul>' + "".join(f'<li>{pic(sym(k, 1, 1, 38, BERRY), 19)}<span><b>{a}</b> &middot; {b}</span></li>' for k, a, b in t["things"][n-1]) + "</ul></div></div>" for n in range(1, 7))
     fp = f'<svg width="26" height="30" viewBox="-36 -90 72 92">{food(0, 0)}</svg>'
-    kp = [f'<i style="width:30px;font-size:9.5px;line-height:15px">P1-P5</i>', pic(m.train(20, 20, 40)), pic(m.bus(20, 20, 40)), pic(icon("r", 1, 1, 38, INK, "#FFF", "#FFF")), f'<svg width="17" height="20" viewBox="-36 -90 72 92">{food(0, 0)}</svg>', '<svg width="17" height="15"><rect x="1.500" y="1.500" width="14" height="12" rx="3" fill="#FBE3EA" stroke="#E58AA4" stroke-width="2" stroke-dasharray="4 2"/></svg>']
+    kp = [f'<i style="width:30px;font-size:9.5px;line-height:15px">P1-P5</i>', pic(train(20, 20, 40)), pic(m.bus(20, 20, 40)), pic(icon("r", 1, 1, 38, INK, "#FFF", "#FFF")), f'<svg width="17" height="20" viewBox="-36 -90 72 92">{food(0, 0)}</svg>', '<svg width="17" height="15"><rect x="1.500" y="1.500" width="14" height="12" rx="3" fill="#FBE3EA" stroke="#E58AA4" stroke-width="2" stroke-dasharray="4 2"/></svg>']
     rows = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in t["rows"])
     return f'''<!doctype html><html lang="{l}"><meta charset="utf-8"><title>{t["title"]} | MarlonWalksLA</title><link rel="stylesheet" href="fonts/local.css"><style>{CSS}</style>
 <section class="pg"><div class="fr"><div class="hd"><p class="br">MarlonWalksLA</p><h1>{t["title"]}</h1><p class="su">{t["sub"]}</p><p class="ct"><b>{WEB}</b><span>WhatsApp</span><b>{PHONE}</b></p><img class="ph" src="{MARLON}" alt="{t["alt_m"]}"><img class="er" src="{TOURIST}" alt="Ernesto"></div>
