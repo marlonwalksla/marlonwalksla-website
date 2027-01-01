@@ -339,11 +339,11 @@ def guide(key, lang):
     return f"""<div class="tq-guide" id="map">
    <h2 class="tq-h2">{d['map_h']}</h2>
    <div class="tq-guide-g">
-    <ol class="tq-places">{places}</ol>
+    <div><ol class="tq-places">{places}</ol>
+    <h3 class="tq-gh"><i>P</i>{d['park_h']}</h3><ul class="tq-park">{park}</ul></div>
     <a class="tq-mapl" href="{img}" target="_blank" rel="noopener"><img class="tq-map" width="{MAP['w']}" height="{MAP['h']}" src="{img}" alt="{a(d['map_alt'])}" loading="lazy" decoding="async"><span>{d['map_zoom']}</span></a>
-    <div><h3 class="tq-gh"><i>P</i>{d['park_h']}</h3><ul class="tq-park">{park}</ul></div>
-    <div><h3 class="tq-gh is-m"><i>M</i>{d['metro_h']}</h3><p class="tq-metro">{d['metro_p']}</p>
-    <div class="tq-pick"><small>{d['pick'][0]}</small><h3>{PICK['name']}</h3><p>{d['pick'][1]}</p><p><a href="https://www.google.com/maps/search/?api=1&amp;query={_quote(PICK['name'] + ', ' + PICK['street'] + ', ' + PICK['zip'], safe='')}" target="_blank" rel="noopener">{PICK['street']}</a> <a href="tel:+14242295120">{PICK['phone']}</a> <a href="{PICK['order']}" target="_blank" rel="noopener">{d['pick'][2]}</a></p></div></div>
+    <div><h3 class="tq-gh is-m"><i>M</i>{d['metro_h']}</h3><p class="tq-metro">{d['metro_p']}</p></div>
+    <div class="tq-pick"><small>{d['pick'][0]}</small><h3>{PICK['name']}</h3><p>{d['pick'][1]}</p><p><a href="https://www.google.com/maps/search/?api=1&amp;query={_quote(PICK['name'] + ', ' + PICK['street'] + ', ' + PICK['zip'], safe='')}" target="_blank" rel="noopener">{PICK['street']}</a> <a href="tel:+14242295120">{PICK['phone']}</a> <a href="{PICK['order']}" target="_blank" rel="noopener">{d['pick'][2]}</a></p></div>
    </div>
    <div class="tq-get"><p>{d['get_p']}</p><a class="tq-wabtn" href="{WA}?text={_quote(d['get_msg'], safe='')}" target="_blank" rel="noopener" data-map="1">{d['get_a']}</a></div>
    {ai_row(key, lang, t['slug'][lang])}
