@@ -312,7 +312,7 @@ def ai_row(key, lang, slug, head=True):
 
 
 # Peruvian Bowl (Marlon, Jan 1, 2027): a place he likes, he has met the owners, no business deal. Label stays "Local pick"; no menu prices, no hours.
-PICK = dict(name="Peruvian Bowl", street="517 Ocean Front Walk", zip="90291", phone="(424) 229-5120", order="https://food.orders.co/peruvianbowl")
+PICK = dict(name="Peruvian Bowl", street="517 Ocean Front Walk", zip="90291", phone="(424) 229-5120", order="https://food.orders.co/peruvianbowl/menu")
 MILES = [0, .21, .70, 2.63, 2.96, 3.15, 3.38, 3.79]  # walked at each stop, Google walking route; 4 is the middle of the boardwalk
 START = {"en": "Start", "es": "Inicio"}
 STOP_GEO = [(34.01545, -118.4959), (34.0139, -118.4985), (34.00883, -118.49791), (33.9905, -118.47722), (33.98707, -118.47555), (33.98769, -118.47228), (33.98517, -118.47262), (33.9846, -118.4676)]
