@@ -118,7 +118,7 @@ def svg(base, l):
     t = T[l]
     d = "M" + "L".join("{:.1f} {:.1f}".format(*P(*q)) for q in BUS_EXT)
     base += f'<g fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="{d}" stroke="#FFF" stroke-width="13"/><path d="{d}" stroke="{m.BUS}" stroke-width="7"/></g>'
-    s = f'<rect x="{-SHIFT}" y="{TOP}" width="{SHIFT + 2}" height="{H-TOP}" fill="#A9D3E8"/>' + base + f'<g transform="translate(190 900)">' + text(0, 0, t["ocean"], 38, "#1F5F80", "Nunito", 800, "middle") + "</g>" + f'<g transform="translate({-SHIFT} 0)">{rail(t)}</g>'
+    s = f'<rect x="{-SHIFT}" y="{TOP}" width="{SHIFT + 2}" height="{H-TOP}" fill="#A9D3E8"/>' + base + f'<g transform="translate(190 778)">' + text(0, 0, t["ocean"], 38, "#1F5F80", "Nunito", 800, "middle") + "</g>" + f'<g transform="translate({-SHIFT} 0)">{rail(t)}</g>'
     y = P(*m.CITY)[1]
     s += f'<path d="M{RAIL-SHIFT+8} {y:.0f}H{W}" stroke="{INK}" stroke-width="4" stroke-dasharray="14 10"/>'
     for x, an in ((RAIL - SHIFT + 20, "start"), (W - 16, "end")): s += text(x, y - 14, "Santa Monica", 32, INK, halo=8, an=an) + text(x, y + 38, "Venice", 32, INK, halo=8, an=an)
