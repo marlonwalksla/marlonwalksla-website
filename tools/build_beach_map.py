@@ -47,6 +47,7 @@ PARK = "M443 -206L452 -80L443 -51L460 120L469 285L477 337L491 345L506 341L511 33
 PROM = "M542 61L553 261L564 279L582 283L596 275L603 258L591 66L583 48L567 41L549 47Z"
 KINNEY = "M524 1251L578 1331L679 1489L693 1541L705 1550L720 1547L729 1530L718 1478L612 1309L555 1233L541 1230L528 1238Z"
 EDGE = {1: (592, 62), 2: (448, 24), 3: (326, 372), 4: (396, 1232), 5: (601, 1606), 6: (634, 1346)}  # where the signs of areas point
+MILE0 = 62  # the ruler starts at the top of the Promenade
 PINK, ROSE = "#F3B6C6", "#E58AA4"
 # the full bus path stays: "it really closed the loop for me" (Marlon, Jan 1, 2027)
 BUS = "#2A6C8A"  # same blue as the bus symbol in "Getting there"
@@ -146,8 +147,8 @@ def bus(x, y, s=46):
     return f'<g transform="translate({x-s/2:.0f} {y-s/2:.0f}) scale({s/40})"><rect width="40" height="40" rx="8" fill="#2A6C8A"/><path d="M11 7h18q3 0 3 3v20H8V10q0-3 3-3z" fill="#FFF"/><path d="M11 12h18v9H11z" fill="#2A6C8A"/><circle cx="13" cy="25.500" r="1.800" fill="#2A6C8A"/><circle cx="27" cy="25.500" r="1.800" fill="#2A6C8A"/><path d="M11 29h5v5h-5zM24 29h5v5h-5z" fill="#FFF"/></g>'
 
 
-def base(tiles):
-    """Streets, sand, water, route: the same for both languages."""
+def base(tiles, walk=True):
+    """Streets, sand, water, bus, route: the same for both languages. walk=False leaves the walking path out."""
     o = pickle.load(open(tiles, "rb"))
     def paths(key, test, poly):
         out = []
@@ -188,7 +189,7 @@ def base(tiles):
     b = "M" + "L".join("{:.1f} {:.1f}".format(*P(*q)) for q in BUS_LINE)
     s += f'<g fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="{b}" stroke="#FFF" stroke-width="13"/><path d="{b}" stroke="{BUS}" stroke-width="7"/></g>'
     line = "M" + "L".join("{:.1f} {:.1f}".format(*P(*q)) for l in LEGS for q in decode(l))
-    s += f'<g fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="{line}" stroke="#FFF" stroke-width="17"/><path d="{line}" stroke="{ROUTE}" stroke-width="10"/></g>'
+    if walk: s += f'<g fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="{line}" stroke="#FFF" stroke-width="17"/><path d="{line}" stroke="{ROUTE}" stroke-width="10"/></g>'
     return s
 
 
@@ -216,7 +217,7 @@ def svg(base_svg, lang, credit=True):
     s += f'<g transform="translate(246 905)">' + text(0, 0, t["ocean"], 38, "#2F6E8F", "Nunito", 700, "middle") + "</g>"
     # miles along the left edge, like the park map
     s += f'<rect y="{TOP}" width="{STRIP}" height="{H - TOP}" fill="#FFF"/><path d="M{STRIP} {TOP}V{H}" stroke="#9ECDE6" stroke-width="4"/>'
-    ms, total = miles()
+    ms = [(i, MILE0 + i * 1609.34 * SC) for i in range(4)]  # an even ruler in a straight line (Marlon, Jan 1, 2027), not the miles walked
     for m, y in ms:
         s += f'<path d="M0 {y:.0f}H{STRIP}" stroke="{SUN}" stroke-width="7"/>' + text(STRIP / 2, y + 40, f"{m} mi", 30, INK, an="middle") + text(STRIP / 2, y + 70, f"{m*1.609:.1f} km" if m else "0 km", 24, "#4A5158", an="middle", weight=500)
     for i, (la, lo, sx, sy, side, addr) in enumerate(LOTS, 1):

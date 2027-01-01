@@ -1,6 +1,6 @@
 // Prints the two guides to PDF and the two 9:16 pictures. node build_beach_guide.js <workdir> <outdir>
 const {chromium} = require('playwright'), [,, w, o] = process.argv;
-const N = {en: 'santa-monica-venice-guide-en', es: 'guia-santa-monica-venice-es'};
+const N = {en: 'santa-monica-venice-guide-en', es: 'guia-santa-monica-venice-es', 'en-path': 'santa-monica-venice-guide-en-with-path', 'es-path': 'guia-santa-monica-venice-es-con-camino'};
 (async () => { const b = await chromium.launch(), p = await b.newPage({viewport: {width: 1080, height: 1920}}); p.on('console', m => console.log(m.text()));
 for (const l in N) {
   await p.goto(`file://${w}/guide-${l}.html`, {waitUntil: 'networkidle'}); await p.evaluate(() => document.fonts.ready);
