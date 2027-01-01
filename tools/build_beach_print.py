@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Page 1 of the Santa Monica and Venice Beach guide for paper, in the Zion park sheet style (Marlon's brief, Jan 1, 2027).
 Letter, 0.4 in margins, nothing printed outside the frame. The phone and PDF guide (build_beach_guide.py) is separate.
-The rail is an even ruler in a straight line from the Pier; the signs and the list give walking distance (Google Maps, Jan 1, 2027).
+The rail is an even ruler in a straight line from the Pier; the list gives walking distance (Google Maps, Jan 1, 2027).
 Transit: Metro rail and Big Blue Bus schedule data. CHECKED below says which schedule; re-check both before every print run.
 Run: build_beach_print.py <tiles.pkl> <workdir with fonts/>, then node build_beach_print.js <workdir> <outdir>."""
 import math, sys
@@ -11,7 +11,8 @@ from build_beach_guide import MARLON, TOURIST, WEB, PHONE
 from build_beach_map import P, text, icon, INK, PINK, ROSE, SC
 
 m.W, m.TOP, m.H = 1183, -76, 1700
-W, TOP, H, RAIL = m.W, m.TOP, m.H, 112
+SHIFT = 120  # the map sits this much further right, so the signs have room over the ocean (Marlon, Jan 1, 2027)
+W, TOP, H, RAIL = m.W - SHIFT, m.TOP, m.H, 112
 ZERO = (34.00955, -118.49717)  # the Route 66 sign on the Pier
 FOOD = "#B5452B"
 MI = 1609.34
@@ -21,27 +22,27 @@ def dist(k, sep=" / "): return f"{WALK[k]/MI:.1f} mi{sep}{WALK[k]/1000:.1f} km" 
 
 T = {"en": dict(title="Santa Monica and Venice Beach", sub="Distances from Santa Monica Pier &middot; Print Guide", alt_m="Marlon on the Santa Monica Pier",
         last="Last rides", s1="<b>Metro E Line</b> leaves Santa Monica <b>11:56 PM</b>", s2="<b>Bus Route 1</b> leaves Venice <b>11:05 PM</b>, Sat and Sun <b>10:50 PM</b>", s3="Check live times",
-        park="Parking", ptag=["Promenade shops", "Pier rides", "Halfway point", "Boardwalk north", "Canals access"], oneway="<b>Walking one way?</b> Park at P1 or P2, walk to Venice, then ride Route 1 back to Santa Monica.",
+        park="Parking", ptag=["Promenade shops", "Pier rides", "Halfway point", "Boardwalk north", "Canals access"],
         loc="Locations", locs="Walking distance from the Pier", food="Food stop", bowl="Peruvian food on the boardwalk",
         rail=["Distance", "from Pier"], north="North", ocean="Pacific Ocean", key="Map key", k=["Parking", "Metro E Line", "Big Blue Bus Route 1", "Restrooms", "Peruvian Bowl (food)", "Area to explore"],
         tr="Public Transit", cols=["Metro E Line", "Bus Route 1"], rows=[("From", "Downtown Santa Monica", "Venice, Grand Blvd at Riviera Ave"), ("First", "4:37 AM", "6:00 AM<br>Sat, Sun 6:30 AM"), ("Last", "11:56 PM", "11:05 PM<br>Sat, Sun 10:50 PM"), ("Every", "8 to 10 min by day,<br>20 at night", "10 to 20 min by day,<br>20 to 30 at night"), ("Fare", "$1.75 tap", "$1.25 tap, $1.50 cash")],
-        ver="Tap a TAP card or bank card. Winter 2027 times: verify live at metro.net and bigbluebus.com.", foot="Rail on the map: straight line from the Pier. Signs and list: walking distance.", made="Published January 2027",
+        ver="Tap a TAP card or bank card. Winter 2027 times: verify live at metro.net and bigbluebus.com.", foot="Rail on the map: straight line from the Pier. List: walking distance.", made="Published January 2027",
         names=[["Third Street", "Promenade"], ["Palisades", "Park"], ["Santa", "Monica", "Pier"], ["Venice", "Beach"], ["Venice", "Canals"], ["Abbot", "Kinney"]],
         things=[[("s", "Shops", "A street with no cars"), ("m", "Performers", "Music and dance")], [("c", "Photo Spot", "Palms and sunset")], [("p", "Pacific Park", "Ferris wheel and rides"), ("m", "Live Music", "Out on the Pier"), ("t", "Route 66 Sign", "End of the Trail")],
                 [("b", "Boardwalk", "Murals and artists"), ("k", "Skate Park", "Bowls by the ocean"), ("v", "Venice Sign", "Big street letters"), ("w", "Muscle Beach", "Outdoor gym")], [("g", "Bridges", "Over quiet canals")], [("f", "Food", "Restaurants and cafes"), ("s", "Shops", "Small stores")]]),
      "es": dict(title="Santa Monica y Venice Beach", sub="Distancias desde el muelle de Santa Monica &middot; Guía impresa", alt_m="Marlon en el muelle de Santa Monica",
         last="Últimas salidas", s1="<b>Metro línea E</b> sale de Santa Monica <b>11:56 PM</b>", s2="<b>Ruta 1</b> sale de Venice <b>11:05 PM</b>, sáb y dom <b>10:50 PM</b>", s3="Revisa en vivo",
-        park="Estacionar", ptag=["Tiendas Promenade", "Juegos, muelle", "Medio camino", "Malecón norte", "Canales cerca"], oneway="<b>¿Solo de ida?</b> Estaciona en P1 o P2, camina a Venice y regresa a Santa Monica en la Ruta 1.",
+        park="Estacionar", ptag=["Tiendas Promenade", "Juegos, muelle", "Medio camino", "Malecón norte", "Canales cerca"],
         loc="Lugares", locs="Distancia a pie desde el muelle", food="Para comer", bowl="Comida peruana en el malecón",
         rail=["Distancia", "al muelle"], north="Norte", ocean="Océano Pacífico", key="Símbolos", k=["Estacionar", "Metro línea E", "Big Blue Bus Ruta 1", "Baños", "Peruvian Bowl (comida)", "Zona para explorar"],
         tr="Transporte público", cols=["Metro línea E", "Autobús Ruta 1"], rows=[("Desde", "Downtown Santa Monica", "Venice, Grand Blvd y Riviera Ave"), ("Primero", "4:37 AM", "6:00 AM<br>Sáb, dom 6:30 AM"), ("Último", "11:56 PM", "11:05 PM<br>Sáb, dom 10:50 PM"), ("Cada", "8 a 10 min de día,<br>20 de noche", "10 a 20 min de día,<br>20 a 30 de noche"), ("Tarifa", "$1.75 con tarjeta", "$1.25, efectivo $1.50")],
-        ver="Paga con TAP o tarjeta de banco. Horario de invierno 2027: revisa en vivo en metro.net y bigbluebus.com.", foot="Regla del mapa: línea recta desde el muelle. Letreros y lista: distancia a pie.", made="Publicado en enero de 2027",
+        ver="Paga con TAP o tarjeta de banco. Horario de invierno 2027: revisa en vivo en metro.net y bigbluebus.com.", foot="Regla del mapa: línea recta desde el muelle. Lista: distancia a pie.", made="Publicado en enero de 2027",
         names=[["Third Street", "Promenade"], ["Palisades", "Park"], ["Muelle", "de Santa", "Monica"], ["Venice", "Beach"], ["Canales", "de Venice"], ["Abbot", "Kinney"]],
         things=[[("s", "Tiendas", "Una calle sin autos"), ("m", "Artistas", "Música y baile")], [("c", "Para la foto", "Palmeras y atardecer")], [("p", "Pacific Park", "La rueda y juegos"), ("m", "Música en vivo", "En el muelle"), ("t", "Letrero Ruta 66", "End of the Trail")],
                 [("b", "Malecón", "Murales y artistas"), ("k", "Skate Park", "Rampas frente al mar"), ("v", "Letrero de Venice", "Letras gigantes"), ("w", "Muscle Beach", "Gimnasio al aire libre")], [("g", "Puentes", "Sobre los canales")], [("f", "Comida", "Restaurantes y cafés"), ("s", "Tiendas", "Tiendas pequeñas")]])}
 ADDR = ["1440 4th St", "1550 Pacific Coast Hwy", "2600 Barnard Way", "300 Ocean Front Walk", "2100 Ocean Front Walk"]
 # where each sign sits (x, y) and the point of its area it points to
-SIGN = {1: (652, -52, (592, 62)), 2: (126, -52, (448, 24)), 3: (126, 430, (326, 372)), 4: (126, 1064, (440, 1150)), 5: (664, 1534, (601, 1606)), 6: (740, 1290, (634, 1346))}
+SIGN = {1: (652, -48, (592, 62)), 2: (40, -48, (448, 24)), 3: (40, 430, (326, 372)), 4: (40, 1096, (440, 1150)), 5: (664, 1558, (601, 1606)), 6: (740, 1290, (634, 1346))}
 # spread out around the Pier and lower Venice: lat, lon, where the symbol sits, symbol
 STAMPS = [(34.00855, -118.49760, 330, 262, "p"), (34.00800, -118.49895, 246, 262, "m"), (34.00955, -118.49717, 446, 446, "t"), (33.99050, -118.47722, 486, 1216, "b"), (33.98707, -118.47555, 300, 1340, "k"), (33.98769, -118.47228, 556, 1386, "v"), (33.98517, -118.47262, 300, 1448, "w")]
 ON = [(574, 128, "s"), (579, 200, "m"), (475, 138, "c"), (526, 1606, "g"), (636, 1412, "s"), (692, 1496, "f")]
@@ -57,15 +58,15 @@ def food(x, y, s=1):
 def badge(x, y, t, fill, r=24): return f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{r}" fill="{fill}" stroke="#FFF" stroke-width="4"/>' + text(x, y + r * .46, t, r * 1.35, "#FFF", an="middle")
 
 
-def sign(n, lines, d):
+def sign(n, lines):
     x, y, (px, py) = SIGN[n]
-    w, h = 80 + max([m.width(l, 44) for l in lines] + [m.width(d, 30, m.FRED)]) + 16, 64 + 44 * len(lines)
+    w, h = 80 + max(m.width(l, 44) for l in lines) + 16, 24 + 44 * len(lines)
     right = x > px
     ex, my = x if right else x + w, min(max(py, y + 24), y + h - 24)
     s = f'<path d="M{px:.0f} {py:.0f}L{ex + (3 if right else -3):.0f} {my-16:.0f}V{my+16:.0f}Z" fill="{PINK}" stroke="#FFF" stroke-width="6" stroke-linejoin="round" paint-order="stroke"/>'
     s += f'<rect x="{x}" y="{y}" width="{w:.0f}" height="{h}" rx="12" fill="#FFF" stroke="{ROSE}" stroke-width="4"/><path d="M{x+14} {y}h52v{h}h-52a12 12 0 0 1-12-12v-{h-24}a12 12 0 0 1 12-12z" fill="{PINK}"/>' + text(x + 34, y + h / 2 + 17, n, 48, INK, "Lilita One", 400, "middle")
     for i, l in enumerate(lines): s += text(x + 78, y + 46 + i * 44, l, 44, INK, "Lilita One", 400)
-    return s + text(x + 78, y + h - 17, d, 30, INK)
+    return s
 
 
 def rail(t):
@@ -97,10 +98,10 @@ def scalebar(x, y, lang):
 
 def svg(base, l):
     t = T[l]
-    s = base + f'<g transform="translate(262 900)">' + text(0, 0, t["ocean"], 38, "#1F5F80", "Nunito", 800, "middle") + "</g>" + rail(t)
+    s = f'<rect x="{-SHIFT}" y="{TOP}" width="{SHIFT + 2}" height="{H-TOP}" fill="#A9D3E8"/>' + base + f'<g transform="translate(205 900)">' + text(0, 0, t["ocean"], 38, "#1F5F80", "Nunito", 800, "middle") + "</g>" + f'<g transform="translate({-SHIFT} 0)">{rail(t)}</g>'
     y = P(*m.CITY)[1]
-    s += f'<path d="M{RAIL+8} {y:.0f}H{W}" stroke="{INK}" stroke-width="4" stroke-dasharray="14 10"/>'
-    for x, an in ((RAIL + 16, "start"), (W - 16, "end")): s += text(x, y - 14, "Santa Monica", 32, INK, halo=8, an=an) + text(x, y + 38, "Venice", 32, INK, halo=8, an=an)
+    s += f'<path d="M{RAIL-SHIFT+8} {y:.0f}H{W}" stroke="{INK}" stroke-width="4" stroke-dasharray="14 10"/>'
+    for x, an in ((RAIL - SHIFT + 20, "start"), (W - 16, "end")): s += text(x, y - 14, "Santa Monica", 32, INK, halo=8, an=an) + text(x, y + 38, "Venice", 32, INK, halo=8, an=an)
     for i, (la, lo, sx, sy, *_r) in enumerate(m.LOTS, 1):
         x, yy = P(la, lo)
         if math.hypot(sx - x, sy - yy) > 12: s += f'<path d="M{x:.0f} {yy:.0f}L{sx} {sy}" stroke="#1F4FA3" stroke-width="5"/><circle cx="{x:.0f}" cy="{yy:.0f}" r="7" fill="#1F4FA3" stroke="#FFF" stroke-width="3"/>'
@@ -112,10 +113,10 @@ def svg(base, l):
     for x, yy, k in ON: s += icon(k, x - 27, yy - 27, 54, PINK, INK, INK)
     for x, yy in WC: s += icon("r", x - 21, yy - 21, 42, INK, "#FFF", "#FFF")
     x, yy = P(*m.PICK[:2])
-    s += f'<path d="M{x:.0f} {yy:.0f}L608 1124" stroke="{FOOD}" stroke-width="5"/><circle cx="{x:.0f}" cy="{yy:.0f}" r="8" fill="{FOOD}" stroke="#FFF" stroke-width="3"/>' + food(608, 1128) + text(652, 1072, "Peruvian Bowl", 36, FOOD, halo=9) + text(652, 1108, dist("bowl"), 30, INK, halo=9)
-    for n in SIGN: s += sign(n, t["names"][n - 1], dist(n))
-    s += compass(850, 590, t) + scalebar(820, 760, l) + text(RAIL + 12, H - 42, "© OpenStreetMap,", 25, INK, "Nunito", 800) + text(RAIL + 12, H - 14, "Overture Maps", 25, INK, "Nunito", 800)
-    return f'<svg class="map" xmlns="http://www.w3.org/2000/svg" viewBox="0 {TOP} {W} {H-TOP}">{s}</svg>'
+    s += f'<path d="M{x:.0f} {yy:.0f}L608 1124" stroke="{FOOD}" stroke-width="5"/><circle cx="{x:.0f}" cy="{yy:.0f}" r="8" fill="{FOOD}" stroke="#FFF" stroke-width="3"/>' + food(608, 1128) + text(652, 1086, "Peruvian Bowl", 36, FOOD, halo=9)
+    for n in SIGN: s += sign(n, t["names"][n - 1])
+    s += compass(880, 590, t) + scalebar(752, 760, l) + text(RAIL - SHIFT + 20, H - 42, "© OpenStreetMap,", 25, INK, "Nunito", 800) + text(RAIL - SHIFT + 20, H - 14, "Overture Maps", 25, INK, "Nunito", 800)
+    return f'<svg class="map" xmlns="http://www.w3.org/2000/svg" viewBox="{-SHIFT} {TOP} {m.W} {H-TOP}">{s}</svg>'
 
 
 def pic(g, n=17): return f'<svg width="{n}" height="{n}" viewBox="0 0 40 40">{g}</svg>'
@@ -128,7 +129,7 @@ CSS = """@page{size:8.5in 11in;margin:0}*{box-sizing:border-box}body{margin:0;ba
 .st{flex:none;display:flex;justify-content:space-between;align-items:center;height:27px;padding:0 12px;background:#FBE3EA;border-bottom:2px solid #E58AA4;font-size:11.3px;white-space:nowrap}.st i{font:400 14px Lilita One}.st b{font:600 11.3px Fredoka}.st em{font-style:normal;font-weight:800;text-decoration:underline}
 .bd{flex:1;min-height:0;display:grid;grid-template-columns:278px 1fr;gap:9px;padding:9px}.l{display:flex;flex-direction:column;min-height:0}
 h2{font:400 15px/22px Lilita One;background:#1D242B;color:#FFF;padding:0 8px}h2 small{float:right;font:600 10px/22px Fredoka}
-.pk li{display:grid;grid-template-columns:28px 1fr;gap:8px;align-items:center;padding:4px 4px;border-bottom:1px solid #8A8F94}.pk i,.k i{background:#1F4FA3;color:#FFF;border-radius:5px;font:600 13px/20px Fredoka;text-align:center}.pk b{display:block;font:600 12.5px/1.2 Fredoka}.nt{padding:5px 4px 8px;font-size:11px}
+.pk li{display:grid;grid-template-columns:28px 1fr;gap:8px;align-items:center;padding:4px 4px;border-bottom:1px solid #8A8F94}.pk i,.k i{background:#1F4FA3;color:#FFF;border-radius:5px;font:600 13px/20px Fredoka;text-align:center}.pk b{display:block;font:600 12.5px/1.2 Fredoka}.pk{margin-bottom:10px}
 .lo{flex:1;display:flex;flex-direction:column}.a{flex:auto;display:grid;grid-template-columns:28px 1fr;gap:8px;padding:6px 4px 4px;border-bottom:1px solid #8A8F94}.no{width:27px;height:27px;border-radius:50%;background:#F3B6C6;font:400 16px/27px Lilita One;text-align:center}.a h3{display:flex;justify-content:space-between;align-items:baseline;white-space:nowrap;font:400 14.5px/1.15 Lilita One}.a .di{font:600 10.8px/1.2 Fredoka}.a li{display:flex;gap:6px;align-items:center;margin-top:3px;white-space:nowrap}.a li svg{flex:none}.a li b{font:600 11.5px/1.2 Fredoka}.a.fd{flex:none;border:2px solid #B5452B;border-radius:6px;margin-top:6px;padding:5px 6px}.fd .tg{color:#B5452B;font:600 11px/1.2 Fredoka}
 .ft{font-size:9.6px;line-height:1.25;padding-top:5px}
 .r{border:5px solid #E58AA4;display:flex;flex-direction:column;min-height:0}.map{display:block;width:100%;flex:none}.in{flex:1;border-top:3px solid #E58AA4;display:grid;grid-template-columns:132px 1fr;background:#FFF;padding:5px 7px 4px;gap:9px}.in h4{margin:0 0 2px;font:400 13.5px/1.2 Lilita One}.k li{display:flex;gap:6px;align-items:center;font:600 10.3px/1.1 Fredoka;margin-bottom:4px}.k svg{flex:none}
@@ -145,7 +146,7 @@ def page(base, l):
     return f'''<!doctype html><html lang="{l}"><meta charset="utf-8"><title>{t["title"]} | MarlonWalksLA</title><link rel="stylesheet" href="fonts/local.css"><style>{CSS}</style>
 <section class="pg"><div class="fr"><div class="hd"><p class="br">MarlonWalksLA</p><h1>{t["title"]}</h1><p class="su">{t["sub"]}</p><p class="ct"><b>{WEB}</b><span>WhatsApp</span><b>{PHONE}</b></p><img class="ph" src="{MARLON}" alt="{t["alt_m"]}"><img class="er" src="{TOURIST}" alt="Ernesto"></div>
 <div class="st"><i>{t["last"]}</i><span>{t["s1"]}</span><span>{t["s2"]}</span><em>{t["s3"]}</em></div>
-<div class="bd"><div class="l"><h2>{t["park"]}</h2><ul class="pk">{pk}</ul><p class="nt">{t["oneway"]}</p><h2>{t["loc"]}<small>{t["locs"]}</small></h2><div class="lo">{lo}<div class="a fd">{fp}<div><p class="tg">{t["food"]}</p><h3>Peruvian Bowl<span class="di">{dist("bowl")}</span></h3>{t["bowl"]}</div></div></div><p class="ft">{t["foot"]} {t["made"]}.</p></div>
+<div class="bd"><div class="l"><h2>{t["park"]}</h2><ul class="pk">{pk}</ul><h2>{t["loc"]}<small>{t["locs"]}</small></h2><div class="lo">{lo}<div class="a fd">{fp}<div><p class="tg">{t["food"]}</p><h3>Peruvian Bowl<span class="di">{dist("bowl")}</span></h3>{t["bowl"]}</div></div></div><p class="ft">{t["foot"]} {t["made"]}.</p></div>
 <div class="r">{svg(base, l)}<div class="in"><div class="k"><h4>{t["key"]}</h4><ul>{"".join(f"<li>{a}<span>{b}</span></li>" for a, b in zip(kp, t["k"]))}</ul></div><div><h4>{t["tr"]}</h4><table><tr><th></th><th style="background:{INK}">{t["cols"][0]}</th><th style="background:{m.BUS}">{t["cols"][1]}</th></tr>{rows}</table><p class="ve">{t["ver"]}</p></div></div></div></div></div></section></html>'''
 
 
