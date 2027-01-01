@@ -13,7 +13,7 @@ SC, ROT, C0, OX, OY = .318, math.radians(40.5), (34.0155, -118.4959), 575, 205  
 FONTS = "/tmp/bm/fonts"
 FRED = "X7nP4b87HvSqjb_WIi2yDCRwoQ_k7367_B-i2yQag0-mac3OLyXMFg.ttf"
 LIL = "i7dPIFZ9Zz-WBtRtedDbUEY.ttf"
-ROUTE, SUN, SUN_LINE, INK, CREAM = "#D9694C", "#F4C430", "#D9A90F", "#1D242B", "#FFFDF8"  # homepage colors: coral walk, goldenrod numbers, cream flags
+ROUTE, SUN, SUN_LINE, INK, CREAM = "#D9694C", "#F3B6C6", "#E58AA4", "#1D242B", "#FFFDF8"  # homepage colors: coral walk, pink numbers and symbols (Marlon, Jan 1, 2027: pink works better than yellow)
 
 
 def P(la, lo):
@@ -31,17 +31,20 @@ STOPS = [(34.01545, -118.49590, 606, -34, {"en": ["Third Street", "Promenade"], 
 LOTS = [(34.01531, -118.49431, 660, 262, "r", ["1440 4th St"]), (34.01126, -118.49758, 424, 268, "l", ["1550 Pacific", "Coast Hwy"]), (34.00088, -118.48658, 447, 774, "l", ["2600", "Barnard Way"]),
         (33.99433, -118.48062, 442, 1062, "l", ["300 Ocean", "Front Walk"]), (33.98386, -118.47172, 384, 1526, "l", ["2100 Ocean", "Front Walk"])]
 CITY = (33.99603, -118.4812)  # Navy St at the beach: Santa Monica above, Venice below
-METRO = (34.01401, -118.49138)
-PICK = (33.993058, -118.4789696, 512, 1108, {"en": ["Peruvian Bowl", "Ernesto's Pick"], "es": ["Peruvian Bowl", "Favorito de Ernesto"]})  # lat, lon, badge x, y, lines. 517 Ocean Front Walk
+METRO = (34.01353, -118.49158)
+PICK = (33.993058, -118.4789696, 584, 1108, {"en": ["Peruvian Bowl", "Ernesto's Pick"], "es": ["Peruvian Bowl", "Favorito de Ernesto"]})  # lat, lon, badge x, y, lines. 517 Ocean Front Walk
 # restrooms: lat, lon, where the icon sits. 1642 and 2400 Ocean Front Walk from Google Maps (Jan 1, 2027; 2400 also is Perry's on OpenStreetMap), the last one from OpenStreetMap; stop 4's are at 828 Ocean Front Walk
 WC = [(34.0088063, -118.4946232, 494, 412), (34.0024423, -118.4884611, 484, 694), (33.98338, -118.47150, 414, 1588)]
 # also on the map, no number: the slackline and rings area (Google Maps and OpenStreetMap "Old Muscle Beach") and the food street (Google Maps addresses 1009 to 1633)
-EXTRA = [(34.00822, -118.49447, 506, 488, "w", {"en": ["Original", "Muscle Beach"], "es": ["Muscle Beach", "original"]}),
+EXTRA = [(34.00822, -118.49447, 592, 596, "w", {"en": ["Original", "Muscle Beach"], "es": ["Muscle Beach", "original"]}),
          (33.99120, -118.46760, 690, 1316, "f", {"en": ["Abbot", "Kinney Blvd"], "es": ["Abbot", "Kinney Blvd"]})]
 # stamps for the four places inside stop 4: lat, lon, where the stamp sits, symbol (the same symbols are in the side list)
-STAMPS = [(33.99050, -118.47722, 482, 1231, "b"), (33.98707, -118.47555, 328, 1354, "k"), (33.98769, -118.47228, 526, 1400, "v"), (33.98517, -118.47262, 336, 1461, "w")]
+STAMPS = [(33.99050, -118.47722, 482, 1231, "b"), (33.98707, -118.47555, 328, 1354, "k"), (33.98769, -118.47228, 566, 1372, "v"), (33.98517, -118.47262, 336, 1461, "w")]
 CANALS = "M466 1536Q458 1536 457 1545L446 1652Q445 1664 457 1665L582 1674Q594 1675 595 1664L606 1558Q607 1547 596 1546Z"  # line around the whole canal neighborhood (Carroll to Sherman, Grand to Eastern)
 PINK, ROSE = "#F3B6C6", "#E58AA4"
+BUS = "#2A6C8A"  # same blue as the bus symbol in "Getting there"
+# Big Blue Bus Line 1 toward UCLA, from Grand and Riviera to 4th and Colorado (Downtown Santa Monica Station). Official schedule data, April to August 2026
+BUS_LINE = [(33.98815, -118.46896), (33.9881, -118.47078), (33.9882, -118.47077), (33.98829, -118.47081), (33.98838, -118.47091), (33.98841, -118.47104), (33.98841, -118.47117), (33.98836, -118.47129), (33.98871, -118.4716), (33.98892, -118.47177), (33.98938, -118.4721), (33.98974, -118.47239), (33.99009, -118.47262), (33.99081, -118.47308), (33.99109, -118.47323), (33.99131, -118.47339), (33.99178, -118.47372), (33.992, -118.47389), (33.99231, -118.47413), (33.9925, -118.4743), (33.99272, -118.47451), (33.99292, -118.47469), (33.99312, -118.47488), (33.99329, -118.47504), (33.9936, -118.47535), (33.99378, -118.47556), (33.99398, -118.4758), (33.99448, -118.47633), (33.9949, -118.47675), (33.99513, -118.47692), (33.99533, -118.47707), (33.99542, -118.47714), (33.99568, -118.47735), (33.99572, -118.47738), (33.99582, -118.47746), (33.99613, -118.47772), (33.99647, -118.47805), (33.99654, -118.47812), (33.99658, -118.47815), (33.99691, -118.47848), (33.99719, -118.47877), (33.99744, -118.47902), (33.99763, -118.47922), (33.99804, -118.47962), (33.99817, -118.47975), (33.99853, -118.48011), (33.99855, -118.48013), (33.99858, -118.48016), (33.99909, -118.48066), (33.99954, -118.48113), (34.00029, -118.48188), (34.00099, -118.48257), (34.00126, -118.48284), (34.00182, -118.48343), (34.002, -118.48361), (34.0023, -118.48393), (34.00255, -118.48417), (34.00269, -118.48431), (34.00347, -118.48509), (34.00407, -118.48571), (34.00413, -118.48577), (34.00427, -118.48597), (34.00433, -118.48605), (34.00449, -118.48625), (34.00488, -118.48663), (34.00563, -118.48738), (34.0064, -118.48821), (34.00718, -118.48898), (34.00744, -118.48925), (34.00773, -118.48954), (34.00794, -118.48971), (34.00829, -118.48921), (34.00841, -118.48903), (34.00891, -118.48832), (34.009, -118.48819), (34.00934, -118.48771), (34.00964, -118.48728), (34.01021, -118.4879), (34.01062, -118.48835), (34.0108, -118.48855), (34.01088, -118.48864), (34.01118, -118.489), (34.01147, -118.48934), (34.01169, -118.48961), (34.01202, -118.48999), (34.01224, -118.49026), (34.01246, -118.49052), (34.01258, -118.49067), (34.01284, -118.49097), (34.0132, -118.49141), (34.01336, -118.49159), (34.01375, -118.49206), (34.01402, -118.49238)]
 T = {"en": dict(metro=["Downtown", "Santa Monica", "(E Line)"], mi="Miles walked", ocean="Pacific Ocean", key=["The walk", "Parking", "Metro", "Restrooms", "Food", "Shops"]),
      "es": dict(metro=["Downtown", "Santa Monica", "(l\u00ednea E)"], mi="Millas a pie", ocean="Oc\u00e9ano Pac\u00edfico", key=["El camino", "Estacionar", "Metro", "Ba\u00f1os", "Comida", "Tiendas"])}
 LEGS = [r'''msrnEnvfrU[^bArABJZZ`@j@@?X^CBz@hANNpAdBUZT^BELP@?''',
@@ -168,7 +171,9 @@ def base(tiles):
     s += f'<path d="{paths(("base", "land_use"), lambda p: "Palisades Park" in str(p) and p.get("class") == "park", 1)}" fill="#8FCB7E" stroke="#4E8A55" stroke-width="4" stroke-linejoin="round"/>'
     s += f'<path d="{CANALS}" fill="#DDF0F9" stroke="{ROSE}" stroke-width="6" stroke-dasharray="14 9" stroke-linecap="round"/><path d="{canal}" fill="none" stroke="#4FA3CC" stroke-width="7"/>'
     rail = paths(seg, cl("light_rail"), 0)
-    s += f'<path d="{rail}" fill="none" stroke="{INK}" stroke-width="5"/><path d="{rail}" fill="none" stroke="#FFF" stroke-width="2.600" stroke-dasharray="9 9"/>'
+    s += f'<path d="{rail}" fill="none" stroke="#FFF" stroke-width="17"/><path d="{rail}" fill="none" stroke="{INK}" stroke-width="11"/><path d="{rail}" fill="none" stroke="#FFF" stroke-width="5" stroke-dasharray="11 11"/>'
+    b = "M" + "L".join("{:.1f} {:.1f}".format(*P(*q)) for q in BUS_LINE)
+    s += f'<g fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="{b}" stroke="#FFF" stroke-width="13"/><path d="{b}" stroke="{BUS}" stroke-width="7"/></g>'
     line = "M" + "L".join("{:.1f} {:.1f}".format(*P(*q)) for l in LEGS for q in decode(l))
     s += f'<g fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="{line}" stroke="#FFF" stroke-width="17"/><path d="{line}" stroke="{ROUTE}" stroke-width="10"/></g>'
     return s
@@ -206,9 +211,7 @@ def svg(base_svg, lang, credit=True):
         if math.hypot(sx - x, sy - y) > 12: s += f'<path d="M{x:.0f} {y:.0f}L{sx} {sy}" stroke="#1F4FA3" stroke-width="5"/><circle cx="{x:.0f}" cy="{y:.0f}" r="7" fill="#1F4FA3" stroke="#FFF" stroke-width="3"/>'
         s += lot(sx, sy, i)
     x, y = P(*METRO)
-    w = 74 + max(width(l, 31, FRED) for l in t["metro"]) * 1.04  # symbol and name together in one bubble
-    s += f'<circle cx="{x:.0f}" cy="{y:.0f}" r="8" fill="{INK}" stroke="#FFF" stroke-width="3"/><rect x="{x-34:.0f}" y="{y-34:.0f}" width="{w+14:.0f}" height="124" rx="20" fill="#FFF" stroke="{INK}" stroke-width="3.5"/>'
-    s += train(x, y + 28, 54) + "".join(text(x + 36, y + 2 + i * 36, l, 31, INK) for i, l in enumerate(t["metro"]))
+    s += train(x, y, 62) + bus(*P(*BUS_LINE[0]), 54)  # the stop is only the symbol; its name is in "Getting there"
     x, y = P(*CITY)
     s += f'<path d="M{STRIP + 8} {y:.0f}H{W}" stroke="#4A5158" stroke-width="4" stroke-dasharray="14 10"/>' + text(STRIP + 16, y - 14, "Santa Monica", 30, "#4A5158", halo=8) + text(STRIP + 16, y + 36, "Venice", 30, "#4A5158", halo=8)
     la, lo, bx, by, lines = PICK
