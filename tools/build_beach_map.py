@@ -33,12 +33,13 @@ LOTS = [(34.01531, -118.49431, 660, 262, "r", ["1440 4th St"]), (34.01126, -118.
         (33.99433, -118.48062, 442, 1062, "l", ["300 Ocean", "Front Walk"]), (33.98386, -118.47172, 384, 1526, "l", ["2100 Ocean", "Front Walk"])]
 CITY = (33.99603, -118.4812)  # Navy St at the beach: Santa Monica above, Venice below
 METRO = (34.01353, -118.49158)
-PICK = (33.993058, -118.4789696, 584, 1108, {"en": ["Peruvian Bowl", "Ernesto's Pick"], "es": ["Peruvian Bowl", "Favorito de Ernesto"]})  # lat, lon, badge x, y, lines. 517 Ocean Front Walk
+PICK = (33.993058, -118.4789696, 584, 1108, {"en": ["Peruvian", "Bowl"], "es": ["Peruvian", "Bowl"]})  # lat, lon, badge x, y, lines. 517 Ocean Front Walk
 # restrooms: lat, lon, where the icon sits. 1642 and 2400 Ocean Front Walk from Google Maps (Jan 1, 2027; 2400 also is Perry's on OpenStreetMap), the last one from OpenStreetMap; the Venice Beach one is at 828 Ocean Front Walk
 WC = [(34.0088063, -118.4946232, 494, 412), (34.0024423, -118.4884611, 484, 694), (33.98338, -118.47150, 414, 1588),
       (34.01266, -118.49686, 534, 306), (34.00759, -118.49949, 252, 352), (33.990455, -118.47707, 482, 1292)]  # Palisades Park and the pier, from OpenStreetMap
 # Marlon, Jan 1, 2027: a number is an area, a pink symbol is something to do there. lat, lon, where the symbol sits, symbol (the same ones are in the side list)
-STAMPS = [(34.00855, -118.49760, 330, 276, "p"), (33.99050, -118.47722, 482, 1231, "b"), (33.98707, -118.47555, 316, 1354, "k"), (33.98769, -118.47228, 566, 1372, "v"), (33.98517, -118.47262, 322, 1461, "w"), (33.98870, -118.46590, 0, 0, "f")]
+STAMPS = [(34.00855, -118.49760, 328, 276, "p"), (34.00800, -118.49895, 262, 276, "m"), (34.00955, -118.49717, 424, 424, "t"), (33.99050, -118.47722, 482, 1231, "b"), (33.98707, -118.47555, 316, 1354, "k"), (33.98769, -118.47228, 566, 1372, "v"), (33.98517, -118.47262, 322, 1461, "w")]
+ON = [(574, 128, "s"), (579, 200, "m"), (475, 138, "c"), (526, 1606, "g"), (640, 1418, "s"), (690, 1494, "f")]  # symbols that sit on their area: Promenade, Palisades Park, canals, Abbot Kinney
 PIER = "M288 352L297 363L329 365L354 382L444 378L455 376L460 371L470 334L468 327L461 323L433 324L416 320L391 327L346 330L310 323L298 323L291 326L287 331Z"
 VENICE = "M349 1357L366 1392L378 1405L382 1416L379 1501L391 1516L409 1520L424 1513L432 1502L437 1456L443 1443L454 1433L478 1425L488 1413L491 1402L490 1391L483 1377L454 1361L444 1343L449 1315L463 1119L458 1104L443 1093L432 1092L422 1096L413 1103L408 1113L394 1292L386 1312L379 1321L355 1337L350 1346Z"
 CANALS = "M466 1536Q458 1536 457 1545L446 1652Q445 1664 457 1665L582 1674Q594 1675 595 1664L606 1558Q607 1547 596 1546Z"  # line around the whole canal neighborhood (Carroll to Sherman, Grand to Eastern)
@@ -89,7 +90,8 @@ ICON = {
     "g": '<path d="M5 20q15-13 30 0v4q-15-13-30 0z"/><path d="M8 17v-6M16 13V7M24 13V7M32 17v-6M8 11q12-8 24 0" fill="none" stroke="{s}" stroke-width="2.400" stroke-linecap="round"/><path d="M6 31q4-3.500 7 0t7 0 7 0 7 0" fill="none" stroke="{s}" stroke-width="3" stroke-linecap="round"/>',
     "b": '<path d="M20 17q3 9-1 18" fill="none" stroke="{s}" stroke-width="4" stroke-linecap="round"/><path d="M20 16q-7-5-13 2M20 16q-5-9-12-8M20 16q7-5 13 2M20 16q5-9 12-8" fill="none" stroke="{s}" stroke-width="3.400" stroke-linecap="round"/>',
     "k": '<path d="M5 15q3 5 8 5h14q5 0 8-5" fill="none" stroke="{s}" stroke-width="4" stroke-linecap="round"/><circle cx="13" cy="27" r="3.600"/><circle cx="27" cy="27" r="3.600"/>',
-    "v": '<path d="M7 7v28M33 7v28M7 11q13 5 26 0M7 24q13 5 26 0" fill="none" stroke="{s}" stroke-width="3" stroke-linecap="round"/><path d="M14 15l6 8 6-8" fill="none" stroke="{s}" stroke-width="3.400" stroke-linejoin="round"/>',
+    "v": '<path d="M20 5l4.600 10 10.900 1.200-8.100 7.400 2.200 10.800L20 29l-9.600 5.400 2.200-10.800-8.100-7.400L15.400 15z" stroke="{s}" stroke-width="1.500" stroke-linejoin="round"/>',
+    "c": '<path d="M7 12h6l3-4h8l3 4h6q2 0 2 2v16q0 2-2 2H7q-2 0-2-2V14q0-2 2-2z"/><circle cx="20" cy="21.500" r="7" fill="#F3B6C6"/><circle cx="20" cy="21.500" r="3.600"/>',
     "w": '<path d="M6 15h4v10H6zM11 11h5v18h-5zM24 11h5v18h-5zM30 15h4v10h-4zM16 18h8v4h-8z"/>',
       # drawn in a 40 x 40 box
     "r": '<circle cx="12" cy="9" r="3.6"/><path d="M8 14h8v10h-2v9h-4v-9H8z"/><circle cx="28" cy="9" r="3.6"/><path d="M25.5 14h5l3.5 11h-3.5v8h-5v-8H22z"/><path d="M19.4 7h1.4v27h-1.4z"/>',
@@ -217,9 +219,10 @@ def svg(base_svg, lang, credit=True):
     s += f'<g transform="translate(246 905)">' + text(0, 0, t["ocean"], 38, "#2F6E8F", "Nunito", 700, "middle") + "</g>"
     # miles along the left edge, like the park map
     s += f'<rect y="{TOP}" width="{STRIP}" height="{H - TOP}" fill="#FFF"/><path d="M{STRIP} {TOP}V{H}" stroke="#9ECDE6" stroke-width="4"/>'
-    ms = [(i, MILE0 + i * 1609.34 * SC) for i in range(4)]  # an even ruler in a straight line (Marlon, Jan 1, 2027), not the miles walked
+    ms = [(i / 2, MILE0 + i / 2 * 1609.34 * SC) for i in range(7)]  # an even ruler in a straight line (Marlon, Jan 1, 2027), not the miles walked
     for m, y in ms:
-        s += f'<path d="M0 {y:.0f}H{STRIP}" stroke="{SUN}" stroke-width="7"/>' + text(STRIP / 2, y + 40, f"{m} mi", 30, INK, an="middle") + text(STRIP / 2, y + 70, f"{m*1.609:.1f} km" if m else "0 km", 24, "#4A5158", an="middle", weight=500)
+        half = m % 1 > 0
+        s += f'<path d="M{STRIP / 2 if half else 0} {y:.0f}H{STRIP}" stroke="{ROSE}" stroke-width="{5 if half else 7}"/>' + text(STRIP / 2, y + 38, f"{m:g} mi", 27 if half else 30, INK, an="middle") + text(STRIP / 2, y + 66, f"{m*1.609:.1f} km" if m else "0 km", 24, "#4A5158", an="middle", weight=500)
     for i, (la, lo, sx, sy, side, addr) in enumerate(LOTS, 1):
         x, y = P(la, lo)
         if math.hypot(sx - x, sy - y) > 12: s += f'<path d="M{x:.0f} {y:.0f}L{sx} {sy}" stroke="#1F4FA3" stroke-width="5"/><circle cx="{x:.0f}" cy="{y:.0f}" r="7" fill="#1F4FA3" stroke="#FFF" stroke-width="3"/>'
@@ -229,11 +232,11 @@ def svg(base_svg, lang, credit=True):
     x, y = P(*CITY)
     s += f'<path d="M{STRIP + 8} {y:.0f}H{W}" stroke="#4A5158" stroke-width="4" stroke-dasharray="14 10"/>' + text(STRIP + 16, y - 14, "Santa Monica", 30, "#4A5158", halo=8) + text(STRIP + 16, y + 36, "Venice", 30, "#4A5158", halo=8)
     la, lo, bx, by, lines = PICK
-    s += spot(la, lo, bx, by, "f", lines[lang], "#9E442C")
+    s += spot(la, lo, bx, by, "f", lines[lang])
     for la, lo, bx, by, k in STAMPS:
-        if not bx: s += icon(k, 675 - 27, 1462 - 27, 54, PINK, INK, INK); continue  # food: on the street itself
         x, y = P(la, lo)
         s += f'<path d="M{x:.0f} {y:.0f}L{bx} {by}" stroke="{INK}" stroke-width="4"/><circle cx="{x:.0f}" cy="{y:.0f}" r="8" fill="{SUN}" stroke="{INK}" stroke-width="3"/>' + icon(k, bx - 27, by - 27, 54, SUN, INK, INK)
+    for x, y, k in ON: s += icon(k, x - 27, y - 27, 54, PINK, INK, INK)
     for la, lo, sx, sy in WC: s += icon("r", sx - 21, sy - 21, 42, INK, "#FFF", "#FFF")
     for i, (la, lo, fx, fy, lines) in enumerate(STOPS, 1): s += flag(i, la, lo, fx, fy, lines[lang], EDGE.get(i))
     if credit: s += text(STRIP + 12, H - 14, "\u00a9 OpenStreetMap, Overture Maps", 26, INK, "Nunito", 700, "start", 7)
