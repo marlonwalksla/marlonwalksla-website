@@ -26,33 +26,34 @@ STOPS = [(34.01545, -118.49590, 606, -34, {"en": ["Third Street", "Promenade"], 
          (34.01390, -118.49850, 108, -34, {"en": ["Palisades", "Park"], "es": ["Palisades", "Park"]}),
          (34.00883, -118.49791, 108, 436, {"en": ["Santa", "Monica", "Pier"], "es": ["Muelle", "de Santa", "Monica"]}),
          (33.99050, -118.47722, 108, 1172, {"en": ["Venice", "Beach"], "es": ["Venice", "Beach"]}),  # boardwalk, skate park, sign and Muscle Beach together; listed beside the map
-         (33.98460, -118.46760, 646, 1572, {"en": ["Venice", "Canals"], "es": ["Canales", "de Venice"]})]
+         (33.98460, -118.46760, 646, 1572, {"en": ["Venice", "Canals"], "es": ["Canales", "de Venice"]}),
+         (33.99120, -118.46760, 690, 1296, {"en": ["Abbot", "Kinney"], "es": ["Abbot", "Kinney"]})]
 # parking: lat, lon, where the P sign sits (a thin line goes to the real spot), side of the text, address lines
 LOTS = [(34.01531, -118.49431, 660, 262, "r", ["1440 4th St"]), (34.01126, -118.49758, 424, 268, "l", ["1550 Pacific", "Coast Hwy"]), (34.00088, -118.48658, 447, 774, "l", ["2600", "Barnard Way"]),
         (33.99433, -118.48062, 442, 1062, "l", ["300 Ocean", "Front Walk"]), (33.98386, -118.47172, 384, 1526, "l", ["2100 Ocean", "Front Walk"])]
 CITY = (33.99603, -118.4812)  # Navy St at the beach: Santa Monica above, Venice below
 METRO = (34.01353, -118.49158)
 PICK = (33.993058, -118.4789696, 584, 1108, {"en": ["Peruvian Bowl", "Ernesto's Pick"], "es": ["Peruvian Bowl", "Favorito de Ernesto"]})  # lat, lon, badge x, y, lines. 517 Ocean Front Walk
-# restrooms: lat, lon, where the icon sits. 1642 and 2400 Ocean Front Walk from Google Maps (Jan 1, 2027; 2400 also is Perry's on OpenStreetMap), the last one from OpenStreetMap; stop 4's are at 828 Ocean Front Walk
-WC = [(34.0088063, -118.4946232, 494, 412), (34.0024423, -118.4884611, 484, 694), (33.98338, -118.47150, 414, 1588)]
-# also on the map, no number: the slackline and rings area (Google Maps and OpenStreetMap "Old Muscle Beach") and the food street (Google Maps addresses 1009 to 1633)
-EXTRA = [(34.00822, -118.49447, 592, 596, "w", {"en": ["Original", "Muscle Beach"], "es": ["Muscle Beach", "original"]}),
-         (33.99120, -118.46760, 690, 1316, "f", {"en": ["Abbot", "Kinney Blvd"], "es": ["Abbot", "Kinney Blvd"]})]
-# stamps for the four places inside stop 4: lat, lon, where the stamp sits, symbol (the same symbols are in the side list)
-STAMPS = [(33.99050, -118.47722, 482, 1231, "b"), (33.98707, -118.47555, 328, 1354, "k"), (33.98769, -118.47228, 566, 1372, "v"), (33.98517, -118.47262, 336, 1461, "w")]
+# restrooms: lat, lon, where the icon sits. 1642 and 2400 Ocean Front Walk from Google Maps (Jan 1, 2027; 2400 also is Perry's on OpenStreetMap), the last one from OpenStreetMap; the Venice Beach one is at 828 Ocean Front Walk
+WC = [(34.0088063, -118.4946232, 494, 412), (34.0024423, -118.4884611, 484, 694), (33.98338, -118.47150, 414, 1588),
+      (34.01266, -118.49686, 534, 306), (34.00759, -118.49949, 252, 352), (33.990455, -118.47707, 482, 1292)]  # Palisades Park and the pier, from OpenStreetMap
+# Marlon, Jan 1, 2027: a number is an area, a pink symbol is something to do there. lat, lon, where the symbol sits, symbol (the same ones are in the side list)
+STAMPS = [(34.00855, -118.49760, 330, 276, "p"), (33.99050, -118.47722, 482, 1231, "b"), (33.98707, -118.47555, 316, 1354, "k"), (33.98769, -118.47228, 566, 1372, "v"), (33.98517, -118.47262, 322, 1461, "w"), (33.98870, -118.46590, 0, 0, "f")]
+PIER = "M288 352L297 363L329 365L354 382L444 378L455 376L460 371L470 334L468 327L461 323L433 324L416 320L391 327L346 330L310 323L298 323L291 326L287 331Z"
+VENICE = "M349 1357L366 1392L378 1405L382 1416L379 1501L391 1516L409 1520L424 1513L432 1502L437 1456L443 1443L454 1433L478 1425L488 1413L491 1402L490 1391L483 1377L454 1361L444 1343L449 1315L463 1119L458 1104L443 1093L432 1092L422 1096L413 1103L408 1113L394 1292L386 1312L379 1321L355 1337L350 1346Z"
 CANALS = "M466 1536Q458 1536 457 1545L446 1652Q445 1664 457 1665L582 1674Q594 1675 595 1664L606 1558Q607 1547 596 1546Z"  # line around the whole canal neighborhood (Carroll to Sherman, Grand to Eastern)
 # the same line around Palisades Park (runs off the top), the Promenade and Abbot Kinney: areas, not points (Marlon, Jan 1, 2027)
 PARK = "M443 -206L452 -80L443 -51L460 120L469 285L477 337L491 345L506 341L511 330L481 -191L473 -211L451 -213Z"
 PROM = "M542 61L553 261L564 279L582 283L596 275L603 258L591 66L583 48L567 41L549 47Z"
 KINNEY = "M524 1251L578 1331L679 1489L693 1541L705 1550L720 1547L729 1530L718 1478L612 1309L555 1233L541 1230L528 1238Z"
-EDGE = {1: (592, 62), 2: (448, 24), 5: (601, 1606)}  # where the signs of areas point
+EDGE = {1: (592, 62), 2: (448, 24), 3: (326, 372), 4: (396, 1232), 5: (601, 1606), 6: (634, 1346)}  # where the signs of areas point
 PINK, ROSE = "#F3B6C6", "#E58AA4"
 # the full bus path stays: "it really closed the loop for me" (Marlon, Jan 1, 2027)
 BUS = "#2A6C8A"  # same blue as the bus symbol in "Getting there"
 # Big Blue Bus Line 1 toward UCLA, from Grand and Riviera to 4th and Colorado (Downtown Santa Monica Station). Official schedule data, checked against the December 2026 to April 2027 schedule (gtfs.bigbluebus.com)
 BUS_LINE = [(33.98815, -118.46896), (33.9881, -118.47078), (33.9882, -118.47077), (33.98829, -118.47081), (33.98838, -118.47091), (33.98841, -118.47104), (33.98841, -118.47117), (33.98836, -118.47129), (33.98871, -118.4716), (33.98892, -118.47177), (33.98938, -118.4721), (33.98974, -118.47239), (33.99009, -118.47262), (33.99081, -118.47308), (33.99109, -118.47323), (33.99131, -118.47339), (33.99178, -118.47372), (33.992, -118.47389), (33.99231, -118.47413), (33.9925, -118.4743), (33.99272, -118.47451), (33.99292, -118.47469), (33.99312, -118.47488), (33.99329, -118.47504), (33.9936, -118.47535), (33.99378, -118.47556), (33.99398, -118.4758), (33.99448, -118.47633), (33.9949, -118.47675), (33.99513, -118.47692), (33.99533, -118.47707), (33.99542, -118.47714), (33.99568, -118.47735), (33.99572, -118.47738), (33.99582, -118.47746), (33.99613, -118.47772), (33.99647, -118.47805), (33.99654, -118.47812), (33.99658, -118.47815), (33.99691, -118.47848), (33.99719, -118.47877), (33.99744, -118.47902), (33.99763, -118.47922), (33.99804, -118.47962), (33.99817, -118.47975), (33.99853, -118.48011), (33.99855, -118.48013), (33.99858, -118.48016), (33.99909, -118.48066), (33.99954, -118.48113), (34.00029, -118.48188), (34.00099, -118.48257), (34.00126, -118.48284), (34.00182, -118.48343), (34.002, -118.48361), (34.0023, -118.48393), (34.00255, -118.48417), (34.00269, -118.48431), (34.00347, -118.48509), (34.00407, -118.48571), (34.00413, -118.48577), (34.00427, -118.48597), (34.00433, -118.48605), (34.00449, -118.48625), (34.00488, -118.48663), (34.00563, -118.48738), (34.0064, -118.48821), (34.00718, -118.48898), (34.00744, -118.48925), (34.00773, -118.48954), (34.00794, -118.48971), (34.00829, -118.48921), (34.00841, -118.48903), (34.00891, -118.48832), (34.009, -118.48819), (34.00934, -118.48771), (34.00964, -118.48728), (34.01021, -118.4879), (34.01062, -118.48835), (34.0108, -118.48855), (34.01088, -118.48864), (34.01118, -118.489), (34.01147, -118.48934), (34.01169, -118.48961), (34.01202, -118.48999), (34.01224, -118.49026), (34.01246, -118.49052), (34.01258, -118.49067), (34.01284, -118.49097), (34.0132, -118.49141), (34.01336, -118.49159), (34.01375, -118.49206), (34.01402, -118.49238)]
-T = {"en": dict(metro=["Downtown", "Santa Monica", "(E Line)"], mi="Miles walked", ocean="Pacific Ocean", key=["The walk", "Parking", "Metro", "Restrooms", "Food", "Shops"]),
-     "es": dict(metro=["Downtown", "Santa Monica", "(l\u00ednea E)"], mi="Millas a pie", ocean="Oc\u00e9ano Pac\u00edfico", key=["El camino", "Estacionar", "Metro", "Ba\u00f1os", "Comida", "Tiendas"])}
+T = {"en": dict(metro=["Downtown", "Santa Monica", "(E Line)"], mi="Miles walked", ocean="Pacific Ocean", key=["The walk", "Parking", "Metro", "Bus", "Restrooms"]),
+     "es": dict(metro=["Downtown", "Santa Monica", "(l\u00ednea E)"], mi="Millas a pie", ocean="Oc\u00e9ano Pac\u00edfico", key=["El camino", "Estacionar", "Metro", "Autob\u00fas", "Ba\u00f1os"])}
 LEGS = [r'''msrnEnvfrU[^bArABJZZ`@j@@?X^CBz@hANNpAdBUZT^BELP@?''',
  r'''yirnEbfgrULATMFQJYHKR?PQBQPML}@JOP?LF\Wd@s@lAqAbAgBRW|A}ATm@?CDE|FxHX\FGnAdBvAjB''',
  r'''ujqnEpcgrU{BwCQRENMFS?c@IXsAlC{Cj@a@P_@Lm@HOt@{@n@gBnB_GZa@j@a@~@kAd@YdAa@hAiAh@}@r@_@vDwDd@]jJkJhBgAtDiDHSBWj@q@DWG[GU?[JQbAaATWVIN??m@JQd@i@S_@n@m@JUhAgAX_@vEiENKZB^KV@DYFMtAmATEj@Ff@GTQNYLw@\g@bB{A`OeMtCeC''',
@@ -80,6 +81,11 @@ def width(t, size, font=LIL):
 
 
 ICON = {
+    "p": '<circle cx="20" cy="17" r="11" fill="none" stroke="{s}" stroke-width="3"/><path d="M20 6v22M9 17h22M12 9l16 16M28 9L12 25" stroke="{s}" stroke-width="1.800"/><path d="M20 17l-8 18M20 17l8 18M9 35h22" fill="none" stroke="{s}" stroke-width="3" stroke-linecap="round"/>',
+    "m": '<path d="M15 29V9l17-3v20" fill="none" stroke="{s}" stroke-width="3.400" stroke-linejoin="round"/><path d="M15 14l17-3" stroke="{s}" stroke-width="3.400"/><ellipse cx="11" cy="29.500" rx="5" ry="4"/><ellipse cx="28" cy="26.500" rx="5" ry="4"/>',
+    "t": '<path d="M20 4q5 3 11 1l4 6q-3 4-1 9 1 10-14 17Q5 30 6 20q2-5-1-9l4-6q6 2 11-1z" fill="none" stroke="{s}" stroke-width="3" stroke-linejoin="round"/><text x="20" y="26" text-anchor="middle" style="font:600 17px Fredoka;fill:{s}">66</text>',
+    "u": '<path d="M9 25a11 11 0 0 1 22 0z"/><path d="M4 25h32M9 31h22M20 5v5M6 12l4 3M34 12l-4 3" stroke="{s}" stroke-width="3" stroke-linecap="round"/>',
+    "g": '<path d="M5 20q15-13 30 0v4q-15-13-30 0z"/><path d="M8 17v-6M16 13V7M24 13V7M32 17v-6M8 11q12-8 24 0" fill="none" stroke="{s}" stroke-width="2.400" stroke-linecap="round"/><path d="M6 31q4-3.500 7 0t7 0 7 0 7 0" fill="none" stroke="{s}" stroke-width="3" stroke-linecap="round"/>',
     "b": '<path d="M20 17q3 9-1 18" fill="none" stroke="{s}" stroke-width="4" stroke-linecap="round"/><path d="M20 16q-7-5-13 2M20 16q-5-9-12-8M20 16q7-5 13 2M20 16q5-9 12-8" fill="none" stroke="{s}" stroke-width="3.400" stroke-linecap="round"/>',
     "k": '<path d="M5 15q3 5 8 5h14q5 0 8-5" fill="none" stroke="{s}" stroke-width="4" stroke-linecap="round"/><circle cx="13" cy="27" r="3.600"/><circle cx="27" cy="27" r="3.600"/>',
     "v": '<path d="M7 7v28M33 7v28M7 11q13 5 26 0M7 24q13 5 26 0" fill="none" stroke="{s}" stroke-width="3" stroke-linecap="round"/><path d="M14 15l6 8 6-8" fill="none" stroke="{s}" stroke-width="3.400" stroke-linejoin="round"/>',
@@ -171,7 +177,7 @@ def base(tiles):
     canal = paths(("base", "water"), cl("canal"), 0)
     s += f'<g fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="{small}" stroke="#FFF" stroke-width="2.6"/><path d="{canal}" stroke="#7FBBD8" stroke-width="5"/><path d="{mid}" stroke="#DAD5C9" stroke-width="7"/><path d="{mid}" stroke="#FFF" stroke-width="5"/><path d="{big}" stroke="#D9A441" stroke-width="9"/><path d="{big}" stroke="#FBD27A" stroke-width="6.5"/></g>'
     s += f'<path d="{paths(("base", "infrastructure"), cl("pier"), 1)}" fill="#C9A77A"/>'
-    for d, c in ((PARK, "#E3F3D8"), (PROM, "#FBE3EA"), (KINNEY, "#FBE3EA")): s += f'<path d="{d}" fill="{c}" stroke="{ROSE}" stroke-width="6" stroke-dasharray="14 9" stroke-linecap="round" stroke-linejoin="round"/>'
+    for d, c in ((PARK, "#E3F3D8"), (PROM, "#FBE3EA"), (KINNEY, "#FBE3EA"), (VENICE, "#FBE3EA"), (PIER, "none")): s += f'<path d="{d}" fill="{c}" stroke="{ROSE}" stroke-width="6" stroke-dasharray="14 9" stroke-linecap="round" stroke-linejoin="round"/>'
     ak = paths(seg, lambda p: "Abbot Kinney Boulevard" in str(p), 0)
     s += f'<clipPath id="ak"><rect x="540" y="1250" width="240" height="280"/></clipPath><path clip-path="url(#ak)" d="{ak}" fill="none" stroke="{ROSE}" stroke-width="13" stroke-linecap="round"/>'
     s += f'<path d="{paths(seg, lambda p: "3rd Street Promenade" in str(p) and p.get("class") == "pedestrian", 0)}" fill="none" stroke="{ROSE}" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>'
@@ -199,7 +205,7 @@ def miles():
 
 def key(lang, n):
     """The key: parking, Metro and restrooms mark spots on the map; restrooms, food and shops also sit beside the places in the list."""
-    pics = [park(20, 20, 38), train(20, 20, 40)] + [icon(k, 1, 1, 38, INK, "#FFF", "#FFF") for k in "rfs"]
+    pics = [park(20, 20, 38), train(20, 20, 40), bus(20, 20, 40), icon("r", 1, 1, 38, INK, "#FFF", "#FFF")]
     return "".join(f'<span><svg width="{n}" height="{n}" viewBox="0 0 40 40">{g}</svg>{x}</span>' for g, x in zip(pics, T[lang]["key"][1:]))
 
 
@@ -223,8 +229,8 @@ def svg(base_svg, lang, credit=True):
     s += f'<path d="M{STRIP + 8} {y:.0f}H{W}" stroke="#4A5158" stroke-width="4" stroke-dasharray="14 10"/>' + text(STRIP + 16, y - 14, "Santa Monica", 30, "#4A5158", halo=8) + text(STRIP + 16, y + 36, "Venice", 30, "#4A5158", halo=8)
     la, lo, bx, by, lines = PICK
     s += spot(la, lo, bx, by, "f", lines[lang], "#9E442C")
-    for la, lo, bx, by, k, lines in EXTRA: s += spot(la, lo, bx, by, k, lines[lang])
     for la, lo, bx, by, k in STAMPS:
+        if not bx: s += icon(k, 675 - 27, 1462 - 27, 54, PINK, INK, INK); continue  # food: on the street itself
         x, y = P(la, lo)
         s += f'<path d="M{x:.0f} {y:.0f}L{bx} {by}" stroke="{INK}" stroke-width="4"/><circle cx="{x:.0f}" cy="{y:.0f}" r="8" fill="{SUN}" stroke="{INK}" stroke-width="3"/>' + icon(k, bx - 27, by - 27, 54, SUN, INK, INK)
     for la, lo, sx, sy in WC: s += icon("r", sx - 21, sy - 21, 42, INK, "#FFF", "#FFF")
