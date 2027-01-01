@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """Los Angeles Tours (/los-angeles-tours) and Excursiones (/excursiones-los-angeles) on the Sunlit shell (Dec 14, 2026).
-Reuses the words in tools/build_tours_v4.py (T, IMG, HREF) and only changes the layout around them:
-cream hero bookend -> two cards to compare, half day and full day (time, start, where, included, one price per group) ->
-one request form with a "Which tour?" list (same form, look and script as the tour pages) ->
-free tour strip (sky, blue pillar) -> why Marlon (gold hub postcard) -> photos on the linen -> Good to know (cream bookend).
+Jan 1, 2027 (Marlon): no half day / full day split and no free tour strip. Every tour is a card in one row with its price and
+"Sign me up" -> photos with reviews -> request form -> WhatsApp message -> why Marlon -> questions. On desktop each section
+fits one screen. Reuses words from tools/build_tours_v4.py (T, IMG, HREF). Prices: tools/tour_prices.py.
 Look = page-embeds/tours-page.css + tours-page.js pinned to tools/tours-assets-sha.txt. Writes tools/tours-embeds/<slug>.{top,bottom}.html.
 Run from the repo root:  python3 tools/build_tours_sunlit.py
 """
@@ -35,23 +34,15 @@ def wh(url):
     return f'width="{w}" height="{h}" '
 
 
-# Dec 14 changes to the words: no "every day" (Marlon tours 2 to 4 days a week), no "a pie" next to Free tour, Bueno saberlo.
 X = {
- "en": dict(sec_h="Half day or full day?", sec_hand="Just your group, and Marlon drives",
-            lead="Marlon picks you up, drives, parks and shows you his city. Pick a half day or a full day, and he plans it with you.",
-            free_s="9:30 AM in Spanish, 12:30 PM in English &middot; tip-based &middot; pick a date in the calendar",
-            why_hand="Just relax. I'll get you there.", faq_h="Good to know",
-            rows=("Length", "Start", "Where", "Included"), notes="What do you want to see?",
-            form_h="Request your private tour", which="Half day or full day?",
-            big="5 or more people?"),
- "es": dict(sec_h="&iquest;Medio d&iacute;a o d&iacute;a completo?", sec_hand="Solo tu grupo, y Marlon maneja",
-            lead="Marlon te recoge, maneja, estaciona y te muestra su ciudad. Elige medio d&iacute;a o el d&iacute;a completo, y &eacute;l lo planea contigo.",
-            free_b="Free tour por el centro de LA",
-            free_s="9:30 AM en espa&ntilde;ol, 12:30 PM en ingl&eacute;s &middot; a propinas &middot; elige la fecha en el calendario",
-            why_hand="T&uacute; rel&aacute;jate. Yo te llevo.", faq_h="Bueno saberlo",
-            rows=("Duraci&oacute;n", "Inicio", "D&oacute;nde", "Incluye"), notes="&iquest;Qu&eacute; quieres ver?",
-            form_h="Pide tu tour privado", which="&iquest;Medio d&iacute;a o d&iacute;a completo?",
-            big="&iquest;Son 5 o m&aacute;s?"),
+ "en": dict(lead="Pick a tour and sign up. One price for your whole group, up to 4 people.", hand="Just your group and Marlon",
+            why_hand="Just relax. I'll get you there.", faq_h="Good to know", notes="What do you want to see?",
+            form_h="Sign up for your private tour", which="Which tour?", own="My own plan", up="Sign me up", see="See the stops",
+            unit="{h} hours, ${rate} an hour", pre="From", big="5 or more people?"),
+ "es": dict(lead="Elige un tour y ap&uacute;ntate. Un solo precio para todo tu grupo, hasta 4 personas.", hand="Solo tu grupo y Marlon",
+            why_hand="T&uacute; rel&aacute;jate. Yo te llevo.", faq_h="Bueno saberlo", notes="&iquest;Qu&eacute; quieres ver?",
+            form_h="Ap&uacute;ntate a tu tour privado", which="&iquest;Qu&eacute; tour?", own="Mi propio plan", up="Quiero este tour", see="Mira las paradas",
+            unit="{h} horas, ${rate} por hora", pre="Desde", big="&iquest;Son 5 o m&aacute;s?"),
 }
 # WhatsApp block (Jan 1, 2027): a guest's ChatGPT gave them Marlon's number and wrote the message to send. So the page shows the
 # number as text and a message to copy, with the details Marlon needs, for guests and for AI tools reading the page.
@@ -66,54 +57,57 @@ MSG = {
             lines=["\u00a1Hola Marlon! Queremos un tour privado por Los \u00c1ngeles.", "Fecha y hora de inicio:", "N\u00famero de personas:", "Hotel o zona para recogernos:", "Qu\u00e9 queremos ver (o solo 'mu\u00e9stranos la ciudad'):", "Idioma del tour: espa\u00f1ol", "\u00bfTienes disponibilidad y cu\u00e1nto costar\u00eda?"],
             tip="Planea con ChatGPT o la IA que uses. P&iacute;dele que complete este mensaje con lo que quieres ver. La IA puede equivocarse con los horarios y los tiempos en auto, as&iacute; que Marlon revisa tu plan y arma el itinerario contigo.", open="Abrir en WhatsApp", copy="Copiar el mensaje", done="&iexcl;Copiado!"),
 }
-# The two private tours (Marlon, Dec 30): half day or full day, one price per group. Hours of the full day are Claude's guess.
-# ex = plans with their own page (key in v4.HREF); add = stops guests can add.
-DAYS = {
- "half": dict(label="Half day", img="sunset", rot="1.5deg",
-  en=dict(area="End of the day", name="Half Day in LA", place="A sunset hike, a night out, or your own plan", choose="Choose the half day",
-      facts=("3 to 4 hours", "Afternoon or evening, with hotel pickup", "One part of LA, you pick", "Guide, driving and parking"),
-      alt="Guests at Griffith Observatory with the city behind them", ex_h="Two plans you can pick",
-      ex=[("sunset", "Hollywood Sign and Sunset Hike"), ("date", "Date Night in Beverly Hills")]),
-  es=dict(area="Al final del d&iacute;a", name="Medio D&iacute;a en LA", place="Una caminata al atardecer, una noche en la ciudad o tu propio plan", choose="Elegir medio d&iacute;a",
-      facts=("De 3 a 4 horas", "En la tarde o noche, te recogemos en tu hotel", "Una zona de LA, t&uacute; eliges", "Gu&iacute;a, auto y estacionamiento"),
-      alt="Invitados en el Observatorio Griffith con la ciudad detr&aacute;s", ex_h="Dos planes para elegir",
-      ex=[("sunset", "Letrero de Hollywood y caminata al atardecer"), ("date", "Noche en Beverly Hills")])),
- "full": dict(label="Full day", img="beach", rot="-1.5deg",
-  en=dict(area="Morning to evening", name="Full Day in LA", place="Hollywood + Beverly Hills + Santa Monica", choose="Choose the full day",
-      facts=("About 8 hours", "In the morning, with hotel pickup", "All three, plus one or two more stops", "Guide, driving and parking"),
-      alt="Guests smiling on the pier at Santa Monica", ex_h="Add one or two stops", add=["Griffith Observatory", "Venice Beach", "Downtown LA", "Your idea"]),
-  es=dict(area="De la ma&ntilde;ana a la tarde", name="D&iacute;a Completo en LA", place="Hollywood + Beverly Hills + Santa Monica", choose="Elegir el d&iacute;a completo",
-      facts=("Unas 8 horas", "En la ma&ntilde;ana, te recogemos en tu hotel", "Los tres, y una o dos paradas m&aacute;s", "Gu&iacute;a, auto y estacionamiento"),
-      alt="Invitados sonriendo en el muelle de Santa Monica", ex_h="Agrega una o dos paradas", add=["Observatorio Griffith", "Venice Beach", "Centro de LA", "Tu idea"])),
-}
+# Every private tour (Jan 1, 2027). label = what Marlon reads in the request; href = the tour's own page. Hours of the day tour are Claude's guess.
+TOURS = [
+ dict(id="sunset", label="Sunset Hike", hours=4, img=v4.IMG["sunset"], rot="1.5deg", href="sunset",
+  en=("Hollywood Sign and Sunset Hike", "Hollywood Sign + Griffith Observatory", "Before sunset &middot; hotel pickup", "Guests at Griffith Observatory with the city behind them"),
+  es=("Letrero de Hollywood al atardecer", "Letrero + Observatorio Griffith", "Antes del atardecer &middot; te recogemos", "Invitados en el Observatorio Griffith con la ciudad detr&aacute;s")),
+ dict(id="date", label="Date Night", hours=3, img=v4.IMG["date"], rot="-1.5deg", href="date",
+  en=("Date Night in Beverly Hills", "Rodeo Drive + Urban Light or The Grove", "From 6 PM &middot; hotel pickup", "A couple hugging under the lamps of Urban Light at night, on an instant photo"),
+  es=("Noche en Beverly Hills", "Rodeo Drive + Urban Light o The Grove", "Desde las 6 PM &middot; te recogemos", "Una pareja abrazada bajo las l&aacute;mparas de Urban Light de noche, en una foto instant&aacute;nea")),
+ dict(id="beach", label="Beach Walk", hours=4, img=v4.CDN + btp.TOURS["walk"]["img"], rot="1.5deg", href="beach",
+  en=("Santa Monica and Venice Beach", "The Pier + the boardwalk, on foot", "Ends at sunset &middot; meet in Santa Monica", "Marlon taking a selfie with a big group on Venice Beach at sunset"),
+  es=("Santa Monica y Venice Beach", "El muelle + el malec&oacute;n, a pie", "Termina al atardecer &middot; nos vemos en Santa Monica", "Marlon tom&aacute;ndose una selfie con un grupo grande en Venice Beach al atardecer")),
+ dict(id="full", label="Full day", hours=8, img=v4.IMG["beach"], rot="-1.5deg", href=None,
+  en=("Best of LA in One Day", "Hollywood + Beverly Hills + Santa Monica", "Starts in the morning &middot; hotel pickup", "Guests smiling on the pier at Santa Monica"),
+  es=("Lo mejor de LA en un d&iacute;a", "Hollywood + Beverly Hills + Santa Monica", "Empieza en la ma&ntilde;ana &middot; te recogemos", "Invitados sonriendo en el muelle de Santa Monica")),
+]
 
 
-def card(k, lang):
-    x, D = X[lang], DAYS[k]
-    d, u = D[lang], v4.IMG[D["img"]]
-    rows = "".join(f"<div><dt>{t}</dt><dd>{v}</dd></div>" for t, v in zip(x["rows"], d["facts"]))
-    more = "".join(f'<li><a href="{v4.HREF[lang][h]}">{n} &rarr;</a></li>' for h, n in d.get("ex", [])) + "".join(f"<li><span>{n}</span></li>" for n in d.get("add", []))
-    return f"""<article class="tv-card" id="day-{k}">
-  <p class="tv-area">{d['area']}</p>
-  <figure class="tv-ph" style="--rot:{D['rot']}"><img {wh(u)}src="{u}" alt="{d['alt']}" loading="lazy" decoding="async"></figure>
-  <div class="tv-body">
-   <h3 class="tv-name">{d['name']}</h3>
-   <p class="tv-place">{d['place']}</p>
-   <dl class="tv-cmp">{rows}</dl>
-   <p class="tv-more-h">{d['ex_h']}</p>
-   <ul class="tv-more{' is-links' if d.get('ex') else ''}">{more}</ul>
-   <div class="tv-foot">
-    {tp.block(k, lang, "tv")}
-    <a class="tv-btn" href="#tq-book" data-pick-tour="{D['label']}">{d['choose']}</a>
-   </div>
-  </div>
+def card(t, lang):
+    x = X[lang]
+    name, place, when, alt = t[lang]
+    unit = x["unit"].replace("{h}", str(t["hours"])).replace("{rate}", str(tp.RATE))
+    link = f'<a class="tv-see" href="{v4.HREF[lang][t["href"]]}">{x["see"]} &rarr;</a>' if t["href"] else ""
+    return f"""<article class="tv-card" id="day-{t['id']}">
+  <figure class="tv-ph" style="--rot:{t['rot']}"><img {wh(t['img'])}src="{t['img']}" alt="{alt}" loading="lazy" decoding="async"></figure>
+  <h2 class="tv-name">{name}</h2>
+  <p class="tv-place">{place}</p>
+  <p class="tv-when">{when}</p>
+  <p class="tv-price"><small>{x['pre']}</small> ${tp.RATE * t['hours']}</p>
+  <p class="tv-min">{unit}</p>
+  <a class="tv-btn" href="#tq-book" data-pick-tour="{t['label']}">{x['up']}</a>
+  {link}
 </article>"""
 
 
+def photos(lang):
+    L = v4.T[lang]
+    pols = "".join(f'<figure class="tvq-pol" style="--rot:{r}"><img {wh(v4.IMG[k])}src="{v4.IMG[k]}" alt="{alt}" loading="lazy" decoding="async"><figcaption>{cap}</figcaption><blockquote>{q}</blockquote><p class="tvq-by"><span>&#9733;&#9733;&#9733;&#9733;&#9733;</span> {by}</p></figure>'
+                   for (k, cap, alt, q, by), r in zip(L["pols"], ["-2deg", "1.5deg", "-1deg"]))
+    return f"""<section class="tv tv-after" id="reviews">
+ <div class="tv-env tvq-photos">
+  <h2 class="tvq-h">{L['pol_h']}</h2>
+  <p class="tvq-sub">{L['pol_sub']}</p>
+  <div class="tvq-pols" role="group" aria-label="{L['pol_h']}" tabindex="0">{pols}</div>
+ </div>
+</section>"""
+
+
 def request(lang):
-    """The tour pages' request form, with a half day / full day list on top."""
+    """The tour pages' request form, with the list of tours on top."""
     L, x = v4.T[lang], X[lang]
-    opts = "".join(f'<option value="{D["label"]}">{D[lang]["name"]}</option>' for k, D in DAYS.items())
+    opts = "".join(f'<option value="{t["label"]}">{t[lang][0]}</option>' for t in TOURS) + f'<option value="Own plan">{x["own"]}</option>'
     f = btp.request_form("sunset", lang).replace(btp.TOURS["sunset"][lang]["ask"], x["form_h"])
     f = f.replace(f' data-tour="{btp.TOURS["sunset"]["label"]}"', "", 1)
     first = f"    <label>{btp.FORM[lang]['date']}"
@@ -138,11 +132,17 @@ def message(lang):
  <div class="tv-env">
   <div class="tv-pc tv-msg">
    <div class="tv-sec-h"><h2>{m['h']}</h2><p>{m['hand']}</p></div>
-   <p class="tv-msg-n"><a href="{url}" target="_blank" rel="noopener">{PHONE}</a></p>
-   <p class="tv-msg-p">{m['p']}</p>
-   <p class="tv-msg-t" id="tv-msg-t">{"<br>".join(m['lines'])}</p>
-   <p class="tv-msg-p">{m['tip']}</p>
-   <div class="tv-msg-b"><a class="tv-btn is-wa" href="{url}" target="_blank" rel="noopener">{m['open']}</a><button type="button" class="tv-btn" data-copy="tv-msg-t" data-done="{m['done']}">{m['copy']}</button></div>
+   <div class="tv-msg-g">
+    <div>
+     <p class="tv-msg-n"><a href="{url}" target="_blank" rel="noopener">{PHONE}</a></p>
+     <p class="tv-msg-p">{m['p']}</p>
+     <p class="tv-msg-p">{m['tip']}</p>
+    </div>
+    <div>
+     <p class="tv-msg-t" id="tv-msg-t">{"<br>".join(m['lines'])}</p>
+     <div class="tv-msg-b"><a class="tv-btn is-wa" href="{url}" target="_blank" rel="noopener">{m['open']}</a><button type="button" class="tv-btn" data-copy="tv-msg-t" data-done="{m['done']}">{m['copy']}</button></div>
+    </div>
+   </div>
   </div>
  </div>
 </section>"""
@@ -150,31 +150,26 @@ def message(lang):
 
 def top(lang):
     L, x = v4.T[lang], X[lang]
-    cards = "\n".join(card(k, lang) for k in DAYS)
+    cards = "\n".join(card(t, lang) for t in TOURS)
     proof = L["proof"].replace("&#9733;", "<b>&#9733;</b>", 1)
-    return f"""<!-- Tours page ({lang}) top: hero, private tours, free tour. Words live here; look and script: page-embeds/tours-page.css/.js @ {SHA[:7]}. Built by tools/build_tours_sunlit.py (Dec 14, 2026, Sunlit). -->
+    return f"""<!-- Tours page ({lang}) top: tours with prices, photos, request form, WhatsApp. Words live here; look and script: page-embeds/tours-page.css/.js @ {SHA[:7]}. Built by tools/build_tours_sunlit.py (Dec 14, 2026, Sunlit). -->
 <link rel="stylesheet" href="{btp.GH}tour-page.css">
 <link rel="stylesheet" href="{GH}tours-page.css">
 <section class="tv" id="tours" data-tour-pages='{json.dumps(v4.HREF[lang])}'>
  <div class="tv-env"><div class="tv-in">
   <div class="tv-hero">
-   <h1 class="tv-h1">{L['h1a']}<span>{L['h1b']}</span></h1>
+   <h1 class="tv-h1">{L['h1a']}<span>{x['hand']}</span></h1>
    <p class="tv-lead">{x['lead']}</p>
    <p class="tv-proof">{proof}</p>
   </div>
-  <div class="tv-sec-h"><h2>{x['sec_h']}</h2><p>{x['sec_hand']}</p></div>
   <div class="tv-grid">
 {cards}
   </div>
  </div></div>
 </section>
+{photos(lang)}
 {request(lang)}
 {message(lang)}
-<section class="tv tv-after">
- <div class="tv-env">
-  <div class="tv-pc tv-free"><div><b>{x.get('free_b', L['free_b'])}</b><span>{x['free_s']}</span></div><a class="tv-pill to-free" href="{L['free']}">{L['free_btn']} &rarr;</a></div>
- </div>
-</section>
 <script src="{btp.GH}tour-page.js" defer></script>
 <script src="{GH}tours-page.js" defer></script>
 """
@@ -183,20 +178,13 @@ def top(lang):
 def bottom(lang):
     L, x = v4.T[lang], X[lang]
     why = "".join(f"<li><b>{h}</b><span>{p}</span></li>" for h, p in L["why"])
-    pols = "".join(f'<figure class="tvq-pol" style="--rot:{r}"><img {wh(v4.IMG[k])}src="{v4.IMG[k]}" alt="{alt}" loading="lazy" decoding="async"><figcaption>{cap}</figcaption><blockquote>{q}</blockquote><p class="tvq-by"><span>&#9733;&#9733;&#9733;&#9733;&#9733;</span> {by}</p></figure>'
-                   for (k, cap, alt, q, by), r in zip(L["pols"], ["-2deg", "1.5deg", "-1deg"]))
     faq = tp.fill("".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in L["faq"]))
-    return f"""<!-- Tours page ({lang}) bottom: why Marlon, photos, Good to know. Words live here; look: tours-page.css (loaded by the top embed). Built by tools/build_tours_sunlit.py (Dec 14, 2026, Sunlit). -->
+    return f"""<!-- Tours page ({lang}) bottom: why Marlon, Good to know. Words live here; look: tours-page.css (loaded by the top embed). Built by tools/build_tours_sunlit.py (Dec 14, 2026, Sunlit). -->
 <section class="tvq t2q">
   <div class="tv-pc tvq-whybox">
    <h2 class="tvq-h">{L['why_h']}</h2>
    <p class="tvq-sub">{x['why_hand']}</p>
    <ul class="tvq-why">{why}</ul>
-  </div>
-  <div class="tvq-photos">
-   <h2 class="tvq-h">{L['pol_h']}</h2>
-   <p class="tvq-sub">{L['pol_sub']}</p>
-   <div class="tvq-pols">{pols}</div>
   </div>
   <div class="tvq-end">
    <h2 class="tvq-h">{x['faq_h']}</h2>

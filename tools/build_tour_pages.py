@@ -269,8 +269,6 @@ def a(s):
 PRICE_FAQ = {
  "half": {"en": ("How much does it cost?", "From ${rate} an hour for your whole group, up to 4 people. One person or four, it's the same price. Three hours start at ${t3} and four hours at ${t4}. Marlon confirms the price before you pay."),
           "es": ("¿Cuánto cuesta?", "Desde ${rate} por hora para todo tu grupo, hasta 4 personas. Una persona o cuatro, el precio es el mismo. Tres horas cuestan desde ${t3} y cuatro horas desde ${t4}. Marlon te confirma el precio antes de que pagues.")},
- None: {"en": ("How much does it cost?", "It depends on your group and the day you want. Tell Marlon and he sends you a price. Asking is free, and you pay nothing now."),
-        "es": ("¿Cuánto cuesta?", "Depende de tu grupo y del día que quieras. Dile a Marlon y él te manda un precio. Preguntar es gratis y no pagas nada ahora.")},
 }
 # The beach walk is on foot. Guests who want Marlon to drive get a link to the full day (Dec 30).
 FULL_DAY = {"en": ("Want Marlon to drive you?", "The full day takes you to Hollywood, Beverly Hills and Santa Monica in one day, with hotel pickup.", "See the full day"),

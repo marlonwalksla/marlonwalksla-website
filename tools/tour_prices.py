@@ -3,8 +3,8 @@ Marlon (Dec 31, 2026): one hourly rate for the whole group (up to 4, he drives).
 goes up over time. To raise it: change RATE, run both builders, paste the embeds. Returning guests can pay less; he tells
 them himself, it is not on the site. (The flat half day / full day prices he did not pick are in git: commit 62ef867.)"""
 RATE = 60
-# Tour pages: which day each one is. The beach walk is on foot, so it has no set price.
-DAY = {"sunset": "half", "date": "half", "walk": None}
+# Every tour page uses the hourly rate (Jan 1, 2027: the beach walk too, so its page matches its card).
+DAY = {"sunset": "half", "date": "half", "walk": "half"}
 W = {"en": dict(pre="From", per="an hour", max="For your whole group, up to 4 people"),
      "es": dict(pre="Desde", per="por hora", max="Para todo tu grupo, hasta 4 personas")}
 
