@@ -1,14 +1,12 @@
-"""Private tour prices, in ONE place (Dec 30, 2026). Used by build_tour_pages.py and build_tours_sunlit.py.
-Marlon (Dec 30, evening): two private tours, a half day and a full day, ONE price each for the whole group; he drives.
-SUGGESTED = True prints a red "suggested" note next to every price. The numbers are Claude's suggestions
-until Marlon sets them; then put his numbers here, set SUGGESTED = False and run both builders.
-(The per-person version from earlier that day is in git: commit 6384b41.)"""
-SUGGESTED = True
-PRICES = {"half": 399, "full": 699}
-# Tour pages: which price each one uses. The beach walk is on foot, so it has no set price.
+"""Private tour price, in ONE place. Used by build_tour_pages.py and build_tours_sunlit.py.
+Marlon (Dec 31, 2026): one hourly rate for the whole group (up to 4, he drives). $60 an hour is the minimum for now and
+goes up over time. To raise it: change RATE, run both builders, paste the embeds. Returning guests can pay less; he tells
+them himself, it is not on the site. (The flat half day / full day prices he did not pick are in git: commit 62ef867.)"""
+RATE = 60
+# Tour pages: which day each one is. The beach walk is on foot, so it has no set price.
 DAY = {"sunset": "half", "date": "half", "walk": None}
-W = {"en": dict(per="for your group", max="Up to 4 people, same price", todo="Suggested price. Marlon to confirm.", total="Total for your group: ${t}"),
-     "es": dict(per="para tu grupo", max="Hasta 4 personas, mismo precio", todo="Precio sugerido. Falta que Marlon lo confirme.", total="Total para tu grupo: ${t}")}
+W = {"en": dict(pre="From", per="an hour", max="For your whole group, up to 4 people"),
+     "es": dict(pre="Desde", per="por hora", max="Para todo tu grupo, hasta 4 personas")}
 
 
 def block(day, lang, cls):
@@ -16,14 +14,9 @@ def block(day, lang, cls):
     if not day:
         return ""
     w = W[lang]
-    todo = f'<p class="{cls}-todo">{w["todo"]}</p>' if SUGGESTED else ""
-    return f'<p class="{cls}-price">${PRICES[day]}<small>{w["per"]}</small></p><p class="{cls}-min">{w["max"]}</p>{todo}'
+    return f'<p class="{cls}-price"><small>{w["pre"]}</small> ${RATE}<small>{w["per"]}</small></p><p class="{cls}-min">{w["max"]}</p>'
 
 
-def data(day):
-    return f' data-price="{PRICES[day]}"' if day else ""
-
-
-def total_attrs(lang):
-    """Total line under the guests field (filled by tour-page.js)."""
-    return f' data-total="{W[lang]["total"]}"'
+def fill(s):
+    """Put the rate and the totals into a sentence: {rate}, {t3}, {t4}, {t8}."""
+    return s.replace("{rate}", str(RATE)).replace("{t3}", str(RATE * 3)).replace("{t4}", str(RATE * 4)).replace("{t8}", str(RATE * 8))

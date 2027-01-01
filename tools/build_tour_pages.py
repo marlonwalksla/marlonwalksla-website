@@ -267,8 +267,8 @@ def a(s):
 
 
 PRICE_FAQ = {
- "half": {"en": ("How much does it cost?", "${p} for your whole group, up to 4 people. One person or four, it's the same price. It's a private half day: just your group, and Marlon drives."),
-          "es": ("¿Cuánto cuesta?", "${p} para todo tu grupo, hasta 4 personas. Una persona o cuatro, el precio es el mismo. Es medio día privado: solo tu grupo, y Marlon maneja.")},
+ "half": {"en": ("How much does it cost?", "From ${rate} an hour for your whole group, up to 4 people. One person or four, it's the same price. Three hours start at ${t3} and four hours at ${t4}. Marlon confirms the price before you pay."),
+          "es": ("¿Cuánto cuesta?", "Desde ${rate} por hora para todo tu grupo, hasta 4 personas. Una persona o cuatro, el precio es el mismo. Tres horas cuestan desde ${t3} y cuatro horas desde ${t4}. Marlon te confirma el precio antes de que pagues.")},
  None: {"en": ("How much does it cost?", "It depends on your group and the day you want. Tell Marlon and he sends you a price. Asking is free, and you pay nothing now."),
         "es": ("¿Cuánto cuesta?", "Depende de tu grupo y del día que quieras. Dile a Marlon y él te manda un precio. Preguntar es gratis y no pagas nada ahora.")},
 }
@@ -284,7 +284,7 @@ def request_form(key, lang):
     langs = "".join(f'<option value="{v}"{" selected" if c == lang else ""}>{t}</option>' for c, v, t in (("en", "English", "English"), ("es", "Spanish", "Espa&ntilde;ol")))
     return f"""<h2 class="tq-h2">{d['ask']}</h2>
    <p class="tq-sub">{F['sub']}</p>
-   <form class="tq-form" id="tq-form" novalidate data-tour="{t['label']}"{tp.data(tp.DAY[key])}{tp.total_attrs(lang)} data-need="{F['need']}" aria-label="{d['ask']}">
+   <form class="tq-form" id="tq-form" novalidate data-tour="{t['label']}" data-need="{F['need']}" aria-label="{d['ask']}">
     <label>{F['date']}<input type="date" name="Preferred date" required></label>
     <label>{F['guests']}<select name="Guests">{opts}</select></label>
     <p class="tq-total is-wide" aria-live="polite"></p>
@@ -311,7 +311,7 @@ def embed(key, lang):
     faq = "".join(f"<details><summary>{q}</summary><p>{ans}</p></details>" for q, ans in d["faq"])
     day = tp.DAY[key]
     ask = PRICE_FAQ[day][lang]
-    faq = f"<details><summary>{ask[0]}</summary><p>{ask[1].replace('{p}', str(tp.PRICES.get(day)))}</p></details>" + faq
+    faq = f"<details><summary>{ask[0]}</summary><p>{tp.fill(ask[1])}</p></details>" + faq
     cam = ""
     if d.get("cam_h"):
         prints = "".join(f'<img {wh(CDN + p)}src="{CDN + p}" alt="{a(al)}" loading="lazy" decoding="async">' for p, al in zip(t["prints"], d["prints_alt"]))

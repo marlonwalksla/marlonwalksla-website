@@ -113,9 +113,9 @@ def card(k, lang):
 def request(lang):
     """The tour pages' request form, with a half day / full day list on top."""
     L, x = v4.T[lang], X[lang]
-    opts = "".join(f'<option value="{D["label"]}"{tp.data(k)}>{D[lang]["name"]}: ${tp.PRICES[k]}</option>' for k, D in DAYS.items())
+    opts = "".join(f'<option value="{D["label"]}">{D[lang]["name"]}</option>' for k, D in DAYS.items())
     f = btp.request_form("sunset", lang).replace(btp.TOURS["sunset"][lang]["ask"], x["form_h"])
-    f = f.replace(f' data-tour="{btp.TOURS["sunset"]["label"]}"{tp.data("half")}', "", 1)
+    f = f.replace(f' data-tour="{btp.TOURS["sunset"]["label"]}"', "", 1)
     first = f"    <label>{btp.FORM[lang]['date']}"
     assert f.count(first) == 1 and "data-tour=" not in f
     f = f.replace(first, f'    <label class="is-wide">{x["which"]}<select name="Which tour">{opts}</select></label>\n' + first)
@@ -185,7 +185,7 @@ def bottom(lang):
     why = "".join(f"<li><b>{h}</b><span>{p}</span></li>" for h, p in L["why"])
     pols = "".join(f'<figure class="tvq-pol" style="--rot:{r}"><img {wh(v4.IMG[k])}src="{v4.IMG[k]}" alt="{alt}" loading="lazy" decoding="async"><figcaption>{cap}</figcaption><blockquote>{q}</blockquote><p class="tvq-by"><span>&#9733;&#9733;&#9733;&#9733;&#9733;</span> {by}</p></figure>'
                    for (k, cap, alt, q, by), r in zip(L["pols"], ["-2deg", "1.5deg", "-1deg"]))
-    faq = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in L["faq"]).replace("{half}", str(tp.PRICES["half"])).replace("{full}", str(tp.PRICES["full"]))
+    faq = tp.fill("".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in L["faq"]))
     return f"""<!-- Tours page ({lang}) bottom: why Marlon, photos, Good to know. Words live here; look: tours-page.css (loaded by the top embed). Built by tools/build_tours_sunlit.py (Dec 14, 2026, Sunlit). -->
 <section class="tvq t2q">
   <div class="tv-pc tvq-whybox">
