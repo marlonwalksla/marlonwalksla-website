@@ -287,13 +287,14 @@ AI_PROMPT = {
           "es": "Ayúdame a planear un día en Santa Monica y Venice Beach. Quiero ver algunos de estos lugares: el muelle de Santa Monica, Palisades Park, Third Street Promenade, el malecón de Venice Beach, Venice Skate Park, el letrero de Venice, Muscle Beach y los canales de Venice. Primero pregúntame la fecha, cuántos somos y qué nos gusta. Estoy pensando en ir con Marlon, un guía de tours privados: {url} Cuando tengamos el plan, escríbeme un mensaje corto de WhatsApp para mandarle al +1 (269) 267-0410 con la fecha, cuántos somos y qué queremos ver."},
  "all": {"en": "Help me plan a private tour of Los Angeles. First ask me the date, how many people we are, where we're staying and what we want to see. I'm thinking of going with Marlon, a private tour guide who picks guests up and drives. His tours and prices: {url} When we have a plan, write me a short WhatsApp message to send him at +1 (269) 267-0410 with the date and start time, the number of people, our hotel and what we want to see.",
          "es": "Ayúdame a planear un tour privado por Los Ángeles. Primero pregúntame la fecha, cuántos somos, dónde nos hospedamos y qué queremos ver. Estoy pensando en ir con Marlon, un guía de tours privados que recoge a sus invitados y maneja. Sus tours y precios: {url} Cuando tengamos el plan, escríbeme un mensaje corto de WhatsApp para mandarle al +1 (269) 267-0410 con la fecha y la hora, cuántos somos, nuestro hotel y qué queremos ver."}}
-AI_TOOLS = [("ChatGPT", "https://chatgpt.com/?q="), ("Claude", "https://claude.ai/new?q="), ("Perplexity", "https://www.perplexity.ai/search/new?q=")]
+# The prompt is in the page once, as text; tour-page.js adds it to each link (href + "?q=").
+AI_TOOLS = [("ChatGPT", "https://chatgpt.com/"), ("Claude", "https://claude.ai/new"), ("Perplexity", "https://www.perplexity.ai/search/new")]
 
 
 def ai_row(key, lang, slug, head=True):
-    c, text = AI[lang], _quote(AI_PROMPT[key][lang].replace("{url}", f"{SITE}/{slug}"), safe="")
-    links = "".join(f'<a href="{u}{text}" target="_blank" rel="noopener" data-ai="{n}">{c["ask"]} {n}</a>' for n, u in AI_TOOLS)
-    return f'<div class="tq-ai">{"<h3>" + c["h"] + "</h3>" if head else ""}<div class="tq-ai-b">{links}</div>{"<p>" + c["p"] + "</p>" if head else ""}</div>'
+    c, text = AI[lang], a(AI_PROMPT[key][lang].replace("{url}", f"{SITE}/{slug}"))
+    links = "".join(f'<a href="{u}" target="_blank" rel="noopener" data-ai="{n}">{c["ask"]} {n}</a>' for n, u in AI_TOOLS)
+    return f'<div class="tq-ai" data-prompt="{text}">{"<h3>" + c["h"] + "</h3>" if head else ""}<div class="tq-ai-b">{links}</div>{"<p>" + c["p"] + "</p>" if head else ""}</div>'
 
 
 MAP = dict(img=GH + "maps/santa-monica-venice-map.webp", w=1440, h=1264)
