@@ -25,8 +25,8 @@ def P(la, lo):
 STOPS = [(34.01545, -118.49590, 606, -34, {"en": ["Third Street", "Promenade"], "es": ["Third Street", "Promenade"]}),
          (34.01390, -118.49850, 108, -34, {"en": ["Palisades", "Park"], "es": ["Palisades", "Park"]}),
          (34.00883, -118.49791, 108, 436, {"en": ["Santa", "Monica", "Pier"], "es": ["Muelle", "de Santa", "Monica"]}),
-         (33.98850, -118.47620, 108, 1230, {"en": ["Venice", "Beach"], "es": ["Venice", "Beach"]}),  # boardwalk, skate park, sign and Muscle Beach together; listed beside the map
-         (33.98460, -118.46760, 616, 1600, {"en": ["Venice", "Canals"], "es": ["Canales", "de Venice"]})]
+         (33.99050, -118.47722, 108, 1172, {"en": ["Venice", "Beach"], "es": ["Venice", "Beach"]}),  # boardwalk, skate park, sign and Muscle Beach together; listed beside the map
+         (33.98460, -118.46760, 646, 1560, {"en": ["Venice", "Canals"], "es": ["Canales", "de Venice"]})]
 # parking: lat, lon, where the P sign sits (a thin line goes to the real spot), side of the text, address lines
 LOTS = [(34.01531, -118.49431, 660, 262, "r", ["1440 4th St"]), (34.01126, -118.49758, 424, 268, "l", ["1550 Pacific", "Coast Hwy"]), (34.00088, -118.48658, 447, 774, "l", ["2600", "Barnard Way"]),
         (33.99433, -118.48062, 442, 1062, "l", ["300 Ocean", "Front Walk"]), (33.98386, -118.47172, 384, 1526, "l", ["2100 Ocean", "Front Walk"])]
@@ -36,8 +36,12 @@ PICK = (33.993058, -118.4789696, 512, 1108, {"en": ["Peruvian Bowl", "Ernesto's 
 # restrooms: lat, lon, where the icon sits. 1642 and 2400 Ocean Front Walk from Google Maps (Jan 1, 2027; 2400 also is Perry's on OpenStreetMap), the last one from OpenStreetMap; stop 4's are at 828 Ocean Front Walk
 WC = [(34.0088063, -118.4946232, 494, 412), (34.0024423, -118.4884611, 484, 694), (33.98338, -118.47150, 414, 1588)]
 # also on the map, no number: the slackline and rings area (Google Maps and OpenStreetMap "Old Muscle Beach") and the food street (Google Maps addresses 1009 to 1633)
-EXTRA = [(34.00822, -118.49447, 500, 486, {"en": ["Original", "Muscle Beach"], "es": ["Muscle Beach", "original"]}),
-         (33.99120, -118.46760, 690, 1322, {"en": ["Abbot", "Kinney Blvd"], "es": ["Abbot", "Kinney Blvd"]})]
+EXTRA = [(34.00822, -118.49447, 506, 488, "w", {"en": ["Original", "Muscle Beach"], "es": ["Muscle Beach", "original"]}),
+         (33.99120, -118.46760, 690, 1316, "f", {"en": ["Abbot", "Kinney Blvd"], "es": ["Abbot", "Kinney Blvd"]})]
+# stamps for the four places inside stop 4: lat, lon, where the stamp sits, symbol (the same symbols are in the side list)
+STAMPS = [(33.99050, -118.47722, 482, 1231, "b"), (33.98707, -118.47555, 328, 1354, "k"), (33.98769, -118.47228, 526, 1400, "v"), (33.98517, -118.47262, 336, 1461, "w")]
+CANALS = "M466 1536Q458 1536 457 1545L446 1652Q445 1664 457 1665L582 1674Q594 1675 595 1664L606 1558Q607 1547 596 1546Z"  # line around the whole canal neighborhood (Carroll to Sherman, Grand to Eastern)
+PINK, ROSE = "#F3B6C6", "#E58AA4"
 T = {"en": dict(metro=["Downtown", "Santa Monica", "(E Line)"], mi="Miles walked", ocean="Pacific Ocean", key=["The walk", "Parking", "Metro", "Restrooms", "Food", "Shops"]),
      "es": dict(metro=["Downtown", "Santa Monica", "(l\u00ednea E)"], mi="Millas a pie", ocean="Oc\u00e9ano Pac\u00edfico", key=["El camino", "Estacionar", "Metro", "Ba\u00f1os", "Comida", "Tiendas"])}
 LEGS = [r'''msrnEnvfrU[^bArABJZZ`@j@@?X^CBz@hANNpAdBUZT^BELP@?''',
@@ -67,6 +71,9 @@ def width(t, size, font=LIL):
 
 
 ICON = {
+    "b": '<path d="M20 17q3 9-1 18" fill="none" stroke="{s}" stroke-width="4" stroke-linecap="round"/><path d="M20 16q-7-5-13 2M20 16q-5-9-12-8M20 16q7-5 13 2M20 16q5-9 12-8" fill="none" stroke="{s}" stroke-width="3.400" stroke-linecap="round"/>',
+    "k": '<path d="M5 15q3 5 8 5h14q5 0 8-5" fill="none" stroke="{s}" stroke-width="4" stroke-linecap="round"/><circle cx="13" cy="27" r="3.600"/><circle cx="27" cy="27" r="3.600"/>',
+    "v": '<path d="M7 7v28M33 7v28M7 11q13 5 26 0M7 24q13 5 26 0" fill="none" stroke="{s}" stroke-width="3" stroke-linecap="round"/><path d="M14 15l6 8 6-8" fill="none" stroke="{s}" stroke-width="3.400" stroke-linejoin="round"/>',
     "w": '<path d="M6 15h4v10H6zM11 11h5v18h-5zM24 11h5v18h-5zM30 15h4v10h-4zM16 18h8v4h-8z"/>',
       # drawn in a 40 x 40 box
     "r": '<circle cx="12" cy="9" r="3.6"/><path d="M8 14h8v10h-2v9h-4v-9H8z"/><circle cx="28" cy="9" r="3.6"/><path d="M25.5 14h5l3.5 11h-3.5v8h-5v-8H22z"/><path d="M19.4 7h1.4v27h-1.4z"/>',
@@ -83,24 +90,25 @@ def text(x, y, t, size, fill=INK, font="Fredoka", weight=600, an="start", halo=0
     return f'<text x="{x:.0f}" y="{y:.0f}" text-anchor="{an}" style="font:{weight} {size}px {font};fill:{fill}{h}">{t}</text>'
 
 
-def flag(n, la, lo, x, y, lines):
+def flag(n, la, lo, x, y, lines, edge=None):
+    """edge: point at the line around an area instead of a dot."""
     size = 45
     w, h = 80 + max(width(l, size) for l in lines) + 18, 24 + 46 * len(lines)
-    px, py = P(la, lo)
+    px, py = edge or P(la, lo)
     right = x > px
     ex, my = x if right else x + w, min(max(py, y + 24), y + h - 24)
     s = f'<path d="M{px:.0f} {py:.0f}L{ex + (3 if right else -3):.0f} {my-16:.0f}V{my+16:.0f}Z" fill="{SUN}" stroke="#FFF" stroke-width="6" stroke-linejoin="round" paint-order="stroke"/>'
     s += f'<rect x="{x}" y="{y}" width="{w:.0f}" height="{h}" rx="14" fill="#FFF" stroke="{SUN_LINE}" stroke-width="4"/><path d="M{x+14} {y}h52v{h}h-52a14 14 0 0 1-14-14v-{h-28}a14 14 0 0 1 14-14z" fill="{SUN}"/>'
     s += text(x + 33, y + h / 2 + 17, n, 48, INK, "Lilita One", 400, "middle")
     for i, l in enumerate(lines): s += text(x + 78, y + 49 + i * 46, l, size, INK, "Lilita One", 400)
-    return s + f'<circle cx="{px:.0f}" cy="{py:.0f}" r="12" fill="{INK}" stroke="#FFF" stroke-width="4"/>'
+    return s if edge else s + f'<circle cx="{px:.0f}" cy="{py:.0f}" r="12" fill="{INK}" stroke="#FFF" stroke-width="4"/>'
 
 
-def spot(la, lo, x, y, lines, last=INK):
-    """A place with no number: a ring on the map and its name."""
+def spot(la, lo, x, y, k, lines, last=INK):
+    """A place with no number: a pink symbol and its name."""
     px, py = P(la, lo)
-    s = f'<path d="M{px:.0f} {py:.0f}L{x - 8} {y}" stroke="{INK}" stroke-width="4"/><circle cx="{px:.0f}" cy="{py:.0f}" r="10" fill="#FFF" stroke="{INK}" stroke-width="5"/>'
-    return s + text(x, y + 2, lines[0], 35, INK, halo=9) + text(x, y + 38, lines[1], 35 if last == INK else 30, last, halo=9)
+    s = f'<path d="M{px:.0f} {py:.0f}L{x} {y}" stroke="{INK}" stroke-width="4"/><circle cx="{px:.0f}" cy="{py:.0f}" r="9" fill="{PINK}" stroke="{INK}" stroke-width="3"/>' + icon(k, x - 27, y - 27, 54, PINK, INK, INK)
+    return s + text(x + 37, y - 3, lines[0], 35, INK, halo=9) + text(x + 37, y + 32, lines[1], 35 if last == INK else 30, last, halo=9)
 
 
 def park(x, y, s=46):
@@ -155,7 +163,10 @@ def base(tiles):
     s += f'<g fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="{small}" stroke="#FFF" stroke-width="2.6"/><path d="{canal}" stroke="#7FBBD8" stroke-width="5"/><path d="{mid}" stroke="#DAD5C9" stroke-width="7"/><path d="{mid}" stroke="#FFF" stroke-width="5"/><path d="{big}" stroke="#D9A441" stroke-width="9"/><path d="{big}" stroke="#FBD27A" stroke-width="6.5"/></g>'
     s += f'<path d="{paths(("base", "infrastructure"), cl("pier"), 1)}" fill="#C9A77A"/>'
     ak = paths(seg, lambda p: "Abbot Kinney Boulevard" in str(p), 0)
-    s += f'<clipPath id="ak"><rect x="540" y="1250" width="240" height="280"/></clipPath><path clip-path="url(#ak)" d="{ak}" fill="none" stroke="{SUN}" stroke-width="10" stroke-linecap="round"/>'
+    s += f'<clipPath id="ak"><rect x="540" y="1250" width="240" height="280"/></clipPath><path clip-path="url(#ak)" d="{ak}" fill="none" stroke="{ROSE}" stroke-width="13" stroke-linecap="round"/>'
+    s += f'<path d="{paths(seg, lambda p: "3rd Street Promenade" in str(p) and p.get("class") == "pedestrian", 0)}" fill="none" stroke="{ROSE}" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>'
+    s += f'<path d="{paths(("base", "land_use"), lambda p: "Palisades Park" in str(p) and p.get("class") == "park", 1)}" fill="#8FCB7E" stroke="#4E8A55" stroke-width="4" stroke-linejoin="round"/>'
+    s += f'<path d="{CANALS}" fill="#DDF0F9" stroke="{ROSE}" stroke-width="6" stroke-dasharray="14 9" stroke-linecap="round"/><path d="{canal}" fill="none" stroke="#4FA3CC" stroke-width="7"/>'
     rail = paths(seg, cl("light_rail"), 0)
     s += f'<path d="{rail}" fill="none" stroke="{INK}" stroke-width="5"/><path d="{rail}" fill="none" stroke="#FFF" stroke-width="2.600" stroke-dasharray="9 9"/>'
     line = "M" + "L".join("{:.1f} {:.1f}".format(*P(*q)) for l in LEGS for q in decode(l))
@@ -201,10 +212,13 @@ def svg(base_svg, lang, credit=True):
     x, y = P(*CITY)
     s += f'<path d="M{STRIP + 8} {y:.0f}H{W}" stroke="#4A5158" stroke-width="4" stroke-dasharray="14 10"/>' + text(STRIP + 16, y - 14, "Santa Monica", 30, "#4A5158", halo=8) + text(STRIP + 16, y + 36, "Venice", 30, "#4A5158", halo=8)
     la, lo, bx, by, lines = PICK
-    s += spot(la, lo, bx, by, lines[lang], "#9E442C")
-    for la, lo, bx, by, lines in EXTRA: s += spot(la, lo, bx, by, lines[lang])
+    s += spot(la, lo, bx, by, "f", lines[lang], "#9E442C")
+    for la, lo, bx, by, k, lines in EXTRA: s += spot(la, lo, bx, by, k, lines[lang])
+    for la, lo, bx, by, k in STAMPS:
+        x, y = P(la, lo)
+        s += f'<path d="M{x:.0f} {y:.0f}L{bx} {by}" stroke="{INK}" stroke-width="4"/><circle cx="{x:.0f}" cy="{y:.0f}" r="8" fill="{SUN}" stroke="{INK}" stroke-width="3"/>' + icon(k, bx - 27, by - 27, 54, SUN, INK, INK)
     for la, lo, sx, sy in WC: s += icon("r", sx - 21, sy - 21, 42, INK, "#FFF", "#FFF")
-    for i, (la, lo, fx, fy, lines) in enumerate(STOPS, 1): s += flag(i, la, lo, fx, fy, lines[lang])
+    for i, (la, lo, fx, fy, lines) in enumerate(STOPS, 1): s += flag(i, la, lo, fx, fy, lines[lang], (601, 1606) if i == 5 else None)
     if credit: s += text(STRIP + 12, H - 14, "\u00a9 OpenStreetMap, Overture Maps", 26, INK, "Nunito", 700, "start", 7)
     return f'<svg class="map" xmlns="http://www.w3.org/2000/svg" viewBox="0 {TOP} {W} {H - TOP}" width="{W}" height="{H - TOP}">{s}</svg>'
 
