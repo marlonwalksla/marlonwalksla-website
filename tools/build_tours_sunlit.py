@@ -60,11 +60,11 @@ MSG = {
  "en": dict(h="Message Marlon on WhatsApp", hand="Copy it, fill it in, send it",
             p="Marlon Gonzalez has guided Los Angeles tours since 2023, in English and Spanish, rated 4.9 from 525+ reviews. On a private tour he picks you up at your hotel, drives and parks, for up to 4 people.",
             lines=["Hi Marlon! We'd like a private tour of Los Angeles.", "Date and start time:", "Number of people:", "Hotel or pickup area:", "What we want to see (or just 'show us the city'):", "Tour language: English", "Are you available, and how much would it cost?"],
-            tip="Planning with ChatGPT or another AI? Ask it to fill this in with your plan, then send it to Marlon. He tells you what fits in your day and what it costs.", open="Open in WhatsApp", copy="Copy the message", done="Copied!"),
+            tip="Go ahead, plan with ChatGPT or any AI tool. Ask it to fill this in with what you want to see. AI can get hours and drive times wrong, so Marlon checks your plan and works out the itinerary with you.", open="Open in WhatsApp", copy="Copy the message", done="Copied!"),
  "es": dict(h="Escr&iacute;bele a Marlon por WhatsApp", hand="Copia, completa y env&iacute;a",
             p="Marlon Gonzalez es gu&iacute;a de tours en Los &Aacute;ngeles desde 2023, en espa&ntilde;ol e ingl&eacute;s, con 4,9 en 525+ rese&ntilde;as. En un tour privado te recoge en tu hotel, maneja y estaciona, para hasta 4 personas.",
             lines=["\u00a1Hola Marlon! Queremos un tour privado por Los \u00c1ngeles.", "Fecha y hora de inicio:", "N\u00famero de personas:", "Hotel o zona para recogernos:", "Qu\u00e9 queremos ver (o solo 'mu\u00e9stranos la ciudad'):", "Idioma del tour: espa\u00f1ol", "\u00bfTienes disponibilidad y cu\u00e1nto costar\u00eda?"],
-            tip="&iquest;Planeas con ChatGPT u otra IA? P&iacute;dele que complete este mensaje con tu plan y env&iacute;aselo a Marlon. &Eacute;l te dice qu&eacute; cabe en tu d&iacute;a y cu&aacute;nto cuesta.", open="Abrir en WhatsApp", copy="Copiar el mensaje", done="&iexcl;Copiado!"),
+            tip="Planea con ChatGPT o la IA que uses. P&iacute;dele que complete este mensaje con lo que quieres ver. La IA puede equivocarse con los horarios y los tiempos en auto, as&iacute; que Marlon revisa tu plan y arma el itinerario contigo.", open="Abrir en WhatsApp", copy="Copiar el mensaje", done="&iexcl;Copiado!"),
 }
 # The two private tours (Marlon, Dec 30): half day or full day, one price per group. Hours of the full day are Claude's guess.
 # ex = plans with their own page (key in v4.HREF); add = stops guests can add.
