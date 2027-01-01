@@ -130,11 +130,11 @@ DRIVE_DIY = {"en": "Our free LA Tourist guide has the Hollywood Sign, Griffith O
              "es": "Nuestra guía gratis Turista en LA tiene el letrero de Hollywood, el Observatorio Griffith y Rodeo Drive, con cómo llegar, estacionamiento y consejos. Por tu cuenta, calcula viajes en app entre paradas ($20 a $40 cada uno) y estacionamiento."}
 
 TOURS = {
- "sunset": dict(tone="orange", label="Half day: Sunset Hike", car=True, quotes=["phil", "juan"],
+ "sunset": dict(tone="orange", label="Sunset Hike", car=True, quotes=["phil", "juan"],
    img="6ad92a2e8aa41f8f19ce753e_guest-griffith-park-and-observatory-04.webp",
    slug={"en": "hollywood-sign-sunset-hike", "es": "caminata-letrero-hollywood-atardecer"},
    en=dict(ask="Sunset hikes by request", name="Hollywood Sign and Sunset Hike", time="About 4 hours",
-     facts="Half day &middot; about 4 hours &middot; timed for the sunset &middot; hotel pickup &middot; up to 4 guests",
+     facts="About 4 hours &middot; timed for the sunset &middot; hotel pickup &middot; up to 4 guests",
      btn="Join the Sunset Hike",
      lead="See the Hollywood Sign up close, hike up to Griffith Observatory and watch the sun go down over Los Angeles. Marlon picks you up, drives, parks and leads the way.",
      alt="Two guests watching the sunset over Los Angeles from Griffith Park",
@@ -148,7 +148,7 @@ TOURS = {
      seo=("Hollywood Sign and Sunset Hike Tour | MarlonWalksLA",
           "Private Hollywood Sign and Griffith Observatory sunset hike with hotel pickup. About 4 hours, for groups of up to 4, in English or Spanish.")),
    es=dict(ask="Caminatas al atardecer a pedido", name="Letrero de Hollywood y caminata al atardecer", time="Unas 4 horas",
-     facts="Medio d&iacute;a &middot; unas 4 horas &middot; a la hora del atardecer &middot; te recogemos &middot; hasta 4 personas",
+     facts="Unas 4 horas &middot; a la hora del atardecer &middot; te recogemos &middot; hasta 4 personas",
      btn="Únete a la caminata",
      lead="Ve el letrero de Hollywood de cerca, sube al Observatorio Griffith y mira cómo se pone el sol sobre Los Ángeles. Marlon te recoge, maneja, estaciona y te guía.",
      alt="Dos invitados viendo el atardecer sobre Los Ángeles desde Griffith Park",
@@ -162,11 +162,11 @@ TOURS = {
      seo=("Letrero de Hollywood y Caminata al Atardecer | MarlonWalksLA",
           "Tour privado al letrero de Hollywood y al Observatorio Griffith al atardecer, te recogemos en tu hotel. Unas 4 horas, para grupos de hasta 4, en español."))),
 
- "date": dict(tone="pink", label="Half day: Date Night", car=True, quotes=["dilek", "juan"],
+ "date": dict(tone="pink", label="Date Night", car=True, quotes=["dilek", "juan"],
    img="6ae45115ea1a111698dba65e_private%20urban%20lights.avif",
    slug={"en": "date-night-beverly-hills", "es": "noche-en-beverly-hills"},
    en=dict(ask="Date nights by request", name="Date Night in Beverly Hills", time="About 3 hours",
-     facts="Half day &middot; from 6 PM &middot; about 3 hours &middot; hotel pickup &middot; up to 4 guests",
+     facts="From 6 PM &middot; about 3 hours &middot; hotel pickup &middot; up to 4 guests",
      btn="Plan your Date Night",
      lead="The Beverly Hills sign, Rodeo Drive and its lights, then Urban Light or The Grove to end the night. Marlon drives, parks and takes the pictures, so you just enjoy the date.",
      alt="A couple hugging under the lamps of Urban Light at night, on an instant photo",
@@ -179,7 +179,7 @@ TOURS = {
      seo=("Date Night in Beverly Hills Tour | MarlonWalksLA",
           "Private date night: the Beverly Hills sign, Rodeo Drive and Urban Light or The Grove at night, with hotel pickup. About 3 hours, for groups of up to 4.")),
    es=dict(ask="Noches en Beverly Hills a pedido", name="Noche en Beverly Hills", time="Unas 3 horas",
-     facts="Medio d&iacute;a &middot; desde las 6 PM &middot; unas 3 horas &middot; te recogemos &middot; hasta 4 personas",
+     facts="Desde las 6 PM &middot; unas 3 horas &middot; te recogemos &middot; hasta 4 personas",
      btn="Planea tu noche",
      lead="El letrero de Beverly Hills, Rodeo Drive y sus luces, y luego Urban Light o The Grove para cerrar la noche. Marlon maneja, estaciona y les toma las fotos, así que solo disfrutan la cita.",
      alt="Una pareja abrazada bajo las lámparas de Urban Light de noche, en una foto instantánea",
@@ -271,8 +271,8 @@ PRICE_FAQ = {
           "es": ("¿Cuánto cuesta?", "Desde ${rate} por hora para todo tu grupo, hasta 4 personas. Una persona o cuatro, el precio es el mismo. Tres horas cuestan desde ${t3} y cuatro horas desde ${t4}. Marlon te confirma el precio antes de que pagues.")},
 }
 # The beach walk is on foot. Guests who want Marlon to drive get a link to the full day (Dec 30).
-FULL_DAY = {"en": ("Want Marlon to drive you?", "The full day takes you to Hollywood, Beverly Hills and Santa Monica in one day, with hotel pickup.", "See the full day"),
-            "es": ("¿Quieres que Marlon te lleve en auto?", "El día completo te lleva a Hollywood, Beverly Hills y Santa Monica en un solo día, y te recogemos en tu hotel.", "Ver el día completo")}
+FULL_DAY = {"en": ("Want Marlon to drive you?", "Best of LA in One Day takes you to Hollywood, Beverly Hills and Santa Monica, with hotel pickup.", "See the one-day tour"),
+            "es": ("¿Quieres que Marlon te lleve en auto?", "Lo mejor de LA en un día te lleva a Hollywood, Beverly Hills y Santa Monica, y te recogemos en tu hotel.", "Ver el tour de un día")}
 
 
 def request_form(key, lang):
