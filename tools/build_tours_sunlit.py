@@ -9,6 +9,7 @@ Run from the repo root:  python3 tools/build_tours_sunlit.py
 """
 import io, json, sys, urllib.request
 from pathlib import Path
+from urllib.parse import quote
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_tours_v4 as v4
 import build_tour_pages as btp
@@ -51,6 +52,19 @@ X = {
             rows=("Duraci&oacute;n", "Inicio", "D&oacute;nde", "Incluye"), notes="&iquest;Qu&eacute; quieres ver?",
             form_h="Pide tu tour privado", which="&iquest;Medio d&iacute;a o d&iacute;a completo?",
             big="&iquest;Son 5 o m&aacute;s?"),
+}
+# WhatsApp block (Jan 1, 2027): a guest's ChatGPT gave them Marlon's number and wrote the message to send. So the page shows the
+# number as text and a message to copy, with the details Marlon needs, for guests and for AI tools reading the page.
+PHONE = "+1 (269) 267-0410"
+MSG = {
+ "en": dict(h="Message Marlon on WhatsApp", hand="Copy it, fill it in, send it",
+            p="In English or Spanish. Private tours with hotel pickup, for up to 4 people. Marlon writes back with a plan and a price.",
+            lines=["Hi Marlon! We'd like a private tour of Los Angeles.", "Date and start time:", "Number of people:", "Hotel or pickup area:", "What we want to see:", "Tour language: English", "Are you available, and how much would it cost?"],
+            tip="Not sure what to see? Write &ldquo;show us the city&rdquo; and Marlon plans the drive.", open="Open in WhatsApp", copy="Copy the message", done="Copied!"),
+ "es": dict(h="Escr&iacute;bele a Marlon por WhatsApp", hand="Copia, completa y env&iacute;a",
+            p="En espa&ntilde;ol o en ingl&eacute;s. Tours privados con recogida en tu hotel, para hasta 4 personas. Marlon te responde con un plan y un precio.",
+            lines=["\u00a1Hola Marlon! Queremos un tour privado por Los \u00c1ngeles.", "Fecha y hora de inicio:", "N\u00famero de personas:", "Hotel o zona para recogernos:", "Qu\u00e9 queremos ver:", "Idioma del tour: espa\u00f1ol", "\u00bfTienes disponibilidad y cu\u00e1nto costar\u00eda?"],
+            tip="&iquest;No sabes qu&eacute; ver? Escribe &ldquo;mu&eacute;stranos la ciudad&rdquo; y Marlon planea el recorrido.", open="Abrir en WhatsApp", copy="Copiar el mensaje", done="&iexcl;Copiado!"),
 }
 # The two private tours (Marlon, Dec 30): half day or full day, one price per group. Hours of the full day are Claude's guess.
 # ex = plans with their own page (key in v4.HREF); add = stops guests can add.
@@ -116,6 +130,24 @@ def request(lang):
 </section>"""
 
 
+def message(lang):
+    """Visible number plus a ready message: copy it, or open WhatsApp with it filled in."""
+    m = MSG[lang]
+    url = f"{WA}?text={quote(chr(10).join(m['lines']))}"
+    return f"""<section class="tv tv-after" id="whatsapp">
+ <div class="tv-env">
+  <div class="tv-pc tv-msg">
+   <div class="tv-sec-h"><h2>{m['h']}</h2><p>{m['hand']}</p></div>
+   <p class="tv-msg-n"><a href="{url}" target="_blank" rel="noopener">{PHONE}</a></p>
+   <p class="tv-msg-p">{m['p']}</p>
+   <p class="tv-msg-t" id="tv-msg-t">{"<br>".join(m['lines'])}</p>
+   <p class="tv-msg-p">{m['tip']}</p>
+   <div class="tv-msg-b"><a class="tv-btn is-wa" href="{url}" target="_blank" rel="noopener">{m['open']}</a><button type="button" class="tv-btn" data-copy="tv-msg-t" data-done="{m['done']}">{m['copy']}</button></div>
+  </div>
+ </div>
+</section>"""
+
+
 def top(lang):
     L, x = v4.T[lang], X[lang]
     cards = "\n".join(card(k, lang) for k in DAYS)
@@ -137,6 +169,7 @@ def top(lang):
  </div></div>
 </section>
 {request(lang)}
+{message(lang)}
 <section class="tv tv-after">
  <div class="tv-env">
   <div class="tv-pc tv-free"><div><b>{x.get('free_b', L['free_b'])}</b><span>{x['free_s']}</span></div><a class="tv-pill to-free" href="{L['free']}">{L['free_btn']} &rarr;</a></div>
