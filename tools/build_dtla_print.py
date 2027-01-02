@@ -2,11 +2,13 @@
 """One-page print guide of the free tour route, Downtown LA. Same look as build_beach_print.py and built on its parts (Marlon, Jan 1, 2027).
 The map is turned so the downtown streets run straight; the walk starts at the bottom (Disney Hall) and ends at the top (Olvera Street).
 Checked Jan 1, 2027: walking distances (Google Maps, leg by leg), Metro A Line schedule data, angelsflight.org, grandcentralmarket.com, grandparkla.org, elpueblo.lacity.gov.
-Run: build_dtla_print.py <tiles.pkl> <workdir with fonts/>, then node build_beach_print.js <workdir> <outdir> dtla."""
+Run: build_dtla_print.py <tiles.pkl, with the Overture buildings theme beside it as bld.pkl> <workdir with fonts/>, then node build_beach_print.js <workdir> <outdir> dtla."""
 import math, pickle, sys
 from pathlib import Path
 from urllib.parse import quote
 import segno
+from shapely.geometry import Polygon
+from shapely.ops import unary_union
 import build_beach_map as m
 import build_beach_print as b
 from build_beach_guide import PAPEL, WEB, PHONE, WA, CDN
@@ -25,15 +27,19 @@ STOPS = [(34.05535, -118.24975), (34.05445, -118.25055), (34.05131, -118.25005),
 WALK = [0, 162, 630, 770, 967, 1146, 1649, 1827, 2467]
 MI = 1609.34
 def dist(i): return f"{WALK[i]/MI:.1f} mi / {round(WALK[i]/MI, 1)*MI/1000:.1f} km" if i else "Start"
-SIGN = {1: (235, 1085), 2: (235, 1290), 3: (215, 1640), 4: (575, 1600), 5: (735, 1425), 6: (735, 1302), 7: (850, 850), 8: (745, 640), 9: (610, 165), "A": (80, 535), "B": (950, 370)}
-CARD = {1: "c", 2: "c", 3: "c", 4: "f", 5: "c", 6: "", 7: "c", 8: "", 9: "fsc", "A": "", "B": "c"}
+# Each stop is drawn as its real building, with the number on it and the name beside it (Marlon, Jan 1, 2027). Overture building ids; Angels Flight is its track and Olvera Street its street.
+BLD = {1: ["82281e34"], 2: ["b7a81df2"], 4: ["11a2582b", "1af42a0b"], 5: ["781f10f1"], 6: ["aa95798d"], 7: ["99869fd6"], 8: ["1d1cd3b4"], "A": ["276bb2bd"], "B": ["0b4cd310"]}
+OLVERA = [(922, 170), (923, 322)]
+NUM = {1: (122, 1172), 3: (346, 1606), 7: (813, 908), 9: (922, 246), "B": (1135, 262)}  # where the number sits, if not the middle of the building
+NAME = {1: (182, 1150, "start"), 2: (182, 1306, "start"), 3: (318, 1668, "middle"), 4: (445, 1630, "start"), 5: (684, 1500, "start"), 6: (728, 1356, "start"), 7: (872, 890, "start"), 8: (700, 700, "start"), 9: (890, 236, "end"), "A": (342, 660, "start"), "B": (1168, 424, "end")}
+CARD = {1: "c", 2: "c", 3: "c", 4: "fr", 5: "c", 6: "", 7: "c", 8: "", 9: "fsc", "A": "", "B": "c"}
 TEAL = "#0F6E74"
 NEAR = {"A": ((34.05795, -118.24530), "Cathedral of Our Lady of the Angels", 8, 352), "B": ((34.05618, -118.23665), "Union Station, 800 N Alameda St", 9, 260)}  # sights off the route: point, map search, closest stop, metres from it
 GARDEN = (34.05562, -118.25028)
 m.ICON["l"] = '<g fill="none" stroke="{s}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 24v12M20 34q-8 0-9-6M20 34q8 0 9-6"/><path d="M11 9q5 1 9 6 4-5 9-6 2 15-9 15T11 9z" fill="{s}"/></g>'
 LOTS = [("111 S Grand Ave", 34.05560, -118.25030), ("135 N Grand Ave", 34.05732, -118.24772), ("221 S Grand Ave", 34.05480, -118.25130), ("308 S Hill St", 34.05128, -118.24905), ("145 N Broadway", 34.05485, -118.24523), ("419 N Main St", 34.05651, -118.24029)]
-LOT_AT = {1: (52, 1110)}
-WC = [(34.05100, -118.24915), (34.05752, -118.23757)]  # the market and El Pueblo (OpenStreetMap)
+LOT_AT = {1: (115, 1068), 4: (489, 1508)}
+WC = [(34.05752, -118.23757)]  # El Pueblo (OpenStreetMap); the market's restrooms are inside it, so they go in its symbols
 METRO = [(34.05519, -118.25111), (34.05203, -118.24656), (34.05490, -118.24610)]  # Grand Av Arts/Bunker Hill, Historic Broadway, Civic Center/Grand Park
 
 T = {"en": dict(title="Historic Downtown LA", sub="Explore nine stops from Walt Disney Concert Hall to Olvera Street, on your own or on Marlon&rsquo;s free tour.", date="January 2027",
@@ -78,55 +84,74 @@ def streets(tiles):
     return s + f'<g fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="{small}" stroke="#FFF" stroke-width="9"/><path d="{big}" stroke="#B9B4A8" stroke-width="15"/><path d="{big}" stroke="#DDD8CC" stroke-width="11"/><path d="{mid}" stroke="#DAD5C9" stroke-width="19"/><path d="{mid}" stroke="#FFF" stroke-width="16"/></g>'
 
 
-def sign(n, lines):
-    x, y = SIGN[n]; near = n in NEAR; px, py = P(*(NEAR[n][0] if near else STOPS[n-1])); C = TEAL if near else b.BERRY
-    fs = 40
-    w, h = max(76 + max(m.width(l, fs) for l in lines) + 16, 86 + 54 * len(CARD[n])), 24 + 41 * len(lines) + (54 if CARD[n] else 0)
-    right = x > px
-    ex, my = x if right else x + w, min(max(py, y + 22), y + h - 22)
-    tip = f'M{px:.0f} {py:.0f}L{ex + (3 if right else -3):.0f} {my-15:.0f}V{my+15:.0f}Z'
-    if x + 20 < px < x + w - 20: ty = y + 3 if py < y else y + h - 3; tip = f'M{px:.0f} {py:.0f}L{px-15:.0f} {ty}H{px+15:.0f}Z'
-    s = f'<path d="{tip}" fill="{C}" stroke="#FFF" stroke-width="6" stroke-linejoin="round" paint-order="stroke"/>'
-    s += f'<rect x="{x}" y="{y}" width="{w:.0f}" height="{h}" rx="12" fill="#FFF" stroke="{C}" stroke-width="4"/><path d="M{x+14} {y}h50v{h}h-50a12 12 0 0 1-12-12v-{h-24}a12 12 0 0 1 12-12z" fill="{C}"/>' + text(x + 33, y + h / 2 + 16, n, 46, "#FFF", "Lilita One", 400, "middle")
-    for i, l in enumerate(lines): s += text(x + 76, y + 44 + i * 41, l, fs, INK, "Lilita One", 400)
-    s += "".join(b.sym(k, x + 76 + i * 54, y + h - 58, 46, C) for i, k in enumerate(CARD[n]))
-    return s, f'<circle cx="{px:.0f}" cy="{py:.0f}" r="13" fill="{C}" stroke="#FFF" stroke-width="5"/>'
+def buildings(tiles):
+    """Every building in pale gray, and the exact outline of each stop."""
+    gray, mine = [], {n: [] for n in BLD}
+    for z, x, y, e, fs in pickle.load(open(Path(tiles).with_name("bld.pkl"), "rb"))[("buildings", "building")]:
+        n = 2 ** z
+        def c(p): return P(math.degrees(math.atan(math.sinh(math.pi * (1 - 2 * (y + p[1] / e) / n)))), (x + p[0] / e) / n * 360 - 180)
+        for f in fs:
+            g = f["geometry"]
+            for C in [g["coordinates"]] if g["type"] == "Polygon" else g["coordinates"]:
+                q = Polygon([c(p) for p in C[0]], [[c(p) for p in h] for h in C[1:]]).buffer(0)
+                a, v, a2, v2 = q.bounds if not q.is_empty else (9e9,) * 4
+                if a > W or a2 < 0 or v > H or v2 < TOP or q.area < 60: continue
+                k = next((k for k, ids in BLD.items() if f["properties"]["id"][:8] in ids), None)
+                (mine[k] if k else gray).append(q)
+    def d(g): return "".join("M" + "L".join(f"{a:.0f} {v:.0f}" for a, v in r.coords) + "Z" for q in getattr(g, "geoms", [g]) for r in [q.exterior, *q.interiors])
+    return f'<path d="{"".join(d(q.simplify(1)) for q in gray)}" fill="#E4E0D5"/>', {k: unary_union([Polygon(h.exterior) for q in v for h in getattr(q.buffer(1), "geoms", [q.buffer(1)])]).simplify(.6) for k, v in mine.items()}, d
+
+
+def place(n, lines, mine, d):
+    """A stop: its building in color, the number on it, its name and symbols beside it."""
+    C, fs = TEAL if n in NEAR else b.BERRY, 36
+    if n in mine:
+        s, q = f'<path d="{d(mine[n])}" fill="{C}" fill-rule="evenodd" stroke="#FFF" stroke-width="4" paint-order="stroke"/>', mine[n].representative_point()
+        nx, ny = NUM.get(n) or ((mine[n].bounds[0] + mine[n].bounds[2]) / 2, (mine[n].bounds[1] + mine[n].bounds[3]) / 2)
+    else:
+        nx, ny = NUM[n]
+        s = (f'<path d="M{OLVERA[0][0]} {OLVERA[0][1]}L{OLVERA[1][0]} {OLVERA[1][1]}" stroke="#FFF" stroke-width="30"/><path d="M{OLVERA[0][0]} {OLVERA[0][1]}L{OLVERA[1][0]} {OLVERA[1][1]}" stroke="{C}" stroke-width="22"/>' if n == 9 else "")
+        s += f'<circle cx="{nx}" cy="{ny}" r="25" fill="{C}" stroke="#FFF" stroke-width="4"/>'
+    s += text(nx, ny + 14, n, 42, "#FFF", "Lilita One", 400, "middle")
+    x, y, an = NAME[n]
+    for i, l in enumerate(lines): s += text(x, y + i * 37, l, fs, INK, "Lilita One", 400, an, halo=8)
+    k = CARD[n] + ("M" if n == "B" else ""); w = 46 * len(k) - 6
+    x0, y0 = x - {"start": 0, "middle": w / 2, "end": w}[an], y + 37 * len(lines) - 25
+    for i, c in enumerate(k):
+        s += b.train(x0 + i * 46 + 20, y0 + 20, 40) if c == "M" else icon("r", x0 + i * 46, y0, 40, INK, "#FFF", "#FFF") if c == "r" else b.sym(c, x0 + i * 46, y0, 40)
+    return s
 
 
 def svg(base, l):
-    t = T[l]; s = base
+    base, gray, mine, d = base
+    t = T[l]; s = base + gray
     # street names, along the streets
     for nm, x, y, turn in NAMES:
         s += f'<g transform="translate({x:.0f} {y:.0f}) rotate({turn})">' + text(0, 8, nm, 23, "#5B636A", "Nunito", 800, "middle", halo=7) + "</g>"
     (x1, y1), (x2, y2) = P(34.05137, -118.25042), P(34.05116, -118.24972)
     s += f'<path d="M{x1:.0f} {y1:.0f}L{x2:.0f} {y2:.0f}" stroke="#FFF" stroke-width="25"/><path d="M{x1:.0f} {y1:.0f}L{x2:.0f} {y2:.0f}" stroke="{b.GOLD}" stroke-width="18"/><path d="M{x1:.0f} {y1:.0f}L{x2:.0f} {y2:.0f}" stroke="{INK}" stroke-width="18" stroke-dasharray="4 7"/>'
+    s += "<!--places-->"
     for i, (_, la, lo) in enumerate(LOTS, 1):
         x, y = P(la, lo); sx, sy = LOT_AT.get(i, (x, y))
-        if (sx, sy) != (x, y): s += f'<path d="M{x:.0f} {y:.0f}L{sx} {sy}" stroke="#1F4FA3" stroke-width="5"/><circle cx="{x:.0f}" cy="{y:.0f}" r="8" fill="#1F4FA3" stroke="#FFF" stroke-width="3"/>'
         s += m.lot(sx, sy, i)
     for q in METRO: s += b.train(*P(*q), 54)
     for (la, lo), (sx, sy) in zip(WC, WC_AT):
         x, y = P(la, lo); s += f'<path d="M{x:.0f} {y:.0f}L{sx} {sy}" stroke="{INK}" stroke-width="4"/><circle cx="{x:.0f}" cy="{y:.0f}" r="8" fill="{INK}" stroke="#FFF" stroke-width="3"/>' + icon("r", sx - 22, sy - 22, 44, INK, "#FFF", "#FFF")
     for sx, sy in WC_PARK: s += icon("r", sx - 22, sy - 22, 44, INK, "#FFF", "#FFF")
-    done = [sign(n, t["names"][n-1]) for n in range(1, 10)] + [sign(n, t["near"][n][0]) for n in NEAR]
-    s += "".join(a for a, _ in done) + "".join(c for _, c in done) + extra(t)
+    s = s.replace('<!--places-->', "".join(place(n, t["names"][n-1] if n in range(1, 10) else t["near"][n][0], mine, d) for n in [*range(1, 10), *NEAR]))
+    (gx, gy) = P(*GARDEN); s += b.sym("l", gx - 21, gy - 21, 42)
     s += b.compass(*COMPASS, t) + scale() + text(32, 78, "© OpenStreetMap, Overture Maps", 21, INK, "Nunito", 800, halo=6)
     return f'<svg class="map" xmlns="http://www.w3.org/2000/svg" viewBox="0 {TOP} {W} {H-TOP}">{s}</svg>'
 
 
 NAMES = [('Grand Ave', 176, 1010, -90), ('Hill St', 461, 835, -90), ('Broadway', 597, 863, -90), ('Spring St', 733, 1165, -90), ('Main St', 874, 1165, -90), ('1st St', 665, 1080, 0), ('2nd St', 802, 1272, 0), ('3rd St', 330, 1488, 0), ('Temple St', 238, 706, 7)]
-WC_AT, WC_PARK, COMPASS = [(557, 1500), (1010, 160)], [], (1100, 660)
+WC_AT, WC_PARK, COMPASS = [(1010, 160)], [], (1100, 660)
 
 
 def scale():
     x, y, mi, km = 50, 0, .1 * MI * m.SC, 100 * m.SC
     return (f'<rect x="{x-20}" y="{y-44}" width="300" height="98" rx="10" fill="#FFF" opacity=".85"/><path d="M{x} {y-6}h{km*2:.0f}v12h-{km*2:.0f}z" fill="#FFF" stroke="{INK}" stroke-width="3"/><path d="M{x} {y-6}h{km:.0f}v12h-{km:.0f}z" fill="{INK}"/><path d="M{x} {y+8}h{mi:.0f}v12h-{mi:.0f}z" fill="#FFF" stroke="{INK}" stroke-width="3"/><path d="M{x} {y+8}h{mi/2:.0f}v12h-{mi/2:.0f}z" fill="{INK}"/>'
             + text(x + km * 2, y - 14, "200 m", 24, INK, an="middle") + text(x + mi, y + 46, "0.1 mi", 24, INK, an="middle") + text(x, y - 14, "0", 24, INK, an="middle"))
-
-
-def extra(t):  # Union Station is also the Metro stop, and the garden is a spot of its own beside the concert hall
-    (x, y), (gx, gy) = SIGN["B"], P(*GARDEN)
-    return b.train(x + 76 + 54 + 23, y + 24 + 82 - 4 + 23, 46) + b.sym("l", gx - 25, gy - 25, 50)
 
 
 CSS = b.CSS.replace("td:nth-child(2){background:#FFF1CC}td:nth-child(3){background:#DFEDF3}", "td:nth-child(2){background:#DDEDF8}td:nth-child(3){background:#FFF1CC}").replace(".hd .er{position:absolute;right:12px;bottom:0;height:80px}", ".hd .er{position:absolute;right:20px;bottom:0;height:82px}") + ".me .q img{object-view-box:inset(14% 22% 40% 20%)}.lk{font-size:10.6px;line-height:1.2;color:#1D242B}.lk b{color:#B5452B}.gd{display:flex;align-items:center;gap:5px;font:600 11.5px/1 Fredoka;margin-top:2px}.l h2.nh{background:#0F6E74;margin-top:8px}.l .lo{flex:none;gap:0}.l .nr .a{background:#DDF0EF}.nr .no{background:#0F6E74}.l .a{padding:2px 4px}.me .w{display:flex;justify-content:space-between;font-size:11.2px}.me .w span{margin-left:auto;margin-right:4px}"
@@ -156,7 +181,7 @@ def page(base, l):
 
 
 if __name__ == "__main__":
-    base = streets(sys.argv[1])
+    base = (streets(sys.argv[1]), *buildings(sys.argv[1]))
     for l in T: (Path(sys.argv[2]) / f"print-{l}.html").write_text(page(base, l))
     if "-v" in sys.argv:
         for i, q in enumerate(STOPS, 1): print(i, [round(v) for v in P(*q)])
