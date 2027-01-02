@@ -29,8 +29,8 @@ T = {"en": dict(title="Santa Monica and Venice Beach", sub="Distances from Santa
         ver="Tap a TAP card or bank card. Winter 2027 times: verify live at metro.net and bigbluebus.com.",
         names=[["Third Street", "Promenade"], ["Palisades", "Park"], ["Santa", "Monica", "Pier"], ["Venice", "Beach"], ["Venice", "Canals"], ["Abbot", "Kinney"]],
         subs=["Santa Monica&rsquo;s outdoor shopping mall", "Cliffside park along the ocean", "LA&rsquo;s iconic pier", "Art, music and sports all day long", "Neighborhood of man-made canals", "Venice&rsquo;s main street for food and shopping"],
-        things=[[], [], [("p", "Pacific Park", "Ferris wheel and rides"), ("t", "Route 66 Sign", "End of the Trail")],
-                [("b", "Boardwalk", "Murals and artists"), ("k", "Skate Park", "Bowls by the ocean"), ("v", "Venice Sign", "Big street letters"), ("w", "Muscle Beach", "Outdoor gym")], [("g", "Bridges", "Over quiet canals")], []]),
+        things=[[], [], [("p", "Pacific Park"), ("t", "Route 66 Sign")],
+                [("b", "Boardwalk"), ("k", "Skate Park"), ("v", "Venice Sign"), ("w", "Muscle Beach")], [("g", "Bridges")], []]),
      "es": dict(title="Santa Monica y Venice Beach", sub="Distancias desde el muelle de Santa Monica &middot; Enero de 2027",
         park="Estacionar", ptag=["Tiendas Promenade", "Juegos, muelle", "Medio camino", "Malecón norte", "Canales cerca"],
         loc="Lugares", locs="Distancia a pie desde el muelle", rec="Recomendaciones de Ernesto", bowl=[("Marlon recomienda", "Spicy Tuna Bowl"), ("También gustó", "Lomo Bowl, con res")], price="$20&ndash;30 por persona",
@@ -39,8 +39,8 @@ T = {"en": dict(title="Santa Monica and Venice Beach", sub="Distances from Santa
         ver="Paga con TAP o tarjeta de banco. Horario de invierno 2027: revisa en vivo en metro.net y bigbluebus.com.",
         names=[["Third Street", "Promenade"], ["Palisades", "Park"], ["Muelle", "de Santa", "Monica"], ["Venice", "Beach"], ["Canales", "de Venice"], ["Abbot", "Kinney"]],
         subs=["Centro comercial al aire libre", "Parque en el acantilado, junto al mar", "El muelle icónico de Los Ángeles", "Arte, música y deporte todo el día", "Barrio de canales artificiales", "La calle principal para comer y comprar"],
-        things=[[], [], [("p", "Pacific Park", "La rueda y juegos"), ("t", "Letrero Ruta 66", "End of the Trail")],
-                [("b", "Malecón", "Murales y artistas"), ("k", "Skate Park", "Rampas frente al mar"), ("v", "Letrero de Venice", "Letras gigantes"), ("w", "Muscle Beach", "Gimnasio al aire libre")], [("g", "Puentes", "Sobre los canales")], []])}
+        things=[[], [], [("p", "Pacific Park"), ("t", "Letrero Ruta 66")],
+                [("b", "Malecón"), ("k", "Skate Park"), ("v", "Letrero de Venice"), ("w", "Muscle Beach")], [("g", "Puentes")], []])}
 ADDR = ["1440 4th St", "1550 Pacific Coast Hwy", "2600 Barnard Way", "300 Ocean Front Walk", "2100 Ocean Front Walk"]
 # where each sign sits (x, y) and the point of its area it points to
 SIGN = {1: (652, -48, (592, 62)), 2: (40, -48, (456, 70)), 3: (40, 420, (326, 372)), 4: (40, 1090, (440, 1160)), 5: (668, 1558, (601, 1606)), 6: (740, 1262, (634, 1346))}
@@ -160,7 +160,7 @@ td:nth-child(2){background:#FFF1CC}td:nth-child(3){background:#DFEDF3}table{bord
 def page(base, l):
     t = T[l]
     pk = "".join(f'<li><i>P{i+1}</i><span><b>{a}</b>{g}</span></li>' for i, (a, g) in enumerate(zip(ADDR, t["ptag"])))
-    lo = "".join(f'<div class="a"><div class="no">{n}</div><div><h3>{" ".join(t["names"][n-1])}<span class="di">{dist(n)}</span></h3><p class="sb">{t["subs"][n-1]}</p><ul>' + "".join(f'<li>{pic(sym(k, 1, 1, 38, BERRY), 19)}<span><b>{a}</b> &middot; {b}</span></li>' for k, a, b in t["things"][n-1]) + "</ul></div></div>" for n in range(1, 7))
+    lo = "".join(f'<div class="a"><div class="no">{n}</div><div><h3>{" ".join(t["names"][n-1])}<span class="di">{dist(n)}</span></h3><p class="sb">{t["subs"][n-1]}</p><ul>' + "".join(f'<li>{pic(sym(k, 1, 1, 38, BERRY), 19)}<b>{a}</b></li>' for k, a in t["things"][n-1]) + "</ul></div></div>" for n in range(1, 7))
     bw = "".join(f"<p><b>{a}</b> &middot; {b}</p>" for a, b in t["bowl"])
     fp = pic(food(1, 1, 38), 28)
     kp = [f'<i style="width:30px;font-size:9.5px;line-height:15px">P1-P5</i>', pic(train(20, 20, 40)), pic(m.bus(20, 20, 40)), pic(icon("r", 1, 1, 38, INK, "#FFF", "#FFF")), *(pic(sym(k, 1, 1, 38, BERRY)) for k in "fsmc"), '<svg width="17" height="15"><rect x="1.500" y="1.500" width="14" height="12" rx="3" fill="#FBE3EA" stroke="#E58AA4" stroke-width="2" stroke-dasharray="4 2"/></svg>']
