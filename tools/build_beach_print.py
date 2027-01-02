@@ -7,7 +7,7 @@ Run: build_beach_print.py <tiles.pkl> <workdir with fonts/>, then node build_bea
 import math, sys
 from pathlib import Path
 import build_beach_map as m
-from build_beach_guide import MARLON, TOURIST, WEB, PHONE
+from build_beach_guide import TOURIST, PAPEL, WEB, PHONE
 from build_beach_map import P, text, icon, INK, PINK, ROSE, SC
 
 m.W, m.TOP, m.H = 1183, -76, 1768
@@ -21,7 +21,7 @@ MI = 1609.34
 WALK = {1: 920, 2: 703, 3: 0, 4: 3102, 5: 4446, 6: 3683, "bowl": 2725}
 def dist(k, sep=" / "): return f"{WALK[k]/MI:.1f} mi{sep}{WALK[k]/1000:.1f} km" if WALK[k] else f"0 mi{sep}0 km"
 
-T = {"en": dict(title="Santa Monica and Venice Beach", sub="Distances from Santa Monica Pier &middot; January 2027", alt_m="Marlon on the Santa Monica Pier",
+T = {"en": dict(title="Santa Monica and Venice Beach", sub="Distances from Santa Monica Pier &middot; January 2027",
         park="Parking", ptag=["Promenade shops", "Pier rides", "Halfway point", "Boardwalk north", "Canals access"],
         loc="Locations", locs="Walking distance from the Pier", rec="Ernesto&rsquo;s Recommendations", bowl="Peruvian food on the boardwalk",
         rail=["Straight", "line from", "the Pier"], north="North", ocean="Pacific Ocean", key="Map key", k=["Parking", "Metro E Line", "Big Blue Bus Route 1", "Restrooms", "Area to explore"],
@@ -30,7 +30,7 @@ T = {"en": dict(title="Santa Monica and Venice Beach", sub="Distances from Santa
         names=[["Third Street", "Promenade"], ["Palisades", "Park"], ["Santa", "Monica", "Pier"], ["Venice", "Beach"], ["Venice", "Canals"], ["Abbot", "Kinney"]],
         things=[[("s", "Shops", "A street with no cars"), ("m", "Performers", "Music and dance")], [("c", "Photo Spot", "Palms and sunset")], [("p", "Pacific Park", "Ferris wheel and rides"), ("m", "Live Music", "Out on the Pier"), ("t", "Route 66 Sign", "End of the Trail")],
                 [("b", "Boardwalk", "Murals and artists"), ("k", "Skate Park", "Bowls by the ocean"), ("v", "Venice Sign", "Big street letters"), ("w", "Muscle Beach", "Outdoor gym")], [("g", "Bridges", "Over quiet canals")], [("f", "Food", "Restaurants and cafes"), ("s", "Shops", "Small stores")]]),
-     "es": dict(title="Santa Monica y Venice Beach", sub="Distancias desde el muelle de Santa Monica &middot; Enero de 2027", alt_m="Marlon en el muelle de Santa Monica",
+     "es": dict(title="Santa Monica y Venice Beach", sub="Distancias desde el muelle de Santa Monica &middot; Enero de 2027",
         park="Estacionar", ptag=["Tiendas Promenade", "Juegos, muelle", "Medio camino", "Malecón norte", "Canales cerca"],
         loc="Lugares", locs="Distancia a pie desde el muelle", rec="Recomendaciones de Ernesto", bowl="Comida peruana en el malecón",
         rail=["En línea", "recta al", "muelle"], north="Norte", ocean="Océano Pacífico", key="Símbolos", k=["Estacionar", "Metro línea E", "Big Blue Bus Ruta 1", "Baños", "Zona para explorar"],
@@ -145,8 +145,8 @@ def pic(g, n=17): return f'<svg width="{n}" height="{n}" viewBox="0 0 40 40">{g}
 
 CSS = """@page{size:8.5in 11in;margin:0}*{box-sizing:border-box}body{margin:0;background:#FFF;color:#1D242B;font:600 11px/1.25 Nunito;-webkit-print-color-adjust:exact}h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}b{font-weight:800}
 .pg{position:relative;width:816px;height:1056px;padding:.4in;overflow:hidden}.fr{height:100%;border:4px solid #E58AA4;display:flex;flex-direction:column}
-.hd{position:relative;height:88px;background:#1D242B;color:#FFF;padding:10px 14px;flex:none}.hd .br{font:600 15px/1.1 Fredoka;color:#F3B6C6}.hd h1{font:400 29px/1.2 Lilita One;white-space:nowrap}.hd .su{font:600 13px/1.3 Fredoka}
-.hd .ct{position:absolute;right:176px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;text-align:right;font:600 13px/1.4 Fredoka;white-space:nowrap}.hd .ct b{color:#F3B6C6;font-weight:600}.hd .ph{position:absolute;right:66px;top:9px;width:100px;height:70px;object-fit:cover;object-position:50% 30%;border:3px solid #F3B6C6}.hd .er{position:absolute;right:8px;bottom:2px;height:82px}
+/* sunny yellow with papel picado, no black and no photo (Marlon, Jan 1, 2027) */.hd{position:relative;height:100px;background:url(PAPEL) 0 0/auto 24px repeat-x,linear-gradient(#FFF6DC 26px,#FFD45E 26px);padding:29px 14px 0;flex:none}.hd .br{font:600 14px/1.1 Fredoka;color:#8E2C52}.hd h1{font:400 31px/1.15 Lilita One;white-space:nowrap}.hd .su{font:600 13px/1.25 Fredoka}
+.hd .ct{position:absolute;right:92px;top:24px;bottom:0;display:flex;flex-direction:column;justify-content:center;text-align:right;font:600 14px/1.35 Fredoka;white-space:nowrap}.hd .ct b{color:#8E2C52;font-weight:600}.hd .er{position:absolute;right:12px;bottom:0;height:94px}
 .bd{flex:1;min-height:0;display:grid;grid-template-columns:278px 1fr;gap:9px;padding:9px}.l{display:flex;flex-direction:column;min-height:0}
 h2{font:400 15px/22px Lilita One;background:#1D242B;color:#FFF;padding:0 8px}h2 small{float:right;font:600 10px/22px Fredoka}
 .pk li{display:grid;grid-template-columns:28px 1fr;gap:8px;align-items:center;padding:4px 4px;border-bottom:1px solid #8A8F94}.pk i,.k i{background:#1F4FA3;color:#FFF;border-radius:5px;font:600 13px/20px Fredoka;text-align:center}.pk b{display:block;font:600 12.5px/1.2 Fredoka}.pk{margin-bottom:10px}
@@ -162,8 +162,8 @@ def page(base, l):
     fp = pic(food(1, 1, 38), 28)
     kp = [f'<i style="width:30px;font-size:9.5px;line-height:15px">P1-P5</i>', pic(train(20, 20, 40)), pic(m.bus(20, 20, 40)), pic(icon("r", 1, 1, 38, INK, "#FFF", "#FFF")), '<svg width="17" height="15"><rect x="1.500" y="1.500" width="14" height="12" rx="3" fill="#FBE3EA" stroke="#E58AA4" stroke-width="2" stroke-dasharray="4 2"/></svg>']
     rows = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in t["rows"])
-    return f'''<!doctype html><html lang="{l}"><meta charset="utf-8"><title>{t["title"]} | MarlonWalksLA</title><link rel="stylesheet" href="fonts/local.css"><style>{CSS}</style>
-<section class="pg"><div class="fr"><div class="hd"><p class="br">MarlonWalksLA</p><h1>{t["title"]}</h1><p class="su">{t["sub"]}</p><p class="ct"><b>{WEB}</b><span>WhatsApp</span><b>{PHONE}</b></p><img class="ph" src="{MARLON}" alt="{t["alt_m"]}"><img class="er" src="{TOURIST}" alt="Ernesto"></div>
+    return f'''<!doctype html><html lang="{l}"><meta charset="utf-8"><title>{t["title"]} | MarlonWalksLA</title><link rel="stylesheet" href="fonts/local.css"><style>{CSS.replace("PAPEL", PAPEL)}</style>
+<section class="pg"><div class="fr"><div class="hd"><p class="br">MarlonWalksLA</p><h1>{t["title"]}</h1><p class="su">{t["sub"]}</p><p class="ct"><b>{WEB}</b><span>WhatsApp</span><b>{PHONE}</b></p><img class="er" src="{TOURIST}" alt="Ernesto"></div>
 <div class="bd"><div class="l"><h2 class="hp">{t["park"]}</h2><ul class="pk">{pk}</ul><h2 class="hl">{t["loc"]}<small>{t["locs"]}</small></h2><div class="lo">{lo}<h2 class="rec">{t["rec"]}</h2><div class="a fd">{fp}<div><h3>Peruvian Bowl<span class="di">{dist("bowl")}</span></h3>{t["bowl"]}</div></div></div></div>
 <div class="r">{svg(base, l)}<div class="in"><div class="k"><h4>{t["key"]}</h4><ul>{"".join(f"<li>{a}<span>{b}</span></li>" for a, b in zip(kp, t["k"]))}</ul></div><div><h4>{t["tr"]}</h4><table><tr><th></th><th style="background:{GOLD};color:{INK}">{t["cols"][0]}</th><th style="background:{m.BUS}">{t["cols"][1]}</th></tr>{rows}</table><p class="ve">{t["ver"]}</p></div></div></div></div></div></section></html>'''
 
