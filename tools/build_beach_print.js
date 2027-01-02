@@ -1,6 +1,6 @@
 // Prints page 1 for paper (letter) and says if anything spills out of its box. node build_beach_print.js <workdir> <outdir>
-const {chromium} = require('playwright'), [,, w, o] = process.argv;
-const N = {en: 'santa-monica-venice-print-page-1-en', es: 'santa-monica-venice-imprimir-pagina-1-es'};
+const {chromium} = require('playwright'), [,, w, o, which] = process.argv;
+const N = which === 'dtla' ? {en: 'free-tour-downtown-la-print-en', es: 'free-tour-centro-de-la-imprimir-es'} : {en: 'santa-monica-venice-print-page-1-en', es: 'santa-monica-venice-imprimir-pagina-1-es'};
 (async () => { const b = await chromium.launch(), p = await b.newPage({viewport: {width: 816, height: 1056}});
 for (const l in N) {
   await p.goto(`file://${w}/print-${l}.html`, {waitUntil: 'networkidle'}); await p.evaluate(() => document.fonts.ready);

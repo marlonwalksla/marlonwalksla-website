@@ -36,7 +36,7 @@ T = {"en": dict(title="Santa Monica and Venice Beach", sub="Explore six places b
         things=[[], [], [("p", "Pacific Park"), ("t", "Route 66 Sign")],
                 [("b", "Boardwalk"), ("k", "Skate Park"), ("v", "Venice Sign"), ("w", "Muscle Beach")], [("g", "Bridges")], []]),
      "es": dict(title="Santa Monica y Venice Beach", sub="Explora seis lugares junto al mar a tu ritmo, o recórrelos con Marlon, tu guía local.", date="Enero de 2027",
-        cta="Explora con Marlon", hi="<b>Tours privados para hasta 4 personas</b>, a tu ritmo, en español o inglés. Yo tomo las fotos.", scan="Escanea y planeamos tu día por WhatsApp", free="Tours gratis del centro:", msg="¡Hola Marlon! Tengo tu guía de la playa.",
+        cta="Explora con Marlon", hi="<b>Tours privados para hasta 4 personas</b>, a tu ritmo, en español o inglés. Yo tomo las fotos.", scan="Escanea y planeamos tu día por WhatsApp", free="Free tour del centro:", msg="¡Hola Marlon! Tengo tu guía de la playa.",
         park="Estacionar", ptag=["Tiendas Promenade", "Juegos, muelle", "Medio camino", "Malecón norte", "Canales cerca"],
         loc="Lugares", locs="Distancia a pie desde el muelle", rec="Recomendaciones de Ernesto", bowl="<b>A Ernesto le gustan:</b> Spicy Tuna y Lomo Bowl", price="$20&ndash;30 por persona",
         rail=["En línea", "recta al", "muelle"], north="Norte", ocean="Océano Pacífico", key="Símbolos", k=["Estacionar", "Metro línea E", "Big Blue Bus Ruta 1", "Baños", "Comida", "Tiendas", "Artistas", "Para la foto", "Zona para explorar"],
