@@ -183,8 +183,8 @@ def base(tiles, walk=True):
     for d, c in ((PARK, "#E3F3D8"), (PROM, "#FBE3EA"), (KINNEY, "#FBE3EA"), (VENICE, "#FBE3EA"), (PIER, "none")): s += f'<path d="{d}" fill="{c}" stroke="{ROSE}" stroke-width="6" stroke-dasharray="14 9" stroke-linecap="round" stroke-linejoin="round"/>'
     ak = paths(seg, lambda p: "Abbot Kinney Boulevard" in str(p), 0)
     s += f'<clipPath id="ak"><rect x="540" y="1250" width="240" height="280"/></clipPath><path clip-path="url(#ak)" d="{ak}" fill="none" stroke="{ROSE}" stroke-width="13" stroke-linecap="round"/>'
-    s += f'<path d="{paths(seg, lambda p: "3rd Street Promenade" in str(p) and p.get("class") == "pedestrian", 0)}" fill="none" stroke="{ROSE}" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>'
-    s += f'<path d="{paths(("base", "land_use"), lambda p: "Palisades Park" in str(p) and p.get("class") == "park", 1)}" fill="#8FCB7E" stroke="#4E8A55" stroke-width="4" stroke-linejoin="round"/>'
+    # one clean line each, like Abbot Kinney, not the raw park and street pieces (Marlon, Jan 1, 2027)
+    for d, c in (("M568 76L577 250", ROSE), ("M463 -260L494 314", "#7FBF6C")): s += f'<path d="{d}" fill="none" stroke="{c}" stroke-width="15" stroke-linecap="round"/>'
     s += f'<path d="{CANALS}" fill="#DDF0F9" stroke="{ROSE}" stroke-width="6" stroke-dasharray="14 9" stroke-linecap="round"/><path d="{canal}" fill="none" stroke="#4FA3CC" stroke-width="7"/>'
     rail = paths(seg, cl("light_rail"), 0)
     s += f'<path d="{rail}" fill="none" stroke="#FFF" stroke-width="17"/><path d="{rail}" fill="none" stroke="{INK}" stroke-width="11"/><path d="{rail}" fill="none" stroke="#FFF" stroke-width="5" stroke-dasharray="11 11"/>'
