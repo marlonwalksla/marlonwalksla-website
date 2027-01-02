@@ -44,7 +44,7 @@ ADDR = ["1440 4th St", "1550 Pacific Coast Hwy", "2600 Barnard Way", "300 Ocean 
 SIGN = {1: (652, -48, (592, 62)), 2: (40, -48, (456, 70)), 3: (40, 420, (326, 372)), 4: (40, 1090, (440, 1160)), 5: (668, 1558, (601, 1606)), 6: (740, 1262, (634, 1346))}
 # exact spots: lat, lon, where the symbol sits, symbol
 STAMPS = [(34.00855, -118.49760, 318, 262, "p"), (34.00955, -118.49717, 400, 468, "t"), (33.98707, -118.47555, 300, 1340, "k"), (33.98769, -118.47228, 556, 1386, "v"), (33.98517, -118.47262, 300, 1448, "w")]
-CARD = {1: "sm", 2: "c", 3: "m", 4: "b", 5: "g", 6: "fs"}  # general things go inside the name card, like the Zion signs; only exact spots get a symbol on the map (Marlon, Jan 1, 2027)
+CARD = {1: "sm", 2: "c", 3: "mcf", 4: "bf", 5: "gc", 6: "fs"}  # general things go inside the name card, like the Zion signs; only exact spots get a symbol on the map (Marlon, Jan 1, 2027)
 # public restrooms: lat, lon (the dot), where the symbol sits
 WC = [(34.01699, -118.50416, 376, -40), (34.01535, -118.50123, 384, 140),  # 1100 and 1200 Palisades Beach Rd
       (34.01755, -118.50241, 524, -34), (34.01266, -118.49686, 534, 306),  # Palisades Park: California Incline, Camera Obscura (downtownsm.com list, OpenStreetMap)
@@ -78,7 +78,7 @@ def badge(x, y, t, fill, r=24, fg="#FFF"): return f'<circle cx="{x:.0f}" cy="{y:
 
 def sign(n, lines):
     x, y, (px, py) = SIGN[n]
-    w, h = 80 + max(m.width(l, 44) for l in lines) + 16, 82 + 44 * len(lines)
+    w, h = max(80 + max(m.width(l, 44) for l in lines) + 16, 86 + 58 * len(CARD[n])), 82 + 44 * len(lines)
     right = x > px
     ex, my = x if right else x + w, min(max(py, y + 24), y + h - 24)
     s = f'<path d="M{px:.0f} {py:.0f}L{ex + (3 if right else -3):.0f} {my-16:.0f}V{my+16:.0f}Z" fill="{BERRY}" stroke="#FFF" stroke-width="6" stroke-linejoin="round" paint-order="stroke"/>'
