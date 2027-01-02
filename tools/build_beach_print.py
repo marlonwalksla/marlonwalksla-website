@@ -5,9 +5,11 @@ The rail is an even ruler in a straight line from the Pier; the list gives walki
 Transit: Metro rail and Big Blue Bus schedule data. CHECKED below says which schedule; re-check both before every print run.
 Run: build_beach_print.py <tiles.pkl> <workdir with fonts/>, then node build_beach_print.js <workdir> <outdir>."""
 import math, sys
+from urllib.parse import quote
+import segno  # pip install segno, draws the QR code
 from pathlib import Path
 import build_beach_map as m
-from build_beach_guide import TOURIST, PAPEL, WEB, PHONE
+from build_beach_guide import MARLON, TOURIST, PAPEL, WEB, PHONE, WA
 from build_beach_map import P, text, icon, INK, PINK, ROSE, SC
 
 m.W, m.TOP, m.H = 1183, -76, 1768
@@ -19,9 +21,11 @@ BERRY, GOLD = "#A83A63", "#FDB913"  # white symbols on a darker pink (Marlon, Ja
 MI = 1609.34
 # walking metres from ZERO: Google Maps walking routes, Jan 1, 2027. Abbot Kinney = 1120 Abbot Kinney Blvd
 WALK = {1: 920, 2: 703, 3: 0, 4: 3102, 5: 4446, 6: 3683, "bowl": 2725}
-def dist(k, sep=" / "): return f"{WALK[k]/MI:.1f} mi{sep}{WALK[k]/1000:.1f} km" if WALK[k] else f"0 mi{sep}0 km"
+# km comes from the rounded miles, so each pair matches
+def dist(k, sep=" / "): return f"{WALK[k]/MI:.1f} mi{sep}{round(WALK[k]/MI, 1)*MI/1000:.1f} km" if WALK[k] else f"0 mi{sep}0 km"
 
-T = {"en": dict(title="Santa Monica and Venice Beach", sub="Distances from Santa Monica Pier &middot; January 2027",
+T = {"en": dict(title="Santa Monica and Venice Beach", sub="Explore six places by the ocean at your own pace, or walk them with Marlon, your local guide.", date="January 2027",
+        cta="Explore it with Marlon", hi="<b>Private tours for up to 4 people</b>, at your pace, in English or Spanish. I take the photos.", scan="Scan to plan your day with me on WhatsApp", free="Free Downtown LA tours:", msg="Hi Marlon! I have your beach guide.",
         park="Parking", ptag=["Promenade shops", "Pier rides", "Halfway point", "Boardwalk north", "Canals access"],
         loc="Locations", locs="Walking distance from the Pier", rec="Ernesto&rsquo;s Recommendations", bowl=[("Marlon&rsquo;s pick", "Spicy Tuna Bowl"), ("Also liked", "Lomo Bowl, with beef")], price="$20&ndash;30 per person",
         rail=["Straight", "line from", "the Pier"], north="North", ocean="Pacific Ocean", key="Map key", k=["Parking", "Metro E Line", "Big Blue Bus Route 1", "Restrooms", "Food", "Shops", "Performers", "Photo spot", "Area to explore"],
@@ -31,7 +35,8 @@ T = {"en": dict(title="Santa Monica and Venice Beach", sub="Distances from Santa
         subs=["Santa Monica&rsquo;s outdoor shopping mall", "Cliffside park along the ocean", "LA&rsquo;s iconic pier", "Art, music and sports all day long", "Neighborhood of man-made canals", "Venice&rsquo;s main street for food and shopping"],
         things=[[], [], [("p", "Pacific Park"), ("t", "Route 66 Sign")],
                 [("b", "Boardwalk"), ("k", "Skate Park"), ("v", "Venice Sign"), ("w", "Muscle Beach")], [("g", "Bridges")], []]),
-     "es": dict(title="Santa Monica y Venice Beach", sub="Distancias desde el muelle de Santa Monica &middot; Enero de 2027",
+     "es": dict(title="Santa Monica y Venice Beach", sub="Explora seis lugares junto al mar a tu ritmo, o recórrelos con Marlon, tu guía local.", date="Enero de 2027",
+        cta="Explora con Marlon", hi="<b>Tours privados para hasta 4 personas</b>, a tu ritmo, en español o inglés. Yo tomo las fotos.", scan="Escanea y planeamos tu día por WhatsApp", free="Tours gratis del centro:", msg="¡Hola Marlon! Tengo tu guía de la playa.",
         park="Estacionar", ptag=["Tiendas Promenade", "Juegos, muelle", "Medio camino", "Malecón norte", "Canales cerca"],
         loc="Lugares", locs="Distancia a pie desde el muelle", rec="Recomendaciones de Ernesto", bowl=[("Marlon recomienda", "Spicy Tuna Bowl"), ("También gustó", "Lomo Bowl, con res")], price="$20&ndash;30 por persona",
         rail=["En línea", "recta al", "muelle"], north="Norte", ocean="Océano Pacífico", key="Símbolos", k=["Estacionar", "Metro línea E", "Big Blue Bus Ruta 1", "Baños", "Comida", "Tiendas", "Artistas", "Para la foto", "Zona para explorar"],
@@ -97,7 +102,7 @@ def rail(t):
     while (y := y0 + k * .1 * MI * SC) < H:
         big = k % 5 == 0
         s += f'<path d="M{0 if big else RAIL-14} {y:.1f}H{RAIL}" stroke="{ROSE if k else INK}" stroke-width="{7 if big else 3}"/>'
-        if big: s += text(RAIL / 2 - 7, y + 32, f"{abs(k)/10:.1f} mi" if k else "0 mi", 28, INK, an="middle") + text(RAIL / 2 - 7, y + 60, f"{abs(k)*MI/10000:.1f} km" if k else "0 km", 26, INK, an="middle", weight=500)
+        if big: s += text(RAIL / 2 - 7, y + 32, f"{abs(k)/10:.1f} mi {'N' if k < 0 else 'S'}" if k else "0 mi", 25 if k else 28, INK, an="middle") + text(RAIL / 2 - 7, y + 60, f"{abs(k)*MI/10000:.1f} km" if k else "0 km", 26, INK, an="middle", weight=500)
         k += 1
     return s
 
@@ -147,14 +152,14 @@ def pic(g, n=16): return f'<svg width="{n}" height="{n}" viewBox="0 0 40 40">{g}
 
 CSS = """@page{size:8.5in 11in;margin:0}*{box-sizing:border-box}body{margin:0;background:#FFF;color:#1D242B;font:600 11px/1.25 Nunito;-webkit-print-color-adjust:exact}h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}b{font-weight:800}
 .pg{position:relative;width:816px;height:1056px;padding:.4in;overflow:hidden}.fr{height:100%;border:4px solid #E58AA4;display:flex;flex-direction:column}
-/* sunny yellow with papel picado, no black and no photo (Marlon, Jan 1, 2027) */.hd{position:relative;height:85px;background:url(PAPEL) 0 0/auto 24px repeat-x,linear-gradient(#FFFBF0 26px,#FBE8B8 26px);padding:28px 14px 0;flex:none}.hd h1{font:400 31px/1.15 Lilita One;white-space:nowrap}.hd .su{font:600 13px/1.25 Fredoka}
-.hd .ct{position:absolute;right:86px;top:26px;bottom:0;display:flex;flex-direction:column;justify-content:center;text-align:right;font:600 13.5px/1.3 Fredoka;white-space:nowrap}.hd .ct b{color:#8E2C52;font-weight:600}.hd .er{position:absolute;right:12px;bottom:0;height:80px}
-.bd{flex:1;min-height:0;display:grid;grid-template-columns:278px 1fr;gap:9px;padding:8px 9px;align-items:start}.l{display:flex;flex-direction:column;min-height:0}
+/* sunny yellow with papel picado, no black and no photo (Marlon, Jan 1, 2027) */.hd{position:relative;height:85px;background:url(PAPEL) 0 0/auto 24px repeat-x,linear-gradient(#FFFBF0 26px,#FBE8B8 26px);padding:28px 14px 0;flex:none}.hd h1{font:400 31px/1.15 Lilita One;white-space:nowrap}.hd .su{font:600 12.5px/1.3 Fredoka;white-space:nowrap}
+.hd .ct{position:absolute;right:92px;top:38px;font:600 12px/1.2 Fredoka;color:#8E2C52}.hd .er{position:absolute;right:12px;bottom:0;height:80px}
+.bd{flex:1;min-height:0;display:grid;grid-template-columns:278px 1fr;gap:9px;padding:8px 9px}.l{display:flex;flex-direction:column;min-height:0}
 h2{font:400 15px/22px Lilita One;background:#1D242B;color:#FFF;padding:0 8px}h2 small{float:right;font:600 10px/22px Fredoka}
 .pk li{display:grid;grid-template-columns:28px 1fr;gap:8px;align-items:center;padding:2.5px 4px;border-bottom:1px solid #8A8F94}.pk i,.k i{background:#1F4FA3;color:#FFF;border-radius:5px;font:600 13px/20px Fredoka;text-align:center}.pk span{display:flex;justify-content:space-between;align-items:baseline;white-space:nowrap}.pk b{font:600 12.5px/1.2 Fredoka}.pk{margin-bottom:8px}
 .lo{flex:1;display:flex;flex-direction:column}/* what a place has in general (food, shops, performers, photos) is in the map key; the list only names exact things (Marlon, Jan 1, 2027) */.a{flex:none;align-items:center;display:grid;grid-template-columns:28px 1fr;gap:8px;padding:3px 4px;border-bottom:1px solid #8A8F94}.no{align-self:start;width:27px;height:27px;border-radius:50%;background:#A83A63;color:#FFF;font:400 16px/27px Lilita One;text-align:center}.a h3{display:flex;justify-content:space-between;align-items:baseline;white-space:nowrap;font:400 14.5px/1.15 Lilita One}.sb{white-space:nowrap}.a .di{font:600 10.8px/1.2 Fredoka}.a ul{display:grid;grid-template-columns:126px 1fr}.a li{display:flex;gap:6px;align-items:center;margin-top:3px;white-space:nowrap}.a li svg{flex:none}.a li b{font:600 11.5px/1.2 Fredoka}/* each list: a banner in its symbol color over a light tint of it (Marlon, Jan 1, 2027) */.hp{background:#1F4FA3}.pk li{background:#E0E9F7}.hl{background:#A83A63}.a{background:#FBE6ED}.rec{background:#B5452B;margin-top:8px}.a.fd{align-items:center;background:#FBE0D2;border-bottom:1px solid #B5452B;padding:4px 4px}.fd p b{font-family:Fredoka;font-weight:600}.a:nth-last-child(1 of .a:not(.fd)){border-bottom:0}
 .r{border:5px solid #E58AA4;display:flex;flex-direction:column;min-height:0}.map{display:block;width:100%;flex:none}.in{flex:1;border-top:3px solid #E58AA4;display:grid;grid-template-columns:132px 1fr;background:#FFF;padding:5px 7px 4px;gap:9px}.in h4{margin:0 0 2px;font:400 13.5px/1.2 Lilita One}.k li{display:flex;gap:6px;align-items:center;font:600 10.3px/1.1 Fredoka;margin-bottom:2.5px}.k svg{flex:none}
-td:nth-child(2){background:#FFF1CC}td:nth-child(3){background:#DFEDF3}table{border-collapse:collapse;width:100%;font-size:9.8px;line-height:1.16}th{font:600 10.5px/1.2 Fredoka;text-align:left;color:#FFF;padding:2px 5px}td{padding:1.5px 5px;border-bottom:1px solid #8A8F94;vertical-align:top;font-weight:700}td:first-child{font:600 9.8px/1.16 Fredoka;padding-left:0}.ve{font-size:9.6px;line-height:1.2;padding-top:3px;font-weight:700}"""
+td:nth-child(2){background:#FFF1CC}td:nth-child(3){background:#DFEDF3}/* the ask: Marlon as the guide, bottom left, pinned to the foot of the column (Marlon, Jan 1, 2027) */.me{margin-top:auto;border:2px solid #157A3B;background:#E3F3E8}.me h2{background:#157A3B}.me>p{padding:5px 8px 0;line-height:1.22}.me .q{display:grid;grid-template-columns:84px 84px 1fr;gap:8px;align-items:center;padding:5px 8px}.me .q img{width:84px;height:84px;object-fit:cover;border-radius:6px;display:block}.me .q svg{width:84px;height:84px;display:block;background:#FFF}.me .q p{font:600 11.5px/1.2 Fredoka}.me .w{font:600 12.5px/1.25 Fredoka;color:#0F5C2C;padding:0 8px 5px;display:block}.me .w span{color:#1D242B;font-size:11px}table{border-collapse:collapse;width:100%;font-size:9.8px;line-height:1.16}th{font:600 10.5px/1.2 Fredoka;text-align:left;color:#FFF;padding:2px 5px}td{padding:1.5px 5px;border-bottom:1px solid #8A8F94;vertical-align:top;font-weight:700}td:first-child{font:600 9.8px/1.16 Fredoka;padding-left:0}.ve{font-size:9.6px;line-height:1.2;padding-top:3px;font-weight:700}"""
 
 
 def page(base, l):
@@ -162,12 +167,14 @@ def page(base, l):
     pk = "".join(f'<li><i>P{i+1}</i><span><b>{a}</b>{g}</span></li>' for i, (a, g) in enumerate(zip(ADDR, t["ptag"])))
     lo = "".join(f'<div class="a"><div class="no">{n}</div><div><h3>{" ".join(t["names"][n-1])}<span class="di">{dist(n)}</span></h3><p class="sb">{t["subs"][n-1]}</p><ul>' + "".join(f'<li>{pic(sym(k, 1, 1, 38, BERRY), 19)}<b>{a}</b></li>' for k, a in t["things"][n-1]) + "</ul></div></div>" for n in range(1, 7))
     bw = "".join(f"<p><b>{a}</b> &middot; {b}</p>" for a, b in t["bowl"])
+    qr = segno.make(f"{WA}?text={quote(t['msg'])}", error="m").svg_inline(border=3, dark=INK, light="#FFF", omitsize=True)
+    me = f'<div class="me"><h2>{t["cta"]}</h2><p>{t["hi"]}</p><div class="q"><img src="{MARLON}" alt="Marlon">{qr}<p>{t["scan"]}</p></div><p class="w">{PHONE}<br><span>{t["free"]}</span> {WEB}</p></div>'
     fp = pic(food(1, 1, 38), 28)
     kp = [f'<i style="width:30px;font-size:9.5px;line-height:15px">P1-P5</i>', pic(train(20, 20, 40)), pic(m.bus(20, 20, 40)), pic(icon("r", 1, 1, 38, INK, "#FFF", "#FFF")), *(pic(sym(k, 1, 1, 38, BERRY)) for k in "fsmc"), '<svg width="17" height="15"><rect x="1.500" y="1.500" width="14" height="12" rx="3" fill="#FBE3EA" stroke="#E58AA4" stroke-width="2" stroke-dasharray="4 2"/></svg>']
     rows = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in t["rows"])
     return f'''<!doctype html><html lang="{l}"><meta charset="utf-8"><title>{t["title"]} | MarlonWalksLA</title><link rel="stylesheet" href="fonts/local.css"><style>{CSS.replace("PAPEL", PAPEL)}</style>
-<section class="pg"><div class="fr"><div class="hd"><h1>{t["title"]}</h1><p class="su">{t["sub"]}</p><p class="ct"><b>{WEB}</b><span>WhatsApp</span><b>{PHONE}</b></p><img class="er" src="{TOURIST}" alt="Ernesto"></div>
-<div class="bd"><div class="l"><h2 class="hp">{t["park"]}</h2><ul class="pk">{pk}</ul><h2 class="hl">{t["loc"]}<small>{t["locs"]}</small></h2><div class="lo">{lo}<h2 class="rec">{t["rec"]}</h2><div class="a fd">{fp}<div><h3>Peruvian Bowl<span class="di">{t["price"]}</span></h3>{bw}</div></div></div></div>
+<section class="pg"><div class="fr"><div class="hd"><h1>{t["title"]}</h1><p class="su">{t["sub"]}</p><p class="ct">{t["date"]}</p><img class="er" src="{TOURIST}" alt="Ernesto"></div>
+<div class="bd"><div class="l"><h2 class="hp">{t["park"]}</h2><ul class="pk">{pk}</ul><h2 class="hl">{t["loc"]}<small>{t["locs"]}</small></h2><div class="lo">{lo}<h2 class="rec">{t["rec"]}</h2><div class="a fd">{fp}<div><h3>Peruvian Bowl<span class="di">{t["price"]}</span></h3>{bw}</div></div></div>{me}</div>
 <div class="r">{svg(base, l)}<div class="in"><div class="k"><h4>{t["key"]}</h4><ul>{"".join(f"<li>{a}<span>{b}</span></li>" for a, b in zip(kp, t["k"]))}</ul></div><div><h4>{t["tr"]}</h4><table><tr><th></th><th style="background:{GOLD};color:{INK}">{t["cols"][0]}</th><th style="background:{m.BUS}">{t["cols"][1]}</th></tr>{rows}</table><p class="ve">{t["ver"]}</p></div></div></div></div></div></section></html>'''
 
 
